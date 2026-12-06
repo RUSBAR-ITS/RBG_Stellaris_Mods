@@ -150,6 +150,8 @@ Created a second Personnel Department banner draft. A personnel officer hands a 
 
 Released build 0.2.3 as 1.0.0 after a final check in Stellaris 4.6.1. The game log showed no Leader Editor errors when changing a leader’s gender or cycling through appearance options.
 
+Prepared the Steam Workshop description in [English](WORKSHOP_DESCRIPTION_EN.txt) and [Russian](WORKSHOP_DESCRIPTION_RU.txt).
+
 ## Version 0.2.3
 
 Change Gender now takes place in an operating theatre. The portrait editor shows the leader in a beauty salon both when selecting a feature and when cycling its variants. [Portrait screen backgrounds](PORTRAIT_ROOMS_0_2_3_EN.md)
