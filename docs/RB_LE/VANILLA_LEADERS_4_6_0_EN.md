@@ -122,14 +122,15 @@ The editor uses a dynamic menu following PDE's visibility rules. When a screen o
 | Scope | Conditions used for button visibility |
 |---|---|
 | Owning empire | Crisis faction, Wilderness, machine intelligence, nomadic empire and gestalt consciousness. |
+| Current owner’s development | At least one vanilla grant route must be available for the target rank. Check researched technologies, adopted traditions and required buildings. Use the vanilla scope and operational requirements for buildings. |
 | Selected leader | Class, personal ethic, gestalt status and robotic or non-robotic species. A leader-level Wilderness or machine intelligence restriction applies when a check tests the character or their species directly. Owner conditions are evaluated on the empire. |
 | Special cases | Preserve recipient restrictions from trait-granting events and the logic of compound conditions. For example, the Shroud-illumination drone variants require a gestalt empire. A gestalt leader qualifies for Politician when serving on the council. |
 
-Game start, recruitment pool membership, level thresholds for random selection, roll weight, event completion, technologies, traditions and buildings belong in the description of the vanilla acquisition method. A button can be visible before the associated event occurs. Conditions that only change a trait's name or bonus also have no effect on visibility.
+The editor skips game-start selection, pool membership, level thresholds for random selection, roll weight and event completion. An event trait can appear before the event occurs if the selected leader and their empire already meet the requirements of that route. Check both the trait definition and the script that grants it. Conditions that only change its name or bonus do not affect visibility. [Technology, tradition and building examples](BASIC_TRAIT_MENU_REQUIREMENTS_4_6_0_EN.md#empire-progression-and-grant-sources)
 
 A folder is visible if any descendant at any depth offers an available add action. This applies up to the Add Traits entry. An empty branch disappears in full. Pagination follows filtering and preserves the order of the entries. Each visible subfolder takes one slot on its parent's page. A page navigation button appears only when the adjacent page exists. [PDE visibility rules](../../docs/PDE/REQUIREMENTS_EN.md)
 
-Each of the 254 basic trait buttons has its own eligibility entry. In a chain only the next rank is eligible. Granting it replaces the previous rank. After the highest rank is granted, the chain disappears from the Add Traits menu. The leader must also lack every direct opposite of the target rank for its button to appear. [Requirements by trait and rank](BASIC_TRAIT_MENU_REQUIREMENTS_4_6_0_EN.md)
+The catalogue offers 251 of the 254 basic IDs. The three states of Azaryn’s nuclei are listed for reference. Six traits without a confirmed grant source are available under Special traits, subject to class and, for the two drone variants, a gestalt owner. Unique traits of named characters require a species match. In a chain only the next rank is eligible. Granting it replaces the previous rank. After the highest rank is granted, the chain disappears from the Add Traits menu. The leader must also lack every direct opposite of the target rank for its button to appear. [Requirements by trait and rank](BASIC_TRAIT_MENU_REQUIREMENTS_4_6_0_EN.md)
 
 ## Recruitment and lifecycle
 

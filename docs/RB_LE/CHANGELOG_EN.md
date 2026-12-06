@@ -3,6 +3,20 @@
 ## Contents
 
 - [Dossier menu design](#dossier-menu-design)
+- [Version 0.2.0](#version-020)
+- [Version 0.1.13](#version-0113)
+- [Version 0.1.12](#version-0112)
+- [Version 0.1.11](#version-0111)
+- [Version 0.1.10](#version-0110)
+- [Version 0.1.9](#version-019)
+- [Version 0.1.8](#version-018)
+- [Version 0.1.7](#version-017)
+- [Version 0.1.6](#version-016)
+- [Version 0.1.5](#version-015)
+- [Version 0.1.4](#version-014)
+- [Version 0.1.3](#version-013)
+- [Version 0.1.2](#version-012)
+- [Version 0.1.1](#version-011)
 - [Version 0.1.0](#version-010)
 - [Version 0.0.19](#version-0019)
 - [Version 0.0.18](#version-0018)
@@ -27,6 +41,30 @@
 
 ## Dossier menu design
 
+Drafted negative trait grant requirements for Stellaris 4.6.1. They group 49 families into five sections and specify eligibility for 90 rank entries. Obelisk’s Curse is available only for removal from a leader who has it. [Draft requirements](NEGATIVE_TRAIT_MENU_REQUIREMENTS_4_6_1_EN.md)
+
+Specified recipients for all 39 unique-leader destiny trait IDs. The design lists class or specialization for 31 transferable traits and explains the eight personal restrictions. [Grant rules and exceptions](DESTINY_TRAIT_MENU_REQUIREMENTS_4_6_1_EN.md#unique-leader-traits)
+
+Drafted the grant menu for the 85 destiny trait IDs in Stellaris 4.6.1. The four branches specify recipients, visibility, ranks and checks after granting. [Destiny Traits requirements](DESTINY_TRAIT_MENU_REQUIREMENTS_4_6_1_EN.md)
+
+Drafted the display order for basic level-up traits. Council traits form one continuous group, followed by the six mutually exclusive occupation traits. [Level-up trait display order](BASIC_TRAIT_MENU_REQUIREMENTS_4_6_0_EN.md#level-up-trait-display-order)
+
+The specification defines a single veteran trait list with wraparound navigation and up to ten traits per page. Related traits appear together. Mutually exclusive choices share a page whenever the group fits. [Veteran Traits](DOSSIER_MENU_REQUIREMENTS_EN.md#veteran-traits)
+
+The specification adds Veteran Class below Traits. It lists the choices for each base class and describes how to switch specializations through Remove Traits. [Veteran Class](DOSSIER_MENU_REQUIREMENTS_EN.md#veteran-class)
+
+The specification describes one-click removal of any vanilla trait the selected leader holds. It covers ranks, tooltips for one-time effects and navigation when the list becomes empty. [Trait removal](DOSSIER_MENU_REQUIREMENTS_EN.md#trait-removal)
+
+Updated the catalog specification. Section and navigation buttons show only text, and each trait row shows one icon for the offered rank. The first hover displays the vanilla description, effects and the reason for an inactive bonus marked with a cross. [Trait option tooltip](BASIC_TRAIT_MENU_REQUIREMENTS_4_6_0_EN.md#trait-option-tooltip)
+
+The 0.1.1 design covers all nine sections of the basic Add Traits catalog. Both ranks of Planar Theorist serve as an icon test case in the complete build. [Catalog scope](BASIC_TRAIT_MENU_REQUIREMENTS_4_6_0_EN.md#how-to-read-the-tables)
+
+The Add Traits and Remove Traits design now places the assembled vanilla icon before the trait name. Each rank uses its own layers and evaluates their visibility for the selected leader. [Icons in trait menu rows](BASIC_TRAIT_MENU_REQUIREMENTS_4_6_0_EN.md#icons-in-trait-menu-rows)
+
+The design and CSV now group six basic traits without a confirmed vanilla grant under Special traits. The design records species requirements for the six unique traits of named characters. The three states of Azaryn’s nuclei are reference entries. Planar Theorist I is available to scientists in any role with Astral Planes and `tech_rift_sphere`. [Trait requirements](BASIC_TRAIT_MENU_REQUIREMENTS_4_6_0_EN.md)
+
+Restored technology, tradition and building requirements in the basic trait menu design. The table records rank-specific conditions and distinguishes alternative routes for Backup Clone and Synthetic. Event completion is optional. [Visibility requirements](BASIC_TRAIT_MENU_REQUIREMENTS_4_6_0_EN.md#empire-progression-and-grant-sources)
+
 Clarified portrait selection. Every visit starts on the first option for each control. Cancel preserves the original appearance and Accept saves the displayed preview. Added counts from the vanilla 4.6.0 files for all five appearance controls. [Parameters and checks](DOSSIER_MENU_REQUIREMENTS_EN.md#portrait-editor-prototype)
 
 The portrait editor specification now proposes a test for choosing phenotype, texture, hairstyle and clothing separately. It covers both first-time editing of a vanilla leader and reopening a previously chosen combination. [Portrait editor prototype](DOSSIER_MENU_REQUIREMENTS_EN.md#portrait-editor-prototype)
@@ -42,6 +80,75 @@ Confirmed the Change personal ethic command. The specification gives Rejuvenate 
 Updated the labels to Add Traits and Remove Traits. The first-stage specification gives both catalogs only Back and Exit. Future removal covers every trait held by the selected leader, including traits outside the Add Traits catalog.
 
 The specification records four dossier sections, a shared menu for adding and removing traits, and separate XP and level actions. Changes to personal ethics and age are proposed for discussion. [Menu structure and personal details proposal](DOSSIER_MENU_REQUIREMENTS_EN.md)
+
+## Version 0.2.0
+
+- The verified 0.1.13 build is now version 0.2.0.
+
+## Version 0.1.13
+
+- The Russian tooltips for adding and removing Disorganized I and II now describe the troops’ conduct in terms that apply to any commander. This removes the `[Root.GetHisHer]` lookup from those tooltips.
+
+## Version 0.1.12
+
+- When adding or removing either rank of Disorganized, the Russian description now looks up the selected leader’s pronoun. The generator checks English and Russian for substitutions, including those in referenced localization strings.
+- Planet and sector effects for Lawless, Corrupt and other traits that affect crime now look up the modifier label on the selected leader’s empire.
+
+## Version 0.1.11
+
+Add Traits now includes Negative Traits. Five lists cover 49 families and 90 vanilla trait IDs across their ranks. Granting an upgrade replaces the previous rank and preserves pending level-up choices. A leader who already has Obelisk’s Curse can have it removed. [Catalog and eligibility](NEGATIVE_TRAIT_MENU_REQUIREMENTS_4_6_1_EN.md)
+
+## Version 0.1.10
+
+- The Harkaloid Organ grant and removal tooltips read accumulated lifespan only for a leader with a combat counter. Before any days accrue, they show the vanilla explanation of the effect.
+- Conditional tooltip lines read numeric bonuses from the selected leader’s owner. For Harkaloid Organ this supplies the accumulated years and the colony ideological reach percentage from current wars.
+
+## Version 0.1.9
+
+- Added four Destiny Traits branches to Add Traits. Available options depend on the selected leader and empire. Empty branches are hidden. Granting a trait refreshes the list and preserves the pending vanilla level-up choice.
+- Of the 39 unique-leader IDs, 31 can be granted to eligible regular leaders. Eight personal IDs require proof of identity. Two stay hidden from the grant menu because the game retains no reliable identifier for their holders. Kronen can upgrade from rank I to rank II, replacing the earlier rank.
+
+## Version 0.1.8
+
+The basic level-up list starts with general traits, followed by class traits without alternatives and then mutually exclusive class pairs. All 32 council trait families appear together next, including the four ship focuses. The six occupation traits close the list.
+
+## Version 0.1.7
+
+Related traits now appear together within each Add Traits → Basic Traits section. Visible mutually exclusive choices fit on one page and an upgrade takes its family’s place.
+
+Fixed the tooltips for Righteous and other traits that modify crime. When granting or removing a trait, the game resolves the modifier label against the selected leader’s empire.
+
+## Version 0.1.6
+
+Shortened the Add Traits visibility check, which reached the engine’s trigger depth limit at startup when checking Backup Clone. The menu checks basic and veteran traits directly on the selected leader and shows the button when at least one trait is available.
+
+## Version 0.1.5
+
+The dossier now offers Veteran Class to a leader without a specialization. Choose from four options for the leader’s primary class. To switch, remove the current specialization under Traits → Remove Traits first.
+
+Traits → Add Traits now lists veteran traits with an icon, description and effects for the available rank. The catalog covers 134 families and 355 ranked entries. Related traits appear together. When a mutually exclusive group would cross a page boundary, the group moves to the following page.
+
+## Version 0.1.4
+
+Fixed an issue that left only Back and Exit in Remove Traits even when the leader had several traits. When building the page, the game now checks each trait directly on the selected leader. Add Traits uses the same approach to check grant eligibility.
+
+## Version 0.1.3
+
+Traits → Remove Traits lists the selected leader’s traits, including negative traits, unique traits and subclasses. The editor recognizes 797 vanilla IDs. Each row displays the icon for the current rank. Its tooltip describes the effects and identifies one-time changes the leader keeps.
+
+One click removes the entire current rank and refreshes the list. An empty final page returns to the preceding page. Removing the last trait returns to Traits and hides Remove Traits.
+
+## Version 0.1.2
+
+The editor prepares the visible folders and rows before drawing the catalog. Folder buttons use text, and each trait row displays one icon for the rank on offer. The editor rechecks eligibility when granting the trait.
+
+Hovering over any of the 251 basic trait entries shows its name, rank, vanilla description and effects. Bonuses include their values and scope. When the vanilla icon carries a cross, the tooltip explains how the selected leader’s assignment affects the bonus.
+
+## Version 0.1.1
+
+Traits → Add Traits → Basic Traits now offers nine sections and 251 grantable entries including ranks. The selected leader's current empire, progression requirements, preceding rank and direct opposites determine which entries appear. Granting a trait refreshes the list. An empty section returns to its nearest available ancestor.
+
+Each row shows the localized name and the offered rank's icon assembled from vanilla layers. Conditional markers follow the selected leader. Long lists wrap in both directions with ten available traits per page. [Eligibility table](BASIC_TRAIT_MENU_REQUIREMENTS_4_6_0_EN.md) · [Build and verification](../../Instruments/RB_LE_Basic_Traits/README_EN.md)
 
 ## Version 0.1.0
 

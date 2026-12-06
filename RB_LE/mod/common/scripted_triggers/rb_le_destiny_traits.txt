@@ -1,0 +1,697 @@
+rb_le_has_destiny = {
+	OR = {
+		rb_le_has_destiny_level = yes
+		rb_le_has_destiny_origin = yes
+		rb_le_has_destiny_event = yes
+		rb_le_has_destiny_unique = yes
+	}
+}
+
+rb_le_has_destiny_level = {
+	OR = {
+		rb_le_can_leader_trait_master_gunner = yes
+		rb_le_can_leader_trait_destiny_engineer = yes
+		rb_le_can_leader_trait_guerilla_tactics = yes
+		rb_le_can_leader_trait_survivalist = yes
+		rb_le_can_leader_trait_fortress_cracker = yes
+		rb_le_can_leader_trait_supreme_warrior = yes
+		rb_le_can_leader_trait_chainbreaker = yes
+		rb_le_can_leader_trait_xeno_cataloger = yes
+		rb_le_can_leader_trait_frontier_adventurer = yes
+		rb_le_can_leader_trait_midas_touch = yes
+		rb_le_can_leader_trait_collective_wisdom = yes
+		rb_le_can_leader_trait_surveyor = yes
+		rb_le_can_leader_trait_mediator = yes
+		rb_le_can_leader_trait_shroud_preacher = yes
+		rb_le_can_leader_trait_robotist = yes
+		rb_le_can_leader_trait_truth_seeker = yes
+		rb_le_can_leader_trait_taskmaster = yes
+		rb_le_can_leader_trait_arbiter = yes
+		rb_le_can_leader_trait_honored_warmaster = yes
+		rb_le_can_leader_trait_academia_recruiter = yes
+		rb_le_can_leader_trait_urbanist = yes
+		rb_le_can_leader_trait_efficient = yes
+		rb_le_can_leader_trait_utopian_idealist = yes
+		rb_le_can_leader_trait_galvanizer = yes
+		rb_le_can_leader_trait_educator = yes
+		rb_le_can_leader_trait_master_bureaucrat = yes
+		rb_le_can_leader_trait_military_overseer = yes
+		rb_le_can_leader_trait_armorer = yes
+		rb_le_can_leader_trait_maven_of_war = yes
+		rb_le_can_leader_trait_bellicose = yes
+		rb_le_can_leader_trait_peacekeeper = yes
+		rb_le_can_leader_trait_spymaster = yes
+		rb_le_can_leader_trait_master_diplomat = yes
+		rb_le_can_leader_trait_totalitarian = yes
+		rb_le_can_leader_trait_supreme_organizer = yes
+		rb_le_can_leader_trait_diplo_weight = yes
+		rb_le_can_leader_trait_supporting_voter = yes
+		rb_le_can_leader_trait_knowledge_for_the_masses = yes
+		rb_le_can_leader_trait_great_researcher = yes
+		rb_le_can_leader_trait_brilliant_shipwright = yes
+	}
+}
+
+rb_le_can_leader_trait_master_gunner = {
+	leader_class = commander
+	has_paragon_dlc = yes has_trait = subclass_commander_admiral
+	owner = { is_gestalt = no is_crisis_faction = no }
+	NOR = { has_trait = leader_trait_master_gunner }
+}
+
+rb_le_can_leader_trait_destiny_engineer = {
+	leader_class = commander
+	has_paragon_dlc = yes has_trait = subclass_commander_admiral
+	owner = { is_gestalt = no is_crisis_faction = no }
+	NOR = { has_trait = leader_trait_destiny_engineer }
+}
+
+rb_le_can_leader_trait_guerilla_tactics = {
+	leader_class = commander
+	has_paragon_dlc = yes has_trait = subclass_commander_admiral
+	owner = { is_gestalt = no is_crisis_faction = no }
+	NOR = { has_trait = leader_trait_guerilla_tactics }
+}
+
+rb_le_can_leader_trait_survivalist = {
+	leader_class = commander
+	owner = { is_nomadic = no } has_paragon_dlc = yes has_trait = subclass_commander_admiral
+	owner = { is_gestalt = no is_crisis_faction = no }
+	NOR = { has_trait = leader_trait_survivalist }
+}
+
+rb_le_can_leader_trait_fortress_cracker = {
+	leader_class = commander
+	has_paragon_dlc = yes has_trait = subclass_commander_general
+	owner = { is_gestalt = no is_crisis_faction = no }
+	NOR = { has_trait = leader_trait_fortress_cracker }
+}
+
+rb_le_can_leader_trait_supreme_warrior = {
+	leader_class = commander
+	has_paragon_dlc = yes has_trait = subclass_commander_general
+	owner = { is_gestalt = no is_crisis_faction = no }
+	NOR = { has_trait = leader_trait_supreme_warrior }
+}
+
+rb_le_can_leader_trait_chainbreaker = {
+	leader_class = commander
+	has_paragon_dlc = yes has_trait = subclass_commander_general has_ethic = ethic_egalitarian
+	owner = { is_gestalt = no is_crisis_faction = no }
+	NOR = { has_trait = leader_trait_chainbreaker }
+}
+
+rb_le_can_leader_trait_xeno_cataloger = {
+	leader_class = scientist
+	has_paragon_dlc = yes has_trait = subclass_scientist_explorer
+	owner = { is_gestalt = no is_crisis_faction = no }
+	NOR = { has_trait = leader_trait_xeno_cataloger }
+}
+
+rb_le_can_leader_trait_frontier_adventurer = {
+	leader_class = scientist
+	has_paragon_dlc = yes has_ancrel = yes has_trait = subclass_scientist_explorer
+	owner = { is_gestalt = no is_crisis_faction = no }
+	NOR = { has_trait = leader_trait_frontier_adventurer }
+}
+
+rb_le_can_leader_trait_midas_touch = {
+	leader_class = scientist
+	has_paragon_dlc = yes has_trait = subclass_scientist_scholar
+	owner = { is_gestalt = no is_crisis_faction = no }
+	NOR = { has_trait = leader_trait_midas_touch }
+}
+
+rb_le_can_leader_trait_collective_wisdom = {
+	leader_class = scientist
+	OR = { has_paragon_dlc = no has_trait = subclass_scientist_scholar }
+	owner = { is_gestalt = no is_crisis_faction = no }
+	NOR = { has_trait = leader_trait_collective_wisdom }
+}
+
+rb_le_can_leader_trait_surveyor = {
+	OR = { leader_class = commander leader_class = scientist }
+	has_paragon_dlc = yes has_governor_subclass = yes
+	owner = { is_gestalt = no is_crisis_faction = no }
+	NOR = { has_trait = leader_trait_surveyor }
+}
+
+rb_le_can_leader_trait_mediator = {
+	OR = { leader_class = commander leader_class = official leader_class = scientist }
+	has_paragon_dlc = yes has_governor_subclass = yes has_ethic = ethic_xenophile
+	owner = { is_gestalt = no is_crisis_faction = no }
+	NOR = { has_trait = leader_trait_mediator }
+}
+
+rb_le_can_leader_trait_shroud_preacher = {
+	OR = { leader_class = official leader_class = scientist leader_class = commander }
+	has_paragon_dlc = yes owner = { NOT = { has_origin = origin_mindwardens } } NOT = { has_leader_flag = mindwarden_commander } OR = { has_trait = subclass_scientist_governor has_trait = subclass_official_governor has_trait = subclass_commander_governor }
+	owner = { is_gestalt = no is_crisis_faction = no }
+	owner = { NOR = { has_cybernetic_ascension = yes has_genetic_ascension = yes has_synthetic_ascension = yes is_natural_design_empire = yes is_individual_machine = yes } }
+	NOR = { has_trait = leader_trait_shroud_preacher }
+}
+
+rb_le_can_leader_trait_robotist = {
+	OR = { leader_class = official leader_class = scientist leader_class = commander }
+	has_paragon_dlc = yes OR = { has_trait = subclass_scientist_governor has_trait = subclass_official_governor has_trait = subclass_commander_governor } exists = owner owner = { OR = { has_technology = tech_robotic_workers has_cybernetic_ascension = yes is_individual_machine = yes } }
+	owner = { is_gestalt = no is_crisis_faction = no }
+	NOR = { has_trait = leader_trait_robotist }
+}
+
+rb_le_can_leader_trait_truth_seeker = {
+	leader_class = scientist
+	has_paragon_dlc = yes has_trait = subclass_scientist_governor
+	owner = { is_gestalt = no is_crisis_faction = no }
+	owner = { NOR = { has_cybernetic_ascension = yes has_genetic_ascension = yes has_synthetic_ascension = yes is_natural_design_empire = yes is_individual_machine = yes } }
+	NOR = { has_trait = leader_trait_truth_seeker }
+}
+
+rb_le_can_leader_trait_taskmaster = {
+	leader_class = commander
+	has_paragon_dlc = yes has_trait = subclass_commander_governor
+	owner = { is_gestalt = no is_crisis_faction = no }
+	NOR = { has_trait = leader_trait_taskmaster }
+}
+
+rb_le_can_leader_trait_arbiter = {
+	leader_class = commander
+	has_paragon_dlc = yes has_trait = subclass_commander_governor
+	owner = { is_gestalt = no is_crisis_faction = no }
+	NOR = { has_trait = leader_trait_arbiter }
+}
+
+rb_le_can_leader_trait_honored_warmaster = {
+	leader_class = commander
+	has_paragon_dlc = yes has_trait = subclass_commander_governor has_ethic = ethic_xenophile
+	owner = { is_gestalt = no is_crisis_faction = no }
+	NOR = { has_trait = leader_trait_honored_warmaster }
+}
+
+rb_le_can_leader_trait_academia_recruiter = {
+	leader_class = commander
+	has_paragon_dlc = yes has_trait = subclass_commander_governor has_ethic = ethic_materialist
+	owner = { is_gestalt = no is_crisis_faction = no }
+	NOR = { has_trait = leader_trait_academia_recruiter }
+}
+
+rb_le_can_leader_trait_urbanist = {
+	leader_class = official
+	has_paragon_dlc = yes has_trait = subclass_official_governor
+	owner = { is_gestalt = no is_crisis_faction = no }
+	NOR = { has_trait = leader_trait_urbanist }
+}
+
+rb_le_can_leader_trait_efficient = {
+	leader_class = official
+	has_paragon_dlc = yes has_trait = subclass_official_governor
+	owner = { is_gestalt = no is_crisis_faction = no }
+	NOR = { has_trait = leader_trait_efficient }
+}
+
+rb_le_can_leader_trait_utopian_idealist = {
+	leader_class = official
+	has_paragon_dlc = yes has_trait = subclass_official_governor
+	owner = { is_gestalt = no is_crisis_faction = no }
+	NOR = { has_trait = leader_trait_utopian_idealist }
+}
+
+rb_le_can_leader_trait_galvanizer = {
+	leader_class = official
+	has_paragon_dlc = yes has_trait = subclass_official_governor
+	owner = { is_gestalt = no is_crisis_faction = no }
+	NOR = { has_trait = leader_trait_galvanizer }
+}
+
+rb_le_can_leader_trait_educator = {
+	OR = { leader_class = commander leader_class = scientist leader_class = official }
+	has_paragon_dlc = yes has_council_subclass = yes
+	owner = { is_gestalt = no is_crisis_faction = no }
+	NOR = { has_trait = leader_trait_educator }
+}
+
+rb_le_can_leader_trait_master_bureaucrat = {
+	OR = { leader_class = commander leader_class = scientist leader_class = official }
+	has_paragon_dlc = yes has_council_subclass = yes
+	owner = { is_gestalt = no is_crisis_faction = no }
+	NOR = { has_trait = leader_trait_master_bureaucrat }
+}
+
+rb_le_can_leader_trait_military_overseer = {
+	leader_class = commander
+	has_paragon_dlc = yes has_trait = subclass_commander_councilor
+	owner = { is_gestalt = no is_crisis_faction = no }
+	NOR = { has_trait = leader_trait_military_overseer }
+}
+
+rb_le_can_leader_trait_armorer = {
+	leader_class = commander
+	has_paragon_dlc = yes has_trait = subclass_commander_councilor
+	owner = { is_gestalt = no is_crisis_faction = no }
+	NOR = { has_trait = leader_trait_armorer }
+}
+
+rb_le_can_leader_trait_maven_of_war = {
+	leader_class = commander
+	has_paragon_dlc = yes has_trait = subclass_commander_councilor
+	owner = { is_gestalt = no is_crisis_faction = no }
+	NOR = { has_trait = leader_trait_maven_of_war }
+}
+
+rb_le_can_leader_trait_bellicose = {
+	leader_class = commander
+	has_paragon_dlc = yes has_trait = subclass_commander_councilor
+	owner = { is_gestalt = no is_crisis_faction = no }
+	NOR = { has_trait = leader_trait_bellicose }
+}
+
+rb_le_can_leader_trait_peacekeeper = {
+	OR = { leader_class = commander leader_class = official }
+	has_paragon_dlc = yes OR = { has_trait = subclass_official_economy_councilor has_trait = subclass_commander_councilor }
+	owner = { is_gestalt = no is_crisis_faction = no }
+	NOR = { has_trait = leader_trait_peacekeeper }
+}
+
+rb_le_can_leader_trait_spymaster = {
+	leader_class = official
+	has_paragon_dlc = yes has_trait = subclass_official_diplomacy_councilor
+	owner = { is_gestalt = no is_crisis_faction = no }
+	NOR = { has_trait = leader_trait_spymaster }
+}
+
+rb_le_can_leader_trait_master_diplomat = {
+	leader_class = official
+	has_paragon_dlc = yes has_trait = subclass_official_diplomacy_councilor exists = owner owner = { is_homicidal = no }
+	owner = { is_gestalt = no is_crisis_faction = no }
+	NOR = { has_trait = leader_trait_master_diplomat has_trait = leader_trait_reclusive has_trait = leader_trait_reclusive_2 }
+}
+
+rb_le_can_leader_trait_totalitarian = {
+	leader_class = official
+	has_paragon_dlc = yes has_trait = subclass_official_diplomacy_councilor has_ethic = ethic_authoritarian
+	owner = { is_gestalt = no is_crisis_faction = no }
+	NOR = { has_trait = leader_trait_totalitarian }
+}
+
+rb_le_can_leader_trait_supreme_organizer = {
+	leader_class = official
+	has_paragon_dlc = yes owner = { is_wilderness_empire = no } has_trait = subclass_official_economy_councilor
+	owner = { is_gestalt = no is_crisis_faction = no }
+	NOR = { has_trait = leader_trait_supreme_organizer }
+}
+
+rb_le_can_leader_trait_diplo_weight = {
+	leader_class = official
+	has_paragon_dlc = yes has_trait = subclass_official_delegate
+	owner = { is_gestalt = no is_crisis_faction = no }
+	NOR = { has_trait = leader_trait_diplo_weight }
+}
+
+rb_le_can_leader_trait_supporting_voter = {
+	leader_class = official
+	has_paragon_dlc = yes has_trait = subclass_official_delegate
+	owner = { is_gestalt = no is_crisis_faction = no }
+	NOR = { has_trait = leader_trait_supporting_voter }
+}
+
+rb_le_can_leader_trait_knowledge_for_the_masses = {
+	leader_class = scientist
+	has_paragon_dlc = yes has_trait = subclass_scientist_councilor
+	owner = { is_gestalt = no is_crisis_faction = no }
+	NOR = { has_trait = leader_trait_knowledge_for_the_masses }
+}
+
+rb_le_can_leader_trait_great_researcher = {
+	leader_class = scientist
+	has_paragon_dlc = yes has_trait = subclass_scientist_councilor
+	owner = { is_gestalt = no is_crisis_faction = no }
+	NOR = { has_trait = leader_trait_great_researcher }
+}
+
+rb_le_can_leader_trait_brilliant_shipwright = {
+	leader_class = scientist
+	has_paragon_dlc = yes has_trait = subclass_scientist_councilor
+	owner = { is_gestalt = no is_crisis_faction = no }
+	NOR = { has_trait = leader_trait_brilliant_shipwright }
+}
+
+rb_le_has_destiny_origin = {
+	OR = {
+		rb_le_can_leader_trait_tactical_algorithms = yes
+		rb_le_can_trait_ruler_apex_predator = yes
+	}
+}
+
+rb_le_can_leader_trait_tactical_algorithms = {
+	leader_class = commander
+	is_gestalt_node = no
+	has_machine_age_dlc = yes
+	owner = { is_machine_empire = yes has_civic = civic_machine_tactical_algorithms }
+	NOR = { has_trait = leader_trait_tactical_algorithms }
+}
+
+rb_le_can_trait_ruler_apex_predator = {
+	OR = { leader_class = scientist leader_class = official leader_class = commander }
+	is_ruler = yes
+	has_biogenesis_dlc = yes
+	owner = { is_dictatorial_authority = yes has_origin = origin_evolutionary_predators OR = { is_mutation_authority = yes has_tradition = tr_mutation_finish } }
+	NOR = { has_trait = trait_ruler_apex_predator }
+}
+
+rb_le_has_destiny_event = {
+	OR = {
+		rb_le_can_leader_trait_foreign_consciousness = yes
+		rb_le_can_leader_trait_admiral_warform_node = yes
+		rb_le_can_leader_trait_govenor_caretaker_node = yes
+		rb_le_can_leader_trait_unholy_node = yes
+	}
+}
+
+rb_le_can_leader_trait_foreign_consciousness = {
+	leader_class = scientist
+	has_astral_planes_dlc = yes
+	owner = { is_gestalt = no has_technology = tech_rift_sphere }
+	OR = { has_psionic_leader_trait = yes owner = { is_egalitarian = no } }
+	NOR = { has_trait = leader_trait_foreign_consciousness }
+}
+
+rb_le_can_leader_trait_admiral_warform_node = {
+	leader_class = commander
+	has_distar = yes
+	is_councilor_type = councilor_gestalt_legion
+	owner = { is_gestalt = yes NOR = { has_civic = civic_fanatic_purifiers has_civic = civic_hive_devouring_swarm } }
+	NOR = { has_trait = leader_trait_admiral_warform_node }
+}
+
+rb_le_can_leader_trait_govenor_caretaker_node = {
+	leader_class = official
+	has_distar = yes
+	is_councilor_type = councilor_gestalt_growth
+	owner = { is_gestalt = yes NOR = { has_civic = civic_fanatic_purifiers has_civic = civic_hive_devouring_swarm is_wilderness_empire = yes has_policy_flag = ai_outlawed } }
+	NOR = { has_trait = leader_trait_govenor_caretaker_node }
+}
+
+rb_le_can_leader_trait_unholy_node = {
+	leader_class = commander
+	has_machine_age_dlc = yes
+	is_councilor_type = councilor_gestalt_legion
+	owner = { is_gestalt = yes NOR = { has_civic = civic_fanatic_purifiers has_civic = civic_hive_devouring_swarm } }
+	NOR = { has_trait = leader_trait_unholy_node }
+}
+
+rb_le_has_destiny_unique = {
+	OR = {
+		rb_le_can_leader_trait_aturion_organizer = yes
+		rb_le_can_leader_trait_tzrynn_tithe = yes
+		rb_le_can_leader_trait_admiral_hells_heart = yes
+		rb_le_can_leader_trait_admiral_warform = yes
+		rb_le_can_leader_trait_govenor_caretaker = yes
+		rb_le_can_leader_trait_unholy = yes
+		rb_le_can_leader_trait_spacebender = yes
+		rb_le_can_leader_trait_blorg_insight = yes
+		rb_le_can_leader_trait_pirate_queen = yes
+		rb_le_can_leader_trait_trophy_hunter = yes
+		rb_le_can_leader_trait_gifted_trapper = yes
+		rb_le_can_leader_trait_hardened_survivalist = yes
+		rb_le_can_leader_trait_judicial_subjugation = yes
+		rb_le_can_leader_trait_judicial_execution = yes
+		rb_le_can_leader_trait_disciple_of_the_cradle = yes
+		rb_le_can_leader_trait_disciple_of_the_eater = yes
+		rb_le_can_leader_trait_disciple_of_the_instrument = yes
+		rb_le_can_leader_trait_disciple_of_the_composer = yes
+		rb_le_can_leader_trait_disciple_of_the_composer_2 = yes
+		rb_le_can_leader_trait_disciple_of_the_whisperers = yes
+		rb_le_can_leader_trait_disciple_of_the_end = yes
+		rb_le_can_leader_trait_nomadic_revenant = yes
+		rb_le_can_leader_trait_nomadic_sage = yes
+		rb_le_can_leader_trait_nomadic_naturalist = yes
+		rb_le_can_leader_trait_nomadic_caregiver = yes
+		rb_le_can_leader_trait_nomadic_champion = yes
+		rb_le_can_leader_trait_amnesiac = yes
+		rb_le_can_leader_trait_nomadic_princess_1 = yes
+		rb_le_can_leader_trait_nomadic_princess_2 = yes
+		rb_le_can_leader_trait_spiritual_prodigy = yes
+		rb_le_can_leader_trait_abduction_protocol = yes
+		rb_le_can_leader_trait_harmonist = yes
+		rb_le_can_leader_trait_unitary_admin = yes
+		rb_le_can_leader_trait_harkaloid_organ = yes
+		rb_le_can_leader_trait_citizen_advocate = yes
+		rb_le_can_leader_trait_the_last_word = yes
+		rb_le_can_leader_trait_tranquil_steward = yes
+		rb_le_can_leader_trait_awakener = yes
+		rb_le_can_leader_trait_great_khan = yes
+	}
+}
+
+rb_le_can_leader_trait_aturion_organizer = {
+	leader_class = commander
+	has_paragon_dlc = yes
+	NOR = { has_trait = leader_trait_aturion_organizer }
+}
+
+rb_le_can_leader_trait_tzrynn_tithe = {
+	leader_class = commander
+	has_paragon_dlc = yes
+	NOR = { has_trait = leader_trait_tzrynn_tithe }
+}
+
+rb_le_can_leader_trait_admiral_hells_heart = {
+	leader_class = commander
+	has_distar = yes
+	always = no
+	NOR = { has_trait = leader_trait_admiral_hells_heart }
+}
+
+rb_le_can_leader_trait_admiral_warform = {
+	leader_class = commander
+	has_distar = yes
+	exists = event_target:warform_leader is_same_value = event_target:warform_leader
+	NOR = { has_trait = leader_trait_admiral_warform }
+}
+
+rb_le_can_leader_trait_govenor_caretaker = {
+	leader_class = official
+	has_distar = yes
+	always = no
+	NOR = { has_trait = leader_trait_govenor_caretaker }
+}
+
+rb_le_can_leader_trait_unholy = {
+	leader_class = commander
+	has_machine_age_dlc = yes
+	NOR = { has_trait = leader_trait_unholy }
+}
+
+rb_le_can_leader_trait_spacebender = {
+	leader_class = commander
+	has_astral_planes_dlc = yes
+	NOR = { has_trait = leader_trait_spacebender }
+}
+
+rb_le_can_leader_trait_blorg_insight = {
+	leader_class = official
+	has_astral_planes_dlc = yes
+	NOR = { has_trait = leader_trait_blorg_insight }
+}
+
+rb_le_can_leader_trait_pirate_queen = {
+	leader_class = commander
+	has_trait = subclass_commander_admiral
+	has_grand_archive_dlc = yes
+	NOR = { has_trait = leader_trait_pirate_queen }
+}
+
+rb_le_can_leader_trait_trophy_hunter = {
+	leader_class = commander
+	has_trait = subclass_commander_admiral
+	has_grand_archive_dlc = yes
+	NOR = { has_trait = leader_trait_trophy_hunter }
+}
+
+rb_le_can_leader_trait_gifted_trapper = {
+	leader_class = scientist
+	has_trait = subclass_scientist_explorer
+	has_grand_archive_dlc = yes
+	NOR = { has_trait = leader_trait_gifted_trapper }
+}
+
+rb_le_can_leader_trait_hardened_survivalist = {
+	leader_class = scientist
+	has_shroud_dlc = yes
+	NOR = { has_trait = leader_trait_hardened_survivalist }
+}
+
+rb_le_can_leader_trait_judicial_subjugation = {
+	leader_class = official
+	has_shroud_dlc = yes
+	NOR = { has_trait = leader_trait_judicial_subjugation }
+}
+
+rb_le_can_leader_trait_judicial_execution = {
+	leader_class = commander
+	has_shroud_dlc = yes
+	NOR = { has_trait = leader_trait_judicial_execution }
+}
+
+rb_le_can_leader_trait_disciple_of_the_cradle = {
+	leader_class = official
+	has_shroud_dlc = yes
+	NOR = { has_trait = leader_trait_disciple_of_the_cradle }
+}
+
+rb_le_can_leader_trait_disciple_of_the_eater = {
+	leader_class = commander
+	has_shroud_dlc = yes
+	NOR = { has_trait = leader_trait_disciple_of_the_eater }
+}
+
+rb_le_can_leader_trait_disciple_of_the_instrument = {
+	leader_class = official
+	has_shroud_dlc = yes
+	NOR = { has_trait = leader_trait_disciple_of_the_instrument }
+}
+
+rb_le_can_leader_trait_disciple_of_the_composer = {
+	leader_class = scientist
+	has_shroud_dlc = yes
+	has_leader_flag = kronen
+	NOR = { has_trait = leader_trait_disciple_of_the_composer has_trait = leader_trait_disciple_of_the_composer_2 }
+}
+
+rb_le_can_leader_trait_disciple_of_the_composer_2 = {
+	leader_class = scientist
+	has_shroud_dlc = yes
+	has_leader_flag = kronen
+	has_trait = leader_trait_disciple_of_the_composer
+	NOR = { has_trait = leader_trait_disciple_of_the_composer_2 }
+}
+
+rb_le_can_leader_trait_disciple_of_the_whisperers = {
+	leader_class = scientist
+	has_shroud_dlc = yes
+	NOR = { has_trait = leader_trait_disciple_of_the_whisperers }
+}
+
+rb_le_can_leader_trait_disciple_of_the_end = {
+	leader_class = commander
+	has_shroud_dlc = yes
+	has_leader_flag = ouwron
+	NOR = { has_trait = leader_trait_disciple_of_the_end }
+}
+
+rb_le_can_leader_trait_nomadic_revenant = {
+	leader_class = commander
+	has_nomads_dlc = yes has_trait = subclass_commander_admiral
+	has_nomads_dlc = yes
+	NOR = { has_trait = leader_trait_nomadic_revenant }
+}
+
+rb_le_can_leader_trait_nomadic_sage = {
+	leader_class = official
+	has_nomads_dlc = yes OR = { has_trait = subclass_official_governor AND = { has_leader_flag = nomadic_sage has_trait = subclass_official_economy_councilor } }
+	has_nomads_dlc = yes
+	NOR = { has_trait = leader_trait_nomadic_sage }
+}
+
+rb_le_can_leader_trait_nomadic_naturalist = {
+	leader_class = scientist
+	has_nomads_dlc = yes has_trait = subclass_scientist_councilor
+	has_nomads_dlc = yes
+	NOR = { has_trait = leader_trait_nomadic_naturalist }
+}
+
+rb_le_can_leader_trait_nomadic_caregiver = {
+	leader_class = official
+	has_nomads_dlc = yes has_trait = subclass_official_governor
+	has_nomads_dlc = yes
+	has_leader_flag = nomadic_caregiver
+	NOR = { has_trait = leader_trait_nomadic_caregiver }
+}
+
+rb_le_can_leader_trait_nomadic_champion = {
+	leader_class = commander
+	has_nomads_dlc = yes has_trait = subclass_commander_general
+	has_nomads_dlc = yes
+	NOR = { has_trait = leader_trait_nomadic_champion }
+}
+
+rb_le_can_leader_trait_amnesiac = {
+	leader_class = official
+	has_nomads_dlc = yes has_trait = subclass_official_delegate
+	has_nomads_dlc = yes
+	NOR = { has_trait = leader_trait_amnesiac has_trait = leader_trait_nomadic_princess_1 has_trait = leader_trait_nomadic_princess_2 }
+}
+
+rb_le_can_leader_trait_nomadic_princess_1 = {
+	leader_class = official
+	has_nomads_dlc = yes has_trait = subclass_official_delegate
+	has_nomads_dlc = yes
+	NOR = { has_trait = leader_trait_nomadic_princess_1 has_trait = leader_trait_amnesiac }
+}
+
+rb_le_can_leader_trait_nomadic_princess_2 = {
+	leader_class = official
+	has_nomads_dlc = yes has_trait = subclass_official_delegate
+	has_nomads_dlc = yes
+	NOR = { has_trait = leader_trait_nomadic_princess_2 has_trait = leader_trait_amnesiac }
+}
+
+rb_le_can_leader_trait_spiritual_prodigy = {
+	leader_class = official
+	has_force_of_will_dlc = yes
+	NOR = { has_trait = leader_trait_spiritual_prodigy }
+}
+
+rb_le_can_leader_trait_abduction_protocol = {
+	leader_class = commander
+	has_force_of_will_dlc = yes
+	NOR = { has_trait = leader_trait_abduction_protocol }
+}
+
+rb_le_can_leader_trait_harmonist = {
+	leader_class = official
+	has_force_of_will_dlc = yes
+	NOR = { has_trait = leader_trait_harmonist }
+}
+
+rb_le_can_leader_trait_unitary_admin = {
+	leader_class = official
+	has_force_of_will_dlc = yes
+	NOR = { has_trait = leader_trait_unitary_admin }
+}
+
+rb_le_can_leader_trait_harkaloid_organ = {
+	leader_class = commander
+	has_force_of_will_dlc = yes
+	NOR = { has_trait = leader_trait_harkaloid_organ }
+}
+
+rb_le_can_leader_trait_citizen_advocate = {
+	leader_class = official
+	has_force_of_will_dlc = yes
+	NOR = { has_trait = leader_trait_citizen_advocate }
+}
+
+rb_le_can_leader_trait_the_last_word = {
+	leader_class = scientist
+	has_force_of_will_dlc = yes
+	NOR = { has_trait = leader_trait_the_last_word }
+}
+
+rb_le_can_leader_trait_tranquil_steward = {
+	leader_class = official
+	has_force_of_will_dlc = yes
+	NOR = { has_trait = leader_trait_tranquil_steward }
+}
+
+rb_le_can_leader_trait_awakener = {
+	leader_class = scientist
+	has_force_of_will_dlc = yes
+	NOR = { has_trait = leader_trait_awakener }
+}
+
+rb_le_can_leader_trait_great_khan = {
+	leader_class = commander
+	has_apocalypse_dlc = yes
+	has_leader_flag = great_khan
+	NOR = { has_trait = leader_trait_great_khan }
+}

@@ -3,6 +3,9 @@
 ## Contents
 
 - [Agreed structure](#agreed-structure)
+- [Trait removal](#trait-removal)
+- [Veteran Class](#veteran-class)
+- [Veteran Traits](#veteran-traits)
 - [Navigation across all menus](#navigation-across-all-menus)
 - [Former occupation](#former-occupation)
   - [Occupation visibility in 4.6.0](#occupation-visibility-in-460)
@@ -31,7 +34,12 @@ Dossier
 │  └─ Lower level
 ├─ Traits
 │  ├─ Add Traits
+│  │  ├─ Basic Traits
+│  │  ├─ Veteran Traits
+│  │  ├─ Destiny Traits
+│  │  └─ Negative Traits
 │  └─ Remove Traits
+├─ Veteran Class
 ├─ Back
 └─ Exit
 ```
@@ -42,12 +50,54 @@ Grant experience is available below the base level cap. Both XP menus use steps 
 
 In the first stage, Add Traits and Remove Traits each open an empty catalog. Each screen has exactly two buttons. Back returns to Traits and Exit closes the Personnel Department.
 
-The next stage will populate the catalogs.
+In 0.1.1 Add Traits opens Basic Traits. Show the branch while at least one entry is available for the selected leader. After a grant, refresh the current page or return to the nearest available ancestor. In version 0.1.2 Remove Traits offers only Back and Exit.
 
-- **Add Traits.** Use the previously designed subcategories. Available choices depend on leader class, prerequisites, ranks and direct opposites. [Basic trait requirements](BASIC_TRAIT_MENU_REQUIREMENTS_4_6_0_EN.md)
-- **Remove Traits.** Cover all leader traits in the game. List and allow removal of every trait the selected leader actually has, including traits outside the Add Traits catalog. Possession of the trait is the sole condition for listing it.
+- **Add Traits.** Available choices depend on leader class, prerequisites, ranks and direct opposites. [Basic trait catalog](BASIC_TRAIT_MENU_REQUIREMENTS_4_6_0_EN.md) · [Veteran trait list](#veteran-traits) · [Destiny Traits catalog](DESTINY_TRAIT_MENU_REQUIREMENTS_4_6_1_EN.md)
+- **Remove Traits.** Open a flat list of the traits the selected leader holds. [Removal rules](#trait-removal)
+
+Opening Traits checks all four grant branches on the selected leader. Add Traits appears when at least one grant is available. Test all 16 combinations, including a single eligible negative trait, and switch leaders. After restarting the game, check the log for a trigger-depth error involving Backup Clone. Obelisk’s Curse is available only for removal. [Negative trait requirements](NEGATIVE_TRAIT_MENU_REQUIREMENTS_4_6_1_EN.md)
+
+Trait options in both catalogs show the full vanilla icon for the relevant rank before the name, with its layers selected for the current leader. [Icons in trait menu rows](BASIC_TRAIT_MENU_REQUIREMENTS_4_6_0_EN.md#icons-in-trait-menu-rows)
 
 Former occupation and possible biography text editing belong under Background. In 0.0.7 Background stays hidden until its first editing action is available.
+
+## Trait removal
+
+In Traits → Remove Traits, each row corresponds to one ID held by the selected leader. The installed vanilla 4.6 definitions contain 797 IDs counting individual ranks. The breakdown is 254 basic, 355 veteran, 85 destiny, 91 negative and 12 subclass traits. Unique traits, event traits and other entries outside the Add Traits catalog are also eligible for removal. The only inclusion test is `has_trait` on the selected leader. Hide Remove Traits when the list is empty.
+
+1. Show one assembled vanilla icon before the localized name, including the current rank and the inactive marker when applicable. On first hover, show the description, effects at that rank and the outcome of removal. For one-time acquisition effects, explain which changes persist. For example, removing Army Veteran preserves the age and former occupation acquired when the trait was granted.
+2. One click removes the entire trait. Immediately before removal, check that the player still owns the selected leader and that the leader still holds this ID. Apply `remove_trait = <ID>` to that leader. For example, removing Warlike II from a commander removes that rank in full. The player can obtain rank I separately from Add Traits.
+3. Rebuild the list after a selection and retain the current page while it has entries. If the last page becomes empty, open the last remaining page. Removing the final trait returns to Traits. Show ten traits per page. With two or more pages, show Next and Previous with wrapping, followed by Back and Exit.
+
+**Checks.** Compare coverage of all five types with the vanilla definitions and compare the lists for two leaders with different traits. In game, check an empty list, removal of rank II, an inactive trait, a subclass, a unique trait outside Add Traits and the one-time effect of Army Veteran. With 11 traits, test wrapping in both directions and removing the only entry on page two. With a single remaining trait, check that removal returns to Traits and hides Remove Traits. Check labels and tooltips in both languages.
+
+## Veteran Class
+
+Place Veteran Class in the dossier immediately below Traits. Show it when the selected leader holds no trait of type `subclass` and at least one choice is available for their base class. Opening it lists the choices directly. Use the vanilla localized name for each option in the selected leader’s context.
+
+| Base class | Choices in menu order |
+|---|---|
+| Scientist | Explorer, Scholar, Analyst, Statistician |
+| Official | Delegate, Industrialist, Ambassador, Advisor |
+| Commander | Admiral, General, Commissioner, Strategist |
+
+Before assigning a veteran class, recheck the selected leader, their base class and the absence of any veteran class. Grant the chosen specialization and return to the dossier. The Veteran Class entry is now hidden. To switch specializations, the player first removes the existing one through Traits → Remove Traits. On returning to the dossier, Veteran Class is available again. Back from the selection screen returns to the dossier. Exit closes the Personnel Department.
+
+In game, check the list for a scientist, an official and a commander without a specialization. Assign Admiral to the commander and verify that Veteran Class disappears from the dossier. Remove Admiral through Remove Traits, return to the dossier and select Strategist. The vanilla leader card should show a commander with Strategist as their only specialization.
+
+## Veteran Traits
+
+Traits → Add Traits → Veteran Traits opens a single list of all veteran traits available to the selected leader. Weapon, research and resolution specializations appear in the same list. Show only the rank currently available for each trait.
+
+Order traits by what they affect. Keep mutually exclusive choices consecutive, including direct opposites and specializations for which vanilla allows only one choice from a group. Grouping determines display order. Evaluate each trait's eligibility separately. Filtering preserves the relative order of visible traits. The next eligible rank takes the previous rank's place.
+
+- For an Admiral, list the four mutually exclusive weapon specializations together. Place the compatible archaeotech specialization immediately after those four.
+- For a Statistician, order research expertise by field, with Physics first, then Society, then Engineering. Keep the choices within each field together.
+- For a Delegate, group Galactic Community resolution traits together, followed by federation traits.
+
+Paginate the ordered list with at most ten traits per page. If a mutually exclusive group fits on one page but exceeds the space left on the current page, move the whole group to the next page. A long thematic group can continue on the following page. Hide Veteran Traits when the list is empty. On a single page, show only Back and Exit below the traits. With two or more pages, show the page number and the controls Next, Previous, Back and Exit in that order. Wrap in both directions. Back returns to Add Traits.
+
+In game, check the trait order for an Admiral, a Statistician and a Delegate. Verify that a mutually exclusive group near a page boundary is visible together and that an eligible upgrade keeps its family's position after granting a trait. Check the transition from ten to eleven eligible traits, the order of the controls and wrapping in both directions.
 
 ## Navigation across all menus
 

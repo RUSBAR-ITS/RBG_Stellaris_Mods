@@ -1,0 +1,20 @@
+option = {
+	name = rb_le_row_$TRAIT$
+	trigger = {
+		rb_le_has_selected = yes
+		rb_le_trait_index_visible = { INDEX = $INDEX$ }
+	}
+	tooltip = {
+		event_target:rb_le_selected_leader = { custom_tooltip = rb_le_remove_tip_$TRAIT$ }
+	}
+	hidden_effect = {
+		if = {
+			limit = {
+				rb_le_has_selected = yes
+				event_target:rb_le_selected_leader = { has_trait = $TRAIT$ }
+			}
+			event_target:rb_le_selected_leader = { remove_trait = $TRAIT$ }
+		}
+		rb_le_reopen_removable = yes
+	}
+}

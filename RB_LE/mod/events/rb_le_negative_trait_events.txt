@@ -1,0 +1,149 @@
+namespace = rb_le
+
+country_event = {
+	id = rb_le.200
+	inline_script = { script = rb_le/editor_screen TITLE = rb_le_folder_negative DESC = rb_le_selected_name }
+	immediate = {
+		inline_script = { script = rb_le/trait_folder_entry FOLDER = negative_personal SLOT = 1 }
+		inline_script = { script = rb_le/trait_folder_entry FOLDER = negative_command SLOT = 2 }
+		inline_script = { script = rb_le/trait_folder_entry FOLDER = negative_colony SLOT = 3 }
+		inline_script = { script = rb_le/trait_folder_entry FOLDER = negative_council SLOT = 4 }
+		inline_script = { script = rb_le/trait_folder_entry FOLDER = negative_special SLOT = 5 }
+	}
+	inline_script = { script = rb_le/trait_folder LABEL = rb_le_folder_negative_personal SLOT = 1 EVENT = rb_le.201 }
+	inline_script = { script = rb_le/trait_folder LABEL = rb_le_folder_negative_command SLOT = 2 EVENT = rb_le.202 }
+	inline_script = { script = rb_le/trait_folder LABEL = rb_le_folder_negative_colony SLOT = 3 EVENT = rb_le.203 }
+	inline_script = { script = rb_le/trait_folder LABEL = rb_le_folder_negative_council SLOT = 4 EVENT = rb_le.204 }
+	inline_script = { script = rb_le/trait_folder LABEL = rb_le_folder_negative_special SLOT = 5 EVENT = rb_le.205 }
+	inline_script = { script = rb_le/menu_navigation BACK = rb_le.31 }
+}
+
+country_event = {
+	id = rb_le.201
+	inline_script = { script = rb_le/editor_screen TITLE = rb_le_folder_negative_personal DESC = rb_le_trait_page_desc }
+	immediate = { rb_le_collect_trait_page = { SCAN = rb_le_scan_negative_personal } }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_fallible FOLDER = negative_personal INDEX = 1 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_fallible_2 FOLDER = negative_personal INDEX = 2 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_stubborn FOLDER = negative_personal INDEX = 3 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_stubborn_2 FOLDER = negative_personal INDEX = 4 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_arrested_development FOLDER = negative_personal INDEX = 5 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_arrested_development_2 FOLDER = negative_personal INDEX = 6 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_melancholic FOLDER = negative_personal INDEX = 7 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_melancholic_2 FOLDER = negative_personal INDEX = 8 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_substance_abuser FOLDER = negative_personal INDEX = 9 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_substance_abuser_2 FOLDER = negative_personal INDEX = 10 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_lavish_lifestyle FOLDER = negative_personal INDEX = 11 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_lavish_lifestyle_2 FOLDER = negative_personal INDEX = 12 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_excessive FOLDER = negative_personal INDEX = 13 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_excessive_2 FOLDER = negative_personal INDEX = 14 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_destructive FOLDER = negative_personal INDEX = 15 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_destructive_2 FOLDER = negative_personal INDEX = 16 }
+	inline_script = { script = rb_le/page_navigation PAGE = rb_le_trait_page PAGES = rb_le_trait_pages EVENT = rb_le.201 }
+	inline_script = { script = rb_le/menu_navigation BACK = rb_le.200 }
+}
+
+country_event = {
+	id = rb_le.202
+	inline_script = { script = rb_le/editor_screen TITLE = rb_le_folder_negative_command DESC = rb_le_trait_page_desc }
+	immediate = { rb_le_collect_trait_page = { SCAN = rb_le_scan_negative_command } }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_nervous FOLDER = negative_command INDEX = 1 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_nervous_2 FOLDER = negative_command INDEX = 2 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_lethargic FOLDER = negative_command INDEX = 3 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_lethargic_2 FOLDER = negative_command INDEX = 4 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_micromanager FOLDER = negative_command INDEX = 5 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_micromanager_2 FOLDER = negative_command INDEX = 6 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_reckless FOLDER = negative_command INDEX = 7 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_reckless_2 FOLDER = negative_command INDEX = 8 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_slipshod FOLDER = negative_command INDEX = 9 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_slipshod_2 FOLDER = negative_command INDEX = 10 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_armchair_commander FOLDER = negative_command INDEX = 11 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_armchair_commander_2 FOLDER = negative_command INDEX = 12 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_uninspiring FOLDER = negative_command INDEX = 13 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_uninspiring_2 FOLDER = negative_command INDEX = 14 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_slothful FOLDER = negative_command INDEX = 15 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_slothful_2 FOLDER = negative_command INDEX = 16 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_victory_or_death FOLDER = negative_command INDEX = 17 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_victory_or_death_2 FOLDER = negative_command INDEX = 18 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_disorganized FOLDER = negative_command INDEX = 19 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_disorganized_2 FOLDER = negative_command INDEX = 20 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_neurotic FOLDER = negative_command INDEX = 21 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_neurotic_2 FOLDER = negative_command INDEX = 22 }
+	inline_script = { script = rb_le/page_navigation PAGE = rb_le_trait_page PAGES = rb_le_trait_pages EVENT = rb_le.202 }
+	inline_script = { script = rb_le/menu_navigation BACK = rb_le.200 }
+}
+
+country_event = {
+	id = rb_le.203
+	inline_script = { script = rb_le/editor_screen TITLE = rb_le_folder_negative_colony DESC = rb_le_trait_page_desc }
+	immediate = { rb_le_collect_trait_page = { SCAN = rb_le_scan_negative_colony } }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_lawless FOLDER = negative_colony INDEX = 1 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_lawless_2 FOLDER = negative_colony INDEX = 2 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_corrupt FOLDER = negative_colony INDEX = 3 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_corrupt_2 FOLDER = negative_colony INDEX = 4 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_sadistic FOLDER = negative_colony INDEX = 5 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_sadistic_2 FOLDER = negative_colony INDEX = 6 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_polluter FOLDER = negative_colony INDEX = 7 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_polluter_2 FOLDER = negative_colony INDEX = 8 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_profligate FOLDER = negative_colony INDEX = 9 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_profligate_2 FOLDER = negative_colony INDEX = 10 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_insider_trading FOLDER = negative_colony INDEX = 11 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_insider_trading_2 FOLDER = negative_colony INDEX = 12 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_procrastinator FOLDER = negative_colony INDEX = 13 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_procrastinator_2 FOLDER = negative_colony INDEX = 14 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_opinionated FOLDER = negative_colony INDEX = 15 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_opinionated_2 FOLDER = negative_colony INDEX = 16 }
+	inline_script = { script = rb_le/page_navigation PAGE = rb_le_trait_page PAGES = rb_le_trait_pages EVENT = rb_le.203 }
+	inline_script = { script = rb_le/menu_navigation BACK = rb_le.200 }
+}
+
+country_event = {
+	id = rb_le.204
+	inline_script = { script = rb_le/editor_screen TITLE = rb_le_folder_negative_council DESC = rb_le_trait_page_desc }
+	immediate = { rb_le_collect_trait_page = { SCAN = rb_le_scan_negative_council } }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_reclusive FOLDER = negative_council INDEX = 1 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_reclusive_2 FOLDER = negative_council INDEX = 2 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_intolerant FOLDER = negative_council INDEX = 3 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_intolerant_2 FOLDER = negative_council INDEX = 4 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_gullible FOLDER = negative_council INDEX = 5 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_gullible_2 FOLDER = negative_council INDEX = 6 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_irenic FOLDER = negative_council INDEX = 7 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_irenic_2 FOLDER = negative_council INDEX = 8 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_volatile FOLDER = negative_council INDEX = 9 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_volatile_2 FOLDER = negative_council INDEX = 10 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_passive FOLDER = negative_council INDEX = 11 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_passive_2 FOLDER = negative_council INDEX = 12 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_bureaucratic FOLDER = negative_council INDEX = 13 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_bureaucratic_2 FOLDER = negative_council INDEX = 14 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_tyrannical FOLDER = negative_council INDEX = 15 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_tyrannical_2 FOLDER = negative_council INDEX = 16 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_embezzler FOLDER = negative_council INDEX = 17 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_embezzler_2 FOLDER = negative_council INDEX = 18 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_paranoid FOLDER = negative_council INDEX = 19 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_paranoid_2 FOLDER = negative_council INDEX = 20 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_narrow_minded FOLDER = negative_council INDEX = 21 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_narrow_minded_2 FOLDER = negative_council INDEX = 22 }
+	inline_script = { script = rb_le/page_navigation PAGE = rb_le_trait_page PAGES = rb_le_trait_pages EVENT = rb_le.204 }
+	inline_script = { script = rb_le/menu_navigation BACK = rb_le.200 }
+}
+
+country_event = {
+	id = rb_le.205
+	inline_script = { script = rb_le/editor_screen TITLE = rb_le_folder_negative_special DESC = rb_le_trait_page_desc }
+	immediate = { rb_le_collect_trait_page = { SCAN = rb_le_scan_negative_special } }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_traumatized FOLDER = negative_special INDEX = 1 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_traumatized_2 FOLDER = negative_special INDEX = 2 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_maimed FOLDER = negative_special INDEX = 3 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_partially_digested FOLDER = negative_special INDEX = 4 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_black_light_blinded FOLDER = negative_special INDEX = 5 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_cutholoid_victim FOLDER = negative_special INDEX = 6 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_hibernating FOLDER = negative_special INDEX = 7 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_blinded FOLDER = negative_special INDEX = 8 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_hacked FOLDER = negative_special INDEX = 9 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_backup_clone FOLDER = negative_special INDEX = 10 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_backup_clone_2 FOLDER = negative_special INDEX = 11 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_backup_clone_3 FOLDER = negative_special INDEX = 12 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_dissident FOLDER = negative_special INDEX = 13 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_disillusioned FOLDER = negative_special INDEX = 14 }
+	inline_script = { script = rb_le/page_navigation PAGE = rb_le_trait_page PAGES = rb_le_trait_pages EVENT = rb_le.205 }
+	inline_script = { script = rb_le/menu_navigation BACK = rb_le.200 }
+}

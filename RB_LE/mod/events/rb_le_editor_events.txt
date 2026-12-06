@@ -9,11 +9,13 @@ country_event = {
 			limit = { rb_le_has_selected = yes }
 			rb_le_prepare_dossier = yes
 		}
+		inline_script = { script = rb_le/trait_folder_entry FOLDER = subclass SLOT = 1 }
 	}
 	inline_script = { script = rb_le/menu_link LABEL = rb_le_personal AVAILABLE = rb_le_has_selected EVENT = rb_le.20 }
 	inline_script = { script = rb_le/menu_link LABEL = rb_le_background_menu AVAILABLE = rb_le_can_edit_occupation EVENT = rb_le.60 }
 	inline_script = { script = rb_le/menu_link LABEL = rb_le_experience AVAILABLE = rb_le_has_selected EVENT = rb_le.40 }
 	inline_script = { script = rb_le/menu_link LABEL = rb_le_traits AVAILABLE = rb_le_has_selected EVENT = rb_le.30 }
+	inline_script = { script = rb_le/trait_folder LABEL = rb_le_veteran_class SLOT = 1 EVENT = rb_le.33 }
 	option = {
 		name = BACK
 		hidden_effect = { rb_le_return_to_register = yes }
@@ -108,8 +110,26 @@ country_event = {
 	id = rb_le.30
 	inline_script = { script = rb_le/editor_screen TITLE = rb_le_traits DESC = rb_le_selected_name }
 
-	inline_script = { script = rb_le/menu_link LABEL = rb_le_add_traits AVAILABLE = rb_le_has_selected EVENT = rb_le.31 }
-	inline_script = { script = rb_le/menu_link LABEL = rb_le_remove_traits AVAILABLE = rb_le_has_selected EVENT = rb_le.32 }
+	immediate = {
+		set_variable = { which = rb_le_trait_slot_1 value = 0 }
+		if = {
+			limit = {
+				rb_le_has_selected = yes
+				event_target:rb_le_selected_leader = {
+					OR = {
+						rb_le_has_basic = yes
+						rb_le_has_veteran = yes
+						rb_le_has_destiny = yes
+						rb_le_has_negative = yes
+					}
+				}
+			}
+			set_variable = { which = rb_le_trait_slot_1 value = 1 }
+		}
+		inline_script = { script = rb_le/trait_folder_entry FOLDER = removable SLOT = 2 }
+	}
+	inline_script = { script = rb_le/trait_folder LABEL = rb_le_add_traits SLOT = 1 EVENT = rb_le.31 }
+	inline_script = { script = rb_le/trait_folder LABEL = rb_le_remove_traits SLOT = 2 EVENT = rb_le.32 }
 	inline_script = { script = rb_le/menu_navigation BACK = rb_le.12 }
 }
 
@@ -117,13 +137,16 @@ country_event = {
 	id = rb_le.31
 	inline_script = { script = rb_le/editor_screen TITLE = rb_le_add_traits DESC = rb_le_selected_name }
 
-	inline_script = { script = rb_le/menu_navigation BACK = rb_le.30 }
-}
-
-country_event = {
-	id = rb_le.32
-	inline_script = { script = rb_le/editor_screen TITLE = rb_le_remove_traits DESC = rb_le_selected_name }
-
+	immediate = {
+		inline_script = { script = rb_le/trait_folder_entry FOLDER = basic SLOT = 1 }
+		inline_script = { script = rb_le/trait_folder_entry FOLDER = veteran SLOT = 2 }
+		inline_script = { script = rb_le/trait_folder_entry FOLDER = destiny SLOT = 3 }
+		inline_script = { script = rb_le/trait_folder_entry FOLDER = negative SLOT = 4 }
+	}
+	inline_script = { script = rb_le/trait_folder LABEL = rb_le_folder_basic SLOT = 1 EVENT = rb_le.100 }
+	inline_script = { script = rb_le/trait_folder LABEL = rb_le_folder_veteran SLOT = 2 EVENT = rb_le.34 }
+	inline_script = { script = rb_le/trait_folder LABEL = rb_le_folder_destiny SLOT = 3 EVENT = rb_le.35 }
+	inline_script = { script = rb_le/trait_folder LABEL = rb_le_folder_negative SLOT = 4 EVENT = rb_le.200 }
 	inline_script = { script = rb_le/menu_navigation BACK = rb_le.30 }
 }
 

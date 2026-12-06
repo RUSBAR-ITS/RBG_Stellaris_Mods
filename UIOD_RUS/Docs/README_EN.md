@@ -14,22 +14,19 @@
 
 Mod ID: `UIOD_RUS`. Display name: **UI Overhaul Dynamic - Russian Localization Fix**.
 
-Version **0.0.4** targets Stellaris `v4.6.*`. UIOD_RUS patches the Instrument of Desire aura and the Ascension Slots repeatable technology in all interface languages. Selecting Russian also enables 12 UI Overhaul Dynamic translations and 7 Ascension Slots translations.
+Version **0.0.5** targets Stellaris `v4.6.*`. The mod translates 12 UI Overhaul Dynamic strings and 7 Ascension Slots strings, including the repeatable technology name and setup dialog. The aura fix is available separately in [UIOD_FIXES](../../docs/UIOD_FIXES/README_EN.md).
 
 More Tradition Categories (80), Tiny Options, and Tiny Outliner need no separate translations: their inspected versions contain no localization files of their own. Original mod and service names are preserved as proper names where appropriate; the Steam Workshop label is translated as “Мастерская Steam”.
 
 ## Distribution contents
 
-The distribution contains six game files.
+The distribution contains three game files.
 
 - `descriptor.mod`
-- `common/scripted_effects/uiod_psionic_auras_scripted_effects.txt`
-- `common/script_values/uiod_rus_ascension_values.txt`
-- `common/technology/ui_tech_ascension_theory_repeatable.txt`
 - `localisation/replace/uiod_rus_ui_overhaul_l_russian.yml`
 - `localisation/replace/uiod_rus_ascension_slots_l_russian.yml`
 
-Archive: [UIOD_RUS_0.0.4.zip](../../TMP/UIOD_RUS/UIOD_RUS_0.0.4.zip). It contains a `UIOD_RUS` directory with these files. Documentation, the glossary, and temporary materials are excluded.
+The archive contains a `UIOD_RUS` directory with the listed files. When upgrading manually from 0.0.4, replace the entire mod directory so Stellaris stops loading the old scripts from `common/`. [Download 0.0.5](../../TMP/UIOD_RUS/UIOD_RUS_0.0.5.zip).
 
 ## Installation
 
@@ -42,8 +39,6 @@ Archive: [UIOD_RUS_0.0.4.zip](../../TMP/UIOD_RUS/UIOD_RUS_0.0.4.zip). It contain
 Do not install UIOD_RUS into the game installation or Steam Workshop directories. Do not copy the working `Docs` directory or shared glossary into the game distribution.
 
 ## In-game testing
-
-Set the limit above 10 and verify that the aura raises a planet and an arkship from tier 10 to 11. Read the actual colony tier. Repeat at the configured limit and during the ten-year cooldown. Check that the Ascension Slots option controls technology availability, that research grants one slot, and that `error.log` no longer reports `ai_update_type` for this file. [Full acceptance scenarios](TZ_ASCENSION_SLOTS_46_EN.md#verification-and-acceptance).
 
 Check the following items in Russian.
 
@@ -60,6 +55,8 @@ Check version and number substitutions, color emphasis, the mouse icon, line bre
 
 The 0.0.4 checks cover script syntax, differences from source, tier conditions and distribution contents. [0.0.4 report](../../TMP/UIOD_RUS/validation_0.0.4.json). The original translation checks are documented separately. [0.0.3 report](../../TMP/UIOD_RUS/validation_report.json).
 
+For 0.0.5, compare both translation files with the 0.0.4 archive, count the keys and verify the standalone distribution. [Acceptance criteria](TZ_SPLIT_EN.md#acceptance).
+
 Glossary: [uiod_rus_terms.json](../../Glossary/uiod_rus_terms.json). It contains 6 unique terms with 20 references to English originals and Russian sources. It is a working translation glossary rather than a game file.
 
 In-game testing has not been performed automatically; successful file validation does not replace it.
@@ -71,6 +68,7 @@ The upstream UIOD key `UIO_FAVORS_TITLE` references the missing `TRADE_CATEGORY_
 ## Documentation
 
 - [Localization specification](TZ_EN.md).
+- [Separating translations, active fixes and archived fixes](TZ_SPLIT_EN.md).
 - [Stellaris 4.6 phase-one specification](TZ_ASCENSION_SLOTS_46_EN.md).
 - [Changelog](CHANGELOG_EN.md).
 - [Affected vanilla files and functions](VANILLA_CHANGES_EN.md).

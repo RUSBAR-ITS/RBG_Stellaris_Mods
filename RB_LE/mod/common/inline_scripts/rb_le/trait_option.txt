@@ -1,0 +1,31 @@
+option = {
+	name = rb_le_row_$TRAIT$
+	trigger = {
+		rb_le_has_selected = yes
+		rb_le_trait_index_visible = { INDEX = $INDEX$ }
+	}
+	tooltip = {
+		event_target:rb_le_selected_leader = { rb_le_preview_$TRAIT$ = yes }
+	}
+	hidden_effect = {
+		if = {
+			limit = {
+				rb_le_has_selected = yes
+				event_target:rb_le_selected_leader = { rb_le_can_$TRAIT$ = yes }
+			}
+			event_target:rb_le_selected_leader = {
+				# The vanilla definition's replace_traits removes the preceding rank.
+				if = {
+					limit = {
+						NOT = { has_leader_flag = ignore_autocracy_ruler_trait_restriction }
+						OR = { is_heir = yes AND = { is_ruler = yes owner = { is_autocracy = yes } } }
+					}
+					give_trait_no_notify_ignore_autocracy_restriction = { TRAIT = $TRAIT$ }
+					remove_leader_flag = ignore_autocracy_ruler_trait_restriction
+				}
+				else = { add_trait = { trait = $TRAIT$ show_message = no consume_selection = no } }
+			}
+		}
+		rb_le_reopen_$FOLDER$ = yes
+	}
+}

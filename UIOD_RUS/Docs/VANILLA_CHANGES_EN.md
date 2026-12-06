@@ -2,9 +2,14 @@
 
 ## Contents
 
+- [Version 0.0.5](#version-005)
 - [Version 0.0.4](#version-004)
 - [Version 0.0.3](#version-003)
 - [Overridden mod strings](#overridden-mod-strings)
+
+## Version 0.0.5
+
+UIOD_RUS overrides only 19 Russian strings from the two Workshop mods. The current script references are listed under [UIOD_FIXES](../../docs/UIOD_FIXES/VANILLA_CHANGES_EN.md) and [UIOD_FIXES_OLD](../../docs/UIOD_FIXES_OLD/VANILLA_CHANGES_EN.md).
 
 ## Version 0.0.4
 

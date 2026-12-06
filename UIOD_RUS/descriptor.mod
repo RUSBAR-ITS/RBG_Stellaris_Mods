@@ -1,5 +1,5 @@
 name="UI Overhaul Dynamic - Russian Localization Fix"
-version="0.0.4"
+version="0.0.5"
 supported_version="v4.6.*"
 dependencies={
     "UI Overhaul Dynamic"

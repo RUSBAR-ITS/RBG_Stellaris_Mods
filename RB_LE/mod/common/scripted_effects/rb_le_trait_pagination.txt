@@ -1,0 +1,40 @@
+# Country scope. Freeze the visible choices before the event builds its option icons.
+rb_le_scan_trait_page = {
+	set_variable = { which = rb_le_trait_count value = 0 }
+	rb_le_reset_trait_slots = yes
+	set_variable = { which = rb_le_trait_slot value = 0 }
+	set_variable = { which = rb_le_trait_end_at value = rb_le_trait_page }
+	multiply_variable = { which = rb_le_trait_end_at value = 10 }
+	set_variable = { which = rb_le_trait_start_at value = rb_le_trait_end_at }
+	change_variable = { which = rb_le_trait_start_at value = -9 }
+	if = {
+		limit = { rb_le_has_selected = yes }
+		$SCAN$ = yes
+	}
+	set_variable = { which = rb_le_trait_pages value = rb_le_trait_count }
+	divide_variable = { which = rb_le_trait_pages value = 10 }
+	ceiling_variable = rb_le_trait_pages
+	clear_variable = rb_le_trait_count
+	clear_variable = rb_le_trait_slot
+	clear_variable = rb_le_trait_start_at
+	clear_variable = rb_le_trait_end_at
+}
+
+rb_le_collect_trait_page = {
+	rb_le_scan_trait_page = { SCAN = $SCAN$ }
+	if = {
+		limit = {
+			check_variable = { which = rb_le_trait_pages value > 0 }
+			check_variable = { which = rb_le_trait_page value > rb_le_trait_pages }
+		}
+		set_variable = { which = rb_le_trait_page value = rb_le_trait_pages }
+		rb_le_scan_trait_page = { SCAN = $SCAN$ }
+	}
+}
+
+rb_le_clear_trait_page = {
+	rb_le_clear_trait_slots = yes
+	rb_le_clear_trait_tip_values = yes
+	clear_variable = rb_le_trait_pages
+	clear_variable = rb_le_trait_page
+}

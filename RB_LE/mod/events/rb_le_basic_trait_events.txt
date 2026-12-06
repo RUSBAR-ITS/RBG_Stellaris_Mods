@@ -1,0 +1,682 @@
+namespace = rb_le
+
+country_event = {
+	id = rb_le.100
+	inline_script = { script = rb_le/editor_screen TITLE = rb_le_folder_basic DESC = rb_le_selected_name }
+	immediate = {
+		inline_script = { script = rb_le/trait_folder_entry FOLDER = level_up_traits SLOT = 1 }
+		inline_script = { script = rb_le/trait_folder_entry FOLDER = recruitment_pool_traits SLOT = 2 }
+		inline_script = { script = rb_le/trait_folder_entry FOLDER = starting_ruler_only SLOT = 3 }
+		inline_script = { script = rb_le/trait_folder_entry FOLDER = species_and_ascension_traits SLOT = 4 }
+		inline_script = { script = rb_le/trait_folder_entry FOLDER = origin_traits SLOT = 5 }
+		inline_script = { script = rb_le/trait_folder_entry FOLDER = empire_and_position_traits SLOT = 6 }
+		inline_script = { script = rb_le/trait_folder_entry FOLDER = event_traits SLOT = 7 }
+		inline_script = { script = rb_le/trait_folder_entry FOLDER = special_leader_traits SLOT = 8 }
+		inline_script = { script = rb_le/trait_folder_entry FOLDER = special_traits SLOT = 9 }
+	}
+	inline_script = { script = rb_le/trait_folder LABEL = rb_le_folder_level_up_traits SLOT = 1 EVENT = rb_le.101 }
+	inline_script = { script = rb_le/trait_folder LABEL = rb_le_folder_recruitment_pool_traits SLOT = 2 EVENT = rb_le.102 }
+	inline_script = { script = rb_le/trait_folder LABEL = rb_le_folder_starting_ruler_only SLOT = 3 EVENT = rb_le.103 }
+	inline_script = { script = rb_le/trait_folder LABEL = rb_le_folder_species_and_ascension_traits SLOT = 4 EVENT = rb_le.104 }
+	inline_script = { script = rb_le/trait_folder LABEL = rb_le_folder_origin_traits SLOT = 5 EVENT = rb_le.109 }
+	inline_script = { script = rb_le/trait_folder LABEL = rb_le_folder_empire_and_position_traits SLOT = 6 EVENT = rb_le.120 }
+	inline_script = { script = rb_le/trait_folder LABEL = rb_le_folder_event_traits SLOT = 7 EVENT = rb_le.125 }
+	inline_script = { script = rb_le/trait_folder LABEL = rb_le_folder_special_leader_traits SLOT = 8 EVENT = rb_le.132 }
+	inline_script = { script = rb_le/trait_folder LABEL = rb_le_folder_special_traits SLOT = 9 EVENT = rb_le.136 }
+	inline_script = { script = rb_le/menu_navigation BACK = rb_le.31 }
+}
+
+country_event = {
+	id = rb_le.101
+	inline_script = { script = rb_le/editor_screen TITLE = rb_le_folder_level_up_traits DESC = rb_le_trait_page_desc }
+	immediate = {
+		rb_le_collect_trait_page = { SCAN = rb_le_scan_level_up_traits }
+	}
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_adaptable FOLDER = level_up_traits INDEX = 1 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_resilient FOLDER = level_up_traits INDEX = 2 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_roamer FOLDER = level_up_traits INDEX = 3 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_roamer_2 FOLDER = level_up_traits INDEX = 4 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_whispering_mind FOLDER = level_up_traits INDEX = 5 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_whispering_mind_2 FOLDER = level_up_traits INDEX = 6 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_whispering_mind_3 FOLDER = level_up_traits INDEX = 7 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_bureaucrat FOLDER = level_up_traits INDEX = 8 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_environmental_engineer FOLDER = level_up_traits INDEX = 9 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_void_tracker FOLDER = level_up_traits INDEX = 10 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_void_tracker_2 FOLDER = level_up_traits INDEX = 11 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_archaeologist FOLDER = level_up_traits INDEX = 12 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_archaeologist_2 FOLDER = level_up_traits INDEX = 13 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_void_hunter FOLDER = level_up_traits INDEX = 14 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_void_hunter_2 FOLDER = level_up_traits INDEX = 15 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_fleet_logistician FOLDER = level_up_traits INDEX = 16 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_engineer FOLDER = level_up_traits INDEX = 17 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_enlister FOLDER = level_up_traits INDEX = 18 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_iron_fist FOLDER = level_up_traits INDEX = 19 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_iron_fist_2 FOLDER = level_up_traits INDEX = 20 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_architectural_interest FOLDER = level_up_traits INDEX = 21 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_righteous FOLDER = level_up_traits INDEX = 22 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_righteous_2 FOLDER = level_up_traits INDEX = 23 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_trade_focus FOLDER = level_up_traits INDEX = 24 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_trade_focus_2 FOLDER = level_up_traits INDEX = 25 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_carefree FOLDER = level_up_traits INDEX = 26 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_carefree_2 FOLDER = level_up_traits INDEX = 27 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_meticulous FOLDER = level_up_traits INDEX = 28 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_meticulous_2 FOLDER = level_up_traits INDEX = 29 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_custom_AI_assistant FOLDER = level_up_traits INDEX = 30 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_sapient_AI_assistant FOLDER = level_up_traits INDEX = 31 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_aggressive FOLDER = level_up_traits INDEX = 32 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_cautious FOLDER = level_up_traits INDEX = 33 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_trickster FOLDER = level_up_traits INDEX = 34 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_unyielding FOLDER = level_up_traits INDEX = 35 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_butcher FOLDER = level_up_traits INDEX = 36 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_restrained FOLDER = level_up_traits INDEX = 37 }
+	inline_script = { script = rb_le/trait_option TRAIT = trait_ruler_eye_for_talent FOLDER = level_up_traits INDEX = 38 }
+	inline_script = { script = rb_le/trait_option TRAIT = trait_ruler_eye_for_talent_2 FOLDER = level_up_traits INDEX = 39 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_politician FOLDER = level_up_traits INDEX = 40 }
+	inline_script = { script = rb_le/trait_option TRAIT = trait_ruler_charismatic FOLDER = level_up_traits INDEX = 41 }
+	inline_script = { script = rb_le/trait_option TRAIT = trait_ruler_charismatic_2 FOLDER = level_up_traits INDEX = 42 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_principled FOLDER = level_up_traits INDEX = 43 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_principled_2 FOLDER = level_up_traits INDEX = 44 }
+	inline_script = { script = rb_le/trait_option TRAIT = trait_ruler_champion_of_the_people FOLDER = level_up_traits INDEX = 45 }
+	inline_script = { script = rb_le/trait_option TRAIT = trait_ruler_champion_of_the_people_2 FOLDER = level_up_traits INDEX = 46 }
+	inline_script = { script = rb_le/trait_option TRAIT = trait_ruler_feedback_loop FOLDER = level_up_traits INDEX = 47 }
+	inline_script = { script = rb_le/trait_option TRAIT = trait_ruler_feedback_loop_2 FOLDER = level_up_traits INDEX = 48 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_spycraft FOLDER = level_up_traits INDEX = 49 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_spycraft_2 FOLDER = level_up_traits INDEX = 50 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_ideologue_authoritarian FOLDER = level_up_traits INDEX = 51 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_ideologue_egalitarian FOLDER = level_up_traits INDEX = 52 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_ideologue_materialist FOLDER = level_up_traits INDEX = 53 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_ideologue_spiritualist FOLDER = level_up_traits INDEX = 54 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_ideologue_militarist FOLDER = level_up_traits INDEX = 55 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_ideologue_pacifist FOLDER = level_up_traits INDEX = 56 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_ideologue_xenophile FOLDER = level_up_traits INDEX = 57 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_ideologue_xenophobe FOLDER = level_up_traits INDEX = 58 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_spark_of_genius FOLDER = level_up_traits INDEX = 59 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_spark_of_genius_2 FOLDER = level_up_traits INDEX = 60 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_planar_theorist FOLDER = level_up_traits INDEX = 61 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_planar_theorist_2 FOLDER = level_up_traits INDEX = 62 }
+	inline_script = { script = rb_le/trait_option TRAIT = trait_ruler_frontier_spirit FOLDER = level_up_traits INDEX = 63 }
+	inline_script = { script = rb_le/trait_option TRAIT = trait_ruler_fertility_preacher FOLDER = level_up_traits INDEX = 64 }
+	inline_script = { script = rb_le/trait_option TRAIT = trait_ruler_industrialist FOLDER = level_up_traits INDEX = 65 }
+	inline_script = { script = rb_le/trait_option TRAIT = trait_ruler_industrialist_2 FOLDER = level_up_traits INDEX = 66 }
+	inline_script = { script = rb_le/trait_option TRAIT = trait_ruler_space_miner FOLDER = level_up_traits INDEX = 67 }
+	inline_script = { script = rb_le/trait_option TRAIT = trait_ruler_warlike FOLDER = level_up_traits INDEX = 68 }
+	inline_script = { script = rb_le/trait_option TRAIT = trait_ruler_warlike_2 FOLDER = level_up_traits INDEX = 69 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_skirmisher FOLDER = level_up_traits INDEX = 70 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_fleet_organizer FOLDER = level_up_traits INDEX = 71 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_fleet_organizer_2 FOLDER = level_up_traits INDEX = 72 }
+	inline_script = { script = rb_le/trait_option TRAIT = trait_ruler_logistic_understanding FOLDER = level_up_traits INDEX = 73 }
+	inline_script = { script = rb_le/trait_option TRAIT = trait_ruler_logistic_understanding_2 FOLDER = level_up_traits INDEX = 74 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_shipwright FOLDER = level_up_traits INDEX = 75 }
+	inline_script = { script = rb_le/trait_option TRAIT = trait_ruler_corvette_focus FOLDER = level_up_traits INDEX = 76 }
+	inline_script = { script = rb_le/trait_option TRAIT = trait_ruler_destroyer_focus FOLDER = level_up_traits INDEX = 77 }
+	inline_script = { script = rb_le/trait_option TRAIT = trait_ruler_cruiser_focus FOLDER = level_up_traits INDEX = 78 }
+	inline_script = { script = rb_le/trait_option TRAIT = trait_ruler_battleship_focus FOLDER = level_up_traits INDEX = 79 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_defence_engineer FOLDER = level_up_traits INDEX = 80 }
+	inline_script = { script = rb_le/trait_option TRAIT = trait_ruler_home_in_the_sky FOLDER = level_up_traits INDEX = 81 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_capitalist FOLDER = level_up_traits INDEX = 82 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_capitalist_2 FOLDER = level_up_traits INDEX = 83 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_private_mines FOLDER = level_up_traits INDEX = 84 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_private_mines_2 FOLDER = level_up_traits INDEX = 85 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_homesteader FOLDER = level_up_traits INDEX = 86 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_homesteader_2 FOLDER = level_up_traits INDEX = 87 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_entrepreneur FOLDER = level_up_traits INDEX = 88 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_entrepreneur_2 FOLDER = level_up_traits INDEX = 89 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_scrapper FOLDER = level_up_traits INDEX = 90 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_scrapper_2 FOLDER = level_up_traits INDEX = 91 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_venerated FOLDER = level_up_traits INDEX = 92 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_venerated_2 FOLDER = level_up_traits INDEX = 93 }
+	inline_script = { script = rb_le/page_navigation PAGE = rb_le_trait_page PAGES = rb_le_trait_pages EVENT = rb_le.101 }
+	inline_script = { script = rb_le/menu_navigation BACK = rb_le.100 }
+}
+
+country_event = {
+	id = rb_le.102
+	inline_script = { script = rb_le/editor_screen TITLE = rb_le_folder_recruitment_pool_traits DESC = rb_le_trait_page_desc }
+	immediate = {
+		rb_le_collect_trait_page = { SCAN = rb_le_scan_recruitment_pool_traits }
+	}
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_eager FOLDER = recruitment_pool_traits INDEX = 1 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_gifted FOLDER = recruitment_pool_traits INDEX = 2 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_gifted_2 FOLDER = recruitment_pool_traits INDEX = 3 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_emotional_support_pet FOLDER = recruitment_pool_traits INDEX = 4 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_agrarian_upbringing FOLDER = recruitment_pool_traits INDEX = 5 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_army_veteran FOLDER = recruitment_pool_traits INDEX = 6 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_retired_fleet_officer FOLDER = recruitment_pool_traits INDEX = 7 }
+	inline_script = { script = rb_le/page_navigation PAGE = rb_le_trait_page PAGES = rb_le_trait_pages EVENT = rb_le.102 }
+	inline_script = { script = rb_le/menu_navigation BACK = rb_le.100 }
+}
+
+country_event = {
+	id = rb_le.103
+	inline_script = { script = rb_le/editor_screen TITLE = rb_le_folder_starting_ruler_only DESC = rb_le_trait_page_desc }
+	immediate = {
+		rb_le_collect_trait_page = { SCAN = rb_le_scan_starting_ruler_only }
+	}
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_buccaneer FOLDER = starting_ruler_only INDEX = 1 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_buccaneer_2 FOLDER = starting_ruler_only INDEX = 2 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_buccaneer_3 FOLDER = starting_ruler_only INDEX = 3 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_trailblazer FOLDER = starting_ruler_only INDEX = 4 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_trailblazer_2 FOLDER = starting_ruler_only INDEX = 5 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_trailblazer_3 FOLDER = starting_ruler_only INDEX = 6 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_treasure_hoarder FOLDER = starting_ruler_only INDEX = 7 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_treasure_hoarder_2 FOLDER = starting_ruler_only INDEX = 8 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_treasure_hoarder_3 FOLDER = starting_ruler_only INDEX = 9 }
+	inline_script = { script = rb_le/page_navigation PAGE = rb_le_trait_page PAGES = rb_le_trait_pages EVENT = rb_le.103 }
+	inline_script = { script = rb_le/menu_navigation BACK = rb_le.100 }
+}
+
+country_event = {
+	id = rb_le.104
+	inline_script = { script = rb_le/editor_screen TITLE = rb_le_folder_species_and_ascension_traits DESC = rb_le_selected_name }
+	immediate = {
+		inline_script = { script = rb_le/trait_folder_entry FOLDER = genetics_and_cloning SLOT = 1 }
+		inline_script = { script = rb_le/trait_folder_entry FOLDER = cybernetics SLOT = 2 }
+		inline_script = { script = rb_le/trait_folder_entry FOLDER = synthetics_and_virtuality SLOT = 3 }
+		inline_script = { script = rb_le/trait_folder_entry FOLDER = psionics SLOT = 4 }
+	}
+	inline_script = { script = rb_le/trait_folder LABEL = rb_le_folder_genetics_and_cloning SLOT = 1 EVENT = rb_le.105 }
+	inline_script = { script = rb_le/trait_folder LABEL = rb_le_folder_cybernetics SLOT = 2 EVENT = rb_le.106 }
+	inline_script = { script = rb_le/trait_folder LABEL = rb_le_folder_synthetics_and_virtuality SLOT = 3 EVENT = rb_le.107 }
+	inline_script = { script = rb_le/trait_folder LABEL = rb_le_folder_psionics SLOT = 4 EVENT = rb_le.108 }
+	inline_script = { script = rb_le/menu_navigation BACK = rb_le.100 }
+}
+
+country_event = {
+	id = rb_le.105
+	inline_script = { script = rb_le/editor_screen TITLE = rb_le_folder_genetics_and_cloning DESC = rb_le_trait_page_desc }
+	immediate = {
+		rb_le_collect_trait_page = { SCAN = rb_le_scan_genetics_and_cloning }
+	}
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_erudite FOLDER = genetics_and_cloning INDEX = 1 }
+	inline_script = { script = rb_le/trait_option TRAIT = trait_leader_genetic_purist FOLDER = genetics_and_cloning INDEX = 2 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_has_backup_clone FOLDER = genetics_and_cloning INDEX = 3 }
+	inline_script = { script = rb_le/trait_option TRAIT = trait_leader_second_chanced FOLDER = genetics_and_cloning INDEX = 4 }
+	inline_script = { script = rb_le/page_navigation PAGE = rb_le_trait_page PAGES = rb_le_trait_pages EVENT = rb_le.105 }
+	inline_script = { script = rb_le/menu_navigation BACK = rb_le.104 }
+}
+
+country_event = {
+	id = rb_le.106
+	inline_script = { script = rb_le/editor_screen TITLE = rb_le_folder_cybernetics DESC = rb_le_trait_page_desc }
+	immediate = {
+		rb_le_collect_trait_page = { SCAN = rb_le_scan_cybernetics }
+	}
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_limited_cyborg FOLDER = cybernetics INDEX = 1 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_cyborg FOLDER = cybernetics INDEX = 2 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_firewalled FOLDER = cybernetics INDEX = 3 }
+	inline_script = { script = rb_le/page_navigation PAGE = rb_le_trait_page PAGES = rb_le_trait_pages EVENT = rb_le.106 }
+	inline_script = { script = rb_le/menu_navigation BACK = rb_le.104 }
+}
+
+country_event = {
+	id = rb_le.107
+	inline_script = { script = rb_le/editor_screen TITLE = rb_le_folder_synthetics_and_virtuality DESC = rb_le_trait_page_desc }
+	immediate = {
+		rb_le_collect_trait_page = { SCAN = rb_le_scan_synthetics_and_virtuality }
+	}
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_synthetic FOLDER = synthetics_and_virtuality INDEX = 1 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_virtual FOLDER = synthetics_and_virtuality INDEX = 2 }
+	inline_script = { script = rb_le/page_navigation PAGE = rb_le_trait_page PAGES = rb_le_trait_pages EVENT = rb_le.107 }
+	inline_script = { script = rb_le/menu_navigation BACK = rb_le.104 }
+}
+
+country_event = {
+	id = rb_le.108
+	inline_script = { script = rb_le/editor_screen TITLE = rb_le_folder_psionics DESC = rb_le_trait_page_desc }
+	immediate = {
+		rb_le_collect_trait_page = { SCAN = rb_le_scan_psionics }
+	}
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_psionic FOLDER = psionics INDEX = 1 }
+	inline_script = { script = rb_le/page_navigation PAGE = rb_le_trait_page PAGES = rb_le_trait_pages EVENT = rb_le.108 }
+	inline_script = { script = rb_le/menu_navigation BACK = rb_le.104 }
+}
+
+country_event = {
+	id = rb_le.109
+	inline_script = { script = rb_le/editor_screen TITLE = rb_le_folder_origin_traits DESC = rb_le_selected_name }
+	immediate = {
+		inline_script = { script = rb_le/trait_folder_entry FOLDER = under_one_rule SLOT = 1 }
+		inline_script = { script = rb_le/trait_folder_entry FOLDER = fear_of_the_dark SLOT = 2 }
+		inline_script = { script = rb_le/trait_folder_entry FOLDER = golden_generation SLOT = 3 }
+		inline_script = { script = rb_le/trait_folder_entry FOLDER = clone_army SLOT = 4 }
+		inline_script = { script = rb_le/trait_folder_entry FOLDER = storm_chasers SLOT = 5 }
+		inline_script = { script = rb_le/trait_folder_entry FOLDER = scion SLOT = 6 }
+		inline_script = { script = rb_le/trait_folder_entry FOLDER = hard_reset SLOT = 7 }
+		inline_script = { script = rb_le/trait_folder_entry FOLDER = cybernetic_creed SLOT = 8 }
+		inline_script = { script = rb_le/trait_folder_entry FOLDER = synthetic_fertility SLOT = 9 }
+		inline_script = { script = rb_le/trait_folder_entry FOLDER = shroud_forged SLOT = 10 }
+	}
+	inline_script = { script = rb_le/trait_folder LABEL = rb_le_folder_under_one_rule SLOT = 1 EVENT = rb_le.110 }
+	inline_script = { script = rb_le/trait_folder LABEL = rb_le_folder_fear_of_the_dark SLOT = 2 EVENT = rb_le.111 }
+	inline_script = { script = rb_le/trait_folder LABEL = rb_le_folder_golden_generation SLOT = 3 EVENT = rb_le.112 }
+	inline_script = { script = rb_le/trait_folder LABEL = rb_le_folder_clone_army SLOT = 4 EVENT = rb_le.113 }
+	inline_script = { script = rb_le/trait_folder LABEL = rb_le_folder_storm_chasers SLOT = 5 EVENT = rb_le.114 }
+	inline_script = { script = rb_le/trait_folder LABEL = rb_le_folder_scion SLOT = 6 EVENT = rb_le.115 }
+	inline_script = { script = rb_le/trait_folder LABEL = rb_le_folder_hard_reset SLOT = 7 EVENT = rb_le.116 }
+	inline_script = { script = rb_le/trait_folder LABEL = rb_le_folder_cybernetic_creed SLOT = 8 EVENT = rb_le.117 }
+	inline_script = { script = rb_le/trait_folder LABEL = rb_le_folder_synthetic_fertility SLOT = 9 EVENT = rb_le.118 }
+	inline_script = { script = rb_le/trait_folder LABEL = rb_le_folder_shroud_forged SLOT = 10 EVENT = rb_le.119 }
+	inline_script = { script = rb_le/menu_navigation BACK = rb_le.100 }
+}
+
+country_event = {
+	id = rb_le.110
+	inline_script = { script = rb_le/editor_screen TITLE = rb_le_folder_under_one_rule DESC = rb_le_trait_page_desc }
+	immediate = {
+		rb_le_collect_trait_page = { SCAN = rb_le_scan_under_one_rule }
+	}
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_legendary_leader FOLDER = under_one_rule INDEX = 1 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_legendary_offspring FOLDER = under_one_rule INDEX = 2 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_legendary_delusional FOLDER = under_one_rule INDEX = 3 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_legendary_bad_meritocracy FOLDER = under_one_rule INDEX = 4 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_legendary_dreamlike FOLDER = under_one_rule INDEX = 5 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_legendary_harsh_ruler FOLDER = under_one_rule INDEX = 6 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_legendary_hoplofobia FOLDER = under_one_rule INDEX = 7 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_legendary_too_open FOLDER = under_one_rule INDEX = 8 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_legendary_unfriendly FOLDER = under_one_rule INDEX = 9 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_legendary_warmonger FOLDER = under_one_rule INDEX = 10 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_the_apparatus_luminary FOLDER = under_one_rule INDEX = 11 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_the_cybernetic_luminary FOLDER = under_one_rule INDEX = 12 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_the_synth_luminary FOLDER = under_one_rule INDEX = 13 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_the_genetic_luminary FOLDER = under_one_rule INDEX = 14 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_the_psionic_luminary FOLDER = under_one_rule INDEX = 15 }
+	inline_script = { script = rb_le/page_navigation PAGE = rb_le_trait_page PAGES = rb_le_trait_pages EVENT = rb_le.110 }
+	inline_script = { script = rb_le/menu_navigation BACK = rb_le.109 }
+}
+
+country_event = {
+	id = rb_le.111
+	inline_script = { script = rb_le/editor_screen TITLE = rb_le_folder_fear_of_the_dark DESC = rb_le_trait_page_desc }
+	immediate = {
+		rb_le_collect_trait_page = { SCAN = rb_le_scan_fear_of_the_dark }
+	}
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_fotd_commander FOLDER = fear_of_the_dark INDEX = 1 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_fotd_scientist FOLDER = fear_of_the_dark INDEX = 2 }
+	inline_script = { script = rb_le/page_navigation PAGE = rb_le_trait_page PAGES = rb_le_trait_pages EVENT = rb_le.111 }
+	inline_script = { script = rb_le/menu_navigation BACK = rb_le.109 }
+}
+
+country_event = {
+	id = rb_le.112
+	inline_script = { script = rb_le/editor_screen TITLE = rb_le_folder_golden_generation DESC = rb_le_trait_page_desc }
+	immediate = {
+		rb_le_collect_trait_page = { SCAN = rb_le_scan_golden_generation }
+	}
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_golden_generation FOLDER = golden_generation INDEX = 1 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_golden_cooperator FOLDER = golden_generation INDEX = 2 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_golden_exclusivist FOLDER = golden_generation INDEX = 3 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_elite_alumnus FOLDER = golden_generation INDEX = 4 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_organ_transplant FOLDER = golden_generation INDEX = 5 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_spark_of_genius_other_classes FOLDER = golden_generation INDEX = 6 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_shipwright_scientist FOLDER = golden_generation INDEX = 7 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_defence_engineer_scientist FOLDER = golden_generation INDEX = 8 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_fleet_organizer_official FOLDER = golden_generation INDEX = 9 }
+	inline_script = { script = rb_le/trait_option TRAIT = trait_ruler_warlike_all_classes FOLDER = golden_generation INDEX = 10 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_spycraft_commander FOLDER = golden_generation INDEX = 11 }
+	inline_script = { script = rb_le/page_navigation PAGE = rb_le_trait_page PAGES = rb_le_trait_pages EVENT = rb_le.112 }
+	inline_script = { script = rb_le/menu_navigation BACK = rb_le.109 }
+}
+
+country_event = {
+	id = rb_le.113
+	inline_script = { script = rb_le/editor_screen TITLE = rb_le_folder_clone_army DESC = rb_le_trait_page_desc }
+	immediate = {
+		rb_le_collect_trait_page = { SCAN = rb_le_scan_clone_army }
+	}
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_clone_army_commander FOLDER = clone_army INDEX = 1 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_clone_army_fertile_commander FOLDER = clone_army INDEX = 2 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_clone_army_full_commander FOLDER = clone_army INDEX = 3 }
+	inline_script = { script = rb_le/page_navigation PAGE = rb_le_trait_page PAGES = rb_le_trait_pages EVENT = rb_le.113 }
+	inline_script = { script = rb_le/menu_navigation BACK = rb_le.109 }
+}
+
+country_event = {
+	id = rb_le.114
+	inline_script = { script = rb_le/editor_screen TITLE = rb_le_folder_storm_chasers DESC = rb_le_trait_page_desc }
+	immediate = {
+		rb_le_collect_trait_page = { SCAN = rb_le_scan_storm_chasers }
+	}
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_storm_rider_commander FOLDER = storm_chasers INDEX = 1 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_storm_rider_official FOLDER = storm_chasers INDEX = 2 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_storm_rider_scientist FOLDER = storm_chasers INDEX = 3 }
+	inline_script = { script = rb_le/page_navigation PAGE = rb_le_trait_page PAGES = rb_le_trait_pages EVENT = rb_le.114 }
+	inline_script = { script = rb_le/menu_navigation BACK = rb_le.109 }
+}
+
+country_event = {
+	id = rb_le.115
+	inline_script = { script = rb_le/editor_screen TITLE = rb_le_folder_scion DESC = rb_le_trait_page_desc }
+	immediate = {
+		rb_le_collect_trait_page = { SCAN = rb_le_scan_scion }
+	}
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_ancient_knowledge FOLDER = scion INDEX = 1 }
+	inline_script = { script = rb_le/page_navigation PAGE = rb_le_trait_page PAGES = rb_le_trait_pages EVENT = rb_le.115 }
+	inline_script = { script = rb_le/menu_navigation BACK = rb_le.109 }
+}
+
+country_event = {
+	id = rb_le.116
+	inline_script = { script = rb_le/editor_screen TITLE = rb_le_folder_hard_reset DESC = rb_le_trait_page_desc }
+	immediate = {
+		rb_le_collect_trait_page = { SCAN = rb_le_scan_hard_reset }
+	}
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_unplugged_cybernetic_positives_1 FOLDER = hard_reset INDEX = 1 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_unplugged_cybernetic_positives_2 FOLDER = hard_reset INDEX = 2 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_unplugged_cybernetic_positives_3 FOLDER = hard_reset INDEX = 3 }
+	inline_script = { script = rb_le/page_navigation PAGE = rb_le_trait_page PAGES = rb_le_trait_pages EVENT = rb_le.116 }
+	inline_script = { script = rb_le/menu_navigation BACK = rb_le.109 }
+}
+
+country_event = {
+	id = rb_le.117
+	inline_script = { script = rb_le/editor_screen TITLE = rb_le_folder_cybernetic_creed DESC = rb_le_trait_page_desc }
+	immediate = {
+		rb_le_collect_trait_page = { SCAN = rb_le_scan_cybernetic_creed }
+	}
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_ritualistic_implants_cyborg FOLDER = cybernetic_creed INDEX = 1 }
+	inline_script = { script = rb_le/page_navigation PAGE = rb_le_trait_page PAGES = rb_le_trait_pages EVENT = rb_le.117 }
+	inline_script = { script = rb_le/menu_navigation BACK = rb_le.109 }
+}
+
+country_event = {
+	id = rb_le.118
+	inline_script = { script = rb_le/editor_screen TITLE = rb_le_folder_synthetic_fertility DESC = rb_le_trait_page_desc }
+	immediate = {
+		rb_le_collect_trait_page = { SCAN = rb_le_scan_synthetic_fertility }
+	}
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_robotic_surrogate FOLDER = synthetic_fertility INDEX = 1 }
+	inline_script = { script = rb_le/page_navigation PAGE = rb_le_trait_page PAGES = rb_le_trait_pages EVENT = rb_le.118 }
+	inline_script = { script = rb_le/menu_navigation BACK = rb_le.109 }
+}
+
+country_event = {
+	id = rb_le.119
+	inline_script = { script = rb_le/editor_screen TITLE = rb_le_folder_shroud_forged DESC = rb_le_trait_page_desc }
+	immediate = {
+		rb_le_collect_trait_page = { SCAN = rb_le_scan_shroud_forged }
+	}
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_guided FOLDER = shroud_forged INDEX = 1 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_shroud_prophet FOLDER = shroud_forged INDEX = 2 }
+	inline_script = { script = rb_le/page_navigation PAGE = rb_le_trait_page PAGES = rb_le_trait_pages EVENT = rb_le.119 }
+	inline_script = { script = rb_le/menu_navigation BACK = rb_le.109 }
+}
+
+country_event = {
+	id = rb_le.120
+	inline_script = { script = rb_le/editor_screen TITLE = rb_le_folder_empire_and_position_traits DESC = rb_le_selected_name }
+	immediate = {
+		inline_script = { script = rb_le/trait_folder_entry FOLDER = rulers_and_heirs SLOT = 1 }
+		inline_script = { script = rb_le/trait_folder_entry FOLDER = specialist_subjects SLOT = 2 }
+		inline_script = { script = rb_le/trait_folder_entry FOLDER = cultural_envoys SLOT = 3 }
+		inline_script = { script = rb_le/trait_folder_entry FOLDER = paladins SLOT = 4 }
+	}
+	inline_script = { script = rb_le/trait_folder LABEL = rb_le_folder_rulers_and_heirs SLOT = 1 EVENT = rb_le.121 }
+	inline_script = { script = rb_le/trait_folder LABEL = rb_le_folder_specialist_subjects SLOT = 2 EVENT = rb_le.122 }
+	inline_script = { script = rb_le/trait_folder LABEL = rb_le_folder_cultural_envoys SLOT = 3 EVENT = rb_le.123 }
+	inline_script = { script = rb_le/trait_folder LABEL = rb_le_folder_paladins SLOT = 4 EVENT = rb_le.124 }
+	inline_script = { script = rb_le/menu_navigation BACK = rb_le.100 }
+}
+
+country_event = {
+	id = rb_le.121
+	inline_script = { script = rb_le/editor_screen TITLE = rb_le_folder_rulers_and_heirs DESC = rb_le_trait_page_desc }
+	immediate = {
+		rb_le_collect_trait_page = { SCAN = rb_le_scan_rulers_and_heirs }
+	}
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_ruler_hive_mind FOLDER = rulers_and_heirs INDEX = 1 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_ruler_machine_intelligence FOLDER = rulers_and_heirs INDEX = 2 }
+	inline_script = { script = rb_le/trait_option TRAIT = trait_imperial_heir FOLDER = rulers_and_heirs INDEX = 3 }
+	inline_script = { script = rb_le/page_navigation PAGE = rb_le_trait_page PAGES = rb_le_trait_pages EVENT = rb_le.121 }
+	inline_script = { script = rb_le/menu_navigation BACK = rb_le.120 }
+}
+
+country_event = {
+	id = rb_le.122
+	inline_script = { script = rb_le/editor_screen TITLE = rb_le_folder_specialist_subjects DESC = rb_le_trait_page_desc }
+	immediate = {
+		rb_le_collect_trait_page = { SCAN = rb_le_scan_specialist_subjects }
+	}
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_bulwark_retaliator FOLDER = specialist_subjects INDEX = 1 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_bulwark_sentinel FOLDER = specialist_subjects INDEX = 2 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_bulwark_watcher FOLDER = specialist_subjects INDEX = 3 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_prospectorium_extractor FOLDER = specialist_subjects INDEX = 4 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_prospectorium_optimizer FOLDER = specialist_subjects INDEX = 5 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_prospectorium_refiner FOLDER = specialist_subjects INDEX = 6 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_scholarium_explorer FOLDER = specialist_subjects INDEX = 7 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_scholarium_investigator FOLDER = specialist_subjects INDEX = 8 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_scholarium_observer FOLDER = specialist_subjects INDEX = 9 }
+	inline_script = { script = rb_le/page_navigation PAGE = rb_le_trait_page PAGES = rb_le_trait_pages EVENT = rb_le.122 }
+	inline_script = { script = rb_le/menu_navigation BACK = rb_le.120 }
+}
+
+country_event = {
+	id = rb_le.123
+	inline_script = { script = rb_le/editor_screen TITLE = rb_le_folder_cultural_envoys DESC = rb_le_trait_page_desc }
+	immediate = {
+		rb_le_collect_trait_page = { SCAN = rb_le_scan_cultural_envoys }
+	}
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_cultural_envoy_negotiator FOLDER = cultural_envoys INDEX = 1 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_cultural_envoy_persuasive_luminary FOLDER = cultural_envoys INDEX = 2 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_cultural_envoy_indoctrinator FOLDER = cultural_envoys INDEX = 3 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_cultural_envoy_zealot FOLDER = cultural_envoys INDEX = 4 }
+	inline_script = { script = rb_le/page_navigation PAGE = rb_le_trait_page PAGES = rb_le_trait_pages EVENT = rb_le.123 }
+	inline_script = { script = rb_le/menu_navigation BACK = rb_le.120 }
+}
+
+country_event = {
+	id = rb_le.124
+	inline_script = { script = rb_le/editor_screen TITLE = rb_le_folder_paladins DESC = rb_le_trait_page_desc }
+	immediate = {
+		rb_le_collect_trait_page = { SCAN = rb_le_scan_paladins }
+	}
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_paladin FOLDER = paladins INDEX = 1 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_paladin_knight FOLDER = paladins INDEX = 2 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_paladin_spearhead FOLDER = paladins INDEX = 3 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_paladin_ambusher FOLDER = paladins INDEX = 4 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_paladin_ace FOLDER = paladins INDEX = 5 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_paladin_defender FOLDER = paladins INDEX = 6 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_paladin_strategist FOLDER = paladins INDEX = 7 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_paladin_logistician FOLDER = paladins INDEX = 8 }
+	inline_script = { script = rb_le/page_navigation PAGE = rb_le_trait_page PAGES = rb_le_trait_pages EVENT = rb_le.124 }
+	inline_script = { script = rb_le/menu_navigation BACK = rb_le.120 }
+}
+
+country_event = {
+	id = rb_le.125
+	inline_script = { script = rb_le/editor_screen TITLE = rb_le_folder_event_traits DESC = rb_le_selected_name }
+	immediate = {
+		inline_script = { script = rb_le/trait_folder_entry FOLDER = the_shroud SLOT = 1 }
+		inline_script = { script = rb_le/trait_folder_entry FOLDER = anomalies_and_exploration SLOT = 2 }
+		inline_script = { script = rb_le/trait_folder_entry FOLDER = astral_rifts SLOT = 3 }
+		inline_script = { script = rb_le/trait_folder_entry FOLDER = leviathans SLOT = 4 }
+		inline_script = { script = rb_le/trait_folder_entry FOLDER = arkship_adventures SLOT = 5 }
+		inline_script = { script = rb_le/trait_folder_entry FOLDER = other_story_chains SLOT = 6 }
+	}
+	inline_script = { script = rb_le/trait_folder LABEL = rb_le_folder_the_shroud SLOT = 1 EVENT = rb_le.126 }
+	inline_script = { script = rb_le/trait_folder LABEL = rb_le_folder_anomalies_and_exploration SLOT = 2 EVENT = rb_le.127 }
+	inline_script = { script = rb_le/trait_folder LABEL = rb_le_folder_astral_rifts SLOT = 3 EVENT = rb_le.128 }
+	inline_script = { script = rb_le/trait_folder LABEL = rb_le_folder_leviathans SLOT = 4 EVENT = rb_le.129 }
+	inline_script = { script = rb_le/trait_folder LABEL = rb_le_folder_arkship_adventures SLOT = 5 EVENT = rb_le.130 }
+	inline_script = { script = rb_le/trait_folder LABEL = rb_le_folder_other_story_chains SLOT = 6 EVENT = rb_le.131 }
+	inline_script = { script = rb_le/menu_navigation BACK = rb_le.100 }
+}
+
+country_event = {
+	id = rb_le.126
+	inline_script = { script = rb_le/editor_screen TITLE = rb_le_folder_the_shroud DESC = rb_le_trait_page_desc }
+	immediate = {
+		rb_le_collect_trait_page = { SCAN = rb_le_scan_the_shroud }
+	}
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_shroud_age FOLDER = the_shroud INDEX = 1 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_shroud_warped FOLDER = the_shroud INDEX = 2 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_shroudshaper FOLDER = the_shroud INDEX = 3 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_chosen FOLDER = the_shroud INDEX = 4 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_composer_chosen FOLDER = the_shroud INDEX = 5 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_cradle_chosen FOLDER = the_shroud INDEX = 6 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_eater_chosen FOLDER = the_shroud INDEX = 7 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_instrument_chosen FOLDER = the_shroud INDEX = 8 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_whisperers_chosen FOLDER = the_shroud INDEX = 9 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_admiral_mind_wipe_01 FOLDER = the_shroud INDEX = 10 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_admiral_mind_wipe_02 FOLDER = the_shroud INDEX = 11 }
+	inline_script = { script = rb_le/trait_option TRAIT = gestalt_trait_commander_mind_wipe_01 FOLDER = the_shroud INDEX = 12 }
+	inline_script = { script = rb_le/trait_option TRAIT = gestalt_trait_commander_mind_wipe_02 FOLDER = the_shroud INDEX = 13 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_general_mind_wipe_01 FOLDER = the_shroud INDEX = 14 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_general_mind_wipe_02 FOLDER = the_shroud INDEX = 15 }
+	inline_script = { script = rb_le/trait_option TRAIT = gestalt_trait_general_mind_wipe_01 FOLDER = the_shroud INDEX = 16 }
+	inline_script = { script = rb_le/trait_option TRAIT = gestalt_trait_general_mind_wipe_02 FOLDER = the_shroud INDEX = 17 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_scientist_mind_wipe_01 FOLDER = the_shroud INDEX = 18 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_scientist_mind_wipe_02 FOLDER = the_shroud INDEX = 19 }
+	inline_script = { script = rb_le/trait_option TRAIT = gestalt_trait_scientist_mind_wipe_02 FOLDER = the_shroud INDEX = 20 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_ruler_mind_wipe_01 FOLDER = the_shroud INDEX = 21 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_ruler_mind_wipe_02 FOLDER = the_shroud INDEX = 22 }
+	inline_script = { script = rb_le/page_navigation PAGE = rb_le_trait_page PAGES = rb_le_trait_pages EVENT = rb_le.126 }
+	inline_script = { script = rb_le/menu_navigation BACK = rb_le.125 }
+}
+
+country_event = {
+	id = rb_le.127
+	inline_script = { script = rb_le/editor_screen TITLE = rb_le_folder_anomalies_and_exploration DESC = rb_le_trait_page_desc }
+	immediate = {
+		rb_le_collect_trait_page = { SCAN = rb_le_scan_anomalies_and_exploration }
+	}
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_altered_metabolism FOLDER = anomalies_and_exploration INDEX = 1 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_brainslug FOLDER = anomalies_and_exploration INDEX = 2 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_intemporal FOLDER = anomalies_and_exploration INDEX = 3 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_percussive_maintainer FOLDER = anomalies_and_exploration INDEX = 4 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_towel FOLDER = anomalies_and_exploration INDEX = 5 }
+	inline_script = { script = rb_le/page_navigation PAGE = rb_le_trait_page PAGES = rb_le_trait_pages EVENT = rb_le.127 }
+	inline_script = { script = rb_le/menu_navigation BACK = rb_le.125 }
+}
+
+country_event = {
+	id = rb_le.128
+	inline_script = { script = rb_le/editor_screen TITLE = rb_le_folder_astral_rifts DESC = rb_le_trait_page_desc }
+	immediate = {
+		rb_le_collect_trait_page = { SCAN = rb_le_scan_astral_rifts }
+	}
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_rift_warped FOLDER = astral_rifts INDEX = 1 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_sanitary_drone FOLDER = astral_rifts INDEX = 2 }
+	inline_script = { script = rb_le/page_navigation PAGE = rb_le_trait_page PAGES = rb_le_trait_pages EVENT = rb_le.128 }
+	inline_script = { script = rb_le/menu_navigation BACK = rb_le.125 }
+}
+
+country_event = {
+	id = rb_le.129
+	inline_script = { script = rb_le/editor_screen TITLE = rb_le_folder_leviathans DESC = rb_le_trait_page_desc }
+	immediate = {
+		rb_le_collect_trait_page = { SCAN = rb_le_scan_leviathans }
+	}
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_dragonslayer FOLDER = leviathans INDEX = 1 }
+	inline_script = { script = rb_le/page_navigation PAGE = rb_le_trait_page PAGES = rb_le_trait_pages EVENT = rb_le.129 }
+	inline_script = { script = rb_le/menu_navigation BACK = rb_le.125 }
+}
+
+country_event = {
+	id = rb_le.130
+	inline_script = { script = rb_le/editor_screen TITLE = rb_le_folder_arkship_adventures DESC = rb_le_trait_page_desc }
+	immediate = {
+		rb_le_collect_trait_page = { SCAN = rb_le_scan_arkship_adventures }
+	}
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_circuit_champion FOLDER = arkship_adventures INDEX = 1 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_sable_pilot FOLDER = arkship_adventures INDEX = 2 }
+	inline_script = { script = rb_le/page_navigation PAGE = rb_le_trait_page PAGES = rb_le_trait_pages EVENT = rb_le.130 }
+	inline_script = { script = rb_le/menu_navigation BACK = rb_le.125 }
+}
+
+country_event = {
+	id = rb_le.131
+	inline_script = { script = rb_le/editor_screen TITLE = rb_le_folder_other_story_chains DESC = rb_le_trait_page_desc }
+	immediate = {
+		rb_le_collect_trait_page = { SCAN = rb_le_scan_other_story_chains }
+	}
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_caravan_counter FOLDER = other_story_chains INDEX = 1 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_preftl_haggler FOLDER = other_story_chains INDEX = 2 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_intellectual FOLDER = other_story_chains INDEX = 3 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_zealot FOLDER = other_story_chains INDEX = 4 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_plague_hardened FOLDER = other_story_chains INDEX = 5 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_foredoomed_to_a_rendezvous FOLDER = other_story_chains INDEX = 6 }
+	inline_script = { script = rb_le/page_navigation PAGE = rb_le_trait_page PAGES = rb_le_trait_pages EVENT = rb_le.131 }
+	inline_script = { script = rb_le/menu_navigation BACK = rb_le.125 }
+}
+
+country_event = {
+	id = rb_le.132
+	inline_script = { script = rb_le/editor_screen TITLE = rb_le_folder_special_leader_traits DESC = rb_le_selected_name }
+	immediate = {
+		inline_script = { script = rb_le/trait_folder_entry FOLDER = unique_traits SLOT = 1 }
+		inline_script = { script = rb_le/trait_folder_entry FOLDER = enclaves_and_caravaneers SLOT = 2 }
+		inline_script = { script = rb_le/trait_folder_entry FOLDER = crises_and_special_factions SLOT = 3 }
+	}
+	inline_script = { script = rb_le/trait_folder LABEL = rb_le_folder_unique_traits SLOT = 1 EVENT = rb_le.133 }
+	inline_script = { script = rb_le/trait_folder LABEL = rb_le_folder_enclaves_and_caravaneers SLOT = 2 EVENT = rb_le.134 }
+	inline_script = { script = rb_le/trait_folder LABEL = rb_le_folder_crises_and_special_factions SLOT = 3 EVENT = rb_le.135 }
+	inline_script = { script = rb_le/menu_navigation BACK = rb_le.100 }
+}
+
+country_event = {
+	id = rb_le.133
+	inline_script = { script = rb_le/editor_screen TITLE = rb_le_folder_unique_traits DESC = rb_le_trait_page_desc }
+	immediate = {
+		rb_le_collect_trait_page = { SCAN = rb_le_scan_unique_traits }
+	}
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_gorky FOLDER = unique_traits INDEX = 1 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_governor_gray FOLDER = unique_traits INDEX = 2 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_governor_oracle FOLDER = unique_traits INDEX = 3 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_governor_psionic_communion FOLDER = unique_traits INDEX = 4 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_legendary_ancestors_knowledge FOLDER = unique_traits INDEX = 5 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_legendary_far_from_home FOLDER = unique_traits INDEX = 6 }
+	inline_script = { script = rb_le/page_navigation PAGE = rb_le_trait_page PAGES = rb_le_trait_pages EVENT = rb_le.133 }
+	inline_script = { script = rb_le/menu_navigation BACK = rb_le.132 }
+}
+
+country_event = {
+	id = rb_le.134
+	inline_script = { script = rb_le/editor_screen TITLE = rb_le_folder_enclaves_and_caravaneers DESC = rb_le_trait_page_desc }
+	immediate = {
+		rb_le_collect_trait_page = { SCAN = rb_le_scan_enclaves_and_caravaneers }
+	}
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_curator FOLDER = enclaves_and_caravaneers INDEX = 1 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_shroudwalker FOLDER = enclaves_and_caravaneers INDEX = 2 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_master_salvager FOLDER = enclaves_and_caravaneers INDEX = 3 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_waste_management_specialist FOLDER = enclaves_and_caravaneers INDEX = 4 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_mercenary_warrior FOLDER = enclaves_and_caravaneers INDEX = 5 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_muutagan_liaison FOLDER = enclaves_and_caravaneers INDEX = 6 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_riggan_liaison FOLDER = enclaves_and_caravaneers INDEX = 7 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_xuracorp_liaison FOLDER = enclaves_and_caravaneers INDEX = 8 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_nuumismatic_priest FOLDER = enclaves_and_caravaneers INDEX = 9 }
+	inline_script = { script = rb_le/page_navigation PAGE = rb_le_trait_page PAGES = rb_le_trait_pages EVENT = rb_le.134 }
+	inline_script = { script = rb_le/menu_navigation BACK = rb_le.132 }
+}
+
+country_event = {
+	id = rb_le.135
+	inline_script = { script = rb_le/editor_screen TITLE = rb_le_folder_crises_and_special_factions DESC = rb_le_trait_page_desc }
+	immediate = {
+		rb_le_collect_trait_page = { SCAN = rb_le_scan_crises_and_special_factions }
+	}
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_ruler_great_khan FOLDER = crises_and_special_factions INDEX = 1 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_sentinel FOLDER = crises_and_special_factions INDEX = 2 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_cybrex FOLDER = crises_and_special_factions INDEX = 3 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_dimensional_stutter FOLDER = crises_and_special_factions INDEX = 4 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_ethereal FOLDER = crises_and_special_factions INDEX = 5 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_void_swimmer FOLDER = crises_and_special_factions INDEX = 6 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_hive_affinity FOLDER = crises_and_special_factions INDEX = 7 }
+	inline_script = { script = rb_le/page_navigation PAGE = rb_le_trait_page PAGES = rb_le_trait_pages EVENT = rb_le.135 }
+	inline_script = { script = rb_le/menu_navigation BACK = rb_le.132 }
+}
+
+country_event = {
+	id = rb_le.136
+	inline_script = { script = rb_le/editor_screen TITLE = rb_le_folder_special_traits DESC = rb_le_trait_page_desc }
+	immediate = {
+		rb_le_collect_trait_page = { SCAN = rb_le_scan_special_traits }
+	}
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_inspired_surveyor FOLDER = special_traits INDEX = 1 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_inspired_archaeologist FOLDER = special_traits INDEX = 2 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_inspired_researcher FOLDER = special_traits INDEX = 3 }
+	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_enclave_trader FOLDER = special_traits INDEX = 4 }
+	inline_script = { script = rb_le/trait_option TRAIT = gestalt_trait_ruler_mind_wipe_01 FOLDER = special_traits INDEX = 5 }
+	inline_script = { script = rb_le/trait_option TRAIT = gestalt_trait_ruler_mind_wipe_02 FOLDER = special_traits INDEX = 6 }
+	inline_script = { script = rb_le/page_navigation PAGE = rb_le_trait_page PAGES = rb_le_trait_pages EVENT = rb_le.136 }
+	inline_script = { script = rb_le/menu_navigation BACK = rb_le.100 }
+}

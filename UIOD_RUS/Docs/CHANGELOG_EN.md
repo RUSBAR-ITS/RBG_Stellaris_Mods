@@ -2,12 +2,17 @@
 
 ## Contents
 
+- [0.0.5 (2026-12-06)](#005-2026-12-06)
 - [0.0.4 (2026-11-25)](#004-2026-11-25)
 - [Ascension Slots patch proposal](#ascension-slots-patch-proposal)
 - [0.0.3 (2026-11-14)](#003-2026-11-14)
 - [0.0.2 (2026-11-14)](#002-2026-11-14)
 - [0.0.1 (2026-11-14)](#001-2026-11-14)
 - [Specification preparation — 2026-11-14](#specification-preparation--2026-11-14)
+
+## 0.0.5 (2026-12-06)
+
+The distribution now contains two Russian localization files with 19 entries, including the repeatable technology name. The aura fix moved to UIOD_FIXES and the archived technology definition moved to UIOD_FIXES_OLD. [Mod split specification](TZ_SPLIT_EN.md).
 
 ## 0.0.4 (2026-11-25)
 
