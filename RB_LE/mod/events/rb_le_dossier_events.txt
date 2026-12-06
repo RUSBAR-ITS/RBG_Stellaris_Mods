@@ -4,7 +4,7 @@ country_event = {
 	id = rb_le.1
 	title = rb_le_personnel_department
 	desc = rb_le_register_intro
-	picture = GFX_evt_galactic_senate
+	picture = GFX_rb_le_evt_personnel_department
 	is_triggered_only = yes
 	immediate = { rb_le_close_portrait = yes }
 	inline_script = { script = rb_le/section_button GROUP = ruler LABEL = RULER LIST = rb_le.2 }
@@ -14,7 +14,7 @@ country_event = {
 	inline_script = rb_le/exit
 }
 
-inline_script = { script = rb_le/register_events GROUP = ruler REGISTER = 2 }
-inline_script = { script = rb_le/register_events GROUP = commander REGISTER = 3 }
-inline_script = { script = rb_le/register_events GROUP = official REGISTER = 4 }
-inline_script = { script = rb_le/register_events GROUP = scientist REGISTER = 5 }
+inline_script = { script = rb_le/register_events GROUP = ruler REGISTER = 2 PICTURE = GFX_rb_le_evt_ruler_dossier }
+inline_script = { script = rb_le/register_events GROUP = commander REGISTER = 3 PICTURE = GFX_rb_le_evt_commander_dossiers }
+inline_script = { script = rb_le/register_events GROUP = official REGISTER = 4 PICTURE = GFX_rb_le_evt_official_dossiers }
+inline_script = { script = rb_le/register_events GROUP = scientist REGISTER = 5 PICTURE = GFX_rb_le_evt_scientist_dossiers }

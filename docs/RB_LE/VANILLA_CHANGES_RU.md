@@ -9,6 +9,10 @@
 
 ## Решение и события
 
+Пять портретных окон задают фон через `picture_event_data.room`. Ваниль использует этот механизм для `paragon_azaryn_room` в `events/paragon_events.txt`. Игра находит текстуру по имени комнаты в `gfx/portraits/city_sets/`. Размеры, формат DDS и число мип-уровней взяты из `ethic_spaceship_room.dds`. В версии 0.2.3 событие определяет, какой фон виден за лидером — кабинет, операционная или салон красоты. [Привязка фонов](PORTRAIT_ROOMS_0_2_3_RU.md)
+
+С версии 0.2.1 редактор регистрирует 15 собственных спрайтов событий. Они используют маску `gfx/interface/situation_log/event_mask.dds` по образцу `GFX_evt_galactic_senate` из `interface/eventpictures.gfx`. Решение использует собственную текстуру из `gfx/interface/icons/decisions/` размером 45 × 45. Пять портретных окон используют ванильный механизм `picture_event_data`. [Спрайты](../../RB_LE/mod/interface/rb_le_artwork.gfx) · [Решение](../../RB_LE/mod/common/decisions/rb_le_personnel.txt)
+
 В версии 0.0.2 «Отдел Кадров» задаётся отдельным планетарным решением. Оно проверяет владельца колонии и открывает событие для державы игрока. Для всех экранов используется штатная иллюстрация `GFX_evt_galactic_senate` из `interface/eventpictures.gfx`. Значок решения — `decision_politics`. Меню работает на событиях Stellaris `v4.6.*` и поставляется в самом RB_LE. [Решение](../../RB_LE/mod/common/decisions/rb_le_personnel.txt) · [События](../../RB_LE/mod/events/rb_le_dossier_events.txt)
 
 ## Цель и навигация

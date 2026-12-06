@@ -2,7 +2,7 @@ namespace = rb_le
 
 country_event = {
 	id = rb_le.33
-	inline_script = { script = rb_le/editor_screen TITLE = rb_le_veteran_class DESC = rb_le_trait_page_desc }
+	inline_script = { script = rb_le/editor_screen TITLE = rb_le_veteran_class DESC = rb_le_trait_page_desc PICTURE = GFX_rb_le_evt_veteran_traits }
 	immediate = { rb_le_collect_trait_page = { SCAN = rb_le_scan_subclass } }
 	inline_script = { script = rb_le/trait_option TRAIT = subclass_scientist_explorer FOLDER = subclass INDEX = 1 }
 	inline_script = { script = rb_le/trait_option TRAIT = subclass_scientist_scholar FOLDER = subclass INDEX = 2 }
@@ -21,7 +21,7 @@ country_event = {
 
 country_event = {
 	id = rb_le.34
-	inline_script = { script = rb_le/editor_screen TITLE = rb_le_folder_veteran DESC = rb_le_trait_page_desc }
+	inline_script = { script = rb_le/editor_screen TITLE = rb_le_folder_veteran DESC = rb_le_trait_page_desc PICTURE = GFX_rb_le_evt_veteran_traits }
 	immediate = { rb_le_collect_trait_page = { SCAN = rb_le_scan_veteran } }
 	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_scout FOLDER = veteran INDEX = 1 }
 	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_scout_2 FOLDER = veteran INDEX = 2 }

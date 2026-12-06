@@ -9,6 +9,10 @@
 
 ## Decision and events
 
+The five live portrait screens use `picture_event_data.room`. Vanilla uses this mechanism for `paragon_azaryn_room` in `events/paragon_events.txt`. The game resolves the room name to a texture in `gfx/portraits/city_sets/`. The texture dimensions, DDS format and mip count follow `ethic_spaceship_room.dds`. Version 0.2.3 selects an interview room, operating theatre or beauty salon according to the event. [Room mapping](PORTRAIT_ROOMS_0_2_3_EN.md)
+
+As of 0.2.1 the editor registers 15 event sprites. They use the vanilla `gfx/interface/situation_log/event_mask.dds` mask following the `GFX_evt_galactic_senate` definition in `interface/eventpictures.gfx`. The decision uses a custom 45 × 45 texture in `gfx/interface/icons/decisions/`. Five portrait screens use the vanilla `picture_event_data` mechanism. [Sprites](../../RB_LE/mod/interface/rb_le_artwork.gfx) · [Decision](../../RB_LE/mod/common/decisions/rb_le_personnel.txt)
+
 Version 0.0.2 adds the Personnel Department planetary decision. It checks colony ownership and opens an event for the player’s empire. Every screen uses the vanilla `GFX_evt_galactic_senate` illustration from `interface/eventpictures.gfx`. The decision uses the `decision_politics` icon. The menu runs on Stellaris `v4.6.*` events and ships with RB_LE. [Decision](../../RB_LE/mod/common/decisions/rb_le_personnel.txt) · [Events](../../RB_LE/mod/events/rb_le_dossier_events.txt)
 
 ## Target and navigation

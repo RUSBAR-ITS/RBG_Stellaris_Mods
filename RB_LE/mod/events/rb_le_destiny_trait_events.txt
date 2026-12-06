@@ -2,7 +2,7 @@ namespace = rb_le
 
 country_event = {
 	id = rb_le.35
-	inline_script = { script = rb_le/editor_screen TITLE = rb_le_folder_destiny DESC = rb_le_selected_name }
+	inline_script = { script = rb_le/editor_screen TITLE = rb_le_folder_destiny DESC = rb_le_selected_name PICTURE = GFX_rb_le_evt_destiny_traits }
 	immediate = {
 		inline_script = { script = rb_le/trait_folder_entry FOLDER = destiny_level SLOT = 1 }
 		inline_script = { script = rb_le/trait_folder_entry FOLDER = destiny_origin SLOT = 2 }
@@ -18,7 +18,7 @@ country_event = {
 
 country_event = {
 	id = rb_le.36
-	inline_script = { script = rb_le/editor_screen TITLE = rb_le_folder_destiny_level DESC = rb_le_trait_page_desc }
+	inline_script = { script = rb_le/editor_screen TITLE = rb_le_folder_destiny_level DESC = rb_le_trait_page_desc PICTURE = GFX_rb_le_evt_destiny_traits }
 	immediate = { rb_le_collect_trait_page = { SCAN = rb_le_scan_destiny_level } }
 	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_master_gunner FOLDER = destiny_level INDEX = 1 }
 	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_destiny_engineer FOLDER = destiny_level INDEX = 2 }
@@ -66,7 +66,7 @@ country_event = {
 
 country_event = {
 	id = rb_le.37
-	inline_script = { script = rb_le/editor_screen TITLE = rb_le_folder_destiny_origin DESC = rb_le_trait_page_desc }
+	inline_script = { script = rb_le/editor_screen TITLE = rb_le_folder_destiny_origin DESC = rb_le_trait_page_desc PICTURE = GFX_rb_le_evt_destiny_traits }
 	immediate = { rb_le_collect_trait_page = { SCAN = rb_le_scan_destiny_origin } }
 	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_tactical_algorithms FOLDER = destiny_origin INDEX = 1 }
 	inline_script = { script = rb_le/trait_option TRAIT = trait_ruler_apex_predator FOLDER = destiny_origin INDEX = 2 }
@@ -76,7 +76,7 @@ country_event = {
 
 country_event = {
 	id = rb_le.38
-	inline_script = { script = rb_le/editor_screen TITLE = rb_le_folder_destiny_event DESC = rb_le_trait_page_desc }
+	inline_script = { script = rb_le/editor_screen TITLE = rb_le_folder_destiny_event DESC = rb_le_trait_page_desc PICTURE = GFX_rb_le_evt_destiny_traits }
 	immediate = { rb_le_collect_trait_page = { SCAN = rb_le_scan_destiny_event } }
 	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_foreign_consciousness FOLDER = destiny_event INDEX = 1 }
 	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_admiral_warform_node FOLDER = destiny_event INDEX = 2 }
@@ -88,7 +88,7 @@ country_event = {
 
 country_event = {
 	id = rb_le.39
-	inline_script = { script = rb_le/editor_screen TITLE = rb_le_folder_destiny_unique DESC = rb_le_trait_page_desc }
+	inline_script = { script = rb_le/editor_screen TITLE = rb_le_folder_destiny_unique DESC = rb_le_trait_page_desc PICTURE = GFX_rb_le_evt_destiny_traits }
 	immediate = { rb_le_collect_trait_page = { SCAN = rb_le_scan_destiny_unique } }
 	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_aturion_organizer FOLDER = destiny_unique INDEX = 1 }
 	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_tzrynn_tithe FOLDER = destiny_unique INDEX = 2 }

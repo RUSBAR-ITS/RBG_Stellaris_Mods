@@ -120,7 +120,8 @@ def veteran_outputs(veterans, preparations):
         ("veteran", "rb_le.34", "rb_le_folder_veteran", "rb_le.31", veterans.groups),
     ]:
         scan = "rb_le_scan_" + folder
-        screen = [f"id = {event}", inline("editor_screen", TITLE=title, DESC="rb_le_trait_page_desc"),
+        screen = [f"id = {event}", inline("editor_screen", TITLE=title, DESC="rb_le_trait_page_desc",
+                                          PICTURE="GFX_rb_le_evt_veteran_traits"),
                   "immediate = { rb_le_collect_trait_page = { SCAN = " + scan + " } }"]
         entries, options = grant_page_rows(folder, groups, preparations)
         screen.extend(options)
@@ -162,7 +163,9 @@ def veteran_outputs(veterans, preparations):
 
 def branch_outputs(catalog, preparations, branch, number):
     root_event = f"rb_le.{number}"
-    root = ["id = " + root_event, inline("editor_screen", TITLE="rb_le_folder_" + branch, DESC="rb_le_selected_name")]
+    picture = f"GFX_rb_le_evt_{branch}_traits"
+    root = ["id = " + root_event, inline("editor_screen", TITLE="rb_le_folder_" + branch,
+                                         DESC="rb_le_selected_name", PICTURE=picture)]
     root.append(block("immediate", [inline("trait_folder_entry", FOLDER=folder, SLOT=i)
                                     for i, folder in enumerate(catalog.folders, 1)]))
     rules = [block("rb_le_has_" + branch, [block("OR", [f"rb_le_has_{folder} = yes" for folder in catalog.folders])])]
@@ -190,7 +193,7 @@ def branch_outputs(catalog, preparations, branch, number):
                 f"country_event = {{ id = {target} }}"]))
         effects.append(block("rb_le_reopen_" + folder, [*chain, "else = { country_event = { id = rb_le.30 } }"]))
         leaves.append(block("country_event", [
-            "id = " + event, inline("editor_screen", TITLE=title, DESC="rb_le_trait_page_desc"),
+            "id = " + event, inline("editor_screen", TITLE=title, DESC="rb_le_trait_page_desc", PICTURE=picture),
             "immediate = { rb_le_collect_trait_page = { SCAN = " + scan + " } }", *options,
             inline("page_navigation", PAGE="rb_le_trait_page", PAGES="rb_le_trait_pages", EVENT=event),
             inline("menu_navigation", BACK=root_event)]))
@@ -249,7 +252,7 @@ def build(game):
         event = f"rb_le.{f.number}"
         back = "rb_le." + str(catalog.folders[f.parent].number) if f.parent else "rb_le.31"
         screen = [f"id = {event}", inline("editor_screen", TITLE="rb_le_folder_" + name,
-                  DESC="rb_le_trait_page_desc" if paged else "rb_le_selected_name")]
+                  DESC="rb_le_trait_page_desc" if paged else "rb_le_selected_name", PICTURE="GFX_rb_le_evt_basic_traits")]
         if paged:
             scan = "rb_le_scan_" + name
             screen.append(block("immediate", ["rb_le_collect_trait_page = { SCAN = " + scan + " }"]))
@@ -284,7 +287,8 @@ def build(game):
                                            "country_event = { id = rb_le.31 }"]))
             chain.append("else = { country_event = { id = rb_le.30 } }")
             effects.append(block("rb_le_reopen_" + name, chain))
-    removal = ["id = rb_le.32", inline("editor_screen", TITLE="rb_le_remove_traits", DESC="rb_le_trait_page_desc"),
+    removal = ["id = rb_le.32", inline("editor_screen", TITLE="rb_le_remove_traits", DESC="rb_le_trait_page_desc",
+                                       PICTURE="GFX_rb_le_evt_traits"),
                "immediate = { rb_le_collect_trait_page = { SCAN = rb_le_scan_removable } }"]
     entries = []
     for i, key in enumerate(all_defs, 1):

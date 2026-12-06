@@ -3,6 +3,11 @@
 ## Contents
 
 - [Dossier menu design](#dossier-menu-design)
+- [Artwork in progress](#artwork-in-progress)
+- [Version 1.0.0](#version-100)
+- [Version 0.2.3](#version-023)
+- [Version 0.2.2](#version-022)
+- [Version 0.2.1](#version-021)
 - [Version 0.2.0](#version-020)
 - [Version 0.1.13](#version-0113)
 - [Version 0.1.12](#version-0112)
@@ -80,6 +85,83 @@ Confirmed the Change personal ethic command. The specification gives Rejuvenate 
 Updated the labels to Add Traits and Remove Traits. The first-stage specification gives both catalogs only Back and Exit. Future removal covers every trait held by the selected leader, including traits outside the Add Traits catalog.
 
 The specification records four dossier sections, a shared menu for adding and removing traits, and separate XP and level actions. Changes to personal ethics and age are proposed for discussion. [Menu structure and personal details proposal](DOSSIER_MENU_REQUIREMENTS_EN.md)
+
+## Artwork in progress
+
+The Leader Editor cover was approved for Steam Workshop. The [artwork integration specification](ARTWORK_INTEGRATION_0_2_1_EN.md) covers all 17 images, maps illustrations to events and identifies the screens that show a leader portrait.
+
+The Personnel Department decision icon was approved. The Steam Workshop cover draft shows a personnel officer adding a third gold chevron to an avian commander’s dossier. [512 × 512 cover](artwork/thumbnail.png) · [Source](artwork/rb_le_workshop_cover.png)
+
+The Negative Traits illustration of the bribery inquiry was approved. The draft icon for the Personnel Department planetary decision shows a green dossier bearing the same gold emblem as the personnel file cover. [Source](artwork/rb_le_decision_personnel_department.png) · [In-game size 45 × 45](artwork/rb_le_decision_personnel_department_45x45.png)
+
+The Peacekeeper medal ceremony was approved for Destiny Traits. The Negative Traits draft illustrates the Corrupt trait. A personnel officer shows a governor footage of him accepting a bribe at a freight terminal. [Source](artwork/rb_le_negative_traits.png) · [450 × 150 preview](artwork/rb_le_negative_traits_450x150.png)
+
+A new Destiny Traits draft depicts the Peacekeeper trait. A mediator receives a medal before a packed assembly. The screen behind her shows the former enemies signing their peace treaty in her presence. [Source](artwork/rb_le_destiny_traits_peacekeeper.png) · [450 × 150 preview](artwork/rb_le_destiny_traits_peacekeeper_450x150.png)
+
+In the second Destiny Traits draft, the leader activates a planetary shield as a fragment of the moon strikes above the capital. The witness and a member of the review board appear at the left edge of the archival image. [Source](artwork/rb_le_destiny_traits_v2.png) · [450 × 150 preview](artwork/rb_le_destiny_traits_v2_450x150.png)
+
+The second Veteran Traits draft was approved. The Destiny Traits draft shows an avian ambassador recalling first contact before a review board. An archival photograph captures the moment the two envoys reached out to one another. [Source](artwork/rb_le_destiny_traits.png) · [450 × 150 preview](artwork/rb_le_destiny_traits_450x150.png)
+
+In the second Veteran Traits draft, all three officers wear well-kept fleet uniforms and study the replay with serious expressions. The officer on the right sits upright and watches the convoy turn. [Source](artwork/rb_le_veteran_traits_v2.png) · [450 × 150 preview](artwork/rb_le_veteran_traits_v2_450x150.png)
+
+The Basic Traits banner was approved. The Veteran Traits draft shows an evacuation debrief. A veteran officer uses a holographic replay to show two colleagues how they guided three transports through a debris field. [Source](artwork/rb_le_veteran_traits.png) · [450 × 150 preview](artwork/rb_le_veteran_traits_450x150.png)
+
+The Traits banner with removable tokens was approved. The Basic Traits draft is the first photograph in the assessment series. A candidate plots a course on a star chart while an examiner observes with a slate in hand. [Source](artwork/rb_le_basic_traits.png) · [450 × 150 preview](artwork/rb_le_basic_traits_450x150.png)
+
+The Experience and Level draft was approved with the album on the left and the level badge on the right. The Traits draft pairs an avian leader’s portrait with three removable rank I tokens based on the in-game trait icons. [Source](artwork/rb_le_traits.png) · [450 × 150 preview](artwork/rb_le_traits_450x150.png)
+
+The third Experience and Level draft places four photographs and two empty mounts on the left page. The large three-chevron level badge returns to the right page, above an experience gauge with four of its six segments lit. [Source](artwork/rb_le_experience_album_v2.png) · [450 × 150 preview](artwork/rb_le_experience_album_v2_450x150.png)
+
+The second Experience and Level draft shows four photographs from the leader’s career and two empty photo mounts on the right page. Each photograph corresponds to one of the four illuminated segments on the six-segment experience gauge. [Source](artwork/rb_le_experience_album.png) · [450 × 150 preview](artwork/rb_le_experience_album_450x150.png)
+
+The former occupation banner was approved. The Experience and Level draft shows an expedition leader tracing a route on a star chart for a junior officer. The facing page displays the leader’s level insignia and experience gauge. [Source](artwork/rb_le_experience_and_level.png) · [450 × 150 preview](artwork/rb_le_experience_and_level_450x150.png)
+
+The Change Age banner was approved. The new former occupation draft shows a metallurgist’s personnel file, with a foundry photograph and an old work badge beside the leader’s official portrait. [Source](artwork/rb_le_former_occupation.png) · [450 × 150 preview](artwork/rb_le_former_occupation_450x150.png)
+
+The Change Personal Ethic banner was approved. The Change Age draft shows three service portraits of the same leader at different ages in an open personnel file. [Source](artwork/rb_le_change_age.png) · [450 × 150 preview](artwork/rb_le_change_age_450x150.png)
+
+Approved the Personnel File banner. Drafted the personal ethic selection banner, showing an archivist moving the egalitarian token from its case into the leader’s record. All eight tokens use the base game’s ethics icons as references. [Artwork](artwork/rb_le_personal_ethic.png) · [450 × 150 preview](artwork/rb_le_personal_ethic_450x150.png)
+
+Approved the Scientists’ Register. Drafted the Personnel File banner. An archivist opens a folder bearing the personnel service emblem. Its first page shows a homeworld, career milestones and aptitude badges. [Artwork](artwork/rb_le_personal_dossier.png) · [450 × 150 preview](artwork/rb_le_personal_dossier_450x150.png)
+
+Approved the revised Ruler’s Dossier and Commanders’ Register. Drafted the Scientists’ Register with eight researchers and an open file for the selected xenobiologist. The file includes a field photograph and two scientific aptitude badges. [Artwork](artwork/rb_le_scientist_dossiers.png) · [450 × 150 preview](artwork/rb_le_scientist_dossiers_450x150.png)
+
+Redrew the Ruler’s Dossier as a personnel file. The spread pairs the head of state’s formal portrait with an archival image of her address to the assembly and two aptitude badges. [Artwork](artwork/rb_le_ruler_dossier.png) · [450 × 150 preview](artwork/rb_le_ruler_dossier_450x150.png)
+
+Redrew the Commanders’ Register to match the Officials’ Register. One of eight officers is selected. Her open file includes a photograph from the bridge, aptitude badges and a fleet manoeuvre diagram. [Artwork](artwork/rb_le_commander_dossiers.png) · [450 × 150 preview](artwork/rb_le_commander_dossiers_450x150.png)
+
+Drafted a second Officials’ Register banner. Beside a roster of eight civil officials, the selected ambassador’s dossier shows previous postings and proficiency in negotiation and administration. [Artwork](artwork/rb_le_official_dossiers.png) · [450 × 150 preview](artwork/rb_le_official_dossiers_450x150.png)
+
+Drafted the Officials’ Register banner. A planetary administrator and a port engineer review a freight terminal. A scale model on the table matches the cargo gantry outside the window. [Artwork](artwork/rb_le_official_register.png) · [450 × 150 preview](artwork/rb_le_official_register_450x150.png)
+
+The flagship bridge scene was approved for the Commanders’ Register. The commander takes the watch officer’s report as the squadron holds formation in orbit. [Artwork](artwork/rb_le_commander_register.png) · [450 × 150 preview](artwork/rb_le_commander_register_450x150.png)
+
+The address to the delegates was approved for the Ruler's Record banner. The state emblem appears on the standard, lectern and ruler's sash. [Artwork](artwork/rb_le_ruler_address.png) · [450 × 150 preview](artwork/rb_le_ruler_address_450x150.png)
+
+Drafted the Ruler's Record banner showing the head of state signing the register on taking office. [Artwork](artwork/rb_le_ruler_record.png) · [450 × 150 preview](artwork/rb_le_ruler_record_450x150.png)
+
+The Personnel Department ID handover scene was approved for the main menu.
+
+Created a second Personnel Department banner draft. A personnel officer hands a new recruit their ID card, with their dossier open on the desk. [Artwork](artwork/rb_le_personnel_department_intake.png) · [Game-size preview, 450 × 150](artwork/rb_le_personnel_department_intake_450x150.png)
+
+- Created the first Personnel Department illustration, showing an imperial archive and a terminal retrieving an officer’s file. [Source image](artwork/rb_le_personnel_department.png) · [450 × 150 preview](artwork/rb_le_personnel_department_450x150.png)
+
+## Version 1.0.0
+
+Released build 0.2.3 as 1.0.0 after a final check in Stellaris 4.6.1. The game log showed no Leader Editor errors when changing a leader’s gender or cycling through appearance options.
+
+## Version 0.2.3
+
+Change Gender now takes place in an operating theatre. The portrait editor shows the leader in a beauty salon both when selecting a feature and when cycling its variants. [Portrait screen backgrounds](PORTRAIT_ROOMS_0_2_3_EN.md)
+
+## Version 0.2.2
+
+- Personal Details, Change Gender, Background and both portrait editing screens now show the live portrait in a Personnel Department interview room with an open file on the terminal. [Interview room artwork](INTERVIEW_ROOM_0_2_2_EN.md)
+
+## Version 0.2.1
+
+- The launcher and Steam Workshop use the Leader Editor cover. The Personnel Department planetary decision has a personnel file icon.
+- Added 15 illustrations across 69 screens. Each leader register has its own artwork. Trait subcategories and pages use their section’s illustration. Five personal details and appearance screens display a live portrait. [Event mapping](ARTWORK_INTEGRATION_0_2_1_EN.md#event-illustration-mapping)
 
 ## Version 0.2.0
 

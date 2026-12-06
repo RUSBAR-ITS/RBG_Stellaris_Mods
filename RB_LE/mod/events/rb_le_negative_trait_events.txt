@@ -2,7 +2,7 @@ namespace = rb_le
 
 country_event = {
 	id = rb_le.200
-	inline_script = { script = rb_le/editor_screen TITLE = rb_le_folder_negative DESC = rb_le_selected_name }
+	inline_script = { script = rb_le/editor_screen TITLE = rb_le_folder_negative DESC = rb_le_selected_name PICTURE = GFX_rb_le_evt_negative_traits }
 	immediate = {
 		inline_script = { script = rb_le/trait_folder_entry FOLDER = negative_personal SLOT = 1 }
 		inline_script = { script = rb_le/trait_folder_entry FOLDER = negative_command SLOT = 2 }
@@ -20,7 +20,7 @@ country_event = {
 
 country_event = {
 	id = rb_le.201
-	inline_script = { script = rb_le/editor_screen TITLE = rb_le_folder_negative_personal DESC = rb_le_trait_page_desc }
+	inline_script = { script = rb_le/editor_screen TITLE = rb_le_folder_negative_personal DESC = rb_le_trait_page_desc PICTURE = GFX_rb_le_evt_negative_traits }
 	immediate = { rb_le_collect_trait_page = { SCAN = rb_le_scan_negative_personal } }
 	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_fallible FOLDER = negative_personal INDEX = 1 }
 	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_fallible_2 FOLDER = negative_personal INDEX = 2 }
@@ -44,7 +44,7 @@ country_event = {
 
 country_event = {
 	id = rb_le.202
-	inline_script = { script = rb_le/editor_screen TITLE = rb_le_folder_negative_command DESC = rb_le_trait_page_desc }
+	inline_script = { script = rb_le/editor_screen TITLE = rb_le_folder_negative_command DESC = rb_le_trait_page_desc PICTURE = GFX_rb_le_evt_negative_traits }
 	immediate = { rb_le_collect_trait_page = { SCAN = rb_le_scan_negative_command } }
 	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_nervous FOLDER = negative_command INDEX = 1 }
 	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_nervous_2 FOLDER = negative_command INDEX = 2 }
@@ -74,7 +74,7 @@ country_event = {
 
 country_event = {
 	id = rb_le.203
-	inline_script = { script = rb_le/editor_screen TITLE = rb_le_folder_negative_colony DESC = rb_le_trait_page_desc }
+	inline_script = { script = rb_le/editor_screen TITLE = rb_le_folder_negative_colony DESC = rb_le_trait_page_desc PICTURE = GFX_rb_le_evt_negative_traits }
 	immediate = { rb_le_collect_trait_page = { SCAN = rb_le_scan_negative_colony } }
 	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_lawless FOLDER = negative_colony INDEX = 1 }
 	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_lawless_2 FOLDER = negative_colony INDEX = 2 }
@@ -98,7 +98,7 @@ country_event = {
 
 country_event = {
 	id = rb_le.204
-	inline_script = { script = rb_le/editor_screen TITLE = rb_le_folder_negative_council DESC = rb_le_trait_page_desc }
+	inline_script = { script = rb_le/editor_screen TITLE = rb_le_folder_negative_council DESC = rb_le_trait_page_desc PICTURE = GFX_rb_le_evt_negative_traits }
 	immediate = { rb_le_collect_trait_page = { SCAN = rb_le_scan_negative_council } }
 	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_reclusive FOLDER = negative_council INDEX = 1 }
 	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_reclusive_2 FOLDER = negative_council INDEX = 2 }
@@ -128,7 +128,7 @@ country_event = {
 
 country_event = {
 	id = rb_le.205
-	inline_script = { script = rb_le/editor_screen TITLE = rb_le_folder_negative_special DESC = rb_le_trait_page_desc }
+	inline_script = { script = rb_le/editor_screen TITLE = rb_le_folder_negative_special DESC = rb_le_trait_page_desc PICTURE = GFX_rb_le_evt_negative_traits }
 	immediate = { rb_le_collect_trait_page = { SCAN = rb_le_scan_negative_special } }
 	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_traumatized FOLDER = negative_special INDEX = 1 }
 	inline_script = { script = rb_le/trait_option TRAIT = leader_trait_traumatized_2 FOLDER = negative_special INDEX = 2 }
