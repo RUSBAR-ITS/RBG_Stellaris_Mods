@@ -1,0 +1,75 @@
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			NOT = {
+				has_valid_civic = civic_dystopian_society
+			}
+		}
+	}
+	planet_amenities_add = @pif_jobs_culture_worker_gestalt_triggered_planet_modifier_planet_amenities_add_e26dcc418b652848
+	mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			ideology? = {
+				is_pacifist = yes
+			}
+			NOT = {
+				has_valid_civic = civic_dystopian_society
+			}
+		}
+	}
+	planet_amenities_add = @pif_jobs_culture_worker_gestalt_triggered_planet_modifier_planet_amenities_add_a2477233d1e23aef
+	mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			ideology? = {
+				is_authoritarian = yes
+			}
+		}
+	}
+	planet_crime_no_happiness_add = @pif_jobs_culture_worker_gestalt_triggered_planet_modifier_planet_crime_no_happiness_add_ecaa85319e3cc6a3
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			ideology? = {
+				is_xenophobe = yes
+			}
+		}
+	}
+	planet_stability_add = @pif_jobs_culture_worker_gestalt_triggered_planet_modifier_planet_stability_add_db12b5c629159129
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			ideology? = {
+				is_xenophile = yes
+			}
+		}
+	}
+	planet_pops_upkeep_mult = @pif_jobs_culture_worker_gestalt_triggered_planet_modifier_planet_pops_upkeep_mult_d5f5df809ad09f3f
+}
+triggered_planet_modifier = {
+	potential = {
+		owner = {
+			is_hive_empire = yes
+			has_active_tenet = tenet_homogeneity
+		}
+	}
+	logistic_growth_mult = @pif_jobs_culture_worker_gestalt_triggered_planet_modifier_logistic_growth_mult_4b4ae11103f31025
+	mult = modifier:tenet_homogeneity_modifier
+}
+triggered_planet_modifier = {
+	potential = {
+		owner = {
+			is_machine_empire = yes
+			has_active_tenet = tenet_homogeneity
+		}
+	}
+	planet_pop_assembly_mult = @pif_jobs_culture_worker_gestalt_triggered_planet_modifier_planet_pop_assembly_mult_9575becb0b37d3d9
+	mult = modifier:tenet_homogeneity_modifier
+}

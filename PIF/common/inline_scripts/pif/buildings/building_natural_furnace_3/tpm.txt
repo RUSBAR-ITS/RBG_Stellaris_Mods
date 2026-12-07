@@ -1,13 +1,16 @@
-# PIF building category: TPM
-# Vanilla building: building_natural_furnace_3
-# Vanilla class: regular
-# Vanilla source: buildings/21_wilderness_buildings.txt
-
+planet_modifier = {
+	pop_foundry_bonus_workforce_mult = @pif_buildings_building_natural_furnace_3_planet_modifier_pop_foundry_bonus_workforce_mult
+	planet_metallurgists_alloys_produces_add = @pif_buildings_building_natural_furnace_3_planet_modifier_planet_metallurgists_alloys_produces_add
+	planet_metallurgists_minerals_upkeep_add = @pif_buildings_building_natural_furnace_3_planet_modifier_planet_metallurgists_minerals_upkeep_add
+}
 triggered_planet_modifier = {
 	potential = {
-		always = yes
+		exists = owner
+		owner = {
+			is_wilderness_empire = yes
+			has_tradition = tr_purity_finish
+		}
 	}
-	pop_foundry_bonus_workforce_mult = @pif_building_natural_furnace_3_pop_modifiers_pop_foundry_bonus_workforce_mult_1
-	planet_metallurgists_alloys_produces_add = @pif_building_natural_furnace_3_economic_modifiers_planet_metallurgists_alloys_produces_add_1
-	planet_metallurgists_minerals_upkeep_add = @pif_building_natural_furnace_3_economic_modifiers_planet_metallurgists_minerals_upkeep_add_2
+	planet_building_build_speed_mult = @pif_buildings_building_natural_furnace_3_triggered_planet_modifier_planet_building_build_speed_mult_9f9683fa61e49152
+	planet_decision_enact_speed_mult = @pif_buildings_building_natural_furnace_3_triggered_planet_modifier_planet_decision_enact_speed_mult_2180c8b8b6cd95eb
 }

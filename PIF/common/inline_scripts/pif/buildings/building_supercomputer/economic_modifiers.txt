@@ -1,17 +1,8 @@
-# PIF building category: ECONOMIC_MODIFIERS
-# Vanilla building: building_supercomputer
-# Vanilla class: regular
-# Vanilla source: buildings/05_research_buildings.txt
-
-triggered_planet_modifier = {
-	potential = {
-		always = yes
-	}
-	planet_physicists_physics_research_produces_add = @pif_building_supercomputer_economic_modifiers_planet_physicists_physics_research_produces_add_1
-	planet_biologists_society_research_produces_add = @pif_building_supercomputer_economic_modifiers_planet_biologists_society_research_produces_add_2
-	planet_engineers_engineering_research_produces_add = @pif_building_supercomputer_economic_modifiers_planet_engineers_engineering_research_produces_add_3
+planet_modifier = {
+	planet_physicists_physics_research_produces_add = @pif_buildings_building_supercomputer_planet_modifier_planet_physicists_physics_research_produces_add
+	planet_biologists_society_research_produces_add = @pif_buildings_building_supercomputer_planet_modifier_planet_biologists_society_research_produces_add
+	planet_engineers_engineering_research_produces_add = @pif_buildings_building_supercomputer_planet_modifier_planet_engineers_engineering_research_produces_add
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -19,9 +10,8 @@ triggered_planet_modifier = {
 			is_gestalt = no
 		}
 	}
-	planet_researchers_consumer_goods_upkeep_add = @pif_building_supercomputer_economic_modifiers_planet_researchers_consumer_goods_upkeep_add_4
+	planet_researchers_consumer_goods_upkeep_add = @pif_buildings_building_supercomputer_triggered_planet_modifier_planet_researchers_consumer_goods_upke_388f59ebfab5bd2b
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -29,9 +19,8 @@ triggered_planet_modifier = {
 			is_machine_empire = yes
 		}
 	}
-	planet_researchers_energy_upkeep_add = @pif_building_supercomputer_economic_modifiers_planet_researchers_energy_upkeep_add_5
+	planet_researchers_energy_upkeep_add = @pif_buildings_building_supercomputer_triggered_planet_modifier_planet_researchers_energy_upkeep_add_95b8147113554f29
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -39,5 +28,5 @@ triggered_planet_modifier = {
 			is_hive_empire = yes
 		}
 	}
-	planet_researchers_minerals_upkeep_add = @pif_building_supercomputer_economic_modifiers_planet_researchers_minerals_upkeep_add_6
+	planet_researchers_minerals_upkeep_add = @pif_buildings_building_supercomputer_triggered_planet_modifier_planet_researchers_minerals_upkeep_add_c940275561cc1534
 }

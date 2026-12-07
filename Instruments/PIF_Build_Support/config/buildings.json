@@ -1,0 +1,119 @@
+{
+  "source": "buildings",
+  "hooks": [
+    "building_config",
+    "availability",
+    "economy",
+    "lifecycle",
+    "jobs",
+    "country_jobs",
+    "economic_modifiers",
+    "pop_modifiers",
+    "planet_state",
+    "tpm",
+    "ai"
+  ],
+  "fields": {
+    "root": [
+      "auto_generate_description",
+      "base_buildtime",
+      "capital",
+      "capital_tier",
+      "category",
+      "custom_tooltip",
+      "desc",
+      "icon",
+      "is_essential",
+      "owner_type",
+      "position_priority",
+      "ruined_icon",
+      "skip_automation_upgrading",
+      "triggered_desc"
+    ],
+    "building_config": [
+      "building_sets"
+    ],
+    "availability": [
+      "allow",
+      "base_cap_amount",
+      "can_build",
+      "district_limit",
+      "empire_limit",
+      "planet_limit",
+      "potential",
+      "prerequisites",
+      "show_in_tech",
+      "show_tech_unlock_if"
+    ],
+    "economy": [
+      "resources"
+    ],
+    "lifecycle": [
+      "abort_construction_trigger",
+      "abort_trigger",
+      "can_be_disabled",
+      "can_be_ruined",
+      "can_demolish",
+      "convert_to",
+      "destroy_trigger",
+      "on_built",
+      "on_destroy",
+      "on_enabled",
+      "on_queued",
+      "on_repaired",
+      "on_unqueued",
+      "ruined_trigger",
+      "upgrades"
+    ],
+    "ai": [
+      "additional_ai_weight",
+      "ai_estimate_without_unemployment",
+      "ai_resource_production",
+      "ai_weight",
+      "ai_weight_coefficient",
+      "custom_storm_ai_weight",
+      "exempt_from_ai_planet_specialization"
+    ],
+    "planet_state": [
+      "planetary_ftl_inhibitor"
+    ],
+    "tpm": [
+      "army_modifier",
+      "country_modifier",
+      "planet_modifier",
+      "system_modifier",
+      "triggered_country_modifier",
+      "triggered_planet_modifier",
+      "triggered_planet_pop_group_modifier_for_all",
+      "triggered_planet_pop_group_modifier_for_species"
+    ]
+  },
+  "modifier_routing": {
+    "carriers": [
+      "army_modifier",
+      "country_modifier",
+      "planet_modifier",
+      "system_modifier",
+      "triggered_country_modifier",
+      "triggered_planet_modifier",
+      "triggered_planet_pop_group_modifier_for_all",
+      "triggered_planet_pop_group_modifier_for_species"
+    ],
+    "ignore": [
+      "potential",
+      "trigger",
+      "key",
+      "mult"
+    ],
+    "job_carriers": {
+      "country_modifier": "country_jobs",
+      "triggered_country_modifier": "country_jobs"
+    },
+    "patterns": {
+      "jobs": "job_.*",
+      "pop_modifiers": "(?:pop_|planet_pop|species_|logistic_growth|bonus_pop_growth).*",
+      "planet_state": ".*(?:housing|amenities|crime|stability|defense_armies|building_slots).*",
+      "economic_modifiers": ".*(?:produces|upkeep|trade_value|resource_max).*"
+    }
+  }
+}

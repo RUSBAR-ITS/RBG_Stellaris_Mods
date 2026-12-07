@@ -1,15 +1,18 @@
-# Planetary Infrastructure Framework (PIF)
-# Generated from vanilla districts/02_rural_districts.txt
-# Object class: real
-
+@base_cost = 300
+@city_cost = 500
+@rural_district_ai_coefficient = 0.75
 district_geothermal = {
 	expansion_planner = yes
-	base_buildtime = @pif_district_geothermal_construction_build_time_days
+	base_buildtime = @pif_districts_district_geothermal_base_buildtime
 	overlay_icon = GFX_district_energy
+	expansion_planner_type = district_generator
+	shared_capacity_modifier = district_generator
+	is_uncapped = {
+		is_generator_district_uncapped = yes
+	}
 	show_on_uncolonized = {
 		uses_district_set = volcanic_world
 	}
-	expansion_planner_type = district_generator
 	triggered_name = {
 		trigger = {
 			exists = owner

@@ -1,10 +1,23 @@
-# PIF building category: JOBS
-# Vanilla building: building_lifecrypt_hive_mind_2
-# Vanilla class: regular
-# Vanilla source: buildings/23_shroud_buildings.txt
-
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_gestalt = no
+		}
+	}
+	job_culture_worker_add = @pif_buildings_building_lifecrypt_hive_mind_2_triggered_planet_modifier_job_culture_worker_add_caca141849d5ab7c
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_gestalt = yes
+		}
+	}
+	job_culture_worker_gestalt_add = @pif_buildings_building_lifecrypt_hive_mind_2_triggered_planet_modifier_job_culture_worker_gestalt_add_d3bf7e493ecfd55c
+}
 triggered_planet_modifier = {
 	modifier = {
-		job_drone_energy_thrall_add = @pif_building_lifecrypt_hive_mind_2_jobs_job_drone_energy_thrall_add_1
+		job_drone_energy_thrall_add = @pif_buildings_building_lifecrypt_hive_mind_2_triggered_planet_modifier_modifier_job_drone_energy_thrall_add_23c643d797d1947a
 	}
 }

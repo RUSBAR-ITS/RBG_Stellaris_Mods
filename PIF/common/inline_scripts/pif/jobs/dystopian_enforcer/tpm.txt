@@ -1,13 +1,68 @@
-# PIF job category: TPM
-# Vanilla job: dystopian_enforcer
-# Vanilla class: ruler
-# Vanilla source: pop_jobs/01_ruler_jobs.txt
-
+triggered_planet_modifier = {
+	potential = {
+		enforcer_is_educator_trigger = no
+	}
+	planet_crime_add = @pif_jobs_dystopian_enforcer_triggered_planet_modifier_planet_crime_add_6540c2c149db974e
+	planet_defense_armies_add = @pif_jobs_dystopian_enforcer_triggered_planet_modifier_planet_defense_armies_add_5f89ea6b10b35de4
+	planet_stability_add = @pif_jobs_dystopian_enforcer_triggered_planet_modifier_planet_stability_add_060696460c95772f
+}
 triggered_planet_modifier = {
 	potential = {
 		enforcer_is_educator_trigger = yes
 	}
-	planet_crime_add = @pif_dystopian_enforcer_tpm_planet_crime_add_1
-	planet_defense_armies_add = @pif_dystopian_enforcer_tpm_planet_defense_armies_add_2
-	pop_government_ethic_attraction = @pif_dystopian_enforcer_tpm_pop_government_ethic_attraction_3
+	planet_crime_add = @pif_jobs_dystopian_enforcer_triggered_planet_modifier_planet_crime_add_4c93c5f1a7c65911
+	planet_defense_armies_add = @pif_jobs_dystopian_enforcer_triggered_planet_modifier_planet_defense_armies_add_3750438984a3f447
+	pop_government_ethic_attraction = @pif_jobs_dystopian_enforcer_triggered_planet_modifier_pop_government_ethic_attraction_bbe3bb78ae8168d1
+}
+triggered_planet_modifier = {
+	potential = {
+		colony? = {
+			has_modifier = anticrime_campaign
+		}
+	}
+	planet_crime_add = @pif_jobs_dystopian_enforcer_triggered_planet_modifier_planet_crime_add_b05830cf091b357d
+}
+triggered_planet_modifier = {
+	potential = {
+		owner.ruler? = {
+			has_trait = leader_trait_legendary_harsh_ruler
+		}
+	}
+	pop_happiness = @pif_jobs_dystopian_enforcer_triggered_planet_modifier_pop_happiness_c5ee1b67dcf835fc
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			is_oligarchic_authority = yes
+			OR = {
+				has_country_flag = synth_physical
+				has_country_flag = synth_virtual
+			}
+		}
+	}
+	planet_jobs_ruler_produces_mult = @pif_jobs_dystopian_enforcer_triggered_planet_modifier_planet_jobs_ruler_produces_mult_5ad506d5e297e078
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			is_dictatorial_authority = yes
+			is_mutation_authority = yes
+			NOT = {
+				has_origin = origin_evolutionary_predators
+			}
+		}
+	}
+	planet_crime_add = @pif_jobs_dystopian_enforcer_triggered_planet_modifier_planet_crime_add_6bee8583db86f601
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			has_country_flag = maverick_citizens_flag
+		}
+	}
+	planet_stability_add = @pif_jobs_dystopian_enforcer_triggered_planet_modifier_planet_stability_add_b610b0c70bfd0cea
+}
+triggered_planet_modifier = {
+	planet_stability_add = @pif_jobs_dystopian_enforcer_triggered_planet_modifier_planet_stability_add_894b4e66d5dfbd2a
+	mult = colony.modifier:job_enforcer_stability_add
 }

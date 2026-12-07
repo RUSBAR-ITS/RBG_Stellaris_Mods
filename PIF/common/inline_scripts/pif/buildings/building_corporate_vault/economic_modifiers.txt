@@ -1,23 +1,13 @@
-# PIF building category: ECONOMIC_MODIFIERS
-# Vanilla building: building_corporate_vault
-# Vanilla class: regular
-# Vanilla source: buildings/08_unity_buildings.txt
-
 triggered_planet_modifier = {
 	potential = {
 		has_ringworld_output_boost = yes
 	}
-	planet_bureaucrats_unity_produces_add = @pif_building_corporate_vault_economic_modifiers_planet_bureaucrats_unity_produces_add_1
+	planet_bureaucrats_unity_produces_add = @pif_buildings_building_corporate_vault_triggered_planet_modifier_planet_bureaucrats_unity_produces_add_99c2641631c684e3
 }
-
-triggered_planet_modifier = {
-	potential = {
-		always = yes
-	}
-	planet_bureaucrats_unity_produces_add = @pif_building_corporate_vault_economic_modifiers_planet_bureaucrats_unity_produces_add_1
-	planet_bureaucrats_trade_produces_add = @pif_building_corporate_vault_economic_modifiers_planet_bureaucrats_trade_produces_add_2
+planet_modifier = {
+	planet_bureaucrats_unity_produces_add = @pif_buildings_building_corporate_vault_planet_modifier_planet_bureaucrats_unity_produces_add
+	planet_bureaucrats_trade_produces_add = @pif_buildings_building_corporate_vault_planet_modifier_planet_bureaucrats_trade_produces_add
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -25,9 +15,8 @@ triggered_planet_modifier = {
 			is_gestalt = no
 		}
 	}
-	planet_bureaucrats_consumer_goods_upkeep_add = @pif_building_corporate_vault_economic_modifiers_planet_bureaucrats_consumer_goods_upkeep_add_3
+	planet_bureaucrats_consumer_goods_upkeep_add = @pif_buildings_building_corporate_vault_triggered_planet_modifier_planet_bureaucrats_consumer_goods_upke_6264122aa565ff82
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -35,9 +24,8 @@ triggered_planet_modifier = {
 			is_machine_empire = yes
 		}
 	}
-	planet_bureaucrats_energy_upkeep_add = @pif_building_corporate_vault_economic_modifiers_planet_bureaucrats_energy_upkeep_add_4
+	planet_bureaucrats_energy_upkeep_add = @pif_buildings_building_corporate_vault_triggered_planet_modifier_planet_bureaucrats_energy_upkeep_add_da9fbbeb0b750db8
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -47,10 +35,9 @@ triggered_planet_modifier = {
 			is_infernal_empire = no
 		}
 	}
-	planet_bureaucrats_food_upkeep_add = @pif_building_corporate_vault_economic_modifiers_planet_bureaucrats_food_upkeep_add_5
-	planet_bureaucrats_energy_upkeep_add = @pif_building_corporate_vault_economic_modifiers_planet_bureaucrats_energy_upkeep_add_6
+	planet_bureaucrats_food_upkeep_add = @pif_buildings_building_corporate_vault_triggered_planet_modifier_planet_bureaucrats_food_upkeep_add_e55e8e865634b543
+	planet_bureaucrats_energy_upkeep_add = @pif_buildings_building_corporate_vault_triggered_planet_modifier_planet_bureaucrats_energy_upkeep_add_8f69366bb2b42612
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -59,10 +46,9 @@ triggered_planet_modifier = {
 			is_lithoid_empire = yes
 		}
 	}
-	planet_bureaucrats_minerals_upkeep_add = @pif_building_corporate_vault_economic_modifiers_planet_bureaucrats_minerals_upkeep_add_7
-	planet_bureaucrats_energy_upkeep_add = @pif_building_corporate_vault_economic_modifiers_planet_bureaucrats_energy_upkeep_add_6
+	planet_bureaucrats_minerals_upkeep_add = @pif_buildings_building_corporate_vault_triggered_planet_modifier_planet_bureaucrats_minerals_upkeep_add_728680e159c29c67
+	planet_bureaucrats_energy_upkeep_add = @pif_buildings_building_corporate_vault_triggered_planet_modifier_planet_bureaucrats_energy_upkeep_add_4fc6d673c51ff533
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -71,6 +57,6 @@ triggered_planet_modifier = {
 			is_infernal_empire = yes
 		}
 	}
-	planet_bureaucrats_alloys_upkeep_add = @pif_building_corporate_vault_economic_modifiers_planet_bureaucrats_alloys_upkeep_add_8
-	planet_bureaucrats_energy_upkeep_add = @pif_building_corporate_vault_economic_modifiers_planet_bureaucrats_energy_upkeep_add_9
+	planet_bureaucrats_alloys_upkeep_add = @pif_buildings_building_corporate_vault_triggered_planet_modifier_planet_bureaucrats_alloys_upkeep_add_44bd487f468fab39
+	planet_bureaucrats_energy_upkeep_add = @pif_buildings_building_corporate_vault_triggered_planet_modifier_planet_bureaucrats_energy_upkeep_add_83a140cba9889b29
 }

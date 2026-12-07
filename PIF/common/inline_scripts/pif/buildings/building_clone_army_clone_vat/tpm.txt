@@ -1,15 +1,128 @@
-# PIF building category: TPM
-# Vanilla building: building_clone_army_clone_vat
-# Vanilla class: regular
-# Vanilla source: buildings/01_pop_assembly_buildings.txt
-
+planet_modifier = {
+	clone_soldiers_sustained = @pif_buildings_building_clone_army_clone_vat_planet_modifier_clone_soldiers_sustained
+}
 triggered_planet_modifier = {
 	potential = {
-		always = yes
+		check_variable = {
+			which = clone_pops_missing_per_vat
+			value > 2200
+		}
 	}
-	clone_soldiers_sustained = 2500
+	fake_pop_growth_mod = @pif_buildings_building_clone_army_clone_vat_triggered_planet_modifier_fake_pop_growth_mod_c38c6422eda5fcd3
 }
-
+triggered_planet_modifier = {
+	potential = {
+		check_variable = {
+			which = clone_pops_missing_per_vat
+			value <= 2200
+		}
+		check_variable = {
+			which = clone_pops_missing_per_vat
+			value > 2000
+		}
+	}
+	fake_pop_growth_mod = @pif_buildings_building_clone_army_clone_vat_triggered_planet_modifier_fake_pop_growth_mod_41a932fa7198598d
+}
+triggered_planet_modifier = {
+	potential = {
+		check_variable = {
+			which = clone_pops_missing_per_vat
+			value <= 2000
+		}
+		check_variable = {
+			which = clone_pops_missing_per_vat
+			value > 1800
+		}
+	}
+	fake_pop_growth_mod = @pif_buildings_building_clone_army_clone_vat_triggered_planet_modifier_fake_pop_growth_mod_01529c622d594752
+}
+triggered_planet_modifier = {
+	potential = {
+		check_variable = {
+			which = clone_pops_missing_per_vat
+			value <= 1800
+		}
+		check_variable = {
+			which = clone_pops_missing_per_vat
+			value > 1600
+		}
+	}
+	fake_pop_growth_mod = @pif_buildings_building_clone_army_clone_vat_triggered_planet_modifier_fake_pop_growth_mod_306787a1dcb3a162
+}
+triggered_planet_modifier = {
+	potential = {
+		check_variable = {
+			which = clone_pops_missing_per_vat
+			value <= 1600
+		}
+		check_variable = {
+			which = clone_pops_missing_per_vat
+			value > 1400
+		}
+	}
+	fake_pop_growth_mod = @pif_buildings_building_clone_army_clone_vat_triggered_planet_modifier_fake_pop_growth_mod_3994abca287657f0
+}
+triggered_planet_modifier = {
+	potential = {
+		check_variable = {
+			which = clone_pops_missing_per_vat
+			value <= 1400
+		}
+		check_variable = {
+			which = clone_pops_missing_per_vat
+			value > 1200
+		}
+	}
+	fake_pop_growth_mod = @pif_buildings_building_clone_army_clone_vat_triggered_planet_modifier_fake_pop_growth_mod_43c89fb46b203ccf
+}
+triggered_planet_modifier = {
+	potential = {
+		check_variable = {
+			which = clone_pops_missing_per_vat
+			value <= 1200
+		}
+		check_variable = {
+			which = clone_pops_missing_per_vat
+			value > 1000
+		}
+	}
+	fake_pop_growth_mod = @pif_buildings_building_clone_army_clone_vat_triggered_planet_modifier_fake_pop_growth_mod_66870e5c37b71a19
+}
+triggered_planet_modifier = {
+	potential = {
+		check_variable = {
+			which = clone_pops_missing_per_vat
+			value <= 1000
+		}
+		check_variable = {
+			which = clone_pops_missing_per_vat
+			value > 800
+		}
+	}
+	fake_pop_growth_mod = @pif_buildings_building_clone_army_clone_vat_triggered_planet_modifier_fake_pop_growth_mod_66d2f9f043041f9c
+}
+triggered_planet_modifier = {
+	potential = {
+		check_variable = {
+			which = clone_pops_missing_per_vat
+			value <= 800
+		}
+		check_variable = {
+			which = clone_pops_missing_per_vat
+			value > 600
+		}
+	}
+	fake_pop_growth_mod = @pif_buildings_building_clone_army_clone_vat_triggered_planet_modifier_fake_pop_growth_mod_fdc62a2f3c75698b
+}
+triggered_planet_modifier = {
+	potential = {
+		check_variable = {
+			which = clone_pops_missing_per_vat
+			value <= 600
+		}
+	}
+	fake_pop_growth_mod = @pif_buildings_building_clone_army_clone_vat_triggered_planet_modifier_fake_pop_growth_mod_edca90d698431658
+}
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -18,7 +131,7 @@ triggered_planet_modifier = {
 			is_megacorp = yes
 		}
 	}
-	planet_jobs_trade_produces_mult = @pif_building_clone_army_clone_vat_economic_modifiers_planet_jobs_trade_produces_mult_1
-	planet_amenities_add = @pif_building_clone_army_clone_vat_planet_state_planet_amenities_add_1
-	mult = @pif_building_clone_army_clone_vat_economic_modifiers_planet_jobs_trade_produces_mult_2
+	planet_jobs_trade_produces_mult = @pif_buildings_building_clone_army_clone_vat_triggered_planet_modifier_planet_jobs_trade_produces_mult_acfa9144e00ad012
+	planet_amenities_add = @pif_buildings_building_clone_army_clone_vat_triggered_planet_modifier_planet_amenities_add_9d31e3585ea632ad
+	mult = @pif_buildings_building_clone_army_clone_vat_triggered_planet_modifier_mult_0ad1d25c50e2b543
 }

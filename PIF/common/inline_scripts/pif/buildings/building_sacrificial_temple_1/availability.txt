@@ -1,8 +1,3 @@
-# PIF building category: AVAILABILITY
-# Vanilla building: building_sacrificial_temple_1
-# Vanilla class: regular
-# Vanilla source: buildings/08_unity_buildings.txt
-
 potential = {
 	exists = owner
 	owner = {
@@ -12,13 +7,10 @@ potential = {
 		has_modifier = slave_colony
 	}
 }
-
-allow = {}
-
+allow = { }
 prerequisites = {
 	"tech_planetary_government"
 }
-
 show_tech_unlock_if = {
 	is_death_cult_empire = yes
 }

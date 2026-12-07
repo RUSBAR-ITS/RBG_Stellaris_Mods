@@ -1,7 +1,3 @@
-# PIF zone category: TPM
-# Vanilla zone: zone_unity_spiritualist_nexus
-# Vanilla source: zones/04_secondary_zones.txt
-
 triggered_district_planet_modifier = {
 	potential = {
 		exists = owner
@@ -12,9 +8,8 @@ triggered_district_planet_modifier = {
 		planet_is_ecu_equivalent = no
 		planet_is_ring_world_equivalent = no
 	}
-	job_bureaucrat_add = @pif_zone_unity_spiritualist_nexus_jobs_unity_admin_job_amount_job_bureaucrat_add_1
+	job_bureaucrat_add = @pif_zones_zone_unity_spiritualist_nexus_triggered_district_planet_modifier_job_bureaucrat_add_252794051434342f
 }
-
 triggered_district_planet_modifier = {
 	potential = {
 		exists = owner
@@ -26,10 +21,9 @@ triggered_district_planet_modifier = {
 		planet_is_ecu_equivalent = no
 		planet_is_ring_world_equivalent = no
 	}
-	job_bureaucrat_add = @pif_zone_unity_spiritualist_nexus_jobs_unity_admin_job_amount_job_bureaucrat_add_1
-	mult = @pif_zone_unity_spiritualist_nexus_jobs_unity_admin_district_modifier_scaling_multiplier_2
+	job_bureaucrat_add = @pif_zones_zone_unity_spiritualist_nexus_triggered_district_planet_modifier_job_bureaucrat_add_d173cd2c67b71d57
+	mult = @pif_zones_zone_unity_spiritualist_nexus_triggered_district_planet_modifier_mult_8ece0a48029d2185
 }
-
 triggered_district_planet_modifier = {
 	potential = {
 		exists = owner
@@ -38,10 +32,9 @@ triggered_district_planet_modifier = {
 		}
 		planet_is_habitat_equivalent = yes
 	}
-	job_bureaucrat_add = @pif_zone_unity_spiritualist_nexus_jobs_unity_admin_job_amount_job_bureaucrat_add_1
+	job_bureaucrat_add = @pif_zones_zone_unity_spiritualist_nexus_triggered_district_planet_modifier_job_bureaucrat_add_a0fb05baa10e85f7
 	mult = owner.value:hab_void_dweller_jobs
 }
-
 triggered_district_planet_modifier = {
 	potential = {
 		exists = owner
@@ -51,10 +44,9 @@ triggered_district_planet_modifier = {
 		}
 		planet_is_habitat_equivalent = yes
 	}
-	job_bureaucrat_add = @pif_zone_unity_spiritualist_nexus_jobs_unity_admin_job_amount_job_bureaucrat_add_1
+	job_bureaucrat_add = @pif_zones_zone_unity_spiritualist_nexus_triggered_district_planet_modifier_job_bureaucrat_add_96a01c8802ea4dab
 	mult = owner.value:hab_void_dweller_virtual_jobs
 }
-
 triggered_district_planet_modifier = {
 	potential = {
 		exists = owner
@@ -63,10 +55,9 @@ triggered_district_planet_modifier = {
 		}
 		planet_is_ecu_equivalent = yes
 	}
-	job_bureaucrat_add = @pif_zone_unity_spiritualist_nexus_jobs_unity_admin_job_amount_job_bureaucrat_add_1
-	mult = @pif_zone_unity_spiritualist_nexus_jobs_unity_admin_district_modifier_scaling_multiplier_3
+	job_bureaucrat_add = @pif_zones_zone_unity_spiritualist_nexus_triggered_district_planet_modifier_job_bureaucrat_add_db64a3912debc52a
+	mult = @pif_zones_zone_unity_spiritualist_nexus_triggered_district_planet_modifier_mult_5486e8c46d8c85be
 }
-
 triggered_district_planet_modifier = {
 	potential = {
 		exists = owner
@@ -76,10 +67,9 @@ triggered_district_planet_modifier = {
 		}
 		planet_is_ecu_equivalent = yes
 	}
-	job_bureaucrat_add = @pif_zone_unity_spiritualist_nexus_jobs_unity_admin_job_amount_job_bureaucrat_add_1
-	mult = @pif_zone_unity_spiritualist_nexus_jobs_unity_admin_district_modifier_scaling_multiplier_4
+	job_bureaucrat_add = @pif_zones_zone_unity_spiritualist_nexus_triggered_district_planet_modifier_job_bureaucrat_add_2184cc27e17703da
+	mult = @pif_zones_zone_unity_spiritualist_nexus_triggered_district_planet_modifier_mult_0c9ea10d9cb09b4b
 }
-
 triggered_district_planet_modifier = {
 	potential = {
 		exists = owner
@@ -88,10 +78,9 @@ triggered_district_planet_modifier = {
 		}
 		planet_is_ring_world_equivalent = yes
 	}
-	job_bureaucrat_add = @pif_zone_unity_spiritualist_nexus_jobs_unity_admin_job_amount_job_bureaucrat_add_1
-	mult = @pif_zone_unity_spiritualist_nexus_jobs_unity_admin_district_modifier_scaling_multiplier_5
+	job_bureaucrat_add = @pif_zones_zone_unity_spiritualist_nexus_triggered_district_planet_modifier_job_bureaucrat_add_b6d88cc1b30ec0d6
+	mult = @pif_zones_zone_unity_spiritualist_nexus_triggered_district_planet_modifier_mult_039d49bd16e1affd
 }
-
 triggered_district_planet_modifier = {
 	potential = {
 		exists = owner
@@ -101,10 +90,19 @@ triggered_district_planet_modifier = {
 		}
 		planet_is_ring_world_equivalent = yes
 	}
-	job_bureaucrat_add = @pif_zone_unity_spiritualist_nexus_jobs_unity_admin_job_amount_job_bureaucrat_add_1
-	mult = @pif_zone_unity_spiritualist_nexus_jobs_unity_admin_district_modifier_scaling_multiplier_6
+	job_bureaucrat_add = @pif_zones_zone_unity_spiritualist_nexus_triggered_district_planet_modifier_job_bureaucrat_add_c5ab8a0db7947c0c
+	mult = @pif_zones_zone_unity_spiritualist_nexus_triggered_district_planet_modifier_mult_597fd0be75039458
 }
-
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_regular_empire = yes
+			is_nomadic = yes
+		}
+	}
+	job_bureaucrat_add = @pif_zones_zone_unity_spiritualist_nexus_triggered_district_planet_modifier_job_bureaucrat_add_0b8cd03778dc5a4d
+}
 triggered_district_planet_modifier = {
 	potential = {
 		exists = owner
@@ -118,9 +116,8 @@ triggered_district_planet_modifier = {
 		planet_is_ecu_equivalent = no
 		planet_is_ring_world_equivalent = no
 	}
-	job_coordinator_add = @pif_zone_unity_spiritualist_nexus_jobs_unity_admin_job_amount_job_coordinator_add_7
+	job_coordinator_add = @pif_zones_zone_unity_spiritualist_nexus_triggered_district_planet_modifier_job_coordinator_add_20f14514c36bd776
 }
-
 triggered_district_planet_modifier = {
 	potential = {
 		exists = owner
@@ -135,10 +132,9 @@ triggered_district_planet_modifier = {
 		planet_is_ecu_equivalent = no
 		planet_is_ring_world_equivalent = no
 	}
-	job_coordinator_add = @pif_zone_unity_spiritualist_nexus_jobs_unity_admin_job_amount_job_coordinator_add_7
-	mult = @pif_zone_unity_spiritualist_nexus_jobs_unity_admin_district_modifier_scaling_multiplier_2
+	job_coordinator_add = @pif_zones_zone_unity_spiritualist_nexus_triggered_district_planet_modifier_job_coordinator_add_834b6f91cda35684
+	mult = @pif_zones_zone_unity_spiritualist_nexus_triggered_district_planet_modifier_mult_0b4a424627335a31
 }
-
 triggered_district_planet_modifier = {
 	potential = {
 		exists = owner
@@ -150,10 +146,9 @@ triggered_district_planet_modifier = {
 		}
 		planet_is_habitat_equivalent = yes
 	}
-	job_coordinator_add = @pif_zone_unity_spiritualist_nexus_jobs_unity_admin_job_amount_job_coordinator_add_7
+	job_coordinator_add = @pif_zones_zone_unity_spiritualist_nexus_triggered_district_planet_modifier_job_coordinator_add_e4a4e518e779ce43
 	mult = owner.value:hab_void_dweller_jobs
 }
-
 triggered_district_planet_modifier = {
 	potential = {
 		exists = owner
@@ -166,10 +161,9 @@ triggered_district_planet_modifier = {
 		}
 		planet_is_habitat_equivalent = yes
 	}
-	job_coordinator_add = @pif_zone_unity_spiritualist_nexus_jobs_unity_admin_job_amount_job_coordinator_add_7
+	job_coordinator_add = @pif_zones_zone_unity_spiritualist_nexus_triggered_district_planet_modifier_job_coordinator_add_7f1e5bf11f77e101
 	mult = owner.value:hab_void_dweller_virtual_jobs
 }
-
 triggered_district_planet_modifier = {
 	potential = {
 		exists = owner
@@ -181,10 +175,9 @@ triggered_district_planet_modifier = {
 		}
 		planet_is_ecu_equivalent = yes
 	}
-	job_coordinator_add = @pif_zone_unity_spiritualist_nexus_jobs_unity_admin_job_amount_job_coordinator_add_7
-	mult = @pif_zone_unity_spiritualist_nexus_jobs_unity_admin_district_modifier_scaling_multiplier_3
+	job_coordinator_add = @pif_zones_zone_unity_spiritualist_nexus_triggered_district_planet_modifier_job_coordinator_add_717ad416555b0532
+	mult = @pif_zones_zone_unity_spiritualist_nexus_triggered_district_planet_modifier_mult_9e2683040a02d2b9
 }
-
 triggered_district_planet_modifier = {
 	potential = {
 		exists = owner
@@ -197,10 +190,9 @@ triggered_district_planet_modifier = {
 		}
 		planet_is_ecu_equivalent = yes
 	}
-	job_coordinator_add = @pif_zone_unity_spiritualist_nexus_jobs_unity_admin_job_amount_job_coordinator_add_7
-	mult = @pif_zone_unity_spiritualist_nexus_jobs_unity_admin_district_modifier_scaling_multiplier_4
+	job_coordinator_add = @pif_zones_zone_unity_spiritualist_nexus_triggered_district_planet_modifier_job_coordinator_add_168e1731a1cfc45d
+	mult = @pif_zones_zone_unity_spiritualist_nexus_triggered_district_planet_modifier_mult_60add2748f259a23
 }
-
 triggered_district_planet_modifier = {
 	potential = {
 		exists = owner
@@ -212,10 +204,9 @@ triggered_district_planet_modifier = {
 		}
 		planet_is_ring_world_equivalent = yes
 	}
-	job_coordinator_add = @pif_zone_unity_spiritualist_nexus_jobs_unity_admin_job_amount_job_coordinator_add_7
-	mult = @pif_zone_unity_spiritualist_nexus_jobs_unity_admin_district_modifier_scaling_multiplier_5
+	job_coordinator_add = @pif_zones_zone_unity_spiritualist_nexus_triggered_district_planet_modifier_job_coordinator_add_2f1f535e05c1b19e
+	mult = @pif_zones_zone_unity_spiritualist_nexus_triggered_district_planet_modifier_mult_e8f12c43f27e4123
 }
-
 triggered_district_planet_modifier = {
 	potential = {
 		exists = owner
@@ -228,36 +219,44 @@ triggered_district_planet_modifier = {
 		}
 		planet_is_ring_world_equivalent = yes
 	}
-	job_coordinator_add = @pif_zone_unity_spiritualist_nexus_jobs_unity_admin_job_amount_job_coordinator_add_7
-	mult = @pif_zone_unity_spiritualist_nexus_jobs_unity_admin_district_modifier_scaling_multiplier_6
+	job_coordinator_add = @pif_zones_zone_unity_spiritualist_nexus_triggered_district_planet_modifier_job_coordinator_add_b3737f6ca186fbbc
+	mult = @pif_zones_zone_unity_spiritualist_nexus_triggered_district_planet_modifier_mult_019d92ecd79ee4fe
 }
-
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_gestalt = yes
+			is_nomadic = yes
+		}
+	}
+	job_coordinator_add = @pif_zones_zone_unity_spiritualist_nexus_triggered_district_planet_modifier_job_coordinator_add_c7d50e242b9afd3d
+}
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			has_valid_civic = civic_machine_servitor
+			is_hospitality_servitor_empire = no
+		}
+		planet_is_habitat_equivalent = no
+		planet_is_ecu_equivalent = no
+		planet_is_ring_world_equivalent = no
+	}
+	job_bio_trophy_add = @pif_zones_zone_unity_spiritualist_nexus_triggered_district_planet_modifier_job_bio_trophy_add_289f24854926d2f0
+	mult = @pif_zones_zone_unity_spiritualist_nexus_triggered_district_planet_modifier_mult_c9c867efbb973ee3
+}
 triggered_district_planet_modifier = {
 	potential = {
 		exists = owner
 		owner = {
 			has_valid_civic = civic_machine_servitor
 		}
-		planet_is_habitat_equivalent = no
-		planet_is_ecu_equivalent = no
-		planet_is_ring_world_equivalent = no
-	}
-	job_bio_trophy_add = @pif_zone_unity_spiritualist_nexus_jobs_unity_admin_job_amount_job_bio_trophy_add_8
-	mult = @pif_zone_unity_spiritualist_nexus_jobs_unity_admin_district_modifier_scaling_multiplier_5
-}
-
-triggered_district_planet_modifier = {
-	potential = {
-		exists = owner
-		owner = {
-			has_valid_civic = civic_machine_servitor
-		}
 		planet_is_habitat_equivalent = yes
 	}
-	job_bio_trophy_add = @pif_zone_unity_spiritualist_nexus_jobs_unity_admin_job_amount_job_bio_trophy_add_8
+	job_bio_trophy_add = @pif_zones_zone_unity_spiritualist_nexus_triggered_district_planet_modifier_job_bio_trophy_add_0528bf717918242e
 	mult = owner.value:hab_void_dweller_jobs_mult|MULT|5|
 }
-
 triggered_district_planet_modifier = {
 	potential = {
 		exists = owner
@@ -266,10 +265,9 @@ triggered_district_planet_modifier = {
 		}
 		planet_is_ecu_equivalent = yes
 	}
-	job_bio_trophy_add = @pif_zone_unity_spiritualist_nexus_jobs_unity_admin_job_amount_job_bio_trophy_add_8
-	mult = @pif_zone_unity_spiritualist_nexus_jobs_unity_admin_district_modifier_scaling_multiplier_9
+	job_bio_trophy_add = @pif_zones_zone_unity_spiritualist_nexus_triggered_district_planet_modifier_job_bio_trophy_add_1b135c9435ba85be
+	mult = @pif_zones_zone_unity_spiritualist_nexus_triggered_district_planet_modifier_mult_511a89b5d84e7ad4
 }
-
 triggered_district_planet_modifier = {
 	potential = {
 		exists = owner
@@ -278,17 +276,28 @@ triggered_district_planet_modifier = {
 		}
 		planet_is_ring_world_equivalent = yes
 	}
-	job_bio_trophy_add = @pif_zone_unity_spiritualist_nexus_jobs_unity_admin_job_amount_job_bio_trophy_add_8
-	mult = @pif_zone_unity_spiritualist_nexus_jobs_unity_admin_district_modifier_scaling_multiplier_10
+	job_bio_trophy_add = @pif_zones_zone_unity_spiritualist_nexus_triggered_district_planet_modifier_job_bio_trophy_add_9255420143383bb4
+	mult = @pif_zones_zone_unity_spiritualist_nexus_triggered_district_planet_modifier_mult_73c06134e504cfc1
 }
-
-triggered_planet_modifier = {
+triggered_district_planet_modifier = {
 	potential = {
-		always = yes
+		exists = owner
+		owner = {
+			has_valid_civic = civic_machine_servitor
+			is_nomadic = yes
+			OR = {
+				NOT = {
+					has_origin = origin_forever_cruise
+				}
+				has_country_flag = forever_cruise_over
+			}
+		}
 	}
+	job_bio_trophy_add = @pif_zones_zone_unity_spiritualist_nexus_triggered_district_planet_modifier_job_bio_trophy_add_5fa259bcd4b06558
+}
+planet_modifier = {
 	zone_building_slots_add = @pif_zone_unity_spiritualist_nexus_building_capacity_max_buildings_1
 }
-
 triggered_district_planet_modifier = {
-	planet_housing_add = @pif_zone_unity_spiritualist_nexus_housing_planet_housing_add_1
+	planet_housing_add = @pif_zones_zone_unity_spiritualist_nexus_triggered_district_planet_modifier_planet_housing_add_2239ecc86f2339a8
 }

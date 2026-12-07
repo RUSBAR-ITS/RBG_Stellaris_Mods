@@ -1,0 +1,17 @@
+tags = {
+	amenities
+}
+weight = {
+	weight = @pif_jobs_livestock_zoo_animal_infernal_weight_weight_afd88186864fd345
+	mult = value:scripted_modifier_job_weight_mult|MODIFIER|pop_job_amenities_mult|
+	modifier = {
+		factor = @pif_jobs_livestock_zoo_animal_infernal_weight_modifier_factor_bd274af41dc27a7e
+		colony? = {
+			free_amenities < 500
+			num_assigned_jobs = {
+				job = livestock_zoo_animal_infernal
+				value = 0
+			}
+		}
+	}
+}

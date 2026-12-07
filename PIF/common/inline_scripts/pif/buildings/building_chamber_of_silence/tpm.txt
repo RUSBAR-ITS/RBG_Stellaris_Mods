@@ -1,8 +1,15 @@
-# PIF building category: TPM
-# Vanilla building: building_chamber_of_silence
-# Vanilla class: regular
-# Vanilla source: buildings/23_shroud_buildings.txt
-
+triggered_planet_modifier = {
+	potential = {
+		planet = {
+			num_assigned_jobs = {
+				job = telepath
+				value > 0
+			}
+		}
+	}
+	psionic_pop_bonus_workforce_mult = @pif_buildings_building_chamber_of_silence_triggered_planet_modifier_psionic_pop_bonus_workforce_mult_addf406ccc22ddb3
+	mult = value:psionic_workforce_from_telepaths
+}
 triggered_country_modifier = {
 	potential = {
 		exists = owner
@@ -10,5 +17,5 @@ triggered_country_modifier = {
 			has_technology = tech_aura_intensification
 		}
 	}
-	psionic_aura_intensity_mult = 0.05
+	psionic_aura_intensity_mult = @pif_buildings_building_chamber_of_silence_triggered_country_modifier_psionic_aura_intensity_mult_1e293e4e70b194d1
 }

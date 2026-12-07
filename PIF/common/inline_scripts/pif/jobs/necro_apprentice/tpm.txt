@@ -1,8 +1,14 @@
-# PIF job category: TPM
-# Vanilla job: necro_apprentice
-# Vanilla class: specialist
-# Vanilla source: pop_jobs/02_specialist_jobs.txt
-
 triggered_planet_modifier = {
-	fake_pop_growth_mod = @pif_necro_apprentice_tpm_fake_pop_growth_mod_1
+	fake_pop_growth_mod = @pif_jobs_necro_apprentice_triggered_planet_modifier_fake_pop_growth_mod
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			NOT = {
+				has_valid_civic = civic_dystopian_society
+			}
+		}
+	}
+	planet_amenities_add = @pif_jobs_necro_apprentice_triggered_planet_modifier_planet_amenities_add_e26dcc418b652848
+	mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
 }

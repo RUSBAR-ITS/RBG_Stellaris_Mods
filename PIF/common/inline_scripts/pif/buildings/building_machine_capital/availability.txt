@@ -1,20 +1,11 @@
-# PIF building category: AVAILABILITY
-# Vanilla building: building_machine_capital
-# Vanilla class: capital
-# Vanilla source: buildings/00_capital_buildings.txt
-
 can_build = no
-
 potential = {
 	exists = owner
 	owner = {
 		OR = {
 			is_machine_empire = yes
 			is_country_type = ai_empire
-			AND = {
-				exists = event_target:mechanocalibrator_country
-				is_same_value = event_target:mechanocalibrator_country
-			}
+			is_country_type = mechanocalibrator
 		}
 		is_fallen_empire = no
 	}
@@ -23,15 +14,12 @@ potential = {
 		is_planet_class = pc_cosmogenesis_world
 	}
 }
-
 allow = {
-	sapient_pop_amount >= @pif_building_machine_capital_availability_thresholds_sapient_pop_amount_1
+	sapient_pop_amount >= @pif_buildings_building_machine_capital_allow_sapient_pop_amount
 }
-
 prerequisites = {
 	"tech_planetary_government"
 }
-
 show_tech_unlock_if = {
 	is_machine_empire = yes
 }

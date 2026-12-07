@@ -1,0 +1,206 @@
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_gestalt = no
+		}
+		planet_is_habitat_equivalent = no
+		planet_is_ecu_equivalent = no
+		planet_is_ring_world_equivalent = no
+		NOT = {
+			has_modifier = slave_colony
+		}
+		NOT = {
+			has_knights_zone = yes
+		}
+	}
+	job_soldier_add = @pif_zones_zone_ark_flight_decks_triggered_district_planet_modifier_job_soldier_add_2e223a0a0edecd2b
+}
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_gestalt = no
+		}
+		planet_is_habitat_equivalent = yes
+		NOT = {
+			has_modifier = slave_colony
+		}
+		NOT = {
+			has_knights_zone = yes
+		}
+	}
+	job_soldier_add = @pif_zones_zone_ark_flight_decks_triggered_district_planet_modifier_job_soldier_add_323dc038701a5774
+	mult = owner.value:hab_void_dweller_jobs
+}
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_regular_empire = yes
+		}
+		planet_is_ecu_equivalent = yes
+		NOT = {
+			has_modifier = slave_colony
+		}
+		NOT = {
+			has_knights_zone = yes
+		}
+	}
+	job_soldier_add = @pif_zones_zone_ark_flight_decks_triggered_district_planet_modifier_job_soldier_add_077dba6761868ab0
+	mult = @pif_zones_zone_ark_flight_decks_triggered_district_planet_modifier_mult_97283ae4d640150b
+}
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_regular_empire = yes
+		}
+		planet_is_ring_world_equivalent = yes
+		NOT = {
+			has_modifier = slave_colony
+		}
+		NOT = {
+			has_knights_zone = yes
+		}
+	}
+	job_soldier_add = @pif_zones_zone_ark_flight_decks_triggered_district_planet_modifier_job_soldier_add_9bd4ec85895bc8d9
+	mult = @pif_zones_zone_ark_flight_decks_triggered_district_planet_modifier_mult_a70dc15e027d4aec
+}
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_gestalt = no
+		}
+		has_knights_zone = yes
+		NOT = {
+			has_modifier = slave_colony
+		}
+	}
+	job_knight_add = @pif_zones_zone_ark_flight_decks_triggered_district_planet_modifier_job_knight_add_dafe327f1f745f49
+	mult = @pif_zones_zone_ark_flight_decks_triggered_district_planet_modifier_mult_eef416265a824454
+}
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_gestalt = no
+		}
+		planet_is_habitat_equivalent = no
+		planet_is_ecu_equivalent = no
+		planet_is_ring_world_equivalent = no
+		has_modifier = slave_colony
+	}
+	job_battle_thrall_add = @pif_zones_zone_ark_flight_decks_triggered_district_planet_modifier_job_battle_thrall_add_4543955a766ce38b
+}
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_gestalt = no
+		}
+		planet_is_habitat_equivalent = yes
+		has_modifier = slave_colony
+	}
+	job_battle_thrall_add = @pif_zones_zone_ark_flight_decks_triggered_district_planet_modifier_job_battle_thrall_add_6fc43ae8d330015a
+	mult = owner.value:hab_void_dweller_jobs
+}
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_regular_empire = yes
+		}
+		planet_is_ecu_equivalent = yes
+		has_modifier = slave_colony
+	}
+	job_battle_thrall_add = @pif_zones_zone_ark_flight_decks_triggered_district_planet_modifier_job_battle_thrall_add_166ba79fbf31e157
+	mult = @pif_zones_zone_ark_flight_decks_triggered_district_planet_modifier_mult_3ddc0a64f941fb79
+}
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_regular_empire = yes
+		}
+		planet_is_ring_world_equivalent = yes
+		has_modifier = slave_colony
+	}
+	job_battle_thrall_add = @pif_zones_zone_ark_flight_decks_triggered_district_planet_modifier_job_battle_thrall_add_0dc7a8e5361541d5
+	mult = @pif_zones_zone_ark_flight_decks_triggered_district_planet_modifier_mult_cc2f1968df8463fd
+}
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_regular_empire = yes
+			is_nomadic = yes
+		}
+		NOT = {
+			has_knights_zone = yes
+		}
+	}
+	job_soldier_add = @pif_zones_zone_ark_flight_decks_triggered_district_planet_modifier_job_soldier_add_5f04f98db0fffd88
+}
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_gestalt = yes
+		}
+		planet_is_habitat_equivalent = no
+		planet_is_ecu_equivalent = no
+		planet_is_ring_world_equivalent = no
+	}
+	job_warrior_drone_add = @pif_zones_zone_ark_flight_decks_triggered_district_planet_modifier_job_warrior_drone_add_06b850e8134c6b07
+}
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_gestalt = yes
+		}
+		planet_is_habitat_equivalent = yes
+	}
+	job_warrior_drone_add = @pif_zones_zone_ark_flight_decks_triggered_district_planet_modifier_job_warrior_drone_add_73e01e8d4a607472
+	mult = owner.value:hab_void_dweller_jobs
+}
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_gestalt = yes
+		}
+		planet_is_ecu_equivalent = yes
+	}
+	job_warrior_drone_add = @pif_zones_zone_ark_flight_decks_triggered_district_planet_modifier_job_warrior_drone_add_c39b320e87c1f842
+	mult = @pif_zones_zone_ark_flight_decks_triggered_district_planet_modifier_mult_c2dd6708ff19bd52
+}
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_gestalt = yes
+		}
+		planet_is_ring_world_equivalent = yes
+	}
+	job_warrior_drone_add = @pif_zones_zone_ark_flight_decks_triggered_district_planet_modifier_job_warrior_drone_add_19a806d5b1b8d904
+	mult = @pif_zones_zone_ark_flight_decks_triggered_district_planet_modifier_mult_919e17b9956b5fb5
+}
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_gestalt = yes
+			is_nomadic = yes
+		}
+	}
+	job_warrior_drone_add = @pif_zones_zone_ark_flight_decks_triggered_district_planet_modifier_job_warrior_drone_add_1d8deb792058e708
+}
+planet_modifier = {
+	zone_building_slots_add = @pif_zone_ark_flight_decks_building_capacity_max_buildings_1
+	planet_soldiers_alloys_upkeep_add = @pif_zones_zone_ark_flight_decks_planet_modifier_planet_soldiers_alloys_upkeep_add
+	planet_soldiers_exotic_gases_upkeep_add = @pif_zones_zone_ark_flight_decks_planet_modifier_planet_soldiers_exotic_gases_upkeep_add
+	weapon_strike_craft_from_soldiers = @pif_zones_zone_ark_flight_decks_planet_modifier_weapon_strike_craft_from_soldiers
+}

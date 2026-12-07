@@ -1,6 +1,25 @@
-# PIF building category: TPM
-# Vanilla building: building_hive_transcendental_retreat
-# Vanilla class: regular
-# Vanilla source: buildings/20_machine_age_buildings.txt
-
-# Empty PIF building category hook.
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+	}
+	logistic_growth_mult = @pif_buildings_building_hive_transcendental_retreat_triggered_planet_modifier_logistic_growth_mult_b851d26c18fcbeb6
+	planet_pop_assemblers_unity_produces_add = @pif_buildings_building_hive_transcendental_retreat_triggered_planet_modifier_planet_pop_assemblers_unity_produces_a_95484080b829f71a
+	mult = owner.value:transcendental_growth
+}
+triggered_planet_modifier = {
+	potential = {
+		always = yes
+	}
+	planet_jobs_produces_mult = @pif_buildings_building_hive_transcendental_retreat_triggered_planet_modifier_planet_jobs_produces_mult_c56915bbd5d32657
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_hive_empire = yes
+		}
+	}
+	modifier = {
+		job_spawning_drone_add = @pif_buildings_building_hive_transcendental_retreat_triggered_planet_modifier_modifier_job_spawning_drone_add_475dd49284d5ab9e
+	}
+}

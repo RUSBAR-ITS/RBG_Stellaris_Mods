@@ -1,16 +1,9 @@
-# PIF category: LIFECYCLE
-# Vanilla district: district_photosynthesis_fields
-# Vanilla source: districts/05_wilderness_districts.txt
-
-conversion_ratio = @pif_district_photosynthesis_fields_conversion_conversion_ratio
-
+conversion_ratio = @pif_districts_district_photosynthesis_fields_conversion_ratio
 convert_to = {
 	district_generator
-	district_photosynthesis_fields_uncapped
 	district_nexus_1
 	district_hive_1
 }
-
 on_queued = {
 	if = {
 		limit = {
@@ -40,7 +33,6 @@ on_queued = {
 		}
 	}
 }
-
 on_unqueued = {
 	unqueue_biomass_effect = yes
 }

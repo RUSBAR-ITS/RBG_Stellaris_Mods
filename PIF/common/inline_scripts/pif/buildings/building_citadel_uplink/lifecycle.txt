@@ -1,10 +1,4 @@
-# PIF building category: LIFECYCLE
-# Vanilla building: building_citadel_uplink
-# Vanilla class: regular
-# Vanilla source: buildings/22_biogenesis_buildings.txt
-
 can_be_ruined = no
-
 destroy_trigger = {
 	exists = owner
 	exists = solar_system
@@ -24,7 +18,6 @@ destroy_trigger = {
 		}
 	}
 }
-
 convert_to = {
 	building_fortress
 }

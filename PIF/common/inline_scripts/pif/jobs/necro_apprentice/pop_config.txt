@@ -1,36 +1,25 @@
-# PIF job category: POP_CONFIG
-# Vanilla job: necro_apprentice
-# Vanilla class: specialist
-# Vanilla source: pop_jobs/02_specialist_jobs.txt
-
-exempt_from_ai_amenity_prioritization = @pif_necro_apprentice_job_flags_exempt_from_ai_amenity_prioritization_1
-
-can_be_automated = @pif_necro_apprentice_job_flags_can_be_automated_2
-
+exempt_from_ai_amenity_prioritization = @pif_jobs_necro_apprentice_exempt_from_ai_amenity_prioritization
+can_be_automated = @pif_jobs_necro_apprentice_can_be_automated
 tags = {
 	unity
 }
-
 weight = {
-	weight = @pif_necro_apprentice_job_weight_weight_1
-	mult = value:job_weights_modifier|JOB|necro_apprentice|RESOURCE|unity|FACTOR|0.5|
+	weight = @pif_jobs_necro_apprentice_weight_weight_afd88186864fd345
 	mult = value:scripted_modifier_job_weight_mult|MODIFIER|pop_job_amenities_mult|
 	modifier = {
-		factor = @pif_necro_apprentice_job_weight_factor_2
+		factor = @pif_jobs_necro_apprentice_weight_modifier_factor_3a0e3f0528bc867a
 		is_enslaved = yes
 	}
 	modifier = {
-		factor = @pif_necro_apprentice_job_weight_factor_2
+		factor = @pif_jobs_necro_apprentice_weight_modifier_factor_a5e54022ab8ffc5f
 		pop_has_happiness = no
 	}
 	modifier = {
-		factor = @pif_necro_apprentice_job_weight_factor_3
-		exists = owner
-		owner = {
+		factor = @pif_jobs_necro_apprentice_weight_modifier_factor_bfe505fedf087932
+		owner? = {
 			is_ai = yes
 		}
-		exists = planet
-		planet = {
+		colony? = {
 			NOT = {
 				any_owned_pop_group = {
 					NOT = {
@@ -48,7 +37,6 @@ weight = {
 		}
 	}
 }
-
 auto_trait_prio = {
 	trait_traditional
 	trait_expressed_tradition
@@ -57,13 +45,9 @@ auto_trait_prio = {
 	trait_malleable_unity
 	trait_adaptive_unity
 }
-
-promotion = {
-	time = @pif_necro_apprentice_promotion_time_1
-	effect = {
-		pop_amount_change_category = {
-			CATEGORY = specialist
-			AMOUNT = local_pop_amount
-		}
-	}
+leader_background_class_weight = {
+	official = @pif_jobs_necro_apprentice_leader_background_class_weight_official
+}
+leader_background_ethic_weight = {
+	ethic_spiritualist = @pif_jobs_necro_apprentice_leader_background_ethic_weight_ethic_spiritualist
 }

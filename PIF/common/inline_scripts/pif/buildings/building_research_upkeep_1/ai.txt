@@ -1,10 +1,5 @@
-# PIF building category: AI
-# Vanilla building: building_research_upkeep_1
-# Vanilla class: regular
-# Vanilla source: buildings/05_research_buildings.txt
-
 ai_resource_production = {
-	consumer_goods = @pif_building_research_upkeep_1_ai_consumer_goods_1
+	consumer_goods = @pif_buildings_building_research_upkeep_1_ai_resource_production_consumer_goods_547dbdef5284e940
 	trigger = {
 		exists = owner
 		owner = {
@@ -13,9 +8,8 @@ ai_resource_production = {
 		has_any_research_zone = yes
 	}
 }
-
 ai_resource_production = {
-	energy = @pif_building_research_upkeep_1_ai_energy_2
+	energy = @pif_buildings_building_research_upkeep_1_ai_resource_production_energy_7bfcb83d541cddc2
 	trigger = {
 		exists = owner
 		owner = {
@@ -25,9 +19,8 @@ ai_resource_production = {
 		has_any_research_zone = yes
 	}
 }
-
 ai_resource_production = {
-	minerals = @pif_building_research_upkeep_1_ai_minerals_3
+	minerals = @pif_buildings_building_research_upkeep_1_ai_resource_production_minerals_5561382f8f9e00d3
 	trigger = {
 		exists = owner
 		owner = {

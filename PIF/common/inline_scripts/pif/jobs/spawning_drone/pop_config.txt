@@ -1,48 +1,29 @@
-# PIF job category: POP_CONFIG
-# Vanilla job: spawning_drone
-# Vanilla class: complex_drone
-# Vanilla source: pop_jobs/04_gestalt_jobs.txt
-
 tags = {
 	pop_assembly
 }
-
 weight = {
-	weight = @pif_spawning_drone_job_weight_weight_1
+	weight = @pif_jobs_spawning_drone_weight_weight_dc308b2c1f4bcd25
 	mult = value:scripted_modifier_job_weight_mult|MODIFIER|pop_job_amenities_mult|
 	mult = value:scripted_job_weight_shroud_forged_mult
 	modifier = {
-		add = @pif_spawning_drone_job_weight_add_2
-		exists = owner
-		owner = {
+		add = @pif_jobs_spawning_drone_weight_modifier_add_c5134a467c62e584
+		owner? = {
 			has_origin = origin_progenitor_hive
 		}
 	}
 	modifier = {
-		factor = @pif_spawning_drone_job_weight_factor_3
-		planet = {
-			has_modifier = planet_population_control_gestalt
+		factor = @pif_jobs_spawning_drone_weight_modifier_factor_7f96188ba2950a01
+		colony = {
+			has_gestalt_planet_regulation_modifier = yes
 		}
 	}
 	modifier = {
-		factor = @pif_spawning_drone_job_weight_factor_4
-		exists = planet
-		exists = planet.controller
-		planet.controller = {
+		factor = @pif_jobs_spawning_drone_weight_modifier_factor_9f01bfb4441b1950
+		colony.controller? = {
 			OR = {
 				is_country_type = swarm
 				is_country_type = ai_empire
 			}
-		}
-	}
-}
-
-promotion = {
-	time = @pif_spawning_drone_promotion_time_1
-	effect = {
-		pop_amount_change_category = {
-			CATEGORY = complex_drone
-			AMOUNT = local_pop_amount
 		}
 	}
 }

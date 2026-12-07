@@ -1,21 +1,16 @@
-# PIF building category: ECONOMY
-# Vanilla building: building_master_archive
-# Vanilla class: regular
-# Vanilla source: buildings/13_fallen_empire_buildings.txt
-
 resources = {
 	category = planet_buildings
 	produces = {
-		physics_research = @pif_building_master_archive_economic_modifiers_produces_physics_research_1
-		society_research = @pif_building_master_archive_economic_modifiers_produces_society_research_2
-		engineering_research = @pif_building_master_archive_economic_modifiers_produces_engineering_research_3
+		physics_research = @pif_buildings_building_master_archive_resources_produces_physics_research_9b6bda912470ec06
+		society_research = @pif_buildings_building_master_archive_resources_produces_society_research_b62aecc0c742246e
+		engineering_research = @pif_buildings_building_master_archive_resources_produces_engineering_research_db1b4cf1a5d764cb
 	}
 	cost = {
-		alloys = @pif_building_master_archive_cost_cost_alloys_1
+		alloys = @pif_buildings_building_master_archive_resources_cost_alloys_d44b6758da0beaf9
 	}
 	upkeep = {
-		alloys = @pif_building_master_archive_upkeep_upkeep_alloys_1
-		sr_living_metal = @pif_building_master_archive_upkeep_upkeep_sr_living_metal_2
-		energy = @pif_building_master_archive_upkeep_upkeep_energy_3
+		alloys = @pif_buildings_building_master_archive_resources_upkeep_alloys_97ef3e04cb7dd70f
+		sr_living_metal = @pif_buildings_building_master_archive_resources_upkeep_sr_living_metal_12cff661ad559bd7
+		energy = @pif_buildings_building_master_archive_resources_upkeep_energy_cd570cc3f84c7df5
 	}
 }

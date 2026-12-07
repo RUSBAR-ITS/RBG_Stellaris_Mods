@@ -1,47 +1,37 @@
-# PIF job category: PLANET_STATE
-# Vanilla job: overlord_healthcare
-# Vanilla class: specialist
-# Vanilla source: pop_jobs/08_overlord_jobs.txt
-
 triggered_planet_modifier = {
 	potential = {
-		exists = owner
-		owner = {
+		owner? = {
 			NOT = {
 				has_valid_civic = civic_dystopian_society
 			}
 		}
 	}
-	planet_amenities_add = @pif_overlord_healthcare_planet_state_planet_amenities_add_1
+	planet_amenities_add = @pif_jobs_overlord_healthcare_triggered_planet_modifier_planet_amenities_add_e26dcc418b652848
 	mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
 }
-
 triggered_planet_modifier = {
 	potential = {
-		exists = owner
-		owner = {
+		owner? = {
 			has_valid_civic = civic_private_healthcare_corporate
 			NOT = {
 				has_valid_civic = civic_dystopian_society
 			}
 		}
 	}
-	planet_amenities_add = @pif_overlord_healthcare_planet_state_planet_amenities_add_2
+	planet_amenities_add = @pif_jobs_overlord_healthcare_triggered_planet_modifier_planet_amenities_add_ae18e1951a8497e5
 	mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
 }
-
 triggered_planet_modifier = {
 	potential = {
-		planet = {
-			has_planet_flag = has_private_clinics
+		colony? = {
+			has_carrier_flag = has_private_clinics
 		}
-		exists = owner
-		owner = {
+		owner? = {
 			NOT = {
 				has_valid_civic = civic_dystopian_society
 			}
 		}
 	}
-	planet_amenities_add = @pif_overlord_healthcare_planet_state_planet_amenities_add_3
+	planet_amenities_add = @pif_jobs_overlord_healthcare_triggered_planet_modifier_planet_amenities_add_274c63b6a0e21010
 	mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
 }

@@ -1,8 +1,3 @@
-# PIF job category: SWAP
-# Vanilla job: bureaucrat
-# Vanilla class: specialist
-# Vanilla source: pop_jobs/02_specialist_jobs.txt
-
 swappable_data = {
 	default = {
 		condition_string = SPECIALIST_JOB_TRIGGER
@@ -73,17 +68,6 @@ swappable_data = {
 		building_icon = building_capital
 		condition_string = SPECIALIST_JOB_TRIGGER
 		weight = 25
-	}
-	swap_type = {
-		trigger = {
-			bureaucrat_is_culture_worker = yes
-		}
-		name = culture_worker
-		desc = culture_worker
-		icon = culture_worker
-		building_icon = building_artist_patron
-		condition_string = SPECIALIST_JOB_TRIGGER
-		weight = 30
 	}
 	swap_type = {
 		trigger = {
@@ -247,6 +231,17 @@ swappable_data = {
 		name = corpse_broker
 		desc = corpse_broker
 		icon = death_priest
+		building_icon = building_temple
+		condition_string = SPECIALIST_JOB_TRIGGER
+		weight = 500
+	}
+	swap_type = {
+		trigger = {
+			bureaucrat_is_sacred_path_specialist = yes
+		}
+		name = sacred_path_specialist
+		desc = job_sacred_path_specialist_desc
+		icon = sacred_path_specialist
 		building_icon = building_temple
 		condition_string = SPECIALIST_JOB_TRIGGER
 		weight = 500

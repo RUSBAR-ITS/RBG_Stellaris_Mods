@@ -1,6 +1,48 @@
-# PIF building category: TPM
-# Vanilla building: building_betharian_power_plant
-# Vanilla class: regular
-# Vanilla source: buildings/10_deposit_buildings.txt
-
-# Empty PIF building category hook.
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_wilderness_empire = yes
+			has_tradition = tr_purity_finish
+		}
+	}
+	planet_building_build_speed_mult = @pif_buildings_building_betharian_power_plant_triggered_planet_modifier_planet_building_build_speed_mult_9f9683fa61e49152
+	planet_decision_enact_speed_mult = @pif_buildings_building_betharian_power_plant_triggered_planet_modifier_planet_decision_enact_speed_mult_2180c8b8b6cd95eb
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_regular_empire = yes
+			is_fallen_empire_spiritualist = no
+		}
+	}
+	modifier = {
+		job_miner_add = @pif_buildings_building_betharian_power_plant_triggered_planet_modifier_modifier_job_miner_add_2b516473c5dba226
+	}
+}
+triggered_planet_modifier = {
+	potential = {
+		NOT = {
+			is_planet_class = pc_shattered_ring_habitable
+		}
+		exists = owner
+		owner = {
+			is_fallen_empire_spiritualist = yes
+		}
+	}
+	modifier = {
+		job_fe_acolyte_mine_add = @pif_buildings_building_betharian_power_plant_triggered_planet_modifier_modifier_job_fe_acolyte_mine_add_cebbeccdda86aae7
+	}
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_gestalt = yes
+		}
+	}
+	modifier = {
+		job_mining_drone_add = @pif_buildings_building_betharian_power_plant_triggered_planet_modifier_modifier_job_mining_drone_add_e299ae49592be03a
+	}
+}

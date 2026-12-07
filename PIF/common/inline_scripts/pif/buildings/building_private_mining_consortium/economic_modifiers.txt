@@ -1,29 +1,30 @@
-# PIF building category: ECONOMIC_MODIFIERS
-# Vanilla building: building_private_mining_consortium
-# Vanilla class: branch
-# Vanilla source: buildings/14_branch_office_buildings.txt
-
 triggered_planet_modifier = {
 	potential = {
 		always = yes
 	}
-	planet_miners_trade_produces_add = @pif_building_private_mining_consortium_economic_modifiers_planet_miners_trade_produces_add_2
+	planet_miners_trade_produces_add = @pif_buildings_building_private_mining_consortium_triggered_planet_modifier_planet_miners_trade_produces_add_bad8ca13967f247f
 }
-
 triggered_planet_modifier = {
 	potential = {
 		branch_office_owner = {
 			has_valid_civic = civic_privatized_exploration
 		}
 	}
-	planet_miners_trade_produces_add = @pif_building_private_mining_consortium_economic_modifiers_planet_miners_trade_produces_add_2
+	planet_miners_trade_produces_add = @pif_buildings_building_private_mining_consortium_triggered_planet_modifier_planet_miners_trade_produces_add_d4193d12516ccd61
 }
-
 triggered_planet_modifier = {
 	potential = {
 		branch_office_owner = {
 			has_valid_civic = civic_private_prospectors
 		}
 	}
-	planet_miners_trade_produces_add = @pif_building_private_mining_consortium_economic_modifiers_planet_miners_trade_produces_add_2
+	planet_miners_trade_produces_add = @pif_buildings_building_private_mining_consortium_triggered_planet_modifier_planet_miners_trade_produces_add_11df21c38812b5db
+}
+triggered_planet_modifier = {
+	potential = {
+		branch_office_owner = {
+			has_valid_civic = civic_megacity_architects_corporate
+		}
+	}
+	planet_miners_trade_produces_add = @pif_buildings_building_private_mining_consortium_triggered_planet_modifier_planet_miners_trade_produces_add_1239570ba22ccbd1
 }

@@ -1,8 +1,22 @@
-# PIF job category: TPM
-# Vanilla job: coordinator
-# Vanilla class: complex_drone
-# Vanilla source: pop_jobs/04_gestalt_jobs.txt
-
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			is_memorialist_empire = yes
+		}
+	}
+	modifier = {
+		planet_stability_add = @pif_jobs_coordinator_triggered_planet_modifier_modifier_planet_stability_add_10785794378475ee
+	}
+}
+triggered_planet_modifier = {
+	potential = {
+		colony = {
+			has_active_building = building_league_offices
+		}
+	}
+	planet_amenities_no_happiness_add = @pif_jobs_coordinator_triggered_planet_modifier_planet_amenities_no_happiness_add_003e6cfe3c03dce4
+	mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+}
 triggered_planet_modifier = {
 	potential = {
 		OR = {
@@ -11,7 +25,59 @@ triggered_planet_modifier = {
 		}
 	}
 	modifier = {
-		planet_stability_add = @pif_coordinator_tpm_planet_stability_add_1
-		planet_jobs_simple_drone_produces_mult = @pif_coordinator_tpm_planet_jobs_simple_drone_produces_mult_2
+		planet_stability_add = @pif_jobs_coordinator_triggered_planet_modifier_modifier_planet_stability_add_c7f31895c048ad1e
+		planet_jobs_simple_drone_produces_mult = @pif_jobs_coordinator_triggered_planet_modifier_modifier_planet_jobs_simple_drone_prod_4a5b80e3915b2c7b
 	}
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			has_tradition = tr_modularity_4
+		}
+	}
+	planet_jobs_simple_drone_produces_mult = @pif_jobs_coordinator_triggered_planet_modifier_planet_jobs_simple_drone_produces_mult_abda96f8c430a84e
+}
+triggered_planet_modifier = {
+	potential = {
+		owner = {
+			is_hive_empire = yes
+			has_active_tenet = tenet_sacred_union
+		}
+	}
+	logistic_growth_mult = @pif_jobs_coordinator_triggered_planet_modifier_logistic_growth_mult_cc1a2dbd2362b94e
+	mult = modifier:tenet_sacred_union_modifier
+}
+triggered_planet_modifier = {
+	potential = {
+		owner = {
+			is_machine_empire = yes
+			has_active_tenet = tenet_sacred_union
+		}
+	}
+	planet_pop_assembly_mult = @pif_jobs_coordinator_triggered_planet_modifier_planet_pop_assembly_mult_d8afa66da7a5bda0
+	mult = modifier:tenet_sacred_union_modifier
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			is_gestalt = no
+		}
+		colony? = {
+			has_modifier = nomad_contract_colony_support_civilian
+		}
+	}
+	planet_amenities_add = @pif_jobs_coordinator_triggered_planet_modifier_planet_amenities_add_3e075b0f5624daad
+	mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			is_gestalt = yes
+		}
+		colony? = {
+			has_modifier = nomad_contract_colony_support_civilian
+		}
+	}
+	planet_amenities_no_happiness_add = @pif_jobs_coordinator_triggered_planet_modifier_planet_amenities_no_happiness_add_21b7f83bea6c6800
+	mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
 }

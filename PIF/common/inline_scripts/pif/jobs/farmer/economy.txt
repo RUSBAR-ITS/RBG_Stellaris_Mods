@@ -1,62 +1,52 @@
-# PIF job category: ECONOMY
-# Vanilla job: farmer
-# Vanilla class: worker
-# Vanilla source: pop_jobs/03_worker_jobs.txt
-
 resources = {
 	category = planet_farmers
 	produces = {
-		food = @pif_farmer_job_output_output_food_1
+		food = @pif_jobs_farmer_resources_produces_food_8f161f4da3e37ea0
 	}
 	produces = {
 		trigger = {
-			exists = owner
-			owner = {
+			owner? = {
 				is_robot_empire = yes
 			}
 		}
-		food = @pif_farmer_job_output_output_food_2
+		food = @pif_jobs_farmer_resources_produces_food_a95b973e46413f24
 	}
 	produces = {
 		trigger = {
-			exists = planet
-			planet = {
+			colony? = {
 				farmer_is_angler_trigger = yes
 			}
 		}
-		trade = @pif_farmer_job_output_output_trade_3
+		trade = @pif_jobs_farmer_resources_produces_trade_8810390acf6494d4
 	}
 	produces = {
 		trigger = {
 			farmer_is_titan_hunter_trigger = yes
 		}
-		food = @pif_farmer_job_output_output_food_4
-		trade = @pif_farmer_job_output_output_trade_5
+		food = @pif_jobs_farmer_resources_produces_food_f4da8d758c338262
+		trade = @pif_jobs_farmer_resources_produces_trade_af5ee97441f551c1
 	}
 	produces = {
 		trigger = {
 			farmer_is_puddle_technician_trigger = yes
 		}
-		alloys = @pif_farmer_job_output_output_alloys_6
+		alloys = @pif_jobs_farmer_resources_produces_alloys_d5b254394c79c585
 	}
 	produces = {
 		trigger = {
-			planet = {
-				has_planet_flag = has_produce_requisitorium
-			}
+			has_carrier_flag = has_produce_requisitorium
 		}
-		food = @pif_farmer_job_output_output_food_7
+		food = @pif_jobs_farmer_resources_produces_food_84b6d6366506f9f0
 	}
 }
-
 overlord_resources = {
 	category = planet_requisitioned_food
 	produces = {
 		trigger = {
-			planet = {
-				has_planet_flag = has_produce_requisitorium
+			colony = {
+				has_carrier_flag = has_produce_requisitorium
 			}
 		}
-		food = @pif_farmer_overlord_output_overlord_output_food_1
+		food = @pif_jobs_farmer_overlord_resources_produces_food_2842ea21903c3b83
 	}
 }

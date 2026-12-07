@@ -1,12 +1,5 @@
-# PIF building category: AVAILABILITY
-# Vanilla building: building_biolab_1
-# Vanilla class: regular
-# Vanilla source: buildings/05_research_buildings.txt
-
 can_build = yes
-
-planet_limit = @pif_building_biolab_1_limits_planet_limit_1
-
+planet_limit = @pif_buildings_building_biolab_1_planet_limit
 potential = {
 	NOR = {
 		has_modifier = resort_colony
@@ -18,7 +11,7 @@ potential = {
 		is_wilderness_empire = no
 	}
 	OR = {
-		has_planet_flag = ignore_ai_building_limitations
+		has_carrier_flag = ignore_ai_building_limitations
 		owner = {
 			is_ai = no
 		}
@@ -26,11 +19,9 @@ potential = {
 		has_any_unspecialized_research_zone = yes
 	}
 }
-
 prerequisites = {
 	"tech_society_1"
 }
-
 show_tech_unlock_if = {
 	is_wilderness_empire = no
 }

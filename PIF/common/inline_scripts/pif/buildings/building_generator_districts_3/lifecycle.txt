@@ -1,8 +1,3 @@
-# PIF building category: LIFECYCLE
-# Vanilla building: building_generator_districts_3
-# Vanilla class: regular
-# Vanilla source: buildings/03_resource_buildings.txt
-
 destroy_trigger = {
 	exists = owner
 	OR = {
@@ -12,7 +7,6 @@ destroy_trigger = {
 		has_any_capped_planet_generator_district = no
 	}
 }
-
 upgrades = {
 	building_generator_districts_4
 }

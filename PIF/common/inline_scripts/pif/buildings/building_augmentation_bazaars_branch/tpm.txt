@@ -1,13 +1,60 @@
-# PIF building category: TPM
-# Vanilla building: building_augmentation_bazaars_branch
-# Vanilla class: branch
-# Vanilla source: buildings/14_branch_office_buildings.txt
-
 triggered_planet_modifier = {
-	planet_jobs_trade_produces_mult = @pif_building_augmentation_bazaars_branch_economic_modifiers_planet_jobs_trade_produces_mult_3
-	job_augmentor_add = @pif_building_augmentation_bazaars_branch_jobs_job_augmentor_add_1
+	planet_jobs_trade_produces_mult = @pif_buildings_building_augmentation_bazaars_branch_triggered_planet_modifier_planet_jobs_trade_produces_mult
+	job_augmentor_add = @pif_buildings_building_augmentation_bazaars_branch_triggered_planet_modifier_job_augmentor_add
 }
-
+triggered_planet_modifier = {
+	potential = {
+		branch_office_owner = {
+			OR = {
+				is_criminal_syndicate = no
+				AND = {
+					is_criminal_syndicate = yes
+					is_legit_or_legal_criminal = yes
+				}
+			}
+		}
+	}
+	job_augmentor_add = @pif_buildings_building_augmentation_bazaars_branch_triggered_planet_modifier_job_augmentor_add_5214f6712cc51a95
+}
+triggered_planet_modifier = {
+	potential = {
+		branch_office_owner = {
+			is_criminal_syndicate = yes
+			NOT = {
+				is_legit_or_legal_criminal = yes
+			}
+		}
+	}
+	job_criminal_add = @pif_buildings_building_augmentation_bazaars_branch_triggered_planet_modifier_job_criminal_add_3c4ce5e1fa268b56
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = branch_office_owner
+		branch_office_owner = {
+			is_criminal_syndicate = yes
+			NOT = {
+				is_legit_or_legal_criminal = yes
+			}
+		}
+	}
+	planet_crime_add = @pif_buildings_building_augmentation_bazaars_branch_triggered_planet_modifier_planet_crime_add_d11f25bc4131745c
+	mult = branch_office_owner.value:scripted_modifier_mult|MODIFIER|branch_office_holding_crime_mult|
+}
+triggered_planet_modifier = {
+	potential = {
+		branch_office_owner = {
+			is_criminal_syndicate = yes
+			is_legit_or_legal_criminal = yes
+		}
+	}
+	planet_crime_floor_add = @pif_buildings_building_augmentation_bazaars_branch_triggered_planet_modifier_planet_crime_floor_add_a4c1e7f3181b2493
+}
+triggered_planet_modifier = {
+	potential = {
+		always = yes
+	}
+	planet_augmentors_trade_produces_add = @pif_buildings_building_augmentation_bazaars_branch_triggered_planet_modifier_planet_augmentors_trade_produces_add_b0e05b4259097547
+}
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -19,6 +66,6 @@ triggered_planet_modifier = {
 		}
 	}
 	modifier = {
-		auto_mod_monthly_add = @pif_building_augmentation_bazaars_branch_tpm_auto_mod_monthly_add_1
+		auto_mod_monthly_add = @pif_buildings_building_augmentation_bazaars_branch_triggered_planet_modifier_modifier_auto_mod_monthly_add_57b980dc826c72cc
 	}
 }

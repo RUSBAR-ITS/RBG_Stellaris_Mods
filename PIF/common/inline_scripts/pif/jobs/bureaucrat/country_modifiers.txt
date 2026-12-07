@@ -1,43 +1,55 @@
-# PIF job category: COUNTRY_MODIFIERS
-# Vanilla job: bureaucrat
-# Vanilla class: specialist
-# Vanilla source: pop_jobs/02_specialist_jobs.txt
-
 triggered_country_modifier = {
 	potential = {
 		exists = owner
 		owner = {
 			is_militarist = yes
 		}
-		planet = {
+		colony? = {
 			bureaucrat_is_memorialist = yes
 		}
 	}
-	country_naval_cap_add = @pif_bureaucrat_country_modifiers_country_naval_cap_add_1
+	country_naval_cap_add = @pif_jobs_bureaucrat_triggered_country_modifier_country_naval_cap_add_5147eba34ce342f6
 	mult = value:scripted_ethics_weight_mult|ETHIC|militarist|
 }
-
 triggered_country_modifier = {
 	potential = {
 		exists = owner
 		owner = {
 			is_authoritarian = yes
 		}
-		planet = {
+		colony? = {
 			bureaucrat_is_memorialist = yes
 		}
 	}
-	country_edict_fund_add = @pif_bureaucrat_country_modifiers_country_edict_fund_add_2
+	country_edict_fund_add = @pif_jobs_bureaucrat_triggered_country_modifier_country_edict_fund_add_c512d0bcdfe2e485
 	mult = value:scripted_ethics_weight_mult|ETHIC|authoritarian|
 }
-
 triggered_country_modifier = {
 	potential = {
-		exists = owner
-		owner = {
+		owner? = {
 			has_valid_civic = civic_efficient_bureaucracy
 		}
 	}
-	country_edict_fund_add = @pif_bureaucrat_country_modifiers_country_edict_fund_add_3
+	country_edict_fund_add = @pif_jobs_bureaucrat_triggered_country_modifier_country_edict_fund_add_48260b7d89fb15b5
 	mult = value:job_total_output_modifier|JOB|bureaucrat|RESOURCE|unity|
+}
+triggered_country_modifier = {
+	potential = {
+		owner? = {
+			is_gestalt = no
+			has_active_tenet = tenet_higher_law
+		}
+	}
+	country_edict_fund_add = @pif_jobs_bureaucrat_triggered_country_modifier_country_edict_fund_add_983f8d4a9013b3fb
+	mult = owner.modifier:tenet_higher_law_edict_modifier
+}
+triggered_country_modifier = {
+	potential = {
+		owner? = {
+			is_gestalt = no
+			has_active_tenet = tenet_higher_law
+		}
+	}
+	council_agenda_progress_speed = @pif_jobs_bureaucrat_triggered_country_modifier_council_agenda_progress_speed_81db50deeeb2a2ae
+	mult = owner.modifier:tenet_higher_law_agenda_modifier
 }

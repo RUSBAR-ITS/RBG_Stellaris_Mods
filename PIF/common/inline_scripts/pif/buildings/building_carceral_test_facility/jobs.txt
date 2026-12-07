@@ -1,15 +1,6 @@
-# PIF building category: JOBS
-# Vanilla building: building_carceral_test_facility
-# Vanilla class: branch
-# Vanilla source: buildings/14_branch_office_buildings.txt
-
-triggered_planet_modifier = {
-	potential = {
-		always = yes
-	}
-	job_slave_orderly_add = @pif_building_carceral_test_facility_jobs_job_slave_orderly_add_1
+planet_modifier = {
+	job_slave_orderly_add = @pif_buildings_building_carceral_test_facility_planet_modifier_job_slave_orderly_add
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -20,9 +11,8 @@ triggered_planet_modifier = {
 			}
 		}
 	}
-	job_enforcer_add = @pif_building_carceral_test_facility_jobs_job_enforcer_add_2
+	job_enforcer_add = @pif_buildings_building_carceral_test_facility_triggered_planet_modifier_job_enforcer_add_8b8f2ed2905b4af0
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -31,5 +21,5 @@ triggered_planet_modifier = {
 			has_valid_civic = civic_dystopian_society
 		}
 	}
-	job_dystopian_enforcer_add = @pif_building_carceral_test_facility_jobs_job_dystopian_enforcer_add_3
+	job_dystopian_enforcer_add = @pif_buildings_building_carceral_test_facility_triggered_planet_modifier_job_dystopian_enforcer_add_0af7f6d72592f5c1
 }

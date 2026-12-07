@@ -1,45 +1,22 @@
-# PIF job category: ECONOMY
-# Vanilla job: purge_matrix
-# Vanilla class: special_other
-# Vanilla source: pop_jobs/00_other_jobs.txt
-
 resources = {
-	category = pop_category_purge
+	category = planet_purge_jobs
 	produces = {
-		energy = @pif_purge_matrix_job_output_output_energy_1
+		energy = @pif_jobs_purge_matrix_resources_produces_energy_b8ad97c83ba52192
 	}
 	produces = {
 		trigger = {
-			exists = owner
-			owner = {
-				has_valid_civic = civic_fanatic_purifiers
-			}
-		}
-		unity = @pif_purge_matrix_job_output_output_unity_2
-	}
-	produces = {
-		trigger = {
-			exists = owner
-			owner = {
-				has_valid_civic = civic_hive_devouring_swarm
-			}
-		}
-		society_research = @pif_purge_matrix_job_output_output_society_research_3
-	}
-	produces = {
-		trigger = {
-			planet = {
+			colony = {
 				has_active_building = building_energy_grid
 			}
 		}
-		energy = @pif_purge_matrix_job_output_output_energy_4
+		energy = @pif_jobs_purge_matrix_resources_produces_energy_95cedf5d689887bd
 	}
 	produces = {
 		trigger = {
-			planet = {
+			colony = {
 				has_active_building = building_energy_nexus
 			}
 		}
-		energy = @pif_purge_matrix_job_output_output_energy_5
+		energy = @pif_jobs_purge_matrix_resources_produces_energy_0a369ffd3a2fc956
 	}
 }

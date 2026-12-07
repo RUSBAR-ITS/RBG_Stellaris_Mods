@@ -1,9 +1,4 @@
-# PIF category: LIFECYCLE
-# Vanilla district: district_craglands
-# Vanilla source: districts/05_wilderness_districts.txt
-
-conversion_ratio = @pif_district_craglands_conversion_conversion_ratio
-
+conversion_ratio = @pif_districts_district_craglands_conversion_ratio
 convert_to = {
 	district_arcology_housing
 	district_rw_city
@@ -12,7 +7,6 @@ convert_to = {
 	district_city
 	district_mindlink
 }
-
 on_queued = {
 	if = {
 		limit = {
@@ -42,7 +36,6 @@ on_queued = {
 		}
 	}
 }
-
 on_unqueued = {
 	unqueue_biomass_effect = yes
 }

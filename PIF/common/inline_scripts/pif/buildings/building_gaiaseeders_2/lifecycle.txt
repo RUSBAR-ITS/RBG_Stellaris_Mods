@@ -1,14 +1,7 @@
-# PIF building category: LIFECYCLE
-# Vanilla building: building_gaiaseeders_2
-# Vanilla class: regular
-# Vanilla source: buildings/02_government_buildings.txt
-
 can_be_disabled = no
-
 upgrades = {
 	"building_gaiaseeders_3"
 }
-
 destroy_trigger = {
 	OR = {
 		is_planet_class = pc_gaia
@@ -23,7 +16,6 @@ destroy_trigger = {
 		}
 	}
 }
-
 on_queued = {
 	if = {
 		limit = {
@@ -53,7 +45,6 @@ on_queued = {
 		}
 	}
 }
-
 on_unqueued = {
 	unqueue_biomass_effect = yes
 }

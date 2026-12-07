@@ -1,19 +1,11 @@
-# PIF job category: POP_CONFIG
-# Vanilla job: drone_wrangler
-# Vanilla class: complex_drone
-# Vanilla source: pop_jobs/14_grand_archive_jobs.txt
-
 tags = {
 	research
 	unity
 	amenities
 }
-
 weight = {
-	weight = @pif_drone_wrangler_job_weight_weight_1
-	mult = value:job_weights_research_modifier|JOB|drone_wrangler|
+	weight = @pif_jobs_drone_wrangler_weight_weight
 }
-
 auto_trait_prio = {
 	trait_intelligent
 	trait_artificial_intelligence

@@ -1,0 +1,13 @@
+zone_ark_food = {
+	icon = GFX_district_specialization_food
+	base_buildtime = @pif_zones_zone_ark_food_base_buildtime_43eba3021183aed0
+	swap_type = district_ark_food
+	swap_type_weight = 5
+	max_buildings = @pif_zone_ark_food_building_capacity_max_buildings_1
+	inline_script = "pif/zones/zone_ark_food/availability"
+	inline_script = "pif/zones/zone_ark_food/zone_config"
+	inline_script = "pif/zones/zone_ark_food/economy"
+	inline_script = "pif/zones/zone_ark_food/tpm"
+	inline_script = "pif/zones/zone_ark_food/lifecycle"
+	inline_script = "pif/zones/zone_ark_food/ai"
+}

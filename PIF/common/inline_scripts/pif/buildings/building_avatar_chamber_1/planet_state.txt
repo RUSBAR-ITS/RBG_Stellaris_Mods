@@ -1,16 +1,22 @@
-# PIF building category: PLANET_STATE
-# Vanilla building: building_avatar_chamber_1
-# Vanilla class: regular
-# Vanilla source: buildings/21_wilderness_buildings.txt
-
+planet_modifier = {
+	planet_housing_add = @pif_buildings_building_avatar_chamber_1_planet_modifier_planet_housing_add
+	planet_amenities_no_happiness_add = @pif_buildings_building_avatar_chamber_1_planet_modifier_planet_amenities_no_happiness_add
+}
 triggered_planet_modifier = {
 	potential = {
-		exists = owner
-		owner = {
-			is_wilderness_empire = yes
-			has_tradition = tr_purity_finish
-		}
+		has_building = building_avatar_chamber_2
 	}
-	planet_building_build_speed_mult = @pif_building_avatar_chamber_1_construction_planet_building_build_speed_mult_2
-	planet_decision_enact_speed_mult = @pif_building_avatar_chamber_1_construction_planet_decision_enact_speed_mult_3
+	planet_amenities_no_happiness_add = @pif_buildings_building_avatar_chamber_1_triggered_planet_modifier_planet_amenities_no_happiness_add_7497d9c02bea3578
+}
+triggered_planet_modifier = {
+	potential = {
+		has_building = building_avatar_chamber_3
+	}
+	planet_amenities_no_happiness_add = @pif_buildings_building_avatar_chamber_1_triggered_planet_modifier_planet_amenities_no_happiness_add_1230c7a700dcb1be
+}
+triggered_planet_modifier = {
+	potential = {
+		has_building = building_avatar_chamber_4
+	}
+	planet_amenities_no_happiness_add = @pif_buildings_building_avatar_chamber_1_triggered_planet_modifier_planet_amenities_no_happiness_add_d7b7a640ea6d75fc
 }

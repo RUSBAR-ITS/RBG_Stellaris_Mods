@@ -1,19 +1,12 @@
-# PIF job category: POP_CONFIG
-# Vanilla job: livestock_zoo_beast
-# Vanilla class: special_other
-# Vanilla source: pop_jobs/00_other_jobs.txt
-
 tags = {
 	amenities
 }
-
 weight = {
-	weight = @pif_livestock_zoo_beast_job_weight_weight_1
+	weight = @pif_jobs_livestock_zoo_beast_weight_weight_afd88186864fd345
 	mult = value:scripted_modifier_job_weight_mult|MODIFIER|pop_job_amenities_mult|
 	modifier = {
-		factor = @pif_livestock_zoo_beast_job_weight_factor_2
-		exists = planet
-		planet = {
+		factor = @pif_jobs_livestock_zoo_beast_weight_modifier_factor_94ba3b99c10448d4
+		colony? = {
 			free_amenities < 500
 			num_assigned_jobs = {
 				job = livestock_zoo_beast

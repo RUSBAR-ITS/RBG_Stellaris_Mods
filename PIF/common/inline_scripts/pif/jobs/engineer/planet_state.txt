@@ -1,6 +1,23 @@
-# PIF job category: PLANET_STATE
-# Vanilla job: engineer
-# Vanilla class: specialist
-# Vanilla source: pop_jobs/02_specialist_jobs.txt
-
-# Empty PIF job category hook.
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			has_active_tradition = tr_discovery_faith_in_science
+		}
+	}
+	planet_amenities_add = @pif_jobs_engineer_triggered_planet_modifier_planet_amenities_add_88e7b400a81269a5
+	mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+}
+triggered_planet_modifier = {
+	potential = {
+		leader? = {
+			has_trait = leader_trait_nomadic_caregiver
+		}
+		owner? = {
+			NOT = {
+				has_valid_civic = civic_dystopian_society
+			}
+		}
+	}
+	planet_amenities_add = @pif_jobs_engineer_triggered_planet_modifier_planet_amenities_add_66ffbfc5d674ac20
+	mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+}

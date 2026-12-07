@@ -1,16 +1,9 @@
-# PIF job category: AVAILABILITY
-# Vanilla job: purge
-# Vanilla class: special_other
-# Vanilla source: pop_jobs/00_other_jobs.txt
-
-is_capped_by_modifier = @pif_purge_job_flags_is_capped_by_modifier_1
-
+is_capped_by_modifier = @pif_jobs_purge_is_capped_by_modifier
 possible_pre_triggers = {
 	has_owner = yes
 	is_being_purged = yes
 	is_robotic = no
 }
-
 possible = {
 	OR = {
 		NOR = {

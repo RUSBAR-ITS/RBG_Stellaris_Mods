@@ -1,10 +1,4 @@
-# PIF building category: AVAILABILITY
-# Vanilla building: building_psi_corps
-# Vanilla class: regular
-# Vanilla source: buildings/02_government_buildings.txt
-
-planet_limit = @pif_building_psi_corps_limits_planet_limit_1
-
+planet_limit = @pif_buildings_building_psi_corps_planet_limit
 potential = {
 	owner = {
 		has_psi_corps_tradition = yes
@@ -23,20 +17,9 @@ potential = {
 		}
 	}
 }
-
 allow = {
-	if = {
-		limit = {
-			exists = orbital_defence
-		}
-		orbital_defence = {
-			exists = starbase
-			starbase = {
-				NOR = {
-					has_starbase_building = ring_psi_corps
-					is_starbase_building_building = ring_psi_corps
-				}
-			}
-		}
+	orbital_ring_and_arkship_equivalent_absent = {
+		RING = ring_psi_corps
+		ARKSHIP = arkship_psi_corps
 	}
 }

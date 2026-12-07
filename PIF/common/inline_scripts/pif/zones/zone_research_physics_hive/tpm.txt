@@ -1,7 +1,3 @@
-# PIF zone category: TPM
-# Vanilla zone: zone_research_physics_hive
-# Vanilla source: zones/04_secondary_zones.txt
-
 triggered_district_planet_modifier = {
 	potential = {
 		exists = owner
@@ -15,9 +11,8 @@ triggered_district_planet_modifier = {
 		planet_is_ecu_equivalent = no
 		planet_is_ring_world_equivalent = no
 	}
-	job_physicist_add = @pif_zone_research_physics_hive_jobs_research_job_amount_job_physicist_add_1
+	job_physicist_add = @pif_zones_zone_research_physics_hive_triggered_district_planet_modifier_job_physicist_add_87edf860f29a2655
 }
-
 triggered_district_planet_modifier = {
 	potential = {
 		exists = owner
@@ -32,10 +27,24 @@ triggered_district_planet_modifier = {
 		planet_is_ecu_equivalent = no
 		planet_is_ring_world_equivalent = no
 	}
-	job_physicist_add = @pif_zone_research_physics_hive_jobs_research_job_amount_job_physicist_add_1
-	mult = @pif_zone_research_physics_hive_jobs_research_district_modifier_scaling_multiplier_2
+	job_physicist_add = @pif_zones_zone_research_physics_hive_triggered_district_planet_modifier_job_physicist_add_4285b0d9c47ef44a
+	mult = @pif_zones_zone_research_physics_hive_triggered_district_planet_modifier_mult_ab3c3a5396810a5a
 }
-
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_regular_empire = yes
+			is_gestalt = no
+			has_active_tradition = tr_discovery_faith_in_science
+		}
+		planet_is_habitat_equivalent = no
+		planet_is_ecu_equivalent = no
+		planet_is_ring_world_equivalent = no
+	}
+	job_physicist_add = @pif_zones_zone_research_physics_hive_triggered_district_planet_modifier_job_physicist_add_faa4b09cab6e7ce7
+	mult = @pif_zones_zone_research_physics_hive_triggered_district_planet_modifier_mult_ca1643871defeaff
+}
 triggered_district_planet_modifier = {
 	potential = {
 		exists = owner
@@ -47,10 +56,9 @@ triggered_district_planet_modifier = {
 		}
 		planet_is_habitat_equivalent = yes
 	}
-	job_physicist_add = @pif_zone_research_physics_hive_jobs_research_job_amount_job_physicist_add_1
+	job_physicist_add = @pif_zones_zone_research_physics_hive_triggered_district_planet_modifier_job_physicist_add_ecd5ae3138d10e22
 	mult = owner.value:hab_void_dweller_jobs
 }
-
 triggered_district_planet_modifier = {
 	potential = {
 		exists = owner
@@ -63,10 +71,23 @@ triggered_district_planet_modifier = {
 		}
 		planet_is_habitat_equivalent = yes
 	}
-	job_physicist_add = @pif_zone_research_physics_hive_jobs_research_job_amount_job_physicist_add_1
+	job_physicist_add = @pif_zones_zone_research_physics_hive_triggered_district_planet_modifier_job_physicist_add_3c5039aea2188188
 	mult = owner.value:hab_void_dweller_virtual_jobs
 }
-
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_regular_empire = yes
+			is_gestalt = no
+			has_active_tradition = tr_discovery_faith_in_science
+		}
+		planet_is_habitat_equivalent = yes
+	}
+	job_physicist_add = @pif_zones_zone_research_physics_hive_triggered_district_planet_modifier_job_physicist_add_aa4609ddf2259890
+	mult = owner.value:hab_void_dweller_virtual_jobs
+	mult = @pif_zones_zone_research_physics_hive_triggered_district_planet_modifier_mult_c9fb10dcf00d4c8b
+}
 triggered_district_planet_modifier = {
 	potential = {
 		exists = owner
@@ -78,10 +99,9 @@ triggered_district_planet_modifier = {
 		}
 		planet_is_ecu_equivalent = yes
 	}
-	job_physicist_add = @pif_zone_research_physics_hive_jobs_research_job_amount_job_physicist_add_1
-	mult = @pif_zone_research_physics_hive_jobs_research_district_modifier_scaling_multiplier_3
+	job_physicist_add = @pif_zones_zone_research_physics_hive_triggered_district_planet_modifier_job_physicist_add_30bea14a15d4599f
+	mult = @pif_zones_zone_research_physics_hive_triggered_district_planet_modifier_mult_f16e7887354a241d
 }
-
 triggered_district_planet_modifier = {
 	potential = {
 		exists = owner
@@ -94,10 +114,22 @@ triggered_district_planet_modifier = {
 		}
 		planet_is_ecu_equivalent = yes
 	}
-	job_physicist_add = @pif_zone_research_physics_hive_jobs_research_job_amount_job_physicist_add_1
-	mult = @pif_zone_research_physics_hive_jobs_research_district_modifier_scaling_multiplier_4
+	job_physicist_add = @pif_zones_zone_research_physics_hive_triggered_district_planet_modifier_job_physicist_add_990cd1b07ac696fb
+	mult = @pif_zones_zone_research_physics_hive_triggered_district_planet_modifier_mult_13aea90225cfd669
 }
-
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_regular_empire = yes
+			is_gestalt = no
+			has_active_tradition = tr_discovery_faith_in_science
+		}
+		planet_is_ecu_equivalent = yes
+	}
+	job_physicist_add = @pif_zones_zone_research_physics_hive_triggered_district_planet_modifier_job_physicist_add_0c3b88b49c0fb511
+	mult = @pif_zones_zone_research_physics_hive_triggered_district_planet_modifier_mult_221b4642690e9844
+}
 triggered_district_planet_modifier = {
 	potential = {
 		exists = owner
@@ -109,10 +141,9 @@ triggered_district_planet_modifier = {
 		}
 		planet_is_ring_world_equivalent = yes
 	}
-	job_physicist_add = @pif_zone_research_physics_hive_jobs_research_job_amount_job_physicist_add_1
-	mult = @pif_zone_research_physics_hive_jobs_research_district_modifier_scaling_multiplier_5
+	job_physicist_add = @pif_zones_zone_research_physics_hive_triggered_district_planet_modifier_job_physicist_add_90eccbe026539d5f
+	mult = @pif_zones_zone_research_physics_hive_triggered_district_planet_modifier_mult_1d9d828bfd063e6d
 }
-
 triggered_district_planet_modifier = {
 	potential = {
 		exists = owner
@@ -125,10 +156,45 @@ triggered_district_planet_modifier = {
 		}
 		planet_is_ring_world_equivalent = yes
 	}
-	job_physicist_add = @pif_zone_research_physics_hive_jobs_research_job_amount_job_physicist_add_1
-	mult = @pif_zone_research_physics_hive_jobs_research_district_modifier_scaling_multiplier_6
+	job_physicist_add = @pif_zones_zone_research_physics_hive_triggered_district_planet_modifier_job_physicist_add_b18bec565c9e1692
+	mult = @pif_zones_zone_research_physics_hive_triggered_district_planet_modifier_mult_c00bc6a4f445b0d2
 }
-
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_regular_empire = yes
+			is_gestalt = no
+			is_nomadic = yes
+			has_active_tradition = tr_discovery_faith_in_science
+		}
+		planet_is_ring_world_equivalent = yes
+	}
+	job_physicist_add = @pif_zones_zone_research_physics_hive_triggered_district_planet_modifier_job_physicist_add_4ca847984a658384
+	mult = @pif_zones_zone_research_physics_hive_triggered_district_planet_modifier_mult_af5daf306330a6d4
+}
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_regular_empire = yes
+			is_nomadic = yes
+		}
+	}
+	job_physicist_add = @pif_zones_zone_research_physics_hive_triggered_district_planet_modifier_job_physicist_add_df51d6fe4e11cf82
+}
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_regular_empire = yes
+			is_nomadic = yes
+			has_active_tradition = tr_discovery_faith_in_science
+		}
+	}
+	job_physicist_add = @pif_zones_zone_research_physics_hive_triggered_district_planet_modifier_job_physicist_add_d6639646833476de
+	mult = @pif_zones_zone_research_physics_hive_triggered_district_planet_modifier_mult_48f2218fbc6f50bc
+}
 triggered_district_planet_modifier = {
 	potential = {
 		exists = owner
@@ -139,9 +205,30 @@ triggered_district_planet_modifier = {
 		planet_is_ecu_equivalent = no
 		planet_is_ring_world_equivalent = no
 	}
-	job_calculator_physicist_add = @pif_zone_research_physics_hive_jobs_research_job_amount_job_calculator_physicist_add_7
+	job_calculator_physicist_add = @pif_zones_zone_research_physics_hive_triggered_district_planet_modifier_job_calculator_physicist_add_bd79d8e334c3e0b2
 }
-
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_gestalt = yes
+			is_nomadic = yes
+		}
+	}
+	job_calculator_physicist_add = @pif_zones_zone_research_physics_hive_triggered_district_planet_modifier_job_calculator_physicist_add_99d1b29466621a93
+}
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_gestalt = yes
+			is_nomadic = yes
+			has_active_tradition = tr_discovery_faith_in_science
+		}
+	}
+	job_calculator_physicist_add = @pif_zones_zone_research_physics_hive_triggered_district_planet_modifier_job_calculator_physicist_add_ab4f1664d75bbdec
+	mult = @pif_zones_zone_research_physics_hive_triggered_district_planet_modifier_mult_a4ed1400077f3194
+}
 triggered_district_planet_modifier = {
 	potential = {
 		exists = owner
@@ -153,10 +240,23 @@ triggered_district_planet_modifier = {
 		planet_is_ecu_equivalent = no
 		planet_is_ring_world_equivalent = no
 	}
-	job_calculator_physicist_add = @pif_zone_research_physics_hive_jobs_research_job_amount_job_calculator_physicist_add_7
-	mult = @pif_zone_research_physics_hive_jobs_research_district_modifier_scaling_multiplier_2
+	job_calculator_physicist_add = @pif_zones_zone_research_physics_hive_triggered_district_planet_modifier_job_calculator_physicist_add_0ce1f36495a92e17
+	mult = @pif_zones_zone_research_physics_hive_triggered_district_planet_modifier_mult_a913a8ab13a75d72
 }
-
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_gestalt = yes
+			has_active_tradition = tr_discovery_faith_in_science
+		}
+		planet_is_habitat_equivalent = no
+		planet_is_ecu_equivalent = no
+		planet_is_ring_world_equivalent = no
+	}
+	job_calculator_physicist_add = @pif_zones_zone_research_physics_hive_triggered_district_planet_modifier_job_calculator_physicist_add_82fb3d5ef1f2f8c8
+	mult = @pif_zones_zone_research_physics_hive_triggered_district_planet_modifier_mult_766acc690a3a869b
+}
 triggered_district_planet_modifier = {
 	potential = {
 		exists = owner
@@ -165,10 +265,9 @@ triggered_district_planet_modifier = {
 		}
 		planet_is_habitat_equivalent = yes
 	}
-	job_calculator_physicist_add = @pif_zone_research_physics_hive_jobs_research_job_amount_job_calculator_physicist_add_7
+	job_calculator_physicist_add = @pif_zones_zone_research_physics_hive_triggered_district_planet_modifier_job_calculator_physicist_add_6dde16311c498786
 	mult = owner.value:hab_void_dweller_jobs
 }
-
 triggered_district_planet_modifier = {
 	potential = {
 		exists = owner
@@ -178,10 +277,22 @@ triggered_district_planet_modifier = {
 		}
 		planet_is_habitat_equivalent = yes
 	}
-	job_calculator_physicist_add = @pif_zone_research_physics_hive_jobs_research_job_amount_job_calculator_physicist_add_7
+	job_calculator_physicist_add = @pif_zones_zone_research_physics_hive_triggered_district_planet_modifier_job_calculator_physicist_add_822b32837c3d15d3
 	mult = owner.value:hab_void_dweller_virtual_jobs
 }
-
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_gestalt = yes
+			has_active_tradition = tr_discovery_faith_in_science
+		}
+		planet_is_habitat_equivalent = yes
+	}
+	job_calculator_physicist_add = @pif_zones_zone_research_physics_hive_triggered_district_planet_modifier_job_calculator_physicist_add_01cd78f9ecab48da
+	mult = owner.value:hab_void_dweller_virtual_jobs
+	mult = @pif_zones_zone_research_physics_hive_triggered_district_planet_modifier_mult_32ea5aa86519530e
+}
 triggered_district_planet_modifier = {
 	potential = {
 		exists = owner
@@ -190,10 +301,9 @@ triggered_district_planet_modifier = {
 		}
 		planet_is_ecu_equivalent = yes
 	}
-	job_calculator_physicist_add = @pif_zone_research_physics_hive_jobs_research_job_amount_job_calculator_physicist_add_7
-	mult = @pif_zone_research_physics_hive_jobs_research_district_modifier_scaling_multiplier_3
+	job_calculator_physicist_add = @pif_zones_zone_research_physics_hive_triggered_district_planet_modifier_job_calculator_physicist_add_f2d2cb7db982c4fe
+	mult = @pif_zones_zone_research_physics_hive_triggered_district_planet_modifier_mult_589ee99a13020783
 }
-
 triggered_district_planet_modifier = {
 	potential = {
 		exists = owner
@@ -203,10 +313,21 @@ triggered_district_planet_modifier = {
 		}
 		planet_is_ecu_equivalent = yes
 	}
-	job_calculator_physicist_add = @pif_zone_research_physics_hive_jobs_research_job_amount_job_calculator_physicist_add_7
-	mult = @pif_zone_research_physics_hive_jobs_research_district_modifier_scaling_multiplier_4
+	job_calculator_physicist_add = @pif_zones_zone_research_physics_hive_triggered_district_planet_modifier_job_calculator_physicist_add_d5f2558d2ff6b593
+	mult = @pif_zones_zone_research_physics_hive_triggered_district_planet_modifier_mult_0c2128433c3fa5ae
 }
-
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_gestalt = yes
+			has_active_tradition = tr_discovery_faith_in_science
+		}
+		planet_is_ecu_equivalent = yes
+	}
+	job_calculator_physicist_add = @pif_zones_zone_research_physics_hive_triggered_district_planet_modifier_job_calculator_physicist_add_a3a265e28900e3a1
+	mult = @pif_zones_zone_research_physics_hive_triggered_district_planet_modifier_mult_ec804da2f191d704
+}
 triggered_district_planet_modifier = {
 	potential = {
 		exists = owner
@@ -215,10 +336,9 @@ triggered_district_planet_modifier = {
 		}
 		planet_is_ring_world_equivalent = yes
 	}
-	job_calculator_physicist_add = @pif_zone_research_physics_hive_jobs_research_job_amount_job_calculator_physicist_add_7
-	mult = @pif_zone_research_physics_hive_jobs_research_district_modifier_scaling_multiplier_5
+	job_calculator_physicist_add = @pif_zones_zone_research_physics_hive_triggered_district_planet_modifier_job_calculator_physicist_add_1d8ab1f2fc90fc39
+	mult = @pif_zones_zone_research_physics_hive_triggered_district_planet_modifier_mult_82d10b5533ea6744
 }
-
 triggered_district_planet_modifier = {
 	potential = {
 		exists = owner
@@ -228,10 +348,22 @@ triggered_district_planet_modifier = {
 		}
 		planet_is_ring_world_equivalent = yes
 	}
-	job_calculator_physicist_add = @pif_zone_research_physics_hive_jobs_research_job_amount_job_calculator_physicist_add_7
-	mult = @pif_zone_research_physics_hive_jobs_research_district_modifier_scaling_multiplier_6
+	job_calculator_physicist_add = @pif_zones_zone_research_physics_hive_triggered_district_planet_modifier_job_calculator_physicist_add_2abeb97ae391baa5
+	mult = @pif_zones_zone_research_physics_hive_triggered_district_planet_modifier_mult_1663ad71819ca702
 }
-
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_gestalt = yes
+			is_nomadic = yes
+			has_active_tradition = tr_discovery_faith_in_science
+		}
+		planet_is_ring_world_equivalent = yes
+	}
+	job_calculator_physicist_add = @pif_zones_zone_research_physics_hive_triggered_district_planet_modifier_job_calculator_physicist_add_0260df1147c28037
+	mult = @pif_zones_zone_research_physics_hive_triggered_district_planet_modifier_mult_2f61c2fc7c3f88e7
+}
 triggered_district_planet_modifier = {
 	potential = {
 		exists = owner
@@ -242,9 +374,8 @@ triggered_district_planet_modifier = {
 		planet_is_ecu_equivalent = no
 		planet_is_ring_world_equivalent = no
 	}
-	job_fe_archivist_add = @pif_zone_research_physics_hive_jobs_research_job_amount_job_fe_archivist_add_8
+	job_fe_archivist_add = @pif_zones_zone_research_physics_hive_triggered_district_planet_modifier_job_fe_archivist_add_41fc531ccb04e107
 }
-
 triggered_district_planet_modifier = {
 	potential = {
 		exists = owner
@@ -256,10 +387,23 @@ triggered_district_planet_modifier = {
 		planet_is_ecu_equivalent = no
 		planet_is_ring_world_equivalent = no
 	}
-	job_fe_archivist_add = @pif_zone_research_physics_hive_jobs_research_job_amount_job_fe_archivist_add_8
-	mult = @pif_zone_research_physics_hive_jobs_research_district_modifier_scaling_multiplier_2
+	job_fe_archivist_add = @pif_zones_zone_research_physics_hive_triggered_district_planet_modifier_job_fe_archivist_add_5c0971291146055a
+	mult = @pif_zones_zone_research_physics_hive_triggered_district_planet_modifier_mult_aaa47f264cc73823
 }
-
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			has_active_tradition = tr_discovery_faith_in_science
+			has_country_flag = fallen_empire_1
+		}
+		planet_is_habitat_equivalent = no
+		planet_is_ecu_equivalent = no
+		planet_is_ring_world_equivalent = no
+	}
+	job_fe_archivist_add = @pif_zones_zone_research_physics_hive_triggered_district_planet_modifier_job_fe_archivist_add_917cd1889d520bba
+	mult = @pif_zones_zone_research_physics_hive_triggered_district_planet_modifier_mult_f39dd4bf50cacb0d
+}
 triggered_district_planet_modifier = {
 	potential = {
 		exists = owner
@@ -268,10 +412,9 @@ triggered_district_planet_modifier = {
 		}
 		planet_is_habitat_equivalent = yes
 	}
-	job_fe_archivist_add = @pif_zone_research_physics_hive_jobs_research_job_amount_job_fe_archivist_add_8
+	job_fe_archivist_add = @pif_zones_zone_research_physics_hive_triggered_district_planet_modifier_job_fe_archivist_add_9a990de8c6f5487f
 	mult = owner.value:hab_void_dweller_jobs
 }
-
 triggered_district_planet_modifier = {
 	potential = {
 		exists = owner
@@ -282,10 +425,22 @@ triggered_district_planet_modifier = {
 		}
 		planet_is_habitat_equivalent = yes
 	}
-	job_fe_archivist_add = @pif_zone_research_physics_hive_jobs_research_job_amount_job_fe_archivist_add_8
+	job_fe_archivist_add = @pif_zones_zone_research_physics_hive_triggered_district_planet_modifier_job_fe_archivist_add_fddeb00e446ad542
 	mult = owner.value:hab_void_dweller_virtual_jobs
 }
-
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			has_active_tradition = tr_discovery_faith_in_science
+			has_country_flag = fallen_empire_1
+		}
+		planet_is_habitat_equivalent = yes
+	}
+	job_fe_archivist_add = @pif_zones_zone_research_physics_hive_triggered_district_planet_modifier_job_fe_archivist_add_cfd964aa1ce780a1
+	mult = owner.value:hab_void_dweller_virtual_jobs
+	mult = @pif_zones_zone_research_physics_hive_triggered_district_planet_modifier_mult_11d9fb46b2253618
+}
 triggered_district_planet_modifier = {
 	potential = {
 		exists = owner
@@ -294,10 +449,9 @@ triggered_district_planet_modifier = {
 		}
 		planet_is_ecu_equivalent = yes
 	}
-	job_fe_archivist_add = @pif_zone_research_physics_hive_jobs_research_job_amount_job_fe_archivist_add_8
-	mult = @pif_zone_research_physics_hive_jobs_research_district_modifier_scaling_multiplier_3
+	job_fe_archivist_add = @pif_zones_zone_research_physics_hive_triggered_district_planet_modifier_job_fe_archivist_add_32c1864e29ae6b21
+	mult = @pif_zones_zone_research_physics_hive_triggered_district_planet_modifier_mult_4ac75357bb7eb06e
 }
-
 triggered_district_planet_modifier = {
 	potential = {
 		exists = owner
@@ -307,10 +461,21 @@ triggered_district_planet_modifier = {
 		}
 		planet_is_ecu_equivalent = yes
 	}
-	job_fe_archivist_add = @pif_zone_research_physics_hive_jobs_research_job_amount_job_fe_archivist_add_8
-	mult = @pif_zone_research_physics_hive_jobs_research_district_modifier_scaling_multiplier_4
+	job_fe_archivist_add = @pif_zones_zone_research_physics_hive_triggered_district_planet_modifier_job_fe_archivist_add_fe40344d55e4ea41
+	mult = @pif_zones_zone_research_physics_hive_triggered_district_planet_modifier_mult_b037e2ed2efd63e0
 }
-
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			has_active_tradition = tr_discovery_faith_in_science
+			has_country_flag = fallen_empire_1
+		}
+		planet_is_ecu_equivalent = yes
+	}
+	job_fe_archivist_add = @pif_zones_zone_research_physics_hive_triggered_district_planet_modifier_job_fe_archivist_add_ea4cb6ca18af4363
+	mult = @pif_zones_zone_research_physics_hive_triggered_district_planet_modifier_mult_7a9cfd6c527de87c
+}
 triggered_district_planet_modifier = {
 	potential = {
 		exists = owner
@@ -319,10 +484,9 @@ triggered_district_planet_modifier = {
 		}
 		planet_is_ring_world_equivalent = yes
 	}
-	job_fe_archivist_add = @pif_zone_research_physics_hive_jobs_research_job_amount_job_fe_archivist_add_8
-	mult = @pif_zone_research_physics_hive_jobs_research_district_modifier_scaling_multiplier_5
+	job_fe_archivist_add = @pif_zones_zone_research_physics_hive_triggered_district_planet_modifier_job_fe_archivist_add_df11e280a6ac01ea
+	mult = @pif_zones_zone_research_physics_hive_triggered_district_planet_modifier_mult_43c960429831b230
 }
-
 triggered_district_planet_modifier = {
 	potential = {
 		exists = owner
@@ -332,17 +496,24 @@ triggered_district_planet_modifier = {
 		}
 		planet_is_ring_world_equivalent = yes
 	}
-	job_fe_archivist_add = @pif_zone_research_physics_hive_jobs_research_job_amount_job_fe_archivist_add_8
-	mult = @pif_zone_research_physics_hive_jobs_research_district_modifier_scaling_multiplier_6
+	job_fe_archivist_add = @pif_zones_zone_research_physics_hive_triggered_district_planet_modifier_job_fe_archivist_add_8e87b2f8527e9bcd
+	mult = @pif_zones_zone_research_physics_hive_triggered_district_planet_modifier_mult_70821ab4a3a413ae
 }
-
-triggered_planet_modifier = {
+triggered_district_planet_modifier = {
 	potential = {
-		always = yes
+		exists = owner
+		owner = {
+			has_active_tradition = tr_discovery_faith_in_science
+			has_country_flag = fallen_empire_1
+		}
+		planet_is_ring_world_equivalent = yes
 	}
+	job_fe_archivist_add = @pif_zones_zone_research_physics_hive_triggered_district_planet_modifier_job_fe_archivist_add_c7cc469d2a71298f
+	mult = @pif_zones_zone_research_physics_hive_triggered_district_planet_modifier_mult_7dc9c94cc761700a
+}
+planet_modifier = {
 	zone_building_slots_add = @pif_zone_research_physics_hive_building_capacity_max_buildings_1
 }
-
 triggered_district_planet_modifier = {
-	planet_housing_add = @pif_zone_research_physics_hive_housing_planet_housing_add_1
+	planet_housing_add = @pif_zones_zone_research_physics_hive_triggered_district_planet_modifier_planet_housing_add_2239ecc86f2339a8
 }

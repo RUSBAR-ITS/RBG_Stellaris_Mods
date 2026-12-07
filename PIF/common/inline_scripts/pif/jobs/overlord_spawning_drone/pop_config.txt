@@ -1,38 +1,20 @@
-# PIF job category: POP_CONFIG
-# Vanilla job: overlord_spawning_drone
-# Vanilla class: complex_drone
-# Vanilla source: pop_jobs/08_overlord_jobs.txt
-
-tags = {}
-
+tags = { }
 weight = {
-	weight = @pif_overlord_spawning_drone_job_weight_weight_1
+	weight = @pif_jobs_overlord_spawning_drone_weight_weight_afd88186864fd345
 	mult = value:scripted_modifier_job_weight_mult|MODIFIER|pop_job_amenities_mult|
 	modifier = {
-		factor = @pif_overlord_spawning_drone_job_weight_factor_2
-		planet = {
-			has_modifier = planet_population_control_gestalt
+		factor = @pif_jobs_overlord_spawning_drone_weight_modifier_factor_ac3556616849b60c
+		colony? = {
+			has_gestalt_planet_regulation_modifier = yes
 		}
 	}
 	modifier = {
-		factor = @pif_overlord_spawning_drone_job_weight_factor_3
-		exists = planet
-		exists = planet.controller
-		planet.controller = {
+		factor = @pif_jobs_overlord_spawning_drone_weight_modifier_factor_f1e324ecc9f1c518
+		colony.controller? = {
 			OR = {
 				is_country_type = swarm
 				is_country_type = ai_empire
 			}
-		}
-	}
-}
-
-promotion = {
-	time = @pif_overlord_spawning_drone_promotion_time_1
-	effect = {
-		pop_amount_change_category = {
-			CATEGORY = complex_drone
-			AMOUNT = local_pop_amount
 		}
 	}
 }

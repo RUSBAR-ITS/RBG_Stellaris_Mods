@@ -1,0 +1,17 @@
+potential = {
+	OR = {
+		NOT = {
+			exists = owner
+		}
+		uses_district_set = nomad
+	}
+	NAND = {
+		is_capital = yes
+		owner = {
+			has_menace_perk = menp_behemoth_mind_meld
+		}
+	}
+}
+allow = {
+	uses_district_set = nomad
+}

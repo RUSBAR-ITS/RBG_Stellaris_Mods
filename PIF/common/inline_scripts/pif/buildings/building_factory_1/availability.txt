@@ -1,10 +1,4 @@
-# PIF building category: AVAILABILITY
-# Vanilla building: building_factory_1
-# Vanilla class: regular
-# Vanilla source: buildings/04_manufacturing_buildings.txt
-
 can_build = yes
-
 potential = {
 	exists = owner
 	owner = {
@@ -18,7 +12,7 @@ potential = {
 		has_modifier = slave_colony
 	}
 	OR = {
-		has_planet_flag = ignore_ai_building_limitations
+		has_carrier_flag = ignore_ai_building_limitations
 		owner = {
 			is_ai = no
 		}
@@ -33,11 +27,17 @@ potential = {
 				has_building = building_factory_3
 			}
 		}
+		AND = {
+			owner = {
+				is_nomadic = yes
+			}
+			tiered_building_below_cap = {
+				BUILDING = factory
+			}
+		}
 	}
 }
-
-allow = {}
-
+allow = { }
 prerequisites = {
 	tech_basic_industry
 }

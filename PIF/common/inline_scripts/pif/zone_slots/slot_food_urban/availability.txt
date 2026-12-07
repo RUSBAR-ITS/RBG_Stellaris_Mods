@@ -1,0 +1,25 @@
+potential = {
+	owner? = {
+		is_megacity_architects_empire = yes
+	}
+}
+unlock = {
+	custom_tooltip = {
+		fail_text = zone_unavailable_tech_food_processing_1
+		OR = {
+			AND = {
+				owner = {
+					is_anglers_empire = yes
+				}
+				is_wet = yes
+			}
+			AND = {
+				owner = {
+					has_tech_or_functional_civic = {
+						TECH = tech_food_processing_1
+					}
+				}
+			}
+		}
+	}
+}

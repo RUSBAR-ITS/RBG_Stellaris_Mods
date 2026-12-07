@@ -1,30 +1,18 @@
-# PIF building category: JOBS
-# Vanilla building: building_ancient_palace
-# Vanilla class: capital
-# Vanilla source: buildings/13_fallen_empire_buildings.txt
-
 triggered_planet_modifier = {
 	potential = {
-		exists = owner
-		owner = {
+		owner? = {
 			is_fallen_empire_spiritualist = no
 		}
 	}
-	modifier = {
-		job_fe_overseer_add = @pif_building_ancient_palace_jobs_job_fe_overseer_add_1
-		job_fe_protector_add = @pif_building_ancient_palace_jobs_job_fe_protector_add_2
-	}
+	job_fe_overseer_add = @pif_buildings_building_ancient_palace_triggered_planet_modifier_job_fe_overseer_add_df7cbeb57c5ce57d
+	job_fe_protector_add = @pif_buildings_building_ancient_palace_triggered_planet_modifier_job_fe_protector_add_6b006e0d8960d292
 }
-
 triggered_planet_modifier = {
 	potential = {
-		exists = owner
-		owner = {
+		owner? = {
 			is_fallen_empire_spiritualist = yes
 		}
 	}
-	modifier = {
-		job_fe_sky_cardinal_add = @pif_building_ancient_palace_jobs_job_fe_sky_cardinal_add_3
-		job_fe_protector_add = @pif_building_ancient_palace_jobs_job_fe_protector_add_2
-	}
+	job_fe_sky_cardinal_add = @pif_buildings_building_ancient_palace_triggered_planet_modifier_job_fe_sky_cardinal_add_e003c3097f798f03
+	job_fe_protector_add = @pif_buildings_building_ancient_palace_triggered_planet_modifier_job_fe_protector_add_351595a8d762f606
 }

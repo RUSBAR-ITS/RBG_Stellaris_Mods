@@ -1,12 +1,6 @@
-# PIF job category: POP_CONFIG
-# Vanilla job: bureaucrat
-# Vanilla class: specialist
-# Vanilla source: pop_jobs/02_specialist_jobs.txt
-
 tags = {
 	unity
 }
-
 triggered_tags = {
 	trigger = {
 		OR = {
@@ -23,44 +17,41 @@ triggered_tags = {
 			bureaucrat_is_pyromancer = yes
 			bureaucrat_is_fire_seer = yes
 			bureaucrat_is_cremator = yes
+			bureaucrat_is_sacred_path_specialist = yes
 		}
 	}
 	tags = {
 		psionic_aura
 	}
 }
-
 weight = {
-	weight = @pif_bureaucrat_job_weight_weight_1
-	mult = value:job_weights_modifier|JOB|bureaucrat|RESOURCE|unity|
+	weight = @pif_jobs_bureaucrat_weight_weight_afd88186864fd345
 	mult = value:scripted_modifier_job_weight_mult|MODIFIER|pop_job_amenities_mult|
 	modifier = {
-		factor = @pif_bureaucrat_job_weight_factor_2
+		factor = @pif_jobs_bureaucrat_weight_modifier_factor_f9fb34f722063290
 		has_citizenship_rights = no
 		NOT = {
 			has_trait = trait_mechanical
 		}
 	}
 	modifier = {
-		factor = @pif_bureaucrat_job_weight_factor_3
-		exists = owner
-		owner = {
+		factor = @pif_jobs_bureaucrat_weight_modifier_factor_b558dbf0fc538238
+		owner? = {
 			has_civic = civic_exalted_priesthood
 		}
 	}
 	modifier = {
-		factor = @pif_bureaucrat_job_weight_factor_4
+		factor = @pif_jobs_bureaucrat_weight_modifier_factor_46f1809779bb986d
 		can_take_servant_job = yes
 	}
 	modifier = {
-		factor = @pif_bureaucrat_job_weight_factor_4
+		factor = @pif_jobs_bureaucrat_weight_modifier_factor_6fa83fba7677707c
 		is_enslaved = yes
 		has_slavery_type = {
 			type = slavery_indentured
 		}
 	}
 }
-
 auto_trait_prio = {
 	trait_traditional
 	trait_expressed_tradition
@@ -69,13 +60,50 @@ auto_trait_prio = {
 	trait_malleable_unity
 	trait_adaptive_unity
 }
-
-promotion = {
-	time = @pif_bureaucrat_promotion_time_1
-	effect = {
-		pop_amount_change_category = {
-			CATEGORY = specialist
-			AMOUNT = local_pop_amount
+leader_background_class_weight = {
+	official = @pif_jobs_bureaucrat_leader_background_class_weight_official
+}
+leader_background_ethic_weight = {
+	ethic_pacifist = {
+		base = @pif_jobs_bureaucrat_leader_background_ethic_weight_ethic_pacifist_base
+		modifier = {
+			add = @pif_jobs_bureaucrat_leader_background_ethic_weight_ethic_pacifist_modifier_add_c32cc6a905157cfc
+			bureaucrat_is_unifier = yes
+		}
+	}
+	ethic_xenophile = {
+		base = @pif_jobs_bureaucrat_leader_background_ethic_weight_ethic_xenophile_base
+		modifier = {
+			add = @pif_jobs_bureaucrat_leader_background_ethic_weight_ethic_xenophile_modifier_add_252d5d6e0cf913db
+			OR = {
+				bureaucrat_is_manager = yes
+				bureaucrat_is_steward = yes
+				bureaucrat_is_numistic_priest = yes
+				bureaucrat_is_corpse_broker = yes
+			}
+		}
+	}
+	ethic_spiritualist = {
+		base = @pif_jobs_bureaucrat_leader_background_ethic_weight_ethic_spiritualist_base
+		modifier = {
+			add = @pif_jobs_bureaucrat_leader_background_ethic_weight_ethic_spiritualist_modifier_add_d03d272cbdcb8773
+			OR = {
+				bureaucrat_is_preacher = yes
+				bureaucrat_is_memorialist = yes
+				bureaucrat_is_haruspex = yes
+				bureaucrat_is_priest = yes
+				bureaucrat_is_numistic_priest = yes
+				bureaucrat_is_death_priest = yes
+				bureaucrat_is_fire_dancer = yes
+				bureaucrat_is_fire_seer = yes
+				bureaucrat_is_pyromancer = yes
+				bureaucrat_is_cremator = yes
+				bureaucrat_is_superstitious_beliefs_priest = yes
+				bureaucrat_is_superstitious_beliefs_priest_corporate = yes
+				bureaucrat_is_corpse_reader = yes
+				bureaucrat_is_corpse_broker = yes
+				bureaucrat_is_sacred_path_specialist = yes
+			}
 		}
 	}
 }

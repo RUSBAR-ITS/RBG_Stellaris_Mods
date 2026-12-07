@@ -1,10 +1,13 @@
-# Planetary Infrastructure Framework (PIF)
-# Generated from vanilla districts/04_ringworld_districts.txt
-# Object class: real
-
+@rw_cost = 1000
+@rw_cost_sr = 50
+@rw_cost_automated = 1500
+@rw_cost_sr_automated = 100
+@rw_maintenance = 5
+@rw_maintenance_sr = 2
+@rw_district_buildtime = 360
 district_rw_urban_3 = {
 	icon = district_rw_city_secondary
-	base_buildtime = @pif_district_rw_urban_3_construction_build_time_days
+	base_buildtime = @pif_districts_district_rw_urban_3_base_buildtime
 	overlay_icon = GFX_district_housing
 	show_on_uncolonized = {
 		exists = from

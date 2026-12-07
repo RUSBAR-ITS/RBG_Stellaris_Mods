@@ -1,7 +1,3 @@
-# PIF category: TPM
-# Vanilla district: district_melting
-# Vanilla source: districts/02_rural_districts.txt
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -11,10 +7,9 @@ triggered_planet_modifier = {
 		}
 	}
 	modifier = {
-		job_miner_add = @pif_district_melting_jobs_job_miner_add
+		job_miner_add = @pif_districts_district_melting_triggered_planet_modifier_modifier_job_miner_add_2b516473c5dba226
 	}
 }
-
 triggered_planet_modifier = {
 	potential = {
 		NOT = {
@@ -26,10 +21,9 @@ triggered_planet_modifier = {
 		}
 	}
 	modifier = {
-		job_fe_acolyte_mine_add = @pif_district_melting_jobs_job_fe_acolyte_mine_add
+		job_fe_acolyte_mine_add = @pif_districts_district_melting_triggered_planet_modifier_modifier_job_fe_acolyte_mine_add_cebbeccdda86aae7
 	}
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -38,17 +32,12 @@ triggered_planet_modifier = {
 		}
 	}
 	modifier = {
-		job_mining_drone_add = @pif_district_melting_jobs_job_mining_drone_add
+		job_mining_drone_add = @pif_districts_district_melting_triggered_planet_modifier_modifier_job_mining_drone_add_e299ae49592be03a
 	}
 }
-
-triggered_planet_modifier = {
-	potential = {
-		always = yes
-	}
-	planet_housing_add = @pif_district_melting_housing_planet_housing_add
+planet_modifier = {
+	planet_housing_add = @pif_districts_district_melting_planet_modifier_planet_housing_add
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -57,15 +46,13 @@ triggered_planet_modifier = {
 		}
 	}
 	modifier = {
-		planet_housing_add = @pif_district_melting_housing_planet_housing_add_2
+		planet_housing_add = @pif_districts_district_melting_triggered_planet_modifier_modifier_planet_housing_add_a84b4faac190a718
 	}
 }
-
 triggered_planet_modifier = {
-	planet_housing_add = @pif_district_melting_housing_planet_housing_add_3
+	planet_housing_add = @pif_districts_district_melting_triggered_planet_modifier_planet_housing_add
 	mult = modifier:mining_district_housing_add
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -74,6 +61,6 @@ triggered_planet_modifier = {
 		}
 	}
 	modifier = {
-		planet_housing_add = @pif_district_melting_housing_planet_housing_add_4
+		planet_housing_add = @pif_districts_district_melting_triggered_planet_modifier_modifier_planet_housing_add_61b08514cb3fb302
 	}
 }

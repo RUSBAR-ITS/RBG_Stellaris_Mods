@@ -1,38 +1,32 @@
-# PIF job category: ECONOMY
-# Vanilla job: engineer
-# Vanilla class: specialist
-# Vanilla source: pop_jobs/02_specialist_jobs.txt
-
 resources = {
 	category = planet_engineers
 	produces = {
-		engineering_research = @pif_engineer_job_output_output_engineering_research_1
+		engineering_research = @pif_jobs_engineer_resources_produces_engineering_research_275d855b5cdf2588
 	}
 	produces = {
 		trigger = {
 			engineer_is_nanotech_researcher_trigger = yes
 		}
-		engineering_research = @pif_engineer_job_output_output_engineering_research_2
+		engineering_research = @pif_jobs_engineer_resources_produces_engineering_research_f561dd5f9c3209b9
 	}
 	upkeep = {
-		consumer_goods = @pif_engineer_job_upkeep_upkeep_consumer_goods_1
+		consumer_goods = @pif_jobs_engineer_resources_upkeep_consumer_goods_b1b8c3a160380f3d
 	}
 	upkeep = {
 		trigger = {
 			engineer_is_nanotech_researcher_trigger = yes
 		}
-		nanites = @pif_engineer_job_upkeep_upkeep_nanites_2
+		nanites = @pif_jobs_engineer_resources_upkeep_nanites_37686689ec3a07fd
 	}
 }
-
 overlord_resources = {
 	category = planet_requisitioned_research
 	produces = {
 		trigger = {
-			planet = {
-				has_planet_flag = has_science_ministry
+			colony = {
+				has_carrier_flag = has_science_ministry
 			}
 		}
-		engineering_research = @pif_engineer_overlord_output_overlord_output_engineering_research_1
+		engineering_research = @pif_jobs_engineer_overlord_resources_produces_engineering_research_f3f710cd83bc3b2a
 	}
 }

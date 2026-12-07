@@ -1,10 +1,4 @@
-# PIF building category: AVAILABILITY
-# Vanilla building: building_foundry_2
-# Vanilla class: regular
-# Vanilla source: buildings/04_manufacturing_buildings.txt
-
 can_build = no
-
 potential = {
 	exists = owner
 	owner = {
@@ -12,13 +6,10 @@ potential = {
 	}
 	is_special_colony_type = no
 }
-
-allow = {}
-
+allow = { }
 prerequisites = {
 	tech_alloys_1
 }
-
 show_tech_unlock_if = {
 	is_wilderness_empire = no
 }

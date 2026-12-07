@@ -1,0 +1,22 @@
+tags = {
+	trade
+	amenities
+}
+weight = {
+	weight = @pif_jobs_ark_waystation_trader_gestalt_weight_weight
+	modifier = {
+		factor = @pif_jobs_ark_waystation_trader_gestalt_weight_modifier_factor_64465bb1ec077a17
+		colony? = {
+			free_amenities < 0
+			has_available_jobs = logistics_drone
+		}
+	}
+}
+auto_trait_prio = {
+	trait_thrifty
+	trait_commercial_genius
+	trait_robot_trading_algorithms
+	trait_cyborg_trading_algorithms
+	trait_malleable_trade
+	trait_adaptive_trade
+}

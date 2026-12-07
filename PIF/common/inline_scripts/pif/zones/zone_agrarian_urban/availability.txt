@@ -1,10 +1,5 @@
-# PIF zone category: AVAILABILITY
-# Vanilla zone: zone_agrarian_urban
-# Vanilla source: zones/00_zones.txt
-
 potential = {
-	exists = owner
-	owner = {
+	owner? = {
 		has_valid_civic = civic_agrarian_idyll
 	}
 	if = {
@@ -16,11 +11,9 @@ potential = {
 		is_wet = no
 	}
 }
-
 unlock = {
 	hidden_trigger = {
-		exists = owner
-		owner = {
+		owner? = {
 			has_valid_civic = civic_agrarian_idyll
 		}
 		if = {

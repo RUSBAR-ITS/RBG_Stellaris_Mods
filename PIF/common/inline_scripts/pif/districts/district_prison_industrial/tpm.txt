@@ -1,14 +1,6 @@
-# PIF category: TPM
-# Vanilla district: district_prison_industrial
-# Vanilla source: districts/00_urban_districts.txt
-
-triggered_planet_modifier = {
-	potential = {
-		always = yes
-	}
-	planet_housing_add = @pif_district_prison_industrial_housing_planet_housing_add
+planet_modifier = {
+	planet_housing_add = @pif_districts_district_prison_industrial_planet_modifier_planet_housing_add
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -21,10 +13,9 @@ triggered_planet_modifier = {
 		}
 	}
 	modifier = {
-		job_artisan_prison_worker_add = @pif_district_prison_industrial_jobs_job_artisan_prison_worker_add
+		job_artisan_prison_worker_add = @pif_districts_district_prison_industrial_triggered_planet_modifier_modifier_job_artisan_prison_worker_add_c2fa8a877d5f99f6
 	}
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -33,10 +24,9 @@ triggered_planet_modifier = {
 		}
 	}
 	modifier = {
-		job_artificer_prison_worker_add = @pif_district_prison_industrial_jobs_job_artificer_prison_worker_add
+		job_artificer_prison_worker_add = @pif_districts_district_prison_industrial_triggered_planet_modifier_modifier_job_artificer_prison_worker_a_0a4778dd798c2748
 	}
 }
-
 triggered_planet_modifier = {
 	potential = {
 		has_foundry_designation = yes
@@ -47,10 +37,9 @@ triggered_planet_modifier = {
 		}
 	}
 	modifier = {
-		job_artisan_prison_worker_add = @pif_district_prison_industrial_jobs_job_artisan_prison_worker_add_2
+		job_artisan_prison_worker_add = @pif_districts_district_prison_industrial_triggered_planet_modifier_modifier_job_artisan_prison_worker_add_f85501f79a89b8d3
 	}
 }
-
 triggered_planet_modifier = {
 	potential = {
 		has_foundry_designation = yes
@@ -61,10 +50,9 @@ triggered_planet_modifier = {
 		}
 	}
 	modifier = {
-		job_artificer_prison_worker_add = @pif_district_prison_industrial_jobs_job_artificer_prison_worker_add_2
+		job_artificer_prison_worker_add = @pif_districts_district_prison_industrial_triggered_planet_modifier_modifier_job_artificer_prison_worker_a_29e576c0beacc3ee
 	}
 }
-
 triggered_planet_modifier = {
 	potential = {
 		has_factory_designation = yes
@@ -75,10 +63,9 @@ triggered_planet_modifier = {
 		}
 	}
 	modifier = {
-		job_artisan_prison_worker_add = @pif_district_prison_industrial_jobs_job_artisan_prison_worker_add
+		job_artisan_prison_worker_add = @pif_districts_district_prison_industrial_triggered_planet_modifier_modifier_job_artisan_prison_worker_add_4718f59698129820
 	}
 }
-
 triggered_planet_modifier = {
 	potential = {
 		has_factory_designation = yes
@@ -89,10 +76,9 @@ triggered_planet_modifier = {
 		}
 	}
 	modifier = {
-		job_artificer_prison_worker_add = @pif_district_prison_industrial_jobs_job_artificer_prison_worker_add
+		job_artificer_prison_worker_add = @pif_districts_district_prison_industrial_triggered_planet_modifier_modifier_job_artificer_prison_worker_a_a34ae9326b4fc035
 	}
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -105,10 +91,9 @@ triggered_planet_modifier = {
 		}
 	}
 	modifier = {
-		job_foundry_prison_worker_add = @pif_district_prison_industrial_jobs_job_foundry_prison_worker_add
+		job_foundry_prison_worker_add = @pif_districts_district_prison_industrial_triggered_planet_modifier_modifier_job_foundry_prison_worker_add_ab46f4eb1daf5a9f
 	}
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -118,10 +103,9 @@ triggered_planet_modifier = {
 		}
 	}
 	modifier = {
-		job_catalytic_technician_prison_worker_add = @pif_district_prison_industrial_jobs_job_catalytic_technician_prison_worker_add
+		job_catalytic_technician_prison_worker_add = @pif_districts_district_prison_industrial_triggered_planet_modifier_modifier_job_catalytic_technician_pris_82b3eb77707b34a9
 	}
 }
-
 triggered_planet_modifier = {
 	potential = {
 		has_foundry_designation = yes
@@ -132,10 +116,9 @@ triggered_planet_modifier = {
 		}
 	}
 	modifier = {
-		job_foundry_prison_worker_add = @pif_district_prison_industrial_jobs_job_foundry_prison_worker_add
+		job_foundry_prison_worker_add = @pif_districts_district_prison_industrial_triggered_planet_modifier_modifier_job_foundry_prison_worker_add_f4584280a1df4c8c
 	}
 }
-
 triggered_planet_modifier = {
 	potential = {
 		has_foundry_designation = yes
@@ -146,10 +129,9 @@ triggered_planet_modifier = {
 		}
 	}
 	modifier = {
-		job_catalytic_technician_prison_worker_add = @pif_district_prison_industrial_jobs_job_catalytic_technician_prison_worker_add
+		job_catalytic_technician_prison_worker_add = @pif_districts_district_prison_industrial_triggered_planet_modifier_modifier_job_catalytic_technician_pris_5e1b0810f724e4dd
 	}
 }
-
 triggered_planet_modifier = {
 	potential = {
 		has_factory_designation = yes
@@ -160,6 +142,6 @@ triggered_planet_modifier = {
 		}
 	}
 	modifier = {
-		job_catalytic_technician_prison_worker_add = @pif_district_prison_industrial_jobs_job_catalytic_technician_prison_worker_add_2
+		job_catalytic_technician_prison_worker_add = @pif_districts_district_prison_industrial_triggered_planet_modifier_modifier_job_catalytic_technician_pris_a9ba2e9ddeac0579
 	}
 }

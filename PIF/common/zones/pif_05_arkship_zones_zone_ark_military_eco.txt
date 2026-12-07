@@ -1,0 +1,13 @@
+zone_ark_military_eco = {
+	icon = GFX_district_specialization_foundry
+	base_buildtime = @pif_zones_zone_ark_military_eco_base_buildtime_ff72cf6a3cb3cd71
+	swap_type = district_ark_military_industrial
+	swap_type_weight = 5
+	max_buildings = @pif_zone_ark_military_eco_building_capacity_max_buildings_1
+	inline_script = "pif/zones/zone_ark_military_eco/availability"
+	inline_script = "pif/zones/zone_ark_military_eco/zone_config"
+	inline_script = "pif/zones/zone_ark_military_eco/economy"
+	inline_script = "pif/zones/zone_ark_military_eco/tpm"
+	inline_script = "pif/zones/zone_ark_military_eco/lifecycle"
+	inline_script = "pif/zones/zone_ark_military_eco/ai"
+}

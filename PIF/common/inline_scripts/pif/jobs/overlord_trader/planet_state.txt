@@ -1,17 +1,11 @@
-# PIF job category: PLANET_STATE
-# Vanilla job: overlord_trader
-# Vanilla class: specialist
-# Vanilla source: pop_jobs/08_overlord_jobs.txt
-
 triggered_planet_modifier = {
 	potential = {
-		exists = owner
-		owner = {
+		owner? = {
 			NOT = {
 				has_valid_civic = civic_dystopian_society
 			}
 		}
 	}
-	planet_amenities_add = @pif_overlord_trader_planet_state_planet_amenities_add_1
+	planet_amenities_add = @pif_jobs_overlord_trader_triggered_planet_modifier_planet_amenities_add_e26dcc418b652848
 	mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
 }

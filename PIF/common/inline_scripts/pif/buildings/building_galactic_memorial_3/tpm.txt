@@ -1,6 +1,54 @@
-# PIF building category: TPM
-# Vanilla building: building_galactic_memorial_3
-# Vanilla class: regular
-# Vanilla source: buildings/08_unity_buildings.txt
-
-# Empty PIF building category hook.
+triggered_planet_modifier = {
+	potential = {
+		owner = {
+			is_gestalt = no
+			has_active_tenet = tenet_homogeneity
+		}
+	}
+	founder_species_growth_mult = @pif_buildings_building_galactic_memorial_3_triggered_planet_modifier_founder_species_growth_mult_92924bbaf1f2e886
+	mult = owner.modifier:non_gestalt_memorials_species_growth_mult
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_gestalt = no
+		}
+	}
+	job_culture_worker_add = @pif_buildings_building_galactic_memorial_3_triggered_planet_modifier_job_culture_worker_add_caca141849d5ab7c
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_gestalt = yes
+		}
+	}
+	job_culture_worker_gestalt_add = @pif_buildings_building_galactic_memorial_3_triggered_planet_modifier_job_culture_worker_gestalt_add_d3bf7e493ecfd55c
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_gestalt = no
+		}
+		OR = {
+			is_planet_class = pc_nuked
+			is_planet_class = pc_relic
+		}
+	}
+	pop_government_ethic_attraction = @pif_buildings_building_galactic_memorial_3_triggered_planet_modifier_pop_government_ethic_attraction_9aace8eb7b34f175
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_gestalt = yes
+		}
+		OR = {
+			is_planet_class = pc_nuked
+			is_planet_class = pc_relic
+		}
+	}
+	planet_crime_no_happiness_add = @pif_buildings_building_galactic_memorial_3_triggered_planet_modifier_planet_crime_no_happiness_add_b7d8f0582443acd8
+}

@@ -1,12 +1,6 @@
-# PIF building category: AVAILABILITY
-# Vanilla building: building_cradle_sanctum
-# Vanilla class: regular
-# Vanilla source: buildings/23_shroud_buildings.txt
-
 empire_limit = {
-	base = @pif_building_cradle_sanctum_limits_base_1
+	base = @pif_buildings_building_cradle_sanctum_empire_limit_base
 }
-
 potential = {
 	has_shroud_dlc = yes
 	exists = owner
@@ -18,7 +12,6 @@ potential = {
 		has_modifier = slave_colony
 	}
 }
-
 allow = {
 	has_major_upgraded_capital = yes
 }

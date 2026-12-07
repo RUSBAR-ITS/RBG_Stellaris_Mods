@@ -1,13 +1,15 @@
-# PIF building category: TPM
-# Vanilla building: building_fe_dome
-# Vanilla class: regular
-# Vanilla source: buildings/13_fallen_empire_buildings.txt
-
+planet_modifier = {
+	planet_housing_add = @pif_buildings_building_fe_dome_planet_modifier_planet_housing_add
+	planet_amenities_add = @pif_buildings_building_fe_dome_planet_modifier_planet_amenities_add
+	planet_pops_upkeep_mult = @pif_buildings_building_fe_dome_planet_modifier_planet_pops_upkeep_mult
+}
 triggered_planet_modifier = {
 	potential = {
-		always = yes
+		owner? = {
+			is_wilderness_empire = yes
+			has_tradition = tr_purity_finish
+		}
 	}
-	planet_housing_add = @pif_building_fe_dome_planet_state_planet_housing_add_1
-	planet_amenities_add = @pif_building_fe_dome_planet_state_planet_amenities_add_2
-	planet_pops_upkeep_mult = @pif_building_fe_dome_economic_modifiers_planet_pops_upkeep_mult_1
+	planet_building_build_speed_mult = @pif_buildings_building_fe_dome_triggered_planet_modifier_planet_building_build_speed_mult_36de3a493200833a
+	planet_decision_enact_speed_mult = @pif_buildings_building_fe_dome_triggered_planet_modifier_planet_decision_enact_speed_mult_fa5411a1281b0b16
 }

@@ -1,36 +1,23 @@
-# PIF job category: POP_CONFIG
-# Vanilla job: colonist
-# Vanilla class: worker
-# Vanilla source: pop_jobs/03_worker_jobs.txt
-
-exempt_from_ai_amenity_prioritization = @pif_colonist_job_flags_exempt_from_ai_amenity_prioritization_1
-
+exempt_from_ai_amenity_prioritization = @pif_jobs_colonist_exempt_from_ai_amenity_prioritization_8c86034f95647f5e
 tags = {
 	amenities
 }
-
 weight = {
-	weight = @pif_colonist_job_weight_weight_1
+	weight = @pif_jobs_colonist_weight_weight_3dae40ea1832ac62
 	mult = value:scripted_modifier_job_weight_mult|MODIFIER|pop_job_amenities_mult|
 	modifier = {
-		factor = @pif_colonist_job_weight_factor_2
+		factor = @pif_jobs_colonist_weight_modifier_factor_65000d0f71276fe1
 		can_take_servant_job = yes
 	}
 	modifier = {
-		factor = @pif_colonist_job_weight_factor_3
+		factor = @pif_jobs_colonist_weight_modifier_factor_55118fc3e5b35875
 		is_enslaved = yes
 		has_slavery_type = {
 			type = slavery_indentured
 		}
 	}
 }
-
-promotion = {
-	time = @pif_colonist_promotion_time_1
-	effect = {
-		pop_amount_change_category = {
-			CATEGORY = worker
-			AMOUNT = local_pop_amount
-		}
-	}
+leader_background_class_weight = {
+	official = @pif_jobs_colonist_leader_background_class_weight_official
+	scientist = @pif_jobs_colonist_leader_background_class_weight_scientist
 }

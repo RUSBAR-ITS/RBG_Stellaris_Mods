@@ -1,10 +1,4 @@
-# PIF building category: AVAILABILITY
-# Vanilla building: building_medical_2
-# Vanilla class: regular
-# Vanilla source: buildings/07_amenity_buildings.txt
-
 can_build = no
-
 potential = {
 	exists = owner
 	owner = {
@@ -36,13 +30,12 @@ potential = {
 				NOT = {
 					has_forbidden_jobs = entertainer
 				}
-				planet_stability < @pif_building_medical_2_availability_thresholds_planet_stability_1
-				free_amenities < @pif_building_medical_2_availability_thresholds_free_amenities_2
+				planet_stability < @pif_buildings_building_medical_2_potential_owner_or_root_planet_stability
+				free_amenities < @pif_buildings_building_medical_2_potential_owner_or_root_free_amenities
 			}
 		}
 	}
 }
-
 prerequisites = {
 	"tech_frontier_health"
 }

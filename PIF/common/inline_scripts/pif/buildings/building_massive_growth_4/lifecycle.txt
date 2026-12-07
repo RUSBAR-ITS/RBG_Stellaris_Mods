@@ -1,10 +1,4 @@
-# PIF building category: LIFECYCLE
-# Vanilla building: building_massive_growth_4
-# Vanilla class: regular
-# Vanilla source: buildings/21_wilderness_buildings.txt
-
 can_demolish = yes
-
 destroy_trigger = {
 	OR = {
 		AND = {
@@ -27,7 +21,6 @@ destroy_trigger = {
 		has_modifier = resort_colony
 	}
 }
-
 on_queued = {
 	if = {
 		limit = {
@@ -57,7 +50,6 @@ on_queued = {
 		}
 	}
 }
-
 on_unqueued = {
 	unqueue_biomass_effect = yes
 }

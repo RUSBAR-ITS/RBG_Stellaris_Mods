@@ -1,8 +1,20 @@
-# PIF building category: TPM
-# Vanilla building: building_psionic_offices
-# Vanilla class: branch
-# Vanilla source: buildings/14_branch_office_buildings.txt
-
+triggered_planet_modifier = {
+	potential = {
+		branch_office_owner = {
+			is_criminal_syndicate = yes
+		}
+	}
+	planet_crime_add = @pif_buildings_building_psionic_offices_triggered_planet_modifier_planet_crime_add_4ebf967c56e3d2b8
+	mult = branch_office_owner.value:scripted_modifier_mult|MODIFIER|branch_office_holding_crime_mult|
+}
+triggered_planet_modifier = {
+	potential = {
+		branch_office_owner = {
+			is_criminal_syndicate = yes
+		}
+	}
+	planet_crime_floor_add = @pif_buildings_building_psionic_offices_triggered_planet_modifier_planet_crime_floor_add_27e8b487b7ebbe50
+}
 triggered_country_modifier = {
 	potential = {
 		branch_office_owner = {
@@ -10,5 +22,21 @@ triggered_country_modifier = {
 			is_corporeal_authority = yes
 		}
 	}
-	psionic_aura_effectiveness_mult = 0.02
+	psionic_aura_effectiveness_mult = @pif_buildings_building_psionic_offices_triggered_country_modifier_psionic_aura_effectiveness_mult_d107ddba812436bb
+}
+triggered_planet_modifier = {
+	potential = {
+		branch_office_owner = {
+			has_valid_civic = civic_corporate_chosen
+		}
+	}
+	planet_traders_trade_produces_add = @pif_buildings_building_psionic_offices_triggered_planet_modifier_planet_traders_trade_produces_add_5f0e64bf27fa5651
+}
+triggered_country_modifier = {
+	potential = {
+		branch_office_owner = {
+			has_valid_civic = civic_corporate_chosen
+		}
+	}
+	job_capital_trader_add = @pif_buildings_building_psionic_offices_triggered_country_modifier_job_capital_trader_add_5ab48d19bb527d76
 }

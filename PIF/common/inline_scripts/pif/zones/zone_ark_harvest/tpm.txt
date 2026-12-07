@@ -1,0 +1,93 @@
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_gestalt = no
+		}
+		planet_is_habitat_equivalent = no
+		planet_is_ecu_equivalent = no
+		planet_is_ring_world_equivalent = no
+	}
+	job_ark_harvester_add = @pif_zones_zone_ark_harvest_triggered_district_planet_modifier_job_ark_harvester_add_8ea08d4d4d9ee6e4
+}
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_regular_empire = yes
+		}
+		planet_is_habitat_equivalent = yes
+	}
+	job_ark_harvester_add = @pif_zones_zone_ark_harvest_triggered_district_planet_modifier_job_ark_harvester_add_f947904953e04350
+	mult = owner.value:hab_void_dweller_jobs
+}
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_regular_empire = yes
+		}
+		planet_is_ecu_equivalent = yes
+	}
+	job_ark_harvester_add = @pif_zones_zone_ark_harvest_triggered_district_planet_modifier_job_ark_harvester_add_b115186079531402
+	mult = @pif_zones_zone_ark_harvest_triggered_district_planet_modifier_mult_7b48f6f9d140ef4d
+}
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_regular_empire = yes
+		}
+		planet_is_ring_world_equivalent = yes
+	}
+	job_ark_harvester_add = @pif_zones_zone_ark_harvest_triggered_district_planet_modifier_job_ark_harvester_add_2a7f189449511f91
+	mult = @pif_zones_zone_ark_harvest_triggered_district_planet_modifier_mult_8aa5d45486ad078c
+}
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_gestalt = yes
+		}
+		planet_is_habitat_equivalent = no
+		planet_is_ecu_equivalent = no
+		planet_is_ring_world_equivalent = no
+	}
+	job_ark_harvester_gestalt_add = @pif_zones_zone_ark_harvest_triggered_district_planet_modifier_job_ark_harvester_gestalt_add_c2ce3050de5257eb
+}
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_gestalt = yes
+		}
+		planet_is_habitat_equivalent = yes
+	}
+	job_ark_harvester_add = @pif_zones_zone_ark_harvest_triggered_district_planet_modifier_job_ark_harvester_add_e18ae039e1a6553a
+	mult = owner.value:hab_void_dweller_jobs
+}
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_gestalt = yes
+		}
+		planet_is_ecu_equivalent = yes
+	}
+	job_ark_harvester_add = @pif_zones_zone_ark_harvest_triggered_district_planet_modifier_job_ark_harvester_add_e0e0a08b2fc63650
+	mult = @pif_zones_zone_ark_harvest_triggered_district_planet_modifier_mult_c22dcd6d7a6c1c8c
+}
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_gestalt = yes
+		}
+		planet_is_ring_world_equivalent = yes
+	}
+	job_ark_harvester_add = @pif_zones_zone_ark_harvest_triggered_district_planet_modifier_job_ark_harvester_add_4dbf48420485556d
+	mult = @pif_zones_zone_ark_harvest_triggered_district_planet_modifier_mult_768d9ee0944c2417
+}
+planet_modifier = {
+	zone_building_slots_add = @pif_zone_ark_harvest_building_capacity_max_buildings_1
+}

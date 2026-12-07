@@ -1,6 +1,62 @@
-# PIF job category: TPM
-# Vanilla job: healthcare
-# Vanilla class: specialist
-# Vanilla source: pop_jobs/02_specialist_jobs.txt
-
-# Empty PIF job category hook.
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			NOT = {
+				has_valid_civic = civic_dystopian_society
+			}
+		}
+	}
+	planet_amenities_add = @pif_jobs_healthcare_triggered_planet_modifier_planet_amenities_add_73812cabba844580
+	mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+}
+triggered_planet_modifier = {
+	potential = {
+		colony? = {
+			has_branch_office = yes
+			has_holding = {
+				holding = building_corporate_clinics
+				owner = branch_office_owner
+			}
+		}
+	}
+	planet_amenities_add = @pif_jobs_healthcare_triggered_planet_modifier_planet_amenities_add_ff01ed51e31ffae7
+	mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+}
+triggered_planet_modifier = {
+	potential = {
+		always = yes
+	}
+	logistic_growth_mult = @pif_jobs_healthcare_triggered_planet_modifier_logistic_growth_mult_ee65d6a527302256
+	bonus_pop_growth_mult = @pif_jobs_healthcare_triggered_planet_modifier_bonus_pop_growth_mult_b7c2554356242734
+}
+triggered_planet_modifier = {
+	potential = {
+		colony? = {
+			has_building = building_medical_3
+		}
+	}
+	planet_pops_organics_upkeep_mult = @pif_jobs_healthcare_triggered_planet_modifier_planet_pops_organics_upkeep_mult_6d88d5292aab58ae
+}
+triggered_planet_modifier = {
+	potential = {
+		healthcare_is_genomic_researcher_trigger = yes
+		exists = owner
+		owner = {
+			has_cloning_artificial_population_tradition = yes
+			is_gestalt = no
+		}
+	}
+	planet_crime_add = @pif_jobs_healthcare_triggered_planet_modifier_planet_crime_add_49025b11fdebcc44
+}
+triggered_planet_modifier = {
+	potential = {
+		healthcare_is_genomic_researcher_trigger = yes
+		exists = owner
+		owner = {
+			has_cloning_artificial_population_tradition = yes
+			is_gestalt = yes
+		}
+	}
+	planet_crime_no_happiness_add = @pif_jobs_healthcare_triggered_planet_modifier_planet_crime_no_happiness_add_daa5ca4c581df312
+}

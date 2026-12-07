@@ -1,8 +1,3 @@
-# Planetary Infrastructure Framework (PIF)
-# Generated from vanilla buildings/03_resource_buildings.txt
-# Object type: building
-# Building class: regular
-
 building_mineral_purification_plant = {
 	desc = {
 		trigger = {
@@ -18,7 +13,7 @@ building_mineral_purification_plant = {
 		}
 		text = building_scrap_processing_plant_desc
 	}
-	base_buildtime = @pif_building_mineral_purification_plant_construction_base_buildtime_1
+	base_buildtime = @pif_buildings_building_mineral_purification_plant_base_buildtime
 	category = resource
 	inline_script = "pif/buildings/building_mineral_purification_plant/building_config"
 	inline_script = "pif/buildings/building_mineral_purification_plant/availability"

@@ -1,32 +1,12 @@
-# PIF job category: POP_CONFIG
-# Vanilla job: bio_trophy_unemployment
-# Vanilla class: special_other
-# Vanilla source: pop_jobs/15_unemployment.txt
-
-count_as_available_for_ai = @pif_bio_trophy_unemployment_job_flags_count_as_available_for_ai_2
-
+count_as_available_for_ai = @pif_jobs_bio_trophy_unemployment_count_as_available_for_ai
 tags = {
 	unity
 }
-
 weight = {
-	weight = @pif_bio_trophy_unemployment_job_weight_weight_1
+	weight = @pif_jobs_bio_trophy_unemployment_weight_weight
 }
-
-can_set_priority = @pif_bio_trophy_unemployment_job_flags_can_set_priority_3
-
-contributes_to_diplo_weight = @pif_bio_trophy_unemployment_job_flags_contributes_to_diplo_weight_4
-
-promotion = {
-	time = @pif_bio_trophy_unemployment_promotion_time_1
-	effect = {
-		pop_amount_change_category = {
-			CATEGORY = bio_trophy_unemployment
-			AMOUNT = local_pop_amount
-		}
-	}
-}
-
+can_set_priority = @pif_jobs_bio_trophy_unemployment_can_set_priority
+contributes_to_diplo_weight = @pif_jobs_bio_trophy_unemployment_contributes_to_diplo_weight
 auto_trait_prio = {
 	trait_charismatic
 	trait_crafted_smiles

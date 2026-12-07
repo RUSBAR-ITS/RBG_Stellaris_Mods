@@ -1,0 +1,20 @@
+can_build = no
+potential = {
+	owner? = {
+		has_origin = origin_forever_cruise
+		NOT = {
+			has_country_flag = forever_cruise_over
+		}
+	}
+}
+prerequisites = {
+	"tech_paradise_dome"
+}
+show_tech_unlock_if = {
+	owner? = {
+		has_origin = origin_forever_cruise
+		NOT = {
+			has_country_flag = forever_cruise_over
+		}
+	}
+}

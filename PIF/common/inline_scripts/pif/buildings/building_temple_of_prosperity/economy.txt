@@ -1,27 +1,38 @@
-# PIF building category: ECONOMY
-# Vanilla building: building_temple_of_prosperity
-# Vanilla class: branch
-# Vanilla source: buildings/14_branch_office_buildings.txt
-
 resources = {
 	category = planet_branch_office_buildings
 	cost = {
-		influence = @pif_building_temple_of_prosperity_cost_cost_influence_1
-		minerals = @pif_building_temple_of_prosperity_cost_cost_minerals_2
+		trigger = {
+			from? = {
+				is_nomadic = no
+			}
+		}
+		minerals = @pif_buildings_building_temple_of_prosperity_resources_cost_minerals_74b8766ebff26e4c
+	}
+	cost = {
+		trigger = {
+			from? = {
+				is_nomadic = yes
+			}
+		}
+		rare_crystals = @pif_buildings_building_temple_of_prosperity_resources_cost_rare_crystals_a9f817c8165a1624
+		mult = @pif_buildings_building_temple_of_prosperity_resources_cost_mult_d97ce6e4a9826a6d
+	}
+	cost = {
+		influence = @pif_buildings_building_temple_of_prosperity_resources_cost_influence_6c3b3c866aea45a6
 	}
 	cost = {
 		trigger = {
 			owner = {
-				has_authority = auth_corporate
+				is_megacorp = yes
 			}
 		}
-		influence = @pif_building_temple_of_prosperity_cost_cost_influence_1
+		influence = @pif_buildings_building_temple_of_prosperity_resources_cost_influence_42cac4644c742237
 	}
 	produces = {
-		unity = @pif_building_temple_of_prosperity_economic_modifiers_produces_unity_1
+		unity = @pif_buildings_building_temple_of_prosperity_resources_produces_unity_5f83eb0e245e7025
 		mult = value:branch_office_value_for_buildings
 	}
 	upkeep = {
-		energy = @pif_building_temple_of_prosperity_upkeep_upkeep_energy_1
+		energy = @pif_buildings_building_temple_of_prosperity_resources_upkeep_energy_b05ad8aa74d49ea2
 	}
 }

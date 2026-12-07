@@ -1,15 +1,7 @@
-# PIF building category: AVAILABILITY
-# Vanilla building: building_affluence_emporium
-# Vanilla class: regular
-# Vanilla source: buildings/13_fallen_empire_buildings.txt
-
 can_build = yes
-
-planet_limit = @pif_building_affluence_emporium_limits_planet_limit_1
-
+planet_limit = @pif_buildings_building_affluence_emporium_planet_limit
 potential = {
-	exists = owner
-	owner = {
+	owner? = {
 		OR = {
 			is_fallen_empire = yes
 			has_country_flag = affluence_emporium_can_build
@@ -23,11 +15,10 @@ potential = {
 		has_modifier = penal_colony
 	}
 }
-
 allow = {
 	custom_tooltip = {
 		fail_text = ancrel.10004.failtext
-		owner = {
+		owner? = {
 			OR = {
 				check_variable = {
 					which = affluence_emporium_build_count
@@ -39,5 +30,4 @@ allow = {
 		}
 	}
 }
-
 show_in_tech = tech_fe_affluence_1

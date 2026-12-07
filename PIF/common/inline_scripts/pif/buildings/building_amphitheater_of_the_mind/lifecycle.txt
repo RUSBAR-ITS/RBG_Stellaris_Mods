@@ -1,14 +1,7 @@
-# PIF building category: LIFECYCLE
-# Vanilla building: building_amphitheater_of_the_mind
-# Vanilla class: regular
-# Vanilla source: buildings/20_machine_age_buildings.txt
-
 can_demolish = no
-
 convert_to = {
 	building_temple
 }
-
 destroy_trigger = {
 	exists = owner
 	OR = {
@@ -32,7 +25,6 @@ destroy_trigger = {
 		}
 	}
 }
-
 upgrades = {
 	building_grand_concert_hall_of_the_mind
 }

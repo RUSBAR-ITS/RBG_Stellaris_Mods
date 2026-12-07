@@ -1,0 +1,18 @@
+potential = {
+	hidden_trigger = {
+		owner? = {
+			is_wilderness_empire = no
+			has_origin = origin_forever_cruise
+			NOT = {
+				has_country_flag = forever_cruise_over
+			}
+		}
+	}
+}
+unlock = {
+	hidden_trigger = {
+		owner? = {
+			is_wilderness_empire = no
+		}
+	}
+}

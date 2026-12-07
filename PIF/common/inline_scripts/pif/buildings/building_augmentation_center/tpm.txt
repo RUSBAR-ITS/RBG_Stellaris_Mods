@@ -1,17 +1,108 @@
-# PIF building category: TPM
-# Vanilla building: building_augmentation_center
-# Vanilla class: regular
-# Vanilla source: buildings/20_machine_age_buildings.txt
-
 triggered_planet_modifier = {
 	potential = {
-		exists = owner
-		owner = {
+		owner? = {
 			OR = {
 				has_active_tradition = tr_cybernetics_augmentation_centers
 				has_valid_civic = civic_machine_assimilator
 			}
 		}
 	}
-	auto_mod_monthly_add = @pif_building_augmentation_center_tpm_auto_mod_monthly_add_1
+	auto_mod_monthly_add = @pif_buildings_building_augmentation_center_triggered_planet_modifier_auto_mod_monthly_add_4de4c78b37bb4892
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			is_regular_empire = yes
+		}
+	}
+	job_augmentor_add = @pif_buildings_building_augmentation_center_triggered_planet_modifier_job_augmentor_add_b2e8d28255bdc84e
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			has_active_tradition = tr_cybernetics_augmentation_overload
+		}
+	}
+	job_augmentor_add = @pif_buildings_building_augmentation_center_triggered_planet_modifier_job_augmentor_add_4a862713c8684d14
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			is_gestalt = yes
+		}
+	}
+	job_augmentor_drone_add = @pif_buildings_building_augmentation_center_triggered_planet_modifier_job_augmentor_drone_add_f7e538655e62a85f
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			has_valid_civic = civic_machine_assimilator
+		}
+	}
+	job_augmentor_drone_add = @pif_buildings_building_augmentation_center_triggered_planet_modifier_job_augmentor_drone_add_bab9061dfe1f0923
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			has_country_flag = cyber_augmentation_center_government
+		}
+	}
+	planet_jobs_unity_produces_mult = @pif_buildings_building_augmentation_center_triggered_planet_modifier_planet_jobs_unity_produces_mult_0f58755d0efa095d
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			has_country_flag = cyber_augmentation_center_corporate
+		}
+	}
+	planet_jobs_consumer_goods_produces_mult = @pif_buildings_building_augmentation_center_triggered_planet_modifier_planet_jobs_consumer_goods_produces_mu_4c76dd06580dc36e
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			has_country_flag = cyber_augmentation_center_independent
+		}
+	}
+	planet_jobs_upkeep_mult = @pif_buildings_building_augmentation_center_triggered_planet_modifier_planet_jobs_upkeep_mult_990ccbd734ff2858
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			has_country_flag = cyber_focus_rulers
+		}
+	}
+	cyborg_ruler_bonus_workforce_mult = @pif_buildings_building_augmentation_center_triggered_planet_modifier_cyborg_ruler_bonus_workforce_mult_94eb6484d3e9cfcb
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			has_country_flag = cyber_focus_specialists
+		}
+	}
+	cyborg_specialist_bonus_workforce_mult = @pif_buildings_building_augmentation_center_triggered_planet_modifier_cyborg_specialist_bonus_workforce_mult_55a08a8455c73b9c
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			has_country_flag = cyber_focus_workers
+		}
+	}
+	cyborg_worker_bonus_workforce_mult = @pif_buildings_building_augmentation_center_triggered_planet_modifier_cyborg_worker_bonus_workforce_mult_53146bb7c9c2a3de
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			has_country_flag = cyber_focus_everyone
+		}
+	}
+	cyborg_pop_bonus_workforce_mult = @pif_buildings_building_augmentation_center_triggered_planet_modifier_cyborg_pop_bonus_workforce_mult_dc86317e38487a5b
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			has_origin = origin_unplugged
+			has_tradition = tr_cybernetics_augmentation_overload
+		}
+	}
+	cyborg_pop_bonus_workforce_mult = @pif_buildings_building_augmentation_center_triggered_planet_modifier_cyborg_pop_bonus_workforce_mult_aeb2956e37188408
 }

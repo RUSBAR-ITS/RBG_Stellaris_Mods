@@ -1,0 +1,22 @@
+{
+  "source": "zone_slots",
+  "hooks": [
+    "zs_config",
+    "availability"
+  ],
+  "fields": {
+    "root": [
+      "start"
+    ],
+    "zs_config": [
+      "exclude",
+      "excluded_zone_sets",
+      "include",
+      "included_zone_sets"
+    ],
+    "availability": [
+      "potential",
+      "unlock"
+    ]
+  }
+}

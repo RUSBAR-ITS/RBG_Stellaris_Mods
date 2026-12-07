@@ -1,6 +1,45 @@
-# PIF job category: TPM
-# Vanilla job: bath_attendant_machine
-# Vanilla class: simple_drone
-# Vanilla source: pop_jobs/04_gestalt_jobs.txt
-
-# Empty PIF job category hook.
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			NOT = {
+				has_valid_civic = civic_machine_servitor
+			}
+			OR = {
+				NOT = {
+					has_origin = origin_forever_cruise
+				}
+				has_country_flag = forever_cruise_over
+			}
+		}
+	}
+	pop_cat_complex_drone_bonus_workforce_mult = @pif_jobs_bath_attendant_machine_triggered_planet_modifier_pop_cat_complex_drone_bonus_workforce__87f360653c9c1990
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			has_valid_civic = civic_machine_servitor
+			OR = {
+				NOT = {
+					has_origin = origin_forever_cruise
+				}
+				has_country_flag = forever_cruise_over
+			}
+		}
+	}
+	pop_bio_trophy_bonus_workforce_mult = @pif_jobs_bath_attendant_machine_triggered_planet_modifier_pop_bio_trophy_bonus_workforce_mult_ed1511faa40e1faf
+}
+triggered_planet_modifier = {
+	planet_amenities_no_happiness_add = @pif_jobs_bath_attendant_machine_triggered_planet_modifier_planet_amenities_no_happiness_add_53cb7c07ea767116
+	mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			has_origin = origin_forever_cruise
+			NOT = {
+				has_country_flag = forever_cruise_over
+			}
+		}
+	}
+	planet_cruise_passengers_produces_mult = @pif_jobs_bath_attendant_machine_triggered_planet_modifier_planet_cruise_passengers_produces_mult_ae64e6c16e54e25c
+}

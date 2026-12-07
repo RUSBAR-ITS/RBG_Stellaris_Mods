@@ -1,15 +1,8 @@
-# PIF job category: AVAILABILITY
-# Vanilla job: livestock_zoo_beast
-# Vanilla class: special_other
-# Vanilla source: pop_jobs/00_other_jobs.txt
-
-is_capped_by_modifier = @pif_livestock_zoo_beast_job_flags_is_capped_by_modifier_1
-
+is_capped_by_modifier = @pif_jobs_livestock_zoo_beast_is_capped_by_modifier
 possible_pre_triggers = {
 	is_sapient = yes
 	is_robotic = no
 }
-
 possible = {
 	exists = owner
 	OR = {
@@ -27,12 +20,12 @@ possible = {
 			country = owner
 		}
 	}
-	planet = {
-		exists = owner
-		owner = {
+	colony = {
+		owner? = {
 			has_valid_civic = civic_warrior_culture
 		}
 		has_active_building = building_xeno_zoo
 	}
 	is_lithoid = no
+	is_infernal = no
 }

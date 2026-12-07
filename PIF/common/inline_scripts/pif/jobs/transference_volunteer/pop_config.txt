@@ -1,40 +1,31 @@
-# PIF job category: POP_CONFIG
-# Vanilla job: transference_volunteer
-# Vanilla class: specialist
-# Vanilla source: pop_jobs/15_biogenesis_jobs.txt
-
-can_be_automated = @pif_transference_volunteer_job_flags_can_be_automated_1
-
+can_be_automated = @pif_jobs_transference_volunteer_can_be_automated
 tags = {
 	telepath
 	unity
 }
-
 weight = {
-	weight = @pif_transference_volunteer_job_weight_weight_1
-	mult = @pif_transference_volunteer_job_weight_mult_2
-	mult = value:job_weights_modifier|JOB|transference_volunteer|RESOURCE|unity|
+	weight = @pif_jobs_transference_volunteer_weight_weight
+	mult = @pif_jobs_transference_volunteer_weight_mult
 	modifier = {
-		factor = @pif_transference_volunteer_job_weight_factor_3
+		factor = @pif_jobs_transference_volunteer_weight_modifier_factor_03f51059834584a6
 		has_citizenship_rights = no
 	}
 	modifier = {
-		factor = @pif_transference_volunteer_job_weight_factor_4
+		factor = @pif_jobs_transference_volunteer_weight_modifier_factor_50720bf14b2e0106
 		has_trait = trait_resilient
 	}
 	modifier = {
-		factor = @pif_transference_volunteer_job_weight_factor_5
+		factor = @pif_jobs_transference_volunteer_weight_modifier_factor_c436fdb807b1ff84
 		can_take_servant_job = yes
 	}
 	modifier = {
-		factor = @pif_transference_volunteer_job_weight_factor_5
+		factor = @pif_jobs_transference_volunteer_weight_modifier_factor_49629368e796c4b2
 		is_enslaved = yes
 		has_slavery_type = {
 			type = slavery_indentured
 		}
 	}
 }
-
 auto_trait_prio = {
 	trait_traditional
 	trait_expressed_tradition
@@ -42,14 +33,4 @@ auto_trait_prio = {
 	trait_cyborg_propaganda_machines
 	trait_malleable_unity
 	trait_adaptive_unity
-}
-
-promotion = {
-	time = @pif_transference_volunteer_promotion_time_1
-	effect = {
-		pop_amount_change_category = {
-			CATEGORY = specialist
-			AMOUNT = local_pop_amount
-		}
-	}
 }

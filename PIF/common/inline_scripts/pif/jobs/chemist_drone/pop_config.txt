@@ -1,34 +1,16 @@
-# PIF job category: POP_CONFIG
-# Vanilla job: chemist_drone
-# Vanilla class: complex_drone
-# Vanilla source: pop_jobs/04_gestalt_jobs.txt
-
 tags = {
 	strategic_resource
 	volatile_motes
 }
-
 weight = {
-	weight = @pif_chemist_drone_job_weight_weight_1
-	mult = value:job_weights_modifier|JOB|chemist_drone|RESOURCE|volatile_motes|
+	weight = @pif_jobs_chemist_drone_weight_weight_d1ff3d4ed54c632e
 	mult = value:scripted_job_weight_shroud_forged_mult
 	modifier = {
-		factor = @pif_chemist_drone_job_weight_factor_2
-		exists = owner
+		factor = @pif_jobs_chemist_drone_weight_modifier_factor_0bc1facb78d50268
 		years_passed < 1
-		owner = {
+		owner? = {
 			has_valid_civic = civic_machine_assimilator
 		}
 		has_trait = trait_cybernetic
-	}
-}
-
-promotion = {
-	time = @pif_chemist_drone_promotion_time_1
-	effect = {
-		pop_amount_change_category = {
-			CATEGORY = complex_drone
-			AMOUNT = local_pop_amount
-		}
 	}
 }

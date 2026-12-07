@@ -1,0 +1,12 @@
+possible_pre_triggers = {
+	has_owner = yes
+	is_being_purged = no
+	is_being_assimilated = no
+}
+possible_precalc = can_fill_ruler_job
+possible = {
+	entertainer_job_check_trigger = yes
+	owner = {
+		has_origin = origin_forever_cruise
+	}
+}

@@ -1,23 +1,18 @@
-# PIF building category: ECONOMY
-# Vanilla building: building_lifecrypt_machine_2
-# Vanilla class: regular
-# Vanilla source: buildings/23_shroud_buildings.txt
-
 resources = {
 	category = planet_buildings
 	produces = {
 		trigger = {
 			exists = owner
 		}
-		unity = @pif_building_lifecrypt_machine_2_economic_modifiers_produces_unity_1
+		unity = @pif_buildings_building_lifecrypt_machine_2_resources_produces_unity_94d15883284b6f31
 		multiplier = owner.trigger:num_ascension_perks
 	}
 	cost = {
-		minerals = @pif_building_lifecrypt_machine_2_cost_cost_minerals_1
-		rare_crystals = @pif_building_lifecrypt_machine_2_cost_cost_rare_crystals_2
+		minerals = @pif_buildings_building_lifecrypt_machine_2_resources_cost_minerals_0b42e489f901a6d6
+		rare_crystals = @pif_buildings_building_lifecrypt_machine_2_resources_cost_rare_crystals_482a9e12d00f15e1
 	}
 	upkeep = {
-		energy = @pif_building_lifecrypt_machine_2_upkeep_upkeep_energy_1
-		rare_crystals = @pif_building_lifecrypt_machine_2_upkeep_upkeep_rare_crystals_2
+		energy = @pif_buildings_building_lifecrypt_machine_2_resources_upkeep_energy_19401c4476c91c4e
+		rare_crystals = @pif_buildings_building_lifecrypt_machine_2_resources_upkeep_rare_crystals_c4299e196ebd8830
 	}
 }

@@ -1,20 +1,40 @@
-# PIF building category: TPM
-# Vanilla building: building_league_offices
-# Vanilla class: regular
-# Vanilla source: buildings/08_unity_buildings.txt
-
-triggered_country_modifier = {
+triggered_planet_modifier = {
 	potential = {
-		always = yes
+		exists = owner
+		owner = {
+			is_wilderness_empire = yes
+			has_tradition = tr_purity_finish
+		}
 	}
-	country_edict_fund_add = @pif_building_league_offices_tpm_country_edict_fund_add_1
+	planet_building_build_speed_mult = @pif_buildings_building_league_offices_triggered_planet_modifier_planet_building_build_speed_mult_9f9683fa61e49152
+	planet_decision_enact_speed_mult = @pif_buildings_building_league_offices_triggered_planet_modifier_planet_decision_enact_speed_mult_2180c8b8b6cd95eb
 }
-
+country_modifier = {
+	country_edict_fund_add = @pif_buildings_building_league_offices_country_modifier_country_edict_fund_add
+}
 triggered_country_modifier = {
 	potential = {
 		owner = {
 			has_ascension_perk = ap_archaeoengineers
 		}
 	}
-	country_edict_fund_add = @pif_building_league_offices_tpm_country_edict_fund_add_1
+	country_edict_fund_add = @pif_buildings_building_league_offices_triggered_country_modifier_country_edict_fund_add_d7b6fba544702d3e
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_regular_empire = yes
+		}
+	}
+	job_bureaucrat_add = @pif_buildings_building_league_offices_triggered_planet_modifier_job_bureaucrat_add_9493257dc0cbb846
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_regular_empire = no
+		}
+	}
+	job_coordinator_add = @pif_buildings_building_league_offices_triggered_planet_modifier_job_coordinator_add_885b5dd1e0d1fd85
 }

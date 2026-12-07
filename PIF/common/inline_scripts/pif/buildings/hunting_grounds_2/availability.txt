@@ -1,14 +1,7 @@
-# PIF building category: AVAILABILITY
-# Vanilla building: hunting_grounds_2
-# Vanilla class: special
-# Vanilla source: buildings/21_grand_archive_buildings.txt
-
 can_build = no
-
 allow = {
 	has_upgraded_capital = yes
 }
-
 show_tech_unlock_if = {
 	OR = {
 		owner = {
@@ -24,7 +17,6 @@ show_tech_unlock_if = {
 		}
 	}
 }
-
 prerequisites = {
 	"tech_heritage_site"
 }

@@ -1,10 +1,4 @@
-# PIF building category: AVAILABILITY
-# Vanilla building: building_galactic_memorial_1
-# Vanilla class: regular
-# Vanilla source: buildings/08_unity_buildings.txt
-
-planet_limit = @pif_building_galactic_memorial_1_limits_planet_limit_1
-
+planet_limit = @pif_buildings_building_galactic_memorial_1_planet_limit
 potential = {
 	exists = owner
 	NOT = {
@@ -14,11 +8,9 @@ potential = {
 		is_memorialist_empire = yes
 	}
 }
-
 prerequisites = {
 	"tech_cultural_heritage"
 }
-
 show_tech_unlock_if = {
 	is_memorialist_empire = yes
 }

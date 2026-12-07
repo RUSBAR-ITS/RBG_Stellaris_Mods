@@ -1,12 +1,18 @@
-# Planetary Infrastructure Framework (PIF)
-# Generated from vanilla buildings/08_unity_buildings.txt
-# Object type: building
-# Building class: regular
-
 building_trophy_vault = {
-	base_buildtime = @pif_building_trophy_vault_construction_base_buildtime_1
+	base_buildtime = @pif_buildings_building_trophy_vault_base_buildtime
 	category = unity
 	icon = building_autocurating_vault
+	triggered_desc = {
+		trigger = {
+			owner? = {
+				has_origin = origin_forever_cruise
+				NOT = {
+					has_country_flag = forever_cruise_over
+				}
+			}
+		}
+		text = building_trophy_vault_forever_cruise_effect
+	}
 	inline_script = "pif/buildings/building_trophy_vault/building_config"
 	inline_script = "pif/buildings/building_trophy_vault/availability"
 	inline_script = "pif/buildings/building_trophy_vault/economy"

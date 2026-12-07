@@ -1,17 +1,12 @@
-# Planetary Infrastructure Framework (PIF)
-# Generated from vanilla buildings/15_overlord_holdings.txt
-# Object type: building
-# Building class: holding
-
 holding_idyllic_bloom = {
-	base_buildtime = @pif_holding_idyllic_bloom_construction_base_buildtime_1
+	base_buildtime = @pif_buildings_holding_idyllic_bloom_base_buildtime
 	owner_type = subject_holding
 	icon = building_gaiaseeders_4
 	category = government
 	triggered_desc = {
 		trigger = {
 			planet = {
-				has_planet_flag = anti_cheese_idyllic_bloom_flag
+				has_carrier_flag = anti_cheese_idyllic_bloom_flag
 			}
 		}
 		text = holding_idyllic_bloom_effect_timer
@@ -20,7 +15,7 @@ holding_idyllic_bloom = {
 		trigger = {
 			planet = {
 				NOT = {
-					has_planet_flag = anti_cheese_idyllic_bloom_flag
+					has_carrier_flag = anti_cheese_idyllic_bloom_flag
 				}
 			}
 		}

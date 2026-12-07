@@ -1,0 +1,162 @@
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_regular_empire = yes
+			is_fallen_empire_spiritualist = no
+		}
+		planet_is_habitat_equivalent = no
+		planet_is_ecu_equivalent = no
+		planet_is_ring_world_equivalent = no
+	}
+	job_farmer_add = @pif_zones_zone_ark_food_triggered_district_planet_modifier_job_farmer_add_abee81166741e489
+}
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_regular_empire = yes
+			is_fallen_empire_spiritualist = no
+		}
+		planet_is_habitat_equivalent = yes
+	}
+	job_farmer_add = @pif_zones_zone_ark_food_triggered_district_planet_modifier_job_farmer_add_933f7f1b598d1275
+	mult = owner.value:hab_void_dweller_jobs
+}
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_regular_empire = yes
+			is_fallen_empire_spiritualist = no
+		}
+		planet_is_ecu_equivalent = yes
+	}
+	job_farmer_add = @pif_zones_zone_ark_food_triggered_district_planet_modifier_job_farmer_add_3ac2dc3ff3aad9c2
+	mult = @pif_zones_zone_ark_food_triggered_district_planet_modifier_mult_54be27c48afd5dee
+}
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_gestalt = no
+			is_nomadic = yes
+		}
+	}
+	job_farmer_add = @pif_zones_zone_ark_food_triggered_district_planet_modifier_job_farmer_add_3a38d9c9aa33f8f8
+}
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_regular_empire = yes
+			is_fallen_empire_spiritualist = no
+		}
+		planet_is_ring_world_equivalent = yes
+	}
+	job_farmer_add = @pif_zones_zone_ark_food_triggered_district_planet_modifier_job_farmer_add_8706139bb34daae9
+	mult = @pif_zones_zone_ark_food_triggered_district_planet_modifier_mult_56261446d7b92b71
+}
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_fallen_empire_spiritualist = yes
+		}
+		planet_is_habitat_equivalent = no
+		planet_is_ecu_equivalent = no
+		planet_is_ring_world_equivalent = no
+	}
+	job_fe_acolyte_farm_add = @pif_zones_zone_ark_food_triggered_district_planet_modifier_job_fe_acolyte_farm_add_554df72231fc8dd3
+}
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_fallen_empire_spiritualist = yes
+		}
+		planet_is_habitat_equivalent = yes
+	}
+	job_fe_acolyte_farm_add = @pif_zones_zone_ark_food_triggered_district_planet_modifier_job_fe_acolyte_farm_add_45982be6877485bd
+	mult = owner.value:hab_void_dweller_jobs
+}
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_fallen_empire_spiritualist = yes
+		}
+		planet_is_ecu_equivalent = yes
+	}
+	job_fe_acolyte_farm_add = @pif_zones_zone_ark_food_triggered_district_planet_modifier_job_fe_acolyte_farm_add_a80bd570ff55955c
+	mult = @pif_zones_zone_ark_food_triggered_district_planet_modifier_mult_6e8e131ff326bb6a
+}
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_fallen_empire_spiritualist = yes
+		}
+		planet_is_ring_world_equivalent = yes
+	}
+	job_fe_acolyte_farm_add = @pif_zones_zone_ark_food_triggered_district_planet_modifier_job_fe_acolyte_farm_add_0373ac04fded6105
+	mult = @pif_zones_zone_ark_food_triggered_district_planet_modifier_mult_9bc7ecd4ea09065d
+}
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_gestalt = yes
+		}
+		planet_is_habitat_equivalent = no
+		planet_is_ecu_equivalent = no
+		planet_is_ring_world_equivalent = no
+	}
+	job_agri_drone_add = @pif_zones_zone_ark_food_triggered_district_planet_modifier_job_agri_drone_add_7e31b9a77814d91c
+}
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_gestalt = yes
+		}
+		planet_is_habitat_equivalent = yes
+	}
+	job_agri_drone_add = @pif_zones_zone_ark_food_triggered_district_planet_modifier_job_agri_drone_add_3ca0c2d9333bd53c
+	mult = owner.value:hab_void_dweller_jobs
+}
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_gestalt = yes
+		}
+		planet_is_ecu_equivalent = yes
+	}
+	job_agri_drone_add = @pif_zones_zone_ark_food_triggered_district_planet_modifier_job_agri_drone_add_38dc10505f330629
+	mult = @pif_zones_zone_ark_food_triggered_district_planet_modifier_mult_a633642a82920044
+}
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_gestalt = yes
+		}
+		planet_is_ring_world_equivalent = yes
+	}
+	job_agri_drone_add = @pif_zones_zone_ark_food_triggered_district_planet_modifier_job_agri_drone_add_f70e473aaaa0b11b
+	mult = @pif_zones_zone_ark_food_triggered_district_planet_modifier_mult_b94a1fe4bb933482
+}
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_gestalt = yes
+			is_nomadic = yes
+		}
+	}
+	job_agri_drone_add = @pif_zones_zone_ark_food_triggered_district_planet_modifier_job_agri_drone_add_a6394d7caa8fe156
+}
+planet_modifier = {
+	zone_building_slots_add = @pif_zone_ark_food_building_capacity_max_buildings_1
+}

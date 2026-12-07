@@ -1,8 +1,3 @@
-# PIF building category: TPM
-# Vanilla building: building_clone_vats
-# Vanilla class: regular
-# Vanilla source: buildings/01_pop_assembly_buildings.txt
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -14,10 +9,9 @@ triggered_planet_modifier = {
 		}
 	}
 	modifier = {
-		auto_mod_monthly_add = @pif_building_clone_vats_tpm_auto_mod_monthly_add_1
+		auto_mod_monthly_add = @pif_buildings_building_clone_vats_triggered_planet_modifier_modifier_auto_mod_monthly_add_12859e0a4256e82d
 	}
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -29,10 +23,45 @@ triggered_planet_modifier = {
 		}
 	}
 	modifier = {
-		auto_mod_monthly_add = @pif_building_clone_vats_tpm_auto_mod_monthly_add_1
+		auto_mod_monthly_add = @pif_buildings_building_clone_vats_triggered_planet_modifier_modifier_auto_mod_monthly_add_59ce6647c9b10503
 	}
 }
-
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			has_cloning_tradition = no
+		}
+	}
+	fake_pop_growth_mod = @pif_buildings_building_clone_vats_triggered_planet_modifier_fake_pop_growth_mod_2e4a29292066b4ae
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			has_cloning_tradition = yes
+			NOT = {
+				has_tradition = tr_genetics_efficient_cloning
+			}
+		}
+	}
+	fake_pop_growth_mod = @pif_buildings_building_clone_vats_triggered_planet_modifier_fake_pop_growth_mod_8cf34861aa6263d1
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			has_cloning_tradition = yes
+			has_tradition = tr_genetics_efficient_cloning
+		}
+	}
+	fake_pop_growth_mod = @pif_buildings_building_clone_vats_triggered_planet_modifier_fake_pop_growth_mod_3646146172f62b64
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			has_country_flag = has_hall_module_propagation
+		}
+	}
+	fake_pop_growth_mod = @pif_buildings_building_clone_vats_triggered_planet_modifier_fake_pop_growth_mod_a1d9848248f78674
+}
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -41,9 +70,8 @@ triggered_planet_modifier = {
 			has_active_tradition = tr_cloning_adopt_clone_army
 		}
 	}
-	clone_soldiers_sustained = 500
+	clone_soldiers_sustained = @pif_buildings_building_clone_vats_triggered_planet_modifier_clone_soldiers_sustained_2639950e0f4cae7e
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -52,9 +80,8 @@ triggered_planet_modifier = {
 			has_active_tradition = tr_cloning_finish_clone_army
 		}
 	}
-	clone_soldiers_sustained = 500
+	clone_soldiers_sustained = @pif_buildings_building_clone_vats_triggered_planet_modifier_clone_soldiers_sustained_a5c1cb5b9c40cfae
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -63,6 +90,6 @@ triggered_planet_modifier = {
 			is_megacorp = yes
 		}
 	}
-	planet_jobs_trade_produces_mult = @pif_building_clone_vats_economic_modifiers_planet_jobs_trade_produces_mult_1
-	planet_amenities_add = @pif_building_clone_vats_planet_state_planet_amenities_add_5
+	planet_jobs_trade_produces_mult = @pif_buildings_building_clone_vats_triggered_planet_modifier_planet_jobs_trade_produces_mult_acfa9144e00ad012
+	planet_amenities_add = @pif_buildings_building_clone_vats_triggered_planet_modifier_planet_amenities_add_9d31e3585ea632ad
 }

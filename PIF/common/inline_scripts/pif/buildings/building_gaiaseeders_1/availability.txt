@@ -1,10 +1,4 @@
-# PIF building category: AVAILABILITY
-# Vanilla building: building_gaiaseeders_1
-# Vanilla class: regular
-# Vanilla source: buildings/02_government_buildings.txt
-
-planet_limit = @pif_building_gaiaseeders_1_limits_planet_limit_1
-
+planet_limit = @pif_buildings_building_gaiaseeders_1_planet_limit
 potential = {
 	exists = owner
 	owner = {
@@ -20,7 +14,6 @@ potential = {
 	}
 	is_artificial = no
 }
-
 allow = {
 	has_upgraded_capital = yes
 }

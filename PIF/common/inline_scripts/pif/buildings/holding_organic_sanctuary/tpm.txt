@@ -1,8 +1,3 @@
-# PIF building category: TPM
-# Vanilla building: holding_organic_sanctuary
-# Vanilla class: holding
-# Vanilla source: buildings/15_overlord_holdings.txt
-
 triggered_planet_modifier = {
 	potential = {
 		exists = planet.owner
@@ -10,6 +5,15 @@ triggered_planet_modifier = {
 			is_gestalt = no
 		}
 	}
-	job_overlord_bio_trophy_add = @pif_holding_organic_sanctuary_jobs_job_overlord_bio_trophy_add_2
-	monthly_loyalty = @pif_holding_organic_sanctuary_tpm_monthly_loyalty_1
+	job_overlord_bio_trophy_add = @pif_buildings_holding_organic_sanctuary_triggered_planet_modifier_job_overlord_bio_trophy_add_d17341dd97477e79
+	monthly_loyalty = @pif_buildings_holding_organic_sanctuary_triggered_planet_modifier_monthly_loyalty_b4a19980a3d05976
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = planet.owner
+		planet.owner = {
+			is_gestalt = yes
+		}
+	}
+	job_overlord_bio_trophy_drone_add = @pif_buildings_holding_organic_sanctuary_triggered_planet_modifier_job_overlord_bio_trophy_drone_add_beaccdf95192db39
 }

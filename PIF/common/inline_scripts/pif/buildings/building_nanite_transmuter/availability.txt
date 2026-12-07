@@ -1,8 +1,3 @@
-# PIF building category: AVAILABILITY
-# Vanilla building: building_nanite_transmuter
-# Vanilla class: regular
-# Vanilla source: buildings/04_manufacturing_buildings.txt
-
 potential = {
 	exists = owner
 	OWNER = {
@@ -25,11 +20,9 @@ potential = {
 		has_modifier = slave_colony
 	}
 }
-
 allow = {
 	has_upgraded_capital = yes
 }
-
 prerequisites = {
 	"tech_nanite_transmutation"
 }

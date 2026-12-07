@@ -1,11 +1,3 @@
-# PIF building category: TPM
-# Vanilla building: building_adakkaria_patriotic_institute
-# Vanilla class: regular
-# Vanilla source: buildings/19_cosmic_storm_buildings.txt
-
-triggered_country_modifier = {
-	potential = {
-		always = yes
-	}
-	ship_shield_damage_mult = 0.1
+country_modifier = {
+	ship_shield_damage_mult = @pif_buildings_building_adakkaria_patriotic_institute_country_modifier_ship_shield_damage_mult
 }

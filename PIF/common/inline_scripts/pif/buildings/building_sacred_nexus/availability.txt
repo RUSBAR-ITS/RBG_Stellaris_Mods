@@ -1,10 +1,4 @@
-# PIF building category: AVAILABILITY
-# Vanilla building: building_sacred_nexus
-# Vanilla class: regular
-# Vanilla source: buildings/08_unity_buildings.txt
-
-planet_limit = @pif_building_sacred_nexus_limits_planet_limit_1
-
+planet_limit = @pif_buildings_building_sacred_nexus_planet_limit
 potential = {
 	exists = owner
 	owner = {
@@ -20,13 +14,10 @@ potential = {
 		has_modifier = slave_colony
 	}
 }
-
-allow = {}
-
+allow = { }
 prerequisites = {
 	"tech_consecration_fields"
 }
-
 show_tech_unlock_if = {
 	OR = {
 		is_spiritualist = yes

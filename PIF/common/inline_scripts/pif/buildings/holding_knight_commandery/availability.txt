@@ -1,14 +1,8 @@
-# PIF building category: AVAILABILITY
-# Vanilla building: holding_knight_commandery
-# Vanilla class: holding
-# Vanilla source: buildings/15_overlord_holdings.txt
-
-planet_limit = @pif_holding_knight_commandery_limits_planet_limit_1
-
+planet_limit = @pif_buildings_holding_knight_commandery_planet_limit
 potential = {
 	owner = {
 		is_wilderness_empire = no
-		overlord = {
+		overlord? = {
 			has_origin = origin_toxic_knights
 			NOT = {
 				has_country_flag = quest_abandoned
@@ -16,11 +10,10 @@ potential = {
 		}
 	}
 }
-
 allow = {
 	exists = planet
 	planet = {
 		is_capital = yes
-		pop_amount >= @pif_holding_knight_commandery_availability_thresholds_pop_amount_1
+		pop_amount >= @pif_buildings_holding_knight_commandery_allow_planet_pop_amount
 	}
 }

@@ -1,8 +1,3 @@
-# PIF job category: SWAP
-# Vanilla job: civilian
-# Vanilla class: special_other
-# Vanilla source: pop_jobs/00_other_jobs.txt
-
 swappable_data = {
 	default = {
 		building_icon = building_residence
@@ -20,9 +15,11 @@ swappable_data = {
 	}
 	swap_type = {
 		trigger = {
-			exists = owner
-			owner = {
-				is_pleasure_seeker_empire = yes
+			owner? = {
+				OR = {
+					is_pleasure_seeker_empire = yes
+					has_active_tenet = tenet_hedonism
+				}
 			}
 		}
 		name = fe_hedonist
@@ -30,5 +27,15 @@ swappable_data = {
 		icon = fe_hedonist
 		building_icon = building_holo_theatres
 		weight = 5
+	}
+	swap_type = {
+		trigger = {
+			civilian_is_sacred_path_civilian = yes
+		}
+		name = sacred_path_civilian
+		desc = job_sacred_path_civilian_desc
+		icon = sacred_path_civilian
+		building_icon = building_temple
+		weight = 10
 	}
 }

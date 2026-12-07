@@ -1,10 +1,4 @@
-# PIF building category: AVAILABILITY
-# Vanilla building: building_slave_processing
-# Vanilla class: regular
-# Vanilla source: buildings/02_government_buildings.txt
-
-planet_limit = @pif_building_slave_processing_limits_planet_limit_1
-
+planet_limit = @pif_buildings_building_slave_processing_planet_limit
 potential = {
 	owner = {
 		is_regular_empire = yes
@@ -17,25 +11,13 @@ potential = {
 		has_modifier = resort_colony
 	}
 }
-
 allow = {
 	has_upgraded_capital = yes
-	if = {
-		limit = {
-			exists = orbital_defence
-		}
-		orbital_defence = {
-			exists = starbase
-			starbase = {
-				NOR = {
-					has_starbase_building = ring_slave_processing_facility
-					is_starbase_building_building = ring_slave_processing_facility
-				}
-			}
-		}
+	orbital_ring_and_arkship_equivalent_absent = {
+		RING = ring_slave_processing_facility
+		ARKSHIP = arkship_slave_processing_facility
 	}
 }
-
 prerequisites = {
 	"tech_neural_implants"
 }

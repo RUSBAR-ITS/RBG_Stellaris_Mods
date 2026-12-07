@@ -1,10 +1,4 @@
-# PIF building category: LIFECYCLE
-# Vanilla building: building_zroni_equilibrator
-# Vanilla class: regular
-# Vanilla source: buildings/12_event_buildings.txt
-
 can_demolish = yes
-
 destroy_trigger = {
 	OR = {
 		NOT = {
@@ -17,7 +11,6 @@ destroy_trigger = {
 		}
 	}
 }
-
 on_built = {
 	if = {
 		limit = {
@@ -34,7 +27,7 @@ on_built = {
 				add_event_chain_counter = {
 					event_chain = shroud_forged_chain
 					counter = shroud_forged_zroni_portal
-					amount = 1
+					amount = @pif_buildings_building_zroni_equilibrator_on_built_if_owner_if_add_event_chain_counter_amount_a791621dd4a66bf8
 				}
 				if = {
 					limit = {
@@ -55,7 +48,6 @@ on_built = {
 		}
 	}
 }
-
 on_destroy = {
 	if = {
 		limit = {
@@ -72,7 +64,7 @@ on_destroy = {
 				add_event_chain_counter = {
 					event_chain = shroud_forged_chain
 					counter = shroud_forged_zroni_portal
-					amount = -1
+					amount = @pif_buildings_building_zroni_equilibrator_on_destroy_if_owner_if_add_event_chain_counter_amount_920e03eeddea134c
 				}
 			}
 			if = {

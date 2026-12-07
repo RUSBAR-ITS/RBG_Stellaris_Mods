@@ -1,26 +1,27 @@
-# PIF job category: ECONOMY
-# Vanilla job: overlord_spawning_drone
-# Vanilla class: complex_drone
-# Vanilla source: pop_jobs/08_overlord_jobs.txt
-
 resources = {
 	category = planet_pop_assemblers
 	upkeep = {
 		trigger = {
-			exists = planet.assembling_species
-			planet.assembling_species = {
-				is_lithoid = no
+			owner? = {
+				is_organic_empire = yes
 			}
 		}
-		food = @pif_overlord_spawning_drone_job_upkeep_upkeep_food_1
+		food = @pif_jobs_overlord_spawning_drone_resources_upkeep_food_b18bdc8227a8c0f9
 	}
 	upkeep = {
 		trigger = {
-			exists = planet.assembling_species
-			planet.assembling_species = {
-				is_lithoid = yes
+			owner? = {
+				is_lithoid_empire = yes
 			}
 		}
-		minerals = @pif_overlord_spawning_drone_job_upkeep_upkeep_minerals_2
+		minerals = @pif_jobs_overlord_spawning_drone_resources_upkeep_minerals_eec1e770e2262ccf
+	}
+	upkeep = {
+		trigger = {
+			owner? = {
+				is_infernal_empire = yes
+			}
+		}
+		alloys = @pif_jobs_overlord_spawning_drone_resources_upkeep_alloys_8298c36e7b6a8fd1
 	}
 }

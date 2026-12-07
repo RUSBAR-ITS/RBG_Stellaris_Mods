@@ -1,10 +1,4 @@
-# PIF building category: AVAILABILITY
-# Vanilla building: building_identity_repository
-# Vanilla class: regular
-# Vanilla source: buildings/20_machine_age_buildings.txt
-
-planet_limit = @pif_building_identity_repository_limits_planet_limit_1
-
+planet_limit = @pif_buildings_building_identity_repository_planet_limit
 potential = {
 	exists = owner
 	owner = {
@@ -14,7 +8,6 @@ potential = {
 		}
 	}
 }
-
 allow = {
 	owner = {
 		has_origin = origin_synthetic_fertility

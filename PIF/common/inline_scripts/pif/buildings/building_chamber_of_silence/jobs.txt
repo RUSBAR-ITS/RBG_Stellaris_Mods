@@ -1,12 +1,6 @@
-# PIF building category: JOBS
-# Vanilla building: building_chamber_of_silence
-# Vanilla class: regular
-# Vanilla source: buildings/23_shroud_buildings.txt
-
 triggered_planet_modifier = {
 	potential = {
-		exists = owner
-		owner = {
+		owner? = {
 			has_psi_corps_tradition = yes
 			is_gestalt = no
 			NOT = {
@@ -14,9 +8,8 @@ triggered_planet_modifier = {
 			}
 		}
 	}
-	job_telepath_add = @pif_building_chamber_of_silence_jobs_job_telepath_add_1
+	job_telepath_add = @pif_buildings_building_chamber_of_silence_triggered_planet_modifier_job_telepath_add_5345d3c9ea9a9263
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -26,17 +19,15 @@ triggered_planet_modifier = {
 			has_valid_civic = civic_dystopian_society
 		}
 	}
-	job_dystopian_telepath_add = @pif_building_chamber_of_silence_jobs_job_dystopian_telepath_add_2
+	job_dystopian_telepath_add = @pif_buildings_building_chamber_of_silence_triggered_planet_modifier_job_dystopian_telepath_add_0dddf891b983b717
 }
-
 triggered_planet_modifier = {
 	potential = {
 		has_shroud_dlc = yes
-		exists = owner
-		owner = {
+		owner? = {
 			has_psi_corps_tradition = yes
 			is_gestalt = yes
 		}
 	}
-	job_telepath_drone_add = @pif_building_chamber_of_silence_jobs_job_telepath_drone_add_3
+	job_telepath_drone_add = @pif_buildings_building_chamber_of_silence_triggered_planet_modifier_job_telepath_drone_add_591afa5340be1d40
 }

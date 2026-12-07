@@ -1,17 +1,11 @@
-# PIF building category: COUNTRY_JOBS
-# Vanilla building: building_corporate_clinics
-# Vanilla class: branch
-# Vanilla source: buildings/14_branch_office_buildings.txt
-
 triggered_country_modifier = {
 	potential = {
 		branch_office_owner = {
 			has_valid_civic = civic_private_healthcare_corporate
 		}
 	}
-	job_capital_trader_add = @pif_building_corporate_clinics_country_jobs_job_capital_trader_add_1
+	job_capital_trader_add = @pif_buildings_building_corporate_clinics_triggered_country_modifier_job_capital_trader_add_269e2870ba8d9875
 }
-
 triggered_country_modifier = {
 	potential = {
 		branch_office_owner = {
@@ -21,5 +15,5 @@ triggered_country_modifier = {
 			}
 		}
 	}
-	job_capital_trader_add = @pif_building_corporate_clinics_country_jobs_job_capital_trader_add_1
+	job_capital_trader_add = @pif_buildings_building_corporate_clinics_triggered_country_modifier_job_capital_trader_add_4bb5dce58935d0eb
 }

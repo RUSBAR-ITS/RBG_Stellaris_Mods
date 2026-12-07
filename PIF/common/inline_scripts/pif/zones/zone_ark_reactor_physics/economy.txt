@@ -1,0 +1,20 @@
+resources = {
+	category = planet_zones
+	cost = {
+		trigger = {
+			from? = {
+				is_nomadic = no
+			}
+		}
+		minerals = @pif_zones_zone_ark_reactor_physics_resources_cost_minerals_e741cbb7122b20ab
+	}
+	cost = {
+		trigger = {
+			from? = {
+				is_nomadic = yes
+			}
+		}
+		alloys = @pif_zones_zone_ark_reactor_physics_resources_cost_alloys_079f5cb88401c101
+		mult = @pif_zones_zone_ark_reactor_physics_resources_cost_mult_d827a33616433d19
+	}
+}

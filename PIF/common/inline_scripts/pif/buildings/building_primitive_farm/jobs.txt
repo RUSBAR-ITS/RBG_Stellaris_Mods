@@ -1,11 +1,3 @@
-# PIF building category: JOBS
-# Vanilla building: building_primitive_farm
-# Vanilla class: regular
-# Vanilla source: buildings/11_primitive_buildings.txt
-
-triggered_planet_modifier = {
-	potential = {
-		always = yes
-	}
-	job_primitive_farmer_add = @pif_building_primitive_farm_jobs_job_primitive_farmer_add_1
+planet_modifier = {
+	job_primitive_farmer_add = @pif_buildings_building_primitive_farm_planet_modifier_job_primitive_farmer_add
 }

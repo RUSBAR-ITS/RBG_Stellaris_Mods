@@ -1,6 +1,26 @@
-# PIF building category: TPM
-# Vanilla building: building_mineral_purification_plant
-# Vanilla class: regular
-# Vanilla source: buildings/03_resource_buildings.txt
-
-# Empty PIF building category hook.
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			is_nomadic = no
+		}
+	}
+	planet_miners_minerals_produces_add = @pif_buildings_building_mineral_purification_plant_triggered_planet_modifier_planet_miners_minerals_produces_add_34851b8a6ccdf13c
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			is_nomadic = yes
+			is_gestalt = no
+		}
+	}
+	job_ark_harvester_add = @pif_buildings_building_mineral_purification_plant_triggered_planet_modifier_job_ark_harvester_add_dd5fc3f644a86009
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			is_nomadic = yes
+			is_gestalt = yes
+		}
+	}
+	job_ark_harvester_gestalt_add = @pif_buildings_building_mineral_purification_plant_triggered_planet_modifier_job_ark_harvester_gestalt_add_86af8f8f37c6468e
+}

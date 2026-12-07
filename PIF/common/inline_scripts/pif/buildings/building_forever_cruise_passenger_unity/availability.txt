@@ -1,0 +1,18 @@
+planet_limit = @pif_buildings_building_forever_cruise_passenger_unity_planet_limit
+potential = {
+	owner? = {
+		has_origin = origin_forever_cruise
+		NOT = {
+			has_country_flag = forever_cruise_over
+		}
+	}
+}
+show_tech_unlock_if = {
+	has_origin = origin_forever_cruise
+}
+prerequisites = {
+	OR = {
+		tech_autocurating_vault
+		tech_transcendent_faith
+	}
+}

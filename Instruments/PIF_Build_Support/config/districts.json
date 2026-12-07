@@ -1,0 +1,102 @@
+{
+  "source": "districts",
+  "block_name_references": {
+    "triggered_planet_modifier": "modifier/job_resort_worker_add"
+  },
+  "hooks": [
+    "zone_slots",
+    "availability",
+    "economic",
+    "tpm",
+    "lifecycle",
+    "ai"
+  ],
+  "fields": {
+    "root": [
+      "base_buildtime",
+      "can_demolish",
+      "custom_gui",
+      "default_starting_district",
+      "desc",
+      "district_background",
+      "district_width",
+      "expansion_planner",
+      "expansion_planner_type",
+      "gridbox",
+      "has_primary_zone",
+      "icon",
+      "icon_frame",
+      "inherits_capped_modifiers_from",
+      "is_essential",
+      "is_uncapped",
+      "max_for_deposits_on_planet",
+      "min_for_deposits_on_planet",
+      "overlay_icon",
+      "ruined_deposit",
+      "shared_capacity_modifier",
+      "show_on_uncolonized",
+      "triggered_desc",
+      "triggered_flavor_desc",
+      "triggered_name"
+    ],
+    "ai": [
+      "additional_ai_weight",
+      "ai_estimate_without_unemployment",
+      "ai_resource_production",
+      "ai_weight",
+      "ai_weight_coefficient",
+      "exempt_from_ai_planet_specialization"
+    ],
+    "availability": [
+      "allow",
+      "potential",
+      "prerequisites",
+      "show_tech_unlock_if"
+    ],
+    "economic": [
+      "resources"
+    ],
+    "tpm": [
+      "planet_modifier",
+      "triggered_planet_modifier",
+      "triggered_planet_pop_group_modifier_for_all",
+      "triggered_planet_pop_group_modifier_for_species"
+    ],
+    "lifecycle": [
+      "abort_effect",
+      "conversion_ratio",
+      "convert_to",
+      "destroy_trigger",
+      "on_built",
+      "on_destroy",
+      "on_queued",
+      "on_unqueued"
+    ],
+    "zone_slots": [
+      "zone_slots"
+    ]
+  },
+  "subtypes": [
+    {
+      "name": "mask",
+      "where": {
+        "zone_slots": "slot_empty",
+        "potential": "always = no",
+        "show_on_uncolonized": "always = no"
+      },
+      "hooks": [],
+      "fields": {
+        "root": [
+          "gridbox",
+          "icon",
+          "overlay_icon",
+          "potential",
+          "show_on_uncolonized",
+          "triggered_flavor_desc",
+          "triggered_name",
+          "zone_slots"
+        ]
+      }
+    }
+  ]
+}

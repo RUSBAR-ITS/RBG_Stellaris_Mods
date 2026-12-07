@@ -1,17 +1,10 @@
-# PIF job category: POP_CONFIG
-# Vanilla job: astrogarbage_collector_gestalt
-# Vanilla class: simple_drone
-# Vanilla source: pop_jobs/06_event_jobs.txt
-
 tags = {
 	alloys
 }
-
 weight = {
-	weight = @pif_astrogarbage_collector_gestalt_job_weight_weight_1
-	mult = value:job_weights_modifier|JOB|astrogarbage_collector_gestalt|RESOURCE|alloys|
+	weight = @pif_jobs_astrogarbage_collector_gestalt_weight_weight
 	modifier = {
-		factor = @pif_astrogarbage_collector_gestalt_job_weight_factor_2
+		factor = @pif_jobs_astrogarbage_collector_gestalt_weight_modifier_factor_3244ad39fa5d289a
 		exists = owner
 		years_passed < 1
 		owner = {
@@ -20,18 +13,7 @@ weight = {
 		has_trait = trait_cybernetic
 	}
 }
-
 auto_trait_prio = {
 	trait_malleable_forge
 	trait_adaptive_forge
-}
-
-promotion = {
-	time = @pif_astrogarbage_collector_gestalt_promotion_time_1
-	effect = {
-		pop_amount_change_category = {
-			CATEGORY = simple_drone
-			AMOUNT = local_pop_amount
-		}
-	}
 }

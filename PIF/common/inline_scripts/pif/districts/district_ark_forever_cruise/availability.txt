@@ -1,0 +1,25 @@
+potential = {
+	uses_district_set = nomad
+	exists = owner
+	owner = {
+		has_origin = origin_forever_cruise
+		NOT = {
+			has_country_flag = forever_cruise_over
+		}
+	}
+}
+allow = {
+	owner = {
+		OR = {
+			has_technology = tech_holo_entertainment
+			AND = {
+				is_gestalt = yes
+				has_origin = origin_forever_cruise
+			}
+		}
+	}
+}
+show_tech_unlock_if = {
+	is_nomadic = yes
+	has_origin = origin_forever_cruise
+}

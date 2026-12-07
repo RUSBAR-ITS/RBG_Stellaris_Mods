@@ -1,13 +1,5 @@
-# PIF job category: POP_MODIFIERS
-# Vanilla job: overlord_healthcare
-# Vanilla class: specialist
-# Vanilla source: pop_jobs/08_overlord_jobs.txt
-
-triggered_planet_modifier = {
-	potential = {
-		always = yes
-	}
-	logistic_growth_mult = @pif_overlord_healthcare_pop_modifiers_logistic_growth_mult_1
-	bonus_pop_growth_mult = @pif_overlord_healthcare_pop_modifiers_bonus_pop_growth_mult_2
-	pop_environment_tolerance = @pif_overlord_healthcare_pop_modifiers_pop_environment_tolerance_3
+planet_modifier = {
+	logistic_growth_mult = @pif_jobs_overlord_healthcare_planet_modifier_logistic_growth_mult
+	bonus_pop_growth_mult = @pif_jobs_overlord_healthcare_planet_modifier_bonus_pop_growth_mult
+	pop_environment_tolerance = @pif_jobs_overlord_healthcare_planet_modifier_pop_environment_tolerance
 }

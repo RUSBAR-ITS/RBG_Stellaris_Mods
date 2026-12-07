@@ -1,19 +1,30 @@
-# PIF job category: ECONOMY
-# Vanilla job: civilian
-# Vanilla class: special_other
-# Vanilla source: pop_jobs/00_other_jobs.txt
-
 resources = {
 	category = planet_civilians
 	produces = {
-		trade = @pif_civilian_job_output_output_trade_1
+		trade = @pif_jobs_civilian_resources_produces_trade_8e18818ed40fdd68
 	}
 	produces = {
 		trigger = {
 			exists = owner
 			has_modifier = resort_colony
 		}
-		trade = @pif_civilian_job_output_output_trade_1
+		trade = @pif_jobs_civilian_resources_produces_trade_a49b2ec568c52b2b
+	}
+	produces = {
+		trigger = {
+			owner? = {
+				is_pleasure_seeker_empire = yes
+			}
+		}
+		unity = @pif_jobs_civilian_resources_produces_unity_dd875c8ae0824804
+	}
+	upkeep = {
+		trigger = {
+			owner? = {
+				is_pleasure_seeker_empire = yes
+			}
+		}
+		consumer_goods = @pif_jobs_civilian_resources_upkeep_consumer_goods_c135e0d71ec51d8a
 	}
 	produces = {
 		trigger = {
@@ -21,13 +32,13 @@ resources = {
 			owner = {
 				is_materialist = yes
 			}
-			planet = {
+			colony? = {
 				has_ethics_output = yes
 			}
 		}
-		physics_research = @pif_civilian_job_output_output_physics_research_2
-		society_research = @pif_civilian_job_output_output_society_research_3
-		engineering_research = @pif_civilian_job_output_output_engineering_research_4
+		physics_research = @pif_jobs_civilian_resources_produces_physics_research_4bf71e50b02a0fbe
+		society_research = @pif_jobs_civilian_resources_produces_society_research_1f7e35b8db2eb3f4
+		engineering_research = @pif_jobs_civilian_resources_produces_engineering_research_e9520d2af5537c73
 		mult = value:scripted_ethics_weight_mult|ETHIC|materialist|
 	}
 	produces = {
@@ -36,11 +47,11 @@ resources = {
 			owner = {
 				is_spiritualist = yes
 			}
-			planet = {
+			colony? = {
 				has_ethics_output = yes
 			}
 		}
-		unity = @pif_civilian_job_output_output_unity_5
+		unity = @pif_jobs_civilian_resources_produces_unity_36f822517a5397c8
 		mult = value:scripted_ethics_weight_mult|ETHIC|spiritualist|
 	}
 	produces = {
@@ -49,11 +60,11 @@ resources = {
 			owner = {
 				is_egalitarian = yes
 			}
-			planet = {
+			colony? = {
 				has_ethics_output = yes
 			}
 		}
-		trade = @pif_civilian_job_output_output_trade_6
+		trade = @pif_jobs_civilian_resources_produces_trade_281c94fb0b08c3e7
 		mult = value:scripted_ethics_weight_mult|ETHIC|egalitarian|
 	}
 }

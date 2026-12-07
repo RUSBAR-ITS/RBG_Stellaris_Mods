@@ -1,8 +1,3 @@
-# PIF job category: ECONOMY
-# Vanilla job: stasis_warden
-# Vanilla class: specialist
-# Vanilla source: pop_jobs/06_event_jobs.txt
-
 resources = {
 	category = planet_enforcers
 	produces = {
@@ -12,21 +7,21 @@ resources = {
 				has_country_flag = maverick_citizens_flag
 			}
 		}
-		unity = @pif_stasis_warden_job_output_output_unity_1
+		unity = @pif_jobs_stasis_warden_resources_produces_unity_fd60e86365dc2233
 	}
 	produces = {
 		trigger = {
 			enforcer_is_educator_trigger = yes
 		}
-		unity = @pif_stasis_warden_job_output_output_unity_2
+		unity = @pif_jobs_stasis_warden_resources_produces_unity_be8d57b96e17c0b4
 	}
 	upkeep = {
 		trigger = {
 			enforcer_is_educator_trigger = yes
 		}
-		consumer_goods = @pif_stasis_warden_job_upkeep_upkeep_consumer_goods_1
+		consumer_goods = @pif_jobs_stasis_warden_resources_upkeep_consumer_goods_9d5964cf593e89f9
 	}
 	produces = {
-		physics_research = @pif_stasis_warden_job_output_output_physics_research_3
+		physics_research = @pif_jobs_stasis_warden_resources_produces_physics_research_bccf9b16b1d5dbc7
 	}
 }

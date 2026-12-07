@@ -1,11 +1,10 @@
-# PIF category: AVAILABILITY
-# Vanilla district: district_polytechnic
-# Vanilla source: districts/02_rural_districts.txt
-
 prerequisites = {
 	tech_basic_science_lab_1
 }
-
+show_tech_unlock_if = {
+	is_nomadic = no
+	is_wilderness_empire = no
+}
 allow = {
 	hidden_trigger = {
 		OR = {
@@ -20,11 +19,10 @@ allow = {
 	custom_tooltip = {
 		fail_text = arcology_project_construction_fail_tt
 		NOT = {
-			has_planet_flag = arcology_project_construction
+			has_carrier_flag = arcology_project_construction
 		}
 	}
 }
-
 potential = {
 	uses_district_set = volcanic_world
 }

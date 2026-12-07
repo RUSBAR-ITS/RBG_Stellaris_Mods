@@ -1,54 +1,44 @@
-# PIF job category: ECONOMY
-# Vanilla job: artificer_prison_worker
-# Vanilla class: worker
-# Vanilla source: pop_jobs/03_worker_jobs.txt
-
 resources = {
 	category = planet_artisans
 	produces = {
-		consumer_goods = @pif_artificer_prison_worker_job_output_output_consumer_goods_1
+		consumer_goods = @pif_jobs_artificer_prison_worker_resources_produces_consumer_goods_2b51dc419116191b
 	}
 	upkeep = {
-		minerals = @pif_artificer_prison_worker_job_upkeep_upkeep_minerals_1
+		minerals = @pif_jobs_artificer_prison_worker_resources_upkeep_minerals_bba3f0cb91ed2653
 	}
 	produces = {
 		trigger = {
-			planet = {
-				has_planet_flag = has_produce_requisitorium
-				exists = owner.overlord
-				owner.overlord = {
-					country_uses_consumer_goods = yes
-				}
+			has_carrier_flag = has_produce_requisitorium
+			exists = owner.overlord
+			owner.overlord = {
+				country_uses_consumer_goods = yes
 			}
 		}
-		consumer_goods = @pif_artificer_prison_worker_job_output_output_consumer_goods_2
+		consumer_goods = @pif_jobs_artificer_prison_worker_resources_produces_consumer_goods_16866846f9424a7c
 	}
 	upkeep = {
 		trigger = {
-			planet = {
-				has_planet_flag = has_produce_requisitorium
-				exists = owner.overlord
-				owner.overlord = {
-					country_uses_consumer_goods = yes
-				}
+			has_carrier_flag = has_produce_requisitorium
+			exists = owner.overlord
+			owner.overlord = {
+				country_uses_consumer_goods = yes
 			}
 		}
-		minerals = @pif_artificer_prison_worker_job_upkeep_upkeep_minerals_2
+		minerals = @pif_jobs_artificer_prison_worker_resources_upkeep_minerals_e654b89494f8dc62
 	}
 }
-
 overlord_resources = {
 	category = planet_requisitioned_consumer_goods
 	produces = {
 		trigger = {
-			planet = {
-				has_planet_flag = has_produce_requisitorium
+			colony = {
+				has_carrier_flag = has_produce_requisitorium
 				exists = owner.overlord
 				owner.overlord = {
 					country_uses_consumer_goods = yes
 				}
 			}
 		}
-		consumer_goods = @pif_artificer_prison_worker_overlord_output_overlord_output_consumer_goods_1
+		consumer_goods = @pif_jobs_artificer_prison_worker_overlord_resources_produces_consumer_goods_5673c803a5fcdfdc
 	}
 }

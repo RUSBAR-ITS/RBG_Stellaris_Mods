@@ -1,35 +1,24 @@
-# PIF job category: POP_CONFIG
-# Vanilla job: chemist
-# Vanilla class: specialist
-# Vanilla source: pop_jobs/02_specialist_jobs.txt
-
 tags = {
 	strategic_resource
 	volatile_motes
 }
-
 weight = {
-	weight = @pif_chemist_job_weight_weight_1
-	mult = value:job_weights_modifier|JOB|chemist|RESOURCE|volatile_motes|
+	weight = @pif_jobs_chemist_weight_weight
 	modifier = {
-		factor = @pif_chemist_job_weight_factor_2
+		factor = @pif_jobs_chemist_weight_modifier_factor_2f000044ede8dbae
 		has_citizenship_rights = no
 		NOT = {
 			has_trait = trait_mechanical
 		}
 	}
 	modifier = {
-		factor = @pif_chemist_job_weight_factor_3
+		factor = @pif_jobs_chemist_weight_modifier_factor_c436fdb807b1ff84
 		can_take_servant_job = yes
 	}
 }
-
-promotion = {
-	time = @pif_chemist_promotion_time_1
-	effect = {
-		pop_amount_change_category = {
-			CATEGORY = specialist
-			AMOUNT = local_pop_amount
-		}
-	}
+leader_background_class_weight = {
+	scientist = @pif_jobs_chemist_leader_background_class_weight_scientist
+}
+leader_background_ethic_weight = {
+	ethic_materialist = @pif_jobs_chemist_leader_background_ethic_weight_ethic_materialist
 }

@@ -1,71 +1,48 @@
-# PIF building category: POP_MODIFIERS
-# Vanilla building: building_clone_vats
-# Vanilla class: regular
-# Vanilla source: buildings/01_pop_assembly_buildings.txt
-
-triggered_planet_pop_group_modifier_for_all = {
+triggered_planet_pop_group_modifier_for_species = {
 	potential = {
-		owner = {
+		can_use_bonus_pop_growth = {
+			COLONY = colony
+		}
+		owner? = {
 			has_cloning_tradition = no
 		}
 	}
-	bonus_pop_growth = @pif_building_clone_vats_pop_modifiers_bonus_pop_growth_1
+	bonus_pop_growth = @pif_buildings_building_clone_vats_triggered_planet_pop_group_modifier_for_species_bonus_pop_growth_92a9b3b37bb6c44b
 }
-
-triggered_planet_modifier = {
+triggered_planet_pop_group_modifier_for_species = {
 	potential = {
-		exists = owner
-		owner = {
-			has_cloning_tradition = no
+		can_use_bonus_pop_growth = {
+			COLONY = colony
 		}
-	}
-	fake_pop_growth_mod = @pif_building_clone_vats_pop_modifiers_fake_pop_growth_mod_2
-}
-
-triggered_planet_pop_group_modifier_for_all = {
-	potential = {
-		exists = owner
-		owner = {
+		owner? = {
 			has_cloning_tradition = yes
 			NOT = {
 				has_tradition = tr_genetics_efficient_cloning
 			}
 		}
 	}
-	bonus_pop_growth = @pif_building_clone_vats_pop_modifiers_bonus_pop_growth_3
+	bonus_pop_growth = @pif_buildings_building_clone_vats_triggered_planet_pop_group_modifier_for_species_bonus_pop_growth_e4a887c24f105ac0
 }
-
-triggered_planet_modifier = {
+triggered_planet_pop_group_modifier_for_species = {
 	potential = {
-		exists = owner
-		owner = {
-			has_cloning_tradition = yes
-			NOT = {
-				has_tradition = tr_genetics_efficient_cloning
-			}
+		can_use_bonus_pop_growth = {
+			COLONY = colony
 		}
-	}
-	fake_pop_growth_mod = @pif_building_clone_vats_pop_modifiers_fake_pop_growth_mod_4
-}
-
-triggered_planet_pop_group_modifier_for_all = {
-	potential = {
-		exists = owner
-		owner = {
+		owner? = {
 			has_cloning_tradition = yes
 			has_tradition = tr_genetics_efficient_cloning
 		}
 	}
-	bonus_pop_growth = @pif_building_clone_vats_pop_modifiers_bonus_pop_growth_5
+	bonus_pop_growth = @pif_buildings_building_clone_vats_triggered_planet_pop_group_modifier_for_species_bonus_pop_growth_06143fb59b3b0787
 }
-
-triggered_planet_modifier = {
+triggered_planet_pop_group_modifier_for_species = {
 	potential = {
-		exists = owner
-		owner = {
-			has_cloning_tradition = yes
-			has_tradition = tr_genetics_efficient_cloning
+		can_use_bonus_pop_growth = {
+			COLONY = colony
+		}
+		owner? = {
+			has_country_flag = has_hall_module_propagation
 		}
 	}
-	fake_pop_growth_mod = @pif_building_clone_vats_pop_modifiers_fake_pop_growth_mod_6
+	bonus_pop_growth = @pif_buildings_building_clone_vats_triggered_planet_pop_group_modifier_for_species_bonus_pop_growth_531b9684724f5ebe
 }

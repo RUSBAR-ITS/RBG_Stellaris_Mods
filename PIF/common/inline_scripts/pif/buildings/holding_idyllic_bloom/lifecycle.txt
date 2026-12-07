@@ -1,30 +1,24 @@
-# PIF building category: LIFECYCLE
-# Vanilla building: holding_idyllic_bloom
-# Vanilla class: holding
-# Vanilla source: buildings/15_overlord_holdings.txt
-
 on_built = {
 	planet = {
-		set_timed_planet_flag = {
+		set_timed_carrier_flag = {
 			flag = anti_cheese_idyllic_bloom_flag
-			days = @pif_holding_idyllic_bloom_economic_modifiers_days_1
+			days = @pif_buildings_holding_idyllic_bloom_on_built_planet_set_timed_carrier_flag_days
 		}
 		set_saved_date = {
 			key = idyllic_bloom_holding_timer
-			days_from_present = 3600
-			expires = 3600
+			days_from_present = @pif_buildings_holding_idyllic_bloom_on_built_planet_set_saved_date_days_from_present_76ce86d67fd9cde7_idyllic_bloom_holding_timer
+			expires = @pif_buildings_holding_idyllic_bloom_on_built_planet_set_saved_date_expires_b908ce7134649b7a_idyllic_bloom_holding_timer
 		}
 	}
 	owner.overlord = {
 		country_event = {
 			id = plant.105
-			days = @pif_holding_idyllic_bloom_economic_modifiers_days_2
+			days = @pif_buildings_holding_idyllic_bloom_on_built_owner_overlord_country_event_days_e6838d9d7f09d607
 		}
 	}
 }
-
 on_destroy = {
 	planet = {
-		remove_planet_flag = anti_cheese_idyllic_bloom_flag
+		remove_carrier_flag = anti_cheese_idyllic_bloom_flag
 	}
 }

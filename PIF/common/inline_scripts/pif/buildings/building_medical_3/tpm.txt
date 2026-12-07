@@ -1,18 +1,9 @@
-# PIF building category: TPM
-# Vanilla building: building_medical_3
-# Vanilla class: regular
-# Vanilla source: buildings/07_amenity_buildings.txt
-
-triggered_planet_modifier = {
-	potential = {
-		always = yes
-	}
-	planet_doctors_upkeep_mult = @pif_building_medical_3_economic_modifiers_planet_doctors_upkeep_mult_1
-	pop_amenities_usage_organic_mult = @pif_building_medical_3_pop_modifiers_pop_amenities_usage_organic_mult_3
-	pop_environment_tolerance = @pif_building_medical_3_pop_modifiers_pop_environment_tolerance_4
-	job_healthcare_organics_upkeep_mult = @pif_building_medical_3_jobs_job_healthcare_organics_upkeep_mult_2
+planet_modifier = {
+	planet_doctors_upkeep_mult = @pif_buildings_building_medical_3_planet_modifier_planet_doctors_upkeep_mult
+	pop_amenities_usage_organic_mult = @pif_buildings_building_medical_3_planet_modifier_pop_amenities_usage_organic_mult
+	pop_environment_tolerance = @pif_buildings_building_medical_3_planet_modifier_pop_environment_tolerance
+	job_healthcare_organics_upkeep_mult = @pif_buildings_building_medical_3_planet_modifier_job_healthcare_organics_upkeep_mult
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -24,10 +15,9 @@ triggered_planet_modifier = {
 		}
 	}
 	modifier = {
-		auto_mod_monthly_add = @pif_building_medical_3_tpm_auto_mod_monthly_add_1
+		auto_mod_monthly_add = @pif_buildings_building_medical_3_triggered_planet_modifier_modifier_auto_mod_monthly_add_12859e0a4256e82d
 	}
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -39,10 +29,9 @@ triggered_planet_modifier = {
 		}
 	}
 	modifier = {
-		auto_mod_monthly_add = @pif_building_medical_3_tpm_auto_mod_monthly_add_1
+		auto_mod_monthly_add = @pif_buildings_building_medical_3_triggered_planet_modifier_modifier_auto_mod_monthly_add_59ce6647c9b10503
 	}
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -51,6 +40,16 @@ triggered_planet_modifier = {
 			has_active_tradition = tr_cloning_artificial_population_clone_army
 		}
 	}
-	clone_soldiers_sustained = 500
-	mult = 3
+	clone_soldiers_sustained = @pif_buildings_building_medical_3_triggered_planet_modifier_clone_soldiers_sustained_c887e653c83697a5
+	mult = @pif_buildings_building_medical_3_triggered_planet_modifier_mult_6b7af414ad0e70d8
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			has_purity_heightened_attributes_tradition = yes
+		}
+	}
+	organic_pop_bonus_workforce_mult = @pif_buildings_building_medical_3_triggered_planet_modifier_organic_pop_bonus_workforce_mult_e23b84792952426c
+	mult = @pif_buildings_building_medical_3_triggered_planet_modifier_mult_9d1fa29a61bf2465
 }

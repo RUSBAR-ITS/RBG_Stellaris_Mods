@@ -1,12 +1,5 @@
-# PIF building category: AVAILABILITY
-# Vanilla building: building_primitive_clinic
-# Vanilla class: regular
-# Vanilla source: buildings/11_primitive_buildings.txt
-
-planet_limit = @pif_building_primitive_clinic_limits_planet_limit_1
-
+planet_limit = @pif_buildings_building_primitive_clinic_planet_limit
 can_build = no
-
 potential = {
 	exists = owner
 	owner = {
@@ -20,5 +13,4 @@ potential = {
 		}
 	}
 }
-
-prerequisites = {}
+prerequisites = { }

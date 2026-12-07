@@ -1,44 +1,35 @@
-# PIF job category: ECONOMY
-# Vanilla job: gas_refiner
-# Vanilla class: specialist
-# Vanilla source: pop_jobs/02_specialist_jobs.txt
-
 resources = {
 	category = planet_refiners
 	produces = {
 		trigger = {
-			exists = owner
-			owner = {
+			owner? = {
 				is_catalytic_empire = no
 			}
 		}
-		exotic_gases = @pif_gas_refiner_job_output_output_exotic_gases_1
+		exotic_gases = @pif_jobs_gas_refiner_resources_produces_exotic_gases_8ece4dccfeb581c6
 	}
 	produces = {
 		trigger = {
-			exists = owner
-			owner = {
+			owner? = {
 				is_catalytic_empire = yes
 			}
 		}
-		exotic_gases = @pif_gas_refiner_job_output_output_exotic_gases_2
+		exotic_gases = @pif_jobs_gas_refiner_resources_produces_exotic_gases_ade795a9c9235a58
 	}
 	upkeep = {
 		trigger = {
-			exists = owner
-			owner = {
+			owner? = {
 				is_catalytic_empire = no
 			}
 		}
-		minerals = @pif_gas_refiner_job_upkeep_upkeep_minerals_1
+		minerals = @pif_jobs_gas_refiner_resources_upkeep_minerals_0802a8c2a9935479
 	}
 	upkeep = {
 		trigger = {
-			exists = owner
-			owner = {
+			owner? = {
 				is_catalytic_empire = yes
 			}
 		}
-		food = @pif_gas_refiner_job_upkeep_upkeep_food_2
+		food = @pif_jobs_gas_refiner_resources_upkeep_food_77721cf4996c0aaf
 	}
 }

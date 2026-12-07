@@ -1,11 +1,6 @@
-# Planetary Infrastructure Framework (PIF)
-# Generated from vanilla buildings/01_pop_assembly_buildings.txt
-# Object type: building
-# Building class: regular
-
 building_necrophage_house_of_apotheosis = {
 	icon = building_chamber_of_elevation_2
-	base_buildtime = @pif_building_necrophage_house_of_apotheosis_construction_base_buildtime_1
+	base_buildtime = @pif_buildings_building_necrophage_house_of_apotheosis_base_buildtime
 	position_priority = 100
 	category = pop_assembly
 	desc = {
@@ -36,7 +31,8 @@ building_necrophage_house_of_apotheosis = {
 	triggered_desc = {
 		text = necrophage_elevation_timer_tooltip
 		trigger = {
-			has_planet_flag = necrophage_elevation_timer
+			has_carrier_flag = necrophage_elevation_timer
+			exists = carrier
 		}
 	}
 	inline_script = "pif/buildings/building_necrophage_house_of_apotheosis/building_config"

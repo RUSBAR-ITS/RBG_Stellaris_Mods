@@ -1,0 +1,20 @@
+resources = {
+	category = planet_zones
+	cost = {
+		trigger = {
+			from? = {
+				is_nomadic = no
+			}
+		}
+		minerals = @pif_zones_zone_ark_sacred_path_pilgrims_resources_cost_minerals_e26c49d1a8b721de
+	}
+	cost = {
+		trigger = {
+			from? = {
+				is_nomadic = yes
+			}
+		}
+		alloys = @pif_zones_zone_ark_sacred_path_pilgrims_resources_cost_alloys_e021fe7888078b1e
+		mult = @pif_zones_zone_ark_sacred_path_pilgrims_resources_cost_mult_d827a33616433d19
+	}
+}

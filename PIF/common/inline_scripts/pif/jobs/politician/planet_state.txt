@@ -1,16 +1,10 @@
-# PIF job category: PLANET_STATE
-# Vanilla job: politician
-# Vanilla class: ruler
-# Vanilla source: pop_jobs/01_ruler_jobs.txt
-
 triggered_planet_modifier = {
 	potential = {
 		always = yes
 	}
-	planet_amenities_add = @pif_politician_planet_state_planet_amenities_add_1
+	planet_amenities_add = @pif_jobs_politician_triggered_planet_modifier_planet_amenities_add_5477aef470fc94de
 	mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
 }
-
 triggered_planet_modifier = {
 	potential = {
 		OR = {
@@ -22,24 +16,21 @@ triggered_planet_modifier = {
 			politician_is_ashbroker = yes
 		}
 	}
-	planet_amenities_add = @pif_politician_planet_state_planet_amenities_add_2
+	planet_amenities_add = @pif_jobs_politician_triggered_planet_modifier_planet_amenities_add_b6e94c0d44f1d3ab
 	mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
 }
-
 triggered_planet_modifier = {
 	potential = {
 		politician_is_blazing_harbinger = yes
 	}
-	planet_stability_add = @pif_politician_planet_state_planet_stability_add_3
+	planet_stability_add = @pif_jobs_politician_triggered_planet_modifier_planet_stability_add_c2ecd953fc6dda69
 }
-
 triggered_planet_modifier = {
 	potential = {
 		politician_is_noble = yes
 	}
-	planet_stability_add = @pif_politician_planet_state_planet_stability_add_4
+	planet_stability_add = @pif_jobs_politician_triggered_planet_modifier_planet_stability_add_e2b73747de08e804
 }
-
 triggered_planet_modifier = {
 	potential = {
 		OR = {
@@ -47,23 +38,29 @@ triggered_planet_modifier = {
 			politician_is_superstitious_beliefs_high_priest_corporate = yes
 		}
 	}
-	planet_stability_add = @pif_politician_planet_state_planet_stability_add_4
+	planet_stability_add = @pif_jobs_politician_triggered_planet_modifier_planet_stability_add_9ab2574943f642ef
 }
-
 triggered_planet_modifier = {
 	potential = {
-		exists = owner
-		owner = {
+		owner? = {
 			has_origin = origin_cybernetic_creed
 		}
 	}
-	planet_amenities_add = @pif_politician_planet_state_planet_amenities_add_5
+	planet_amenities_add = @pif_jobs_politician_triggered_planet_modifier_planet_amenities_add_a3b17d866bb6b430
 	mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
 }
-
 triggered_planet_modifier = {
 	potential = {
 		has_designation = col_penal
 	}
-	planet_stability_add = @pif_politician_planet_state_planet_stability_add_6
+	planet_stability_add = @pif_jobs_politician_triggered_planet_modifier_planet_stability_add_2e91ede9fc191b40
+}
+triggered_planet_modifier = {
+	potential = {
+		politician_is_sacred_path_elite = yes
+		owner? = {
+			has_modifier = first_light_guidance
+		}
+	}
+	planet_stability_add = @pif_jobs_politician_triggered_planet_modifier_planet_stability_add_6f11dffee752a9df
 }

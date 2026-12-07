@@ -1,6 +1,18 @@
-# PIF building category: JOBS
-# Vanilla building: building_hypercomms_forum
-# Vanilla class: regular
-# Vanilla source: buildings/08_unity_buildings.txt
-
-# Empty PIF building category hook.
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_gestalt = no
+		}
+	}
+	job_culture_worker_add = @pif_buildings_building_hypercomms_forum_triggered_planet_modifier_job_culture_worker_add_caca141849d5ab7c
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_gestalt = yes
+		}
+	}
+	job_culture_worker_gestalt_add = @pif_buildings_building_hypercomms_forum_triggered_planet_modifier_job_culture_worker_gestalt_add_d3bf7e493ecfd55c
+}

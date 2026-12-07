@@ -1,41 +1,40 @@
-# PIF job category: PLANET_STATE
-# Vanilla job: shroud_trader
-# Vanilla class: specialist
-# Vanilla source: pop_jobs/16_shroud_jobs.txt
-
 triggered_planet_modifier = {
 	potential = {
-		exists = owner
-		owner = {
+		owner? = {
 			has_tradition = tr_mercantile_commercial_enterprise
 			NOT = {
 				has_valid_civic = civic_dystopian_society
 			}
 		}
 	}
-	planet_amenities_add = @pif_shroud_trader_planet_state_planet_amenities_add_1
+	planet_amenities_add = @pif_jobs_shroud_trader_triggered_planet_modifier_planet_amenities_add_4472c42fc334d2e9
 	mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
 }
-
 triggered_planet_modifier = {
 	potential = {
-		exists = planet
-		planet = {
-			exists = orbital_defence
-			orbital_defence = {
-				exists = starbase
-				starbase = {
-					has_starbase_building = ring_trade_hub
-				}
-			}
+		colony.orbital_defence.starbase? = {
+			has_starbase_building = ring_trade_hub
 		}
-		exists = owner
-		owner = {
+		owner? = {
 			NOT = {
 				has_valid_civic = civic_dystopian_society
 			}
 		}
 	}
-	planet_amenities_add = @pif_shroud_trader_planet_state_planet_amenities_add_2
+	planet_amenities_add = @pif_jobs_shroud_trader_triggered_planet_modifier_planet_amenities_add_ad9cf200e1b06bf9
+	mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+}
+triggered_planet_modifier = {
+	potential = {
+		ship.starbase? = {
+			has_starbase_building = arkship_trade_hub
+		}
+		owner? = {
+			NOT = {
+				has_valid_civic = civic_dystopian_society
+			}
+		}
+	}
+	planet_amenities_add = @pif_jobs_shroud_trader_triggered_planet_modifier_planet_amenities_add_a58ef9c05bce9ac1
 	mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
 }

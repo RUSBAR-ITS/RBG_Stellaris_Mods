@@ -1,6 +1,28 @@
-# PIF building category: TPM
-# Vanilla building: building_coordinated_fulfillment_center_1
-# Vanilla class: regular
-# Vanilla source: buildings/04_manufacturing_buildings.txt
-
-# Empty PIF building category hook.
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_synthetic_empire = yes
+		}
+	}
+	modifier = {
+		habitability_ceil_add = @pif_buildings_building_coordinated_fulfillment_center_1_triggered_planet_modifier_modifier_habitability_ceil_add_3bb20f46b3d18580
+	}
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			owner = {
+				is_synthetic_empire = yes
+			}
+			NAND = {
+				has_policy_flag = relentless_industrialists_study
+				has_country_flag = relentless_industrialists_study_completed
+			}
+		}
+	}
+	modifier = {
+		habitability_ceil_add = @pif_buildings_building_coordinated_fulfillment_center_1_triggered_planet_modifier_modifier_habitability_ceil_add_ddf8873022bb09b3
+	}
+}

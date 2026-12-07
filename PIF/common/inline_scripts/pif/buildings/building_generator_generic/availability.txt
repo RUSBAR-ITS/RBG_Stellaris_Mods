@@ -1,8 +1,3 @@
-# PIF building category: AVAILABILITY
-# Vanilla building: building_generator_generic
-# Vanilla class: regular
-# Vanilla source: buildings/03_resource_buildings.txt
-
 potential = {
 	exists = owner
 	owner = {
@@ -11,8 +6,17 @@ potential = {
 	NOT = {
 		has_modifier = resort_colony
 	}
+	OR = {
+		has_carrier_flag = ignore_ai_building_limitations
+		owner = {
+			is_ai = no
+		}
+		num_buildings = {
+			type = building_generator_generic
+			value < 2
+		}
+	}
 }
-
 prerequisites = {
 	"tech_power_plant_1"
 }

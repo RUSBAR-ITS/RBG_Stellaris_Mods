@@ -1,20 +1,4 @@
-# PIF job category: POP_CONFIG
-# Vanilla job: primitive_technician
-# Vanilla class: worker
-# Vanilla source: pop_jobs/05_primitive_jobs.txt
-
-tags = {}
-
+tags = { }
 weight = {
-	weight = @pif_primitive_technician_job_weight_weight_1
-}
-
-promotion = {
-	time = @pif_primitive_technician_promotion_time_1
-	effect = {
-		pop_amount_change_category = {
-			CATEGORY = worker
-			AMOUNT = local_pop_amount
-		}
-	}
+	weight = @pif_jobs_primitive_technician_weight_weight
 }

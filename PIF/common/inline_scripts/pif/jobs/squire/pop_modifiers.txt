@@ -1,11 +1,11 @@
-# PIF job category: POP_MODIFIERS
-# Vanilla job: squire
-# Vanilla class: worker
-# Vanilla source: pop_jobs/03_worker_jobs.txt
-
-triggered_planet_pop_group_modifier_for_all = {
+triggered_planet_pop_group_modifier_for_species = {
 	potential = {
-		has_modifier = syamelles_curse_habitat
+		can_use_bonus_pop_growth = {
+			COLONY = colony
+		}
+		colony? = {
+			has_modifier = syamelles_curse_habitat
+		}
 	}
-	bonus_pop_growth = @pif_squire_pop_modifiers_bonus_pop_growth_1
+	bonus_pop_growth = @pif_jobs_squire_triggered_planet_pop_group_modifier_for_species_bonus_pop_growth_fb29482d04a0addd
 }

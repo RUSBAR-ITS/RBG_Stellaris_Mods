@@ -1,16 +1,10 @@
-# PIF building category: ECONOMIC_MODIFIERS
-# Vanilla building: building_lathe_resonator
-# Vanilla class: regular
-# Vanilla source: buildings/20_machine_age_buildings.txt
-
 triggered_planet_modifier = {
-	planet_jobs_upkeep_mult = @pif_building_lathe_resonator_economic_modifiers_planet_jobs_upkeep_mult_1
+	planet_jobs_upkeep_mult = @pif_buildings_building_lathe_resonator_triggered_planet_modifier_planet_jobs_upkeep_mult
 }
-
 triggered_planet_modifier = {
 	potential = {
 		always = yes
 	}
-	planet_jobs_produces_mult = @pif_building_lathe_resonator_economic_modifiers_planet_jobs_produces_mult_2
+	planet_jobs_produces_mult = @pif_buildings_building_lathe_resonator_triggered_planet_modifier_planet_jobs_produces_mult_e117a8e4b771c85e
 	mult = value:num_chip_slave_raw
 }

@@ -1,17 +1,10 @@
-# PIF building category: AVAILABILITY
-# Vanilla building: building_subterranean_cache
-# Vanilla class: regular
-# Vanilla source: buildings/21_wilderness_buildings.txt
-
 can_build = yes
-
 potential = {
 	exists = owner
 	owner = {
 		is_wilderness_empire = yes
 	}
 }
-
 allow = {
 	exists = owner
 	hidden_trigger = {
@@ -36,16 +29,17 @@ allow = {
 							has_technology = tech_mega_engineering
 						}
 					}
+					owner = {
+						country_near_tangible_resource_cap = yes
+					}
 				}
 			}
 		}
 	}
 }
-
 prerequisites = {
 	"tech_basic_industry"
 }
-
 show_tech_unlock_if = {
 	is_wilderness_empire = yes
 }

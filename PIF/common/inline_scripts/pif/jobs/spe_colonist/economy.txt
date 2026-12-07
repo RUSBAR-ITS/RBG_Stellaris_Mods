@@ -1,8 +1,3 @@
-# PIF job category: ECONOMY
-# Vanilla job: spe_colonist
-# Vanilla class: specialist
-# Vanilla source: pop_jobs/16_shroud_jobs.txt
-
 resources = {
 	category = planet_jobs
 	produces = {
@@ -14,7 +9,7 @@ resources = {
 				is_individual_machine = no
 			}
 		}
-		food = @pif_spe_colonist_job_output_output_food_1
+		food = @pif_jobs_spe_colonist_resources_produces_food_2045b95148e89e97
 	}
 	produces = {
 		trigger = {
@@ -23,7 +18,7 @@ resources = {
 				is_lithoid_empire = yes
 			}
 		}
-		minerals = @pif_spe_colonist_job_output_output_minerals_2
+		minerals = @pif_jobs_spe_colonist_resources_produces_minerals_63836a322bb7f29b
 	}
 	produces = {
 		trigger = {
@@ -32,7 +27,7 @@ resources = {
 				is_infernal_empire = yes
 			}
 		}
-		alloys = @pif_spe_colonist_job_output_output_alloys_3
+		alloys = @pif_jobs_spe_colonist_resources_produces_alloys_2ab38808049c8bfc
 	}
 	produces = {
 		trigger = {
@@ -41,6 +36,35 @@ resources = {
 				is_individual_machine = yes
 			}
 		}
-		energy = @pif_spe_colonist_job_output_output_energy_4
+		energy = @pif_jobs_spe_colonist_resources_produces_energy_783147f8a28d0709
+	}
+	produces = {
+		trigger = {
+			owner? = {
+				is_gestalt = no
+			}
+			colony? = {
+				has_modifier = nomad_contract_colony_support_civilian
+			}
+		}
+		consumer_goods = @pif_jobs_spe_colonist_resources_produces_consumer_goods_c4109c83fb443372
+	}
+	produces = {
+		trigger = {
+			colony? = {
+				has_modifier = nomad_contract_colony_support_scientific
+			}
+		}
+		physics_research = @pif_jobs_spe_colonist_resources_produces_physics_research_152cedd5569de3e7
+		engineering_research = @pif_jobs_spe_colonist_resources_produces_engineering_research_e79967b2610a3e89
+		society_research = @pif_jobs_spe_colonist_resources_produces_society_research_dfe3eff8c100fbe6
+	}
+	produces = {
+		trigger = {
+			colony? = {
+				has_modifier = nomad_contract_colony_support_military
+			}
+		}
+		alloys = @pif_jobs_spe_colonist_resources_produces_alloys_4af77ba6f58f4875
 	}
 }

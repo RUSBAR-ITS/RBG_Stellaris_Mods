@@ -1,20 +1,14 @@
-# PIF job category: ECONOMY
-# Vanilla job: bath_attendant
-# Vanilla class: specialist
-# Vanilla source: pop_jobs/02_specialist_jobs.txt
-
 resources = {
 	category = planet_bath_attendants
 	produces = {
 		trigger = {
-			exists = owner
-			owner = {
+			owner? = {
 				is_megacorp = yes
 			}
 		}
-		trade = @pif_bath_attendant_job_output_output_trade_1
+		trade = @pif_jobs_bath_attendant_resources_produces_trade_45ab4ccafb4569e6
 	}
 	upkeep = {
-		consumer_goods = @pif_bath_attendant_job_upkeep_upkeep_consumer_goods_1
+		consumer_goods = @pif_jobs_bath_attendant_resources_upkeep_consumer_goods_8feaa33140212e4a
 	}
 }

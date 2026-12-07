@@ -1,11 +1,89 @@
-# PIF building category: TPM
-# Vanilla building: building_disinformation_center
-# Vanilla class: branch
-# Vanilla source: buildings/14_branch_office_buildings.txt
-
-triggered_country_modifier = {
+country_modifier = {
+	spy_network_levels_add = @pif_buildings_building_disinformation_center_country_modifier_spy_network_levels_add
+}
+triggered_planet_modifier = {
 	potential = {
 		always = yes
 	}
-	spy_network_levels_add = 5
+	pop_government_ethic_attraction = @pif_buildings_building_disinformation_center_triggered_planet_modifier_pop_government_ethic_attraction_0e6345dec1356ef2
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_worker_coop_empire = no
+			is_gestalt = no
+		}
+		OR = {
+			NOT = {
+				has_planet_flag = toxic_knights_habitat
+			}
+			NOT = {
+				owner = {
+					has_origin = origin_toxic_knights
+				}
+			}
+		}
+	}
+	job_politician_add = @pif_buildings_building_disinformation_center_triggered_planet_modifier_job_politician_add_b455263ef9691e03
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_worker_coop_empire = yes
+		}
+	}
+	job_bureaucrat_add = @pif_buildings_building_disinformation_center_triggered_planet_modifier_job_bureaucrat_add_209aa3e92c4c7014
+	mult = @pif_buildings_building_disinformation_center_triggered_planet_modifier_mult_9c069c7961e212a3
+}
+triggered_planet_modifier = {
+	planet_crime_add = @pif_buildings_building_disinformation_center_triggered_planet_modifier_planet_crime_add
+	mult = branch_office_owner.value:scripted_modifier_mult|MODIFIER|branch_office_holding_crime_mult|
+}
+triggered_planet_modifier = {
+	potential = {
+		always = yes
+	}
+	planet_politicians_trade_produces_add = @pif_buildings_building_disinformation_center_triggered_planet_modifier_planet_politicians_trade_produces_add_9027a7909a93efa3
+}
+triggered_planet_modifier = {
+	potential = {
+		branch_office_owner = {
+			has_valid_civic = civic_brand_loyalty
+		}
+	}
+	planet_politicians_trade_produces_add = @pif_buildings_building_disinformation_center_triggered_planet_modifier_planet_politicians_trade_produces_add_aa800f9a39883993
+}
+triggered_planet_modifier = {
+	potential = {
+		branch_office_owner = {
+			has_valid_civic = civic_corporate_guided_sapience
+		}
+	}
+	planet_politicians_trade_produces_add = @pif_buildings_building_disinformation_center_triggered_planet_modifier_planet_politicians_trade_produces_add_5b73e8d8ed614523
+}
+triggered_planet_modifier = {
+	potential = {
+		branch_office_owner = {
+			has_valid_civic = civic_secret_societies_corporate
+		}
+	}
+	planet_politicians_trade_produces_add = @pif_buildings_building_disinformation_center_triggered_planet_modifier_planet_politicians_trade_produces_add_df66f223854c87c7
+}
+triggered_planet_modifier = {
+	potential = {
+		branch_office_owner = {
+			has_valid_civic = civic_social_concord_corporate
+		}
+	}
+	planet_politicians_trade_produces_add = @pif_buildings_building_disinformation_center_triggered_planet_modifier_planet_politicians_trade_produces_add_a92d2d983b7e5858_1
+}
+triggered_planet_modifier = {
+	potential = {
+		branch_office_owner = {
+			has_valid_civic = civic_social_concord_corporate
+		}
+	}
+	planet_politicians_trade_produces_add = @pif_buildings_building_disinformation_center_triggered_planet_modifier_planet_politicians_trade_produces_add_a92d2d983b7e5858_2
 }

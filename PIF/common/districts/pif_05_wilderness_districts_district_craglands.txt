@@ -1,9 +1,10 @@
-# Planetary Infrastructure Framework (PIF)
-# Generated from vanilla districts/05_wilderness_districts.txt
-# Object class: real
-
+@base_cost = 30
+@city_cost = 50
+@biomass_cost = 50
+@wilderness_district_build_long = 480
+@wilderness_district_build_short = 240
 district_craglands = {
-	base_buildtime = @pif_district_craglands_construction_build_time_days
+	base_buildtime = @pif_districts_district_craglands_base_buildtime
 	overlay_icon = GFX_district_government
 	show_on_uncolonized = {
 		uses_district_set = standard

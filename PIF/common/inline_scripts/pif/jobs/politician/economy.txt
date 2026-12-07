@@ -1,26 +1,20 @@
-# PIF job category: ECONOMY
-# Vanilla job: politician
-# Vanilla class: ruler
-# Vanilla source: pop_jobs/01_ruler_jobs.txt
-
 resources = {
 	category = planet_politicians
 	produces = {
-		unity = @pif_politician_job_output_output_unity_1
+		unity = @pif_jobs_politician_resources_produces_unity_9d8705fadb35f903
 	}
 	upkeep = {
-		consumer_goods = @pif_politician_job_upkeep_upkeep_consumer_goods_1
+		consumer_goods = @pif_jobs_politician_resources_upkeep_consumer_goods_18ad9ef8b8706620
 	}
 	produces = {
 		trigger = {
 			politician_is_executive = yes
 		}
-		trade = @pif_politician_job_output_output_trade_2
+		trade = @pif_jobs_politician_resources_produces_trade_f0f4cafe0c702c41
 	}
 	produces = {
 		trigger = {
-			exists = planet
-			planet = {
+			colony? = {
 				OR = {
 					politician_is_merchant = yes
 					politician_is_augmentation_merchant = yes
@@ -28,77 +22,78 @@ resources = {
 				}
 			}
 		}
-		unity = @pif_politician_job_output_output_unity_3
-		trade = @pif_politician_job_output_output_trade_4
+		unity = @pif_jobs_politician_resources_produces_unity_642feedf865c70db
+		trade = @pif_jobs_politician_resources_produces_trade_259fc994b5f184e6
 	}
 	produces = {
 		trigger = {
-			exists = planet
-			planet = {
+			colony? = {
 				politician_is_science_director = yes
 			}
 		}
-		unity = @pif_politician_job_output_output_unity_5
-		physics_research = @pif_politician_job_output_output_physics_research_6
-		society_research = @pif_politician_job_output_output_society_research_7
-		engineering_research = @pif_politician_job_output_output_engineering_research_8
+		unity = @pif_jobs_politician_resources_produces_unity_efb2cf14b5ae46fd
+		physics_research = @pif_jobs_politician_resources_produces_physics_research_a56dc41c3ed66a69
+		society_research = @pif_jobs_politician_resources_produces_society_research_1585d058d695d8de
+		engineering_research = @pif_jobs_politician_resources_produces_engineering_research_e753983e61673ba9
 	}
 	produces = {
 		trigger = {
-			exists = planet
-			planet = {
+			colony? = {
 				OR = {
 					politician_is_high_priest = yes
 					politician_is_fire_oracle = yes
 				}
 			}
 		}
-		unity = @pif_politician_job_output_output_unity_9
+		unity = @pif_jobs_politician_resources_produces_unity_1f3523c3259b16a1
 	}
 	produces = {
 		trigger = {
-			exists = planet
-			planet = {
+			colony? = {
+				politician_is_sacred_path_elite = yes
+			}
+		}
+		unity = @pif_jobs_politician_resources_produces_unity_931e81576b18e67b
+	}
+	produces = {
+		trigger = {
+			colony? = {
 				politician_is_technophant = yes
 			}
 		}
-		engineering_research = @pif_politician_job_output_output_engineering_research_10
+		engineering_research = @pif_jobs_politician_resources_produces_engineering_research_b1de962d19eeabaa
 	}
 	produces = {
 		trigger = {
-			exists = planet
-			planet = {
+			colony? = {
 				politician_is_blazewright = yes
 				politician_is_radiant_priest = yes
 			}
 		}
-		unity = @pif_politician_job_output_output_unity_11
+		unity = @pif_jobs_politician_resources_produces_unity_4fd5e91abdf2412b
 	}
 	produces = {
 		trigger = {
-			exists = planet
-			planet = {
+			colony? = {
 				politician_is_blazing_harbinger = yes
 			}
 		}
-		unity = @pif_politician_job_output_output_unity_12
+		unity = @pif_jobs_politician_resources_produces_unity_e494b03e09ff56c7
 	}
 	produces = {
 		trigger = {
-			exists = planet
-			planet = {
+			colony? = {
 				politician_is_superstitious_beliefs_high_priest = yes
 			}
 		}
-		unity = @pif_politician_job_output_output_unity_9
+		unity = @pif_jobs_politician_resources_produces_unity_9f1ef122fb6235cd
 	}
 	produces = {
 		trigger = {
-			exists = planet
-			planet = {
+			colony? = {
 				politician_is_superstitious_beliefs_high_priest_corporate = yes
 			}
 		}
-		trade = @pif_politician_job_output_output_trade_4
+		trade = @pif_jobs_politician_resources_produces_trade_7766bae4c9ff9ef6
 	}
 }

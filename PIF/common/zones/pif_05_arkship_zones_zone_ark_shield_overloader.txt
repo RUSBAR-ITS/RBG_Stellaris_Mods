@@ -1,0 +1,13 @@
+zone_ark_shield_overloader = {
+	icon = GFX_district_specialization_exotic_gases
+	base_buildtime = @pif_zones_zone_ark_shield_overloader_base_buildtime_b3a98058c518a4e4
+	swap_type = district_ark_shield_overloader
+	swap_type_weight = 5
+	max_buildings = @pif_zone_ark_shield_overloader_building_capacity_max_buildings_1
+	inline_script = "pif/zones/zone_ark_shield_overloader/availability"
+	inline_script = "pif/zones/zone_ark_shield_overloader/zone_config"
+	inline_script = "pif/zones/zone_ark_shield_overloader/economy"
+	inline_script = "pif/zones/zone_ark_shield_overloader/tpm"
+	inline_script = "pif/zones/zone_ark_shield_overloader/lifecycle"
+	inline_script = "pif/zones/zone_ark_shield_overloader/ai"
+}

@@ -1,15 +1,12 @@
-# PIF category: AVAILABILITY
-# Vanilla district: district_rw_science
-# Vanilla source: districts/04_ringworld_districts.txt
-
 potential = {
 	always = no
 }
-
 prerequisites = {
 	tech_basic_science_lab_1
 }
-
+show_tech_unlock_if = {
+	always = no
+}
 allow = {
 	hidden_trigger = {
 		OR = {

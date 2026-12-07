@@ -1,87 +1,71 @@
-# PIF job category: ECONOMY
-# Vanilla job: calculator_biologist
-# Vanilla class: complex_drone
-# Vanilla source: pop_jobs/04_gestalt_jobs.txt
-
 resources = {
 	category = planet_biologists
 	produces = {
-		society_research = @pif_calculator_biologist_job_output_output_society_research_1
+		society_research = @pif_jobs_calculator_biologist_resources_produces_society_research_c28133aeb2c543a6
 	}
 	produces = {
 		trigger = {
-			exists = planet
-			planet = {
+			colony? = {
 				biologist_is_observator_trigger = yes
 			}
 		}
-		physics_research = @pif_calculator_biologist_job_output_output_physics_research_2
-		society_research = @pif_calculator_biologist_job_output_output_society_research_3
+		physics_research = @pif_jobs_calculator_biologist_resources_produces_physics_research_8d32dc958541f824
+		society_research = @pif_jobs_calculator_biologist_resources_produces_society_research_bbecc262cd82fc46
 	}
 	upkeep = {
 		trigger = {
-			exists = owner
-			owner = {
+			owner? = {
 				is_hive_empire = no
 			}
-			exists = planet
-			planet = {
+			colony? = {
 				biologist_is_observator_trigger = no
 			}
 		}
-		energy = @pif_calculator_biologist_job_upkeep_upkeep_energy_1
+		energy = @pif_jobs_calculator_biologist_resources_upkeep_energy_f76d8b80cefc3a2a
 	}
 	upkeep = {
 		trigger = {
-			exists = owner
-			owner = {
+			owner? = {
 				is_hive_empire = no
 			}
-			planet = {
-				has_planet_flag = has_science_ministry
-			}
+			has_carrier_flag = has_science_ministry
 		}
-		energy = @pif_calculator_biologist_job_upkeep_upkeep_energy_2
+		energy = @pif_jobs_calculator_biologist_resources_upkeep_energy_d699bca6e411f4d4
 	}
 	upkeep = {
 		trigger = {
-			exists = owner
-			owner = {
+			owner? = {
 				is_hive_empire = yes
 			}
 		}
-		minerals = @pif_calculator_biologist_job_upkeep_upkeep_minerals_3
+		minerals = @pif_jobs_calculator_biologist_resources_upkeep_minerals_4084e4454ed12a4b
 	}
 	upkeep = {
 		trigger = {
-			exists = owner
-			owner = {
+			owner? = {
 				is_hive_empire = yes
 			}
-			planet = {
-				has_planet_flag = has_science_ministry
-			}
+			has_carrier_flag = has_science_ministry
 		}
-		minerals = @pif_calculator_biologist_job_upkeep_upkeep_minerals_4
+		minerals = @pif_jobs_calculator_biologist_resources_upkeep_minerals_c6110bda502e38a6
 	}
 	upkeep = {
 		trigger = {
-			planet = {
+			colony = {
 				biologist_is_observator_trigger = yes
 			}
 		}
-		sr_zro = @pif_calculator_biologist_job_upkeep_upkeep_sr_zro_5
+		sr_zro = @pif_jobs_calculator_biologist_resources_upkeep_sr_zro_b2d85ca6d5313022
 	}
 }
-
 overlord_resources = {
 	category = planet_requisitioned_research
 	produces = {
 		trigger = {
-			planet = {
-				has_planet_flag = has_science_ministry
+			colony = {
+				has_carrier_flag = has_science_ministry
 			}
 		}
-		society_research = @pif_calculator_biologist_overlord_output_overlord_output_society_research_1
+		society_research = @pif_jobs_calculator_biologist_overlord_resources_produces_society_research_415f8463589375ff
 	}
 }

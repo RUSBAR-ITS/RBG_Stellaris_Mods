@@ -1,6 +1,7 @@
-# PIF job category: COUNTRY_MODIFIERS
-# Vanilla job: fabricator
-# Vanilla class: complex_drone
-# Vanilla source: pop_jobs/04_gestalt_jobs.txt
-
-# Empty PIF job category hook.
+triggered_planet_modifier = {
+	potential = {
+		metallurgist_is_void_forge_trigger = yes
+	}
+	ship_armor_mult = @pif_jobs_fabricator_triggered_planet_modifier_ship_armor_mult_2a542a4cf19e0a27
+	ship_armor_hardening_add = @pif_jobs_fabricator_triggered_planet_modifier_ship_armor_hardening_add_736306bc98a0ac7d
+}

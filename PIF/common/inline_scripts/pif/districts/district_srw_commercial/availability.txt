@@ -1,7 +1,3 @@
-# PIF category: AVAILABILITY
-# Vanilla district: district_srw_commercial
-# Vanilla source: districts/00_urban_districts.txt
-
 potential = {
 	always = no
 	exists = owner
@@ -10,7 +6,6 @@ potential = {
 	}
 	uses_district_set = shattered_ring_world
 }
-
 allow = {
 	hidden_trigger = {
 		NOT = {
@@ -20,7 +15,7 @@ allow = {
 	custom_tooltip = {
 		fail_text = arcology_project_construction_fail_tt
 		NOT = {
-			has_planet_flag = arcology_project_construction
+			has_carrier_flag = arcology_project_construction
 		}
 	}
 }

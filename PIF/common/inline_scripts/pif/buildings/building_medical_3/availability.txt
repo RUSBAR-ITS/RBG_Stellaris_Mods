@@ -1,10 +1,4 @@
-# PIF building category: AVAILABILITY
-# Vanilla building: building_medical_3
-# Vanilla class: regular
-# Vanilla source: buildings/07_amenity_buildings.txt
-
 can_build = no
-
 potential = {
 	exists = owner
 	has_upgraded_capital = yes
@@ -22,8 +16,8 @@ potential = {
 			NOT = {
 				has_forbidden_jobs = entertainer
 			}
-			planet_stability < @pif_building_medical_3_availability_thresholds_planet_stability_1
-			free_amenities < @pif_building_medical_3_availability_thresholds_free_amenities_2
+			planet_stability < @pif_buildings_building_medical_3_potential_or_and_planet_stability
+			free_amenities < @pif_buildings_building_medical_3_potential_or_and_free_amenities
 		}
 		AND = {
 			has_branch_office = yes
@@ -33,11 +27,9 @@ potential = {
 		}
 	}
 }
-
 prerequisites = {
 	"tech_frontier_hospital"
 }
-
 show_tech_unlock_if = {
 	is_regular_empire = yes
 }

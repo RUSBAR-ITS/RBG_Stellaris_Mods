@@ -1,10 +1,5 @@
-# PIF building category: AI
-# Vanilla building: building_production_center
-# Vanilla class: regular
-# Vanilla source: buildings/04_manufacturing_buildings.txt
-
 ai_resource_production = {
-	alloys = @pif_building_production_center_ai_alloys_1
+	alloys = @pif_buildings_building_production_center_ai_resource_production_alloys_45d3dd2ad85ef059
 	trigger = {
 		OR = {
 			has_any_foundry_zone = yes
@@ -12,9 +7,8 @@ ai_resource_production = {
 		}
 	}
 }
-
 ai_resource_production = {
-	consumer_goods = @pif_building_production_center_ai_consumer_goods_2
+	consumer_goods = @pif_buildings_building_production_center_ai_resource_production_consumer_goods_ca539ed764cb8ea7
 	trigger = {
 		OR = {
 			has_any_factory_zone = yes

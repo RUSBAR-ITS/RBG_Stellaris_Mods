@@ -1,36 +1,67 @@
-# PIF building category: ECONOMY
-# Vanilla building: building_food_processing_center
-# Vanilla class: regular
-# Vanilla source: buildings/03_resource_buildings.txt
-
 resources = {
 	category = planet_buildings
 	cost = {
 		trigger = {
+			owner? = {
+				is_nomadic = no
+			}
 			has_ringworld_output_boost = no
 		}
-		minerals = @pif_building_food_processing_center_cost_cost_minerals_1
-		exotic_gases = @pif_building_food_processing_center_cost_cost_exotic_gases_2
+		minerals = @pif_buildings_building_food_processing_center_resources_cost_minerals_3652b5104498a09e
+	}
+	cost = {
+		trigger = {
+			owner? = {
+				is_nomadic = yes
+			}
+			has_ringworld_output_boost = no
+		}
+		exotic_gases = @pif_buildings_building_food_processing_center_resources_cost_exotic_gases_d7a12b54b51321ae
+		mult = @pif_buildings_building_food_processing_center_resources_cost_mult_488a06cb17720a83
+	}
+	cost = {
+		trigger = {
+			has_ringworld_output_boost = no
+		}
+		exotic_gases = @pif_buildings_building_food_processing_center_resources_cost_exotic_gases_ffa48ab60200cba8
+	}
+	cost = {
+		trigger = {
+			owner? = {
+				is_nomadic = no
+			}
+			has_ringworld_output_boost = yes
+		}
+		minerals = @pif_buildings_building_food_processing_center_resources_cost_minerals_f94c9c11985bffab
+	}
+	cost = {
+		trigger = {
+			owner? = {
+				is_nomadic = yes
+			}
+			has_ringworld_output_boost = yes
+		}
+		exotic_gases = @pif_buildings_building_food_processing_center_resources_cost_exotic_gases_417fc912d4c2eb6d
+		mult = @pif_buildings_building_food_processing_center_resources_cost_mult_b79e46ad047d930d
 	}
 	cost = {
 		trigger = {
 			has_ringworld_output_boost = yes
 		}
-		minerals = @pif_building_food_processing_center_cost_cost_minerals_3
-		exotic_gases = @pif_building_food_processing_center_cost_cost_exotic_gases_4
+		exotic_gases = @pif_buildings_building_food_processing_center_resources_cost_exotic_gases_2db016fff7d7dd8d
 	}
 	upkeep = {
 		trigger = {
 			has_ringworld_output_boost = no
 		}
-		energy = @pif_building_food_processing_center_upkeep_upkeep_energy_1
-		exotic_gases = @pif_building_food_processing_center_upkeep_upkeep_exotic_gases_2
+		energy = @pif_buildings_building_food_processing_center_resources_upkeep_energy_d33982ba94c718e7
+		exotic_gases = @pif_buildings_building_food_processing_center_resources_upkeep_exotic_gases_b6b989ab0fe138a1
 	}
 	upkeep = {
 		trigger = {
 			has_ringworld_output_boost = yes
 		}
-		energy = @pif_building_food_processing_center_upkeep_upkeep_energy_3
-		exotic_gases = @pif_building_food_processing_center_upkeep_upkeep_exotic_gases_4
+		energy = @pif_buildings_building_food_processing_center_resources_upkeep_energy_df0753ac1354528a
+		exotic_gases = @pif_buildings_building_food_processing_center_resources_upkeep_exotic_gases_3bb87242f9dfdc25
 	}
 }

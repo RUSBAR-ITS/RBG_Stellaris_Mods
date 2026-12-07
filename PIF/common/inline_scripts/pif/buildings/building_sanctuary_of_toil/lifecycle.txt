@@ -1,14 +1,7 @@
-# PIF building category: LIFECYCLE
-# Vanilla building: building_sanctuary_of_toil
-# Vanilla class: regular
-# Vanilla source: buildings/20_machine_age_buildings.txt
-
 can_demolish = no
-
 convert_to = {
 	building_temple
 }
-
 destroy_trigger = {
 	OR = {
 		has_modifier = resort_colony
@@ -31,7 +24,6 @@ destroy_trigger = {
 		}
 	}
 }
-
 upgrades = {
 	building_grand_cathedral_of_toil
 }

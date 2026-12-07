@@ -1,12 +1,5 @@
-# PIF building category: AVAILABILITY
-# Vanilla building: building_paragon_memory_vaults
-# Vanilla class: regular
-# Vanilla source: buildings/17_paragon_buildings.txt
-
-planet_limit = @pif_building_paragon_memory_vaults_limits_planet_limit_1
-
-empire_limit = @pif_building_paragon_memory_vaults_limits_empire_limit_2
-
+planet_limit = @pif_buildings_building_paragon_memory_vaults_planet_limit
+empire_limit = @pif_buildings_building_paragon_memory_vaults_empire_limit
 allow = {
 	has_upgraded_capital = yes
 	hidden_trigger = {
@@ -21,7 +14,6 @@ allow = {
 		}
 	}
 }
-
 potential = {
 	custom_tooltip = {
 		text = EMPIRE_UNIQUE_BUILDING

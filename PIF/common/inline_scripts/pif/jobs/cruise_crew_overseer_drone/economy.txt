@@ -1,0 +1,23 @@
+resources = {
+	category = planet_entertainers
+	produces = {
+		unity = @pif_jobs_cruise_crew_overseer_drone_resources_produces_unity_244ba5a5b21f791d
+		trade = @pif_jobs_cruise_crew_overseer_drone_resources_produces_trade_1028b5e7029eb1b0
+	}
+	upkeep = {
+		trigger = {
+			owner? = {
+				is_hive_empire = yes
+			}
+		}
+		minerals = @pif_jobs_cruise_crew_overseer_drone_resources_upkeep_minerals_c1dca59d11c74a90
+	}
+	upkeep = {
+		trigger = {
+			owner? = {
+				is_machine_empire = yes
+			}
+		}
+		energy = @pif_jobs_cruise_crew_overseer_drone_resources_upkeep_energy_849a97977c96b1bf
+	}
+}

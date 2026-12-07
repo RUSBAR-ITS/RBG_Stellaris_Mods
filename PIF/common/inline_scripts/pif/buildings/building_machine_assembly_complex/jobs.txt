@@ -1,8 +1,3 @@
-# PIF building category: JOBS
-# Vanilla building: building_machine_assembly_complex
-# Vanilla class: regular
-# Vanilla source: buildings/01_pop_assembly_buildings.txt
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -10,15 +5,14 @@ triggered_planet_modifier = {
 			is_gestalt = no
 		}
 	}
-	job_roboticist_add = @pif_building_machine_assembly_complex_jobs_job_roboticist_add_1
+	job_roboticist_add = @pif_buildings_building_machine_assembly_complex_triggered_planet_modifier_job_roboticist_add_858019b9af6fe30d
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
 		owner = {
-			is_machine_empire = yes
+			is_gestalt = yes
 		}
 	}
-	job_replicator_add = @pif_building_machine_assembly_complex_jobs_job_replicator_add_2
+	job_replicator_add = @pif_buildings_building_machine_assembly_complex_triggered_planet_modifier_job_replicator_add_49709fb90aba44ca
 }

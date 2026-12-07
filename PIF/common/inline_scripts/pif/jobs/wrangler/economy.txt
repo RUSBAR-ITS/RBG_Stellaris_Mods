@@ -1,44 +1,39 @@
-# PIF job category: ECONOMY
-# Vanilla job: wrangler
-# Vanilla class: specialist
-# Vanilla source: pop_jobs/14_grand_archive_jobs.txt
-
 resources = {
 	category = planet_primal_jobs
 	produces = {
-		society_research = @pif_wrangler_job_output_output_society_research_1
-		unity = @pif_wrangler_job_output_output_unity_2
+		society_research = @pif_jobs_wrangler_resources_produces_society_research_9d4f7fb69d94d905
+		unity = @pif_jobs_wrangler_resources_produces_unity_7a97678efb54434c
 	}
 	produces = {
 		trigger = {
 			wrangler_is_trophy_hunter_trigger = yes
 			wrangler_is_beastfighter_trigger = no
 		}
-		food = @pif_wrangler_job_output_output_food_3
-		society_research = @pif_wrangler_job_output_output_society_research_4
+		food = @pif_jobs_wrangler_resources_produces_food_53ccbeee6413de05
+		society_research = @pif_jobs_wrangler_resources_produces_society_research_f11ad125a7408c69
 	}
 	produces = {
 		trigger = {
 			wrangler_is_animal_handler_trigger = yes
 			wrangler_is_beastfighter_trigger = no
 		}
-		society_research = @pif_wrangler_job_output_output_society_research_5
-		unity = @pif_wrangler_job_output_output_unity_6
+		society_research = @pif_jobs_wrangler_resources_produces_society_research_b73ba612f7e84185
+		unity = @pif_jobs_wrangler_resources_produces_unity_2653261bc9c9109c
 	}
 	produces = {
 		trigger = {
 			wrangler_is_beastfighter_trigger = yes
 		}
-		unity = @pif_wrangler_job_output_output_unity_2
+		unity = @pif_jobs_wrangler_resources_produces_unity_9b0fbbf0eef1a999
 	}
 	upkeep = {
-		consumer_goods = @pif_wrangler_job_upkeep_upkeep_consumer_goods_1
+		consumer_goods = @pif_jobs_wrangler_resources_upkeep_consumer_goods_941f7edddf24bbcf
 	}
 	upkeep = {
 		trigger = {
 			wrangler_is_beastfighter_trigger = yes
 		}
-		consumer_goods = @pif_wrangler_job_upkeep_upkeep_consumer_goods_2
-		alloys = @pif_wrangler_job_upkeep_upkeep_alloys_3
+		consumer_goods = @pif_jobs_wrangler_resources_upkeep_consumer_goods_3feb5fe4b1fce7ea
+		alloys = @pif_jobs_wrangler_resources_upkeep_alloys_e9577598146e2ddc
 	}
 }

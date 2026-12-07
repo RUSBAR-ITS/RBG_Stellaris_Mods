@@ -1,11 +1,7 @@
-# PIF category: ECONOMIC
-# Vanilla district: district_farming
-# Vanilla source: districts/02_rural_districts.txt
-
 resources = {
 	category = planet_districts_farming
 	cost = {
-		minerals = @pif_district_farming_construction_build_cost_minerals
+		minerals = @pif_districts_district_farming_resources_cost_minerals_25c431cf20137d1b
 		trigger = {
 			NOT = {
 				has_modifier = wooden_planet
@@ -13,7 +9,7 @@ resources = {
 		}
 	}
 	cost = {
-		food = @pif_district_farming_construction_build_cost_food
+		food = @pif_districts_district_farming_resources_cost_food_d1e691daff88acab
 		trigger = {
 			has_modifier = wooden_planet
 		}
@@ -30,9 +26,9 @@ resources = {
 				}
 			}
 		}
-		minerals = @pif_district_farming_construction_build_cost_minerals_2
+		minerals = @pif_districts_district_farming_resources_cost_minerals_a74b7a159d11dcc5
 	}
 	upkeep = {
-		energy = @pif_district_farming_economy_district_upkeep_energy
+		energy = @pif_districts_district_farming_resources_upkeep_energy_22a6374a53a682f9
 	}
 }

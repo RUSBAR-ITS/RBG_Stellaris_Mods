@@ -1,6 +1,87 @@
-# PIF job category: TPM
-# Vanilla job: maintenance_drone
-# Vanilla class: special_other
-# Vanilla source: pop_jobs/04_gestalt_jobs.txt
-
-# Empty PIF job category hook.
+triggered_planet_modifier = {
+	potential = {
+		always = yes
+	}
+	planet_amenities_no_happiness_add = @pif_jobs_maintenance_drone_triggered_planet_modifier_planet_amenities_no_happiness_add_4169ba7e9064bbe4
+	mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			has_active_tradition = tr_versatility_finish
+		}
+	}
+	planet_amenities_no_happiness_add = @pif_jobs_maintenance_drone_triggered_planet_modifier_planet_amenities_no_happiness_add_9389d2eba8ca71f6
+	mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+}
+triggered_planet_modifier = {
+	potential = {
+		colony.orbital_defence? = {
+			starbase? = {
+				has_starbase_building = ring_maintenance_hub
+			}
+		}
+	}
+	planet_amenities_no_happiness_add = @pif_jobs_maintenance_drone_triggered_planet_modifier_planet_amenities_no_happiness_add_a9a7ff37a48d4400
+	mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+}
+triggered_planet_modifier = {
+	potential = {
+		ship.starbase? = {
+			has_starbase_building = arkship_maintenance_hub
+		}
+	}
+	planet_amenities_no_happiness_add = @pif_jobs_maintenance_drone_triggered_planet_modifier_planet_amenities_no_happiness_add_3d6e6f47dd51e8d5
+	mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+}
+triggered_planet_modifier = {
+	potential = {
+		colony = {
+			is_ringworld = yes
+			has_building = building_alpha_hub
+		}
+	}
+	planet_amenities_no_happiness_add = @pif_jobs_maintenance_drone_triggered_planet_modifier_planet_amenities_no_happiness_add_d7a728f87766ac0c
+	mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+}
+triggered_planet_modifier = {
+	potential = {
+		colony = {
+			is_planet_class = pc_hive
+		}
+		owner? = {
+			has_country_flag = cyber_hive_integrated
+		}
+	}
+	planet_amenities_no_happiness_add = @pif_jobs_maintenance_drone_triggered_planet_modifier_planet_amenities_no_happiness_add_6f8b9a72d87121b1
+	mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			has_active_tenet = tenet_hedonism
+			is_hive_empire = yes
+		}
+	}
+	logistic_growth_mult = @pif_jobs_maintenance_drone_triggered_planet_modifier_logistic_growth_mult_6be5f00ad86a0d0d
+	mult = owner.modifier:tenet_hedonism_logistic_growth_modifier
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			has_active_tenet = tenet_hedonism
+			is_machine_empire = yes
+		}
+	}
+	roboticist_jobs_bonus_workforce_mult = @pif_jobs_maintenance_drone_triggered_planet_modifier_roboticist_jobs_bonus_workforce_mult_15506b6eb528927d
+	mult = owner.modifier:tenet_hedonism_roboticist_workforce_modifier
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			has_active_tenet = tenet_militia_conscription
+		}
+	}
+	planet_defense_armies_add = @pif_jobs_maintenance_drone_triggered_planet_modifier_planet_defense_armies_add_9b6b61087d3555a0
+	mult = owner.modifier:tenet_militia_conscription_defense_army_modifier
+}

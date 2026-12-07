@@ -1,6 +1,53 @@
-# PIF job category: TPM
-# Vanilla job: bath_attendant
-# Vanilla class: specialist
-# Vanilla source: pop_jobs/02_specialist_jobs.txt
-
-# Empty PIF job category hook.
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			NOT = {
+				has_valid_civic = civic_worker_coop
+			}
+			OR = {
+				NOT = {
+					has_origin = origin_forever_cruise
+				}
+				has_country_flag = forever_cruise_over
+			}
+		}
+	}
+	pop_cat_ruler_bonus_workforce_mult = @pif_jobs_bath_attendant_triggered_planet_modifier_pop_cat_ruler_bonus_workforce_mult_66b925287119fd89
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			has_valid_civic = civic_worker_coop
+			OR = {
+				NOT = {
+					has_origin = origin_forever_cruise
+				}
+				has_country_flag = forever_cruise_over
+			}
+		}
+	}
+	pop_bureaucrat_bonus_workforce_mult = @pif_jobs_bath_attendant_triggered_planet_modifier_pop_bureaucrat_bonus_workforce_mult_7c0d49a1dc64728c
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			is_megacorp = no
+			NOT = {
+				has_valid_civic = civic_dystopian_society
+			}
+		}
+	}
+	planet_amenities_add = @pif_jobs_bath_attendant_triggered_planet_modifier_planet_amenities_add_5ed5f05056806005
+	mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			has_origin = origin_forever_cruise
+			NOT = {
+				has_country_flag = forever_cruise_over
+			}
+		}
+	}
+	planet_cruise_passengers_produces_mult = @pif_jobs_bath_attendant_triggered_planet_modifier_planet_cruise_passengers_produces_mult_ae64e6c16e54e25c
+}

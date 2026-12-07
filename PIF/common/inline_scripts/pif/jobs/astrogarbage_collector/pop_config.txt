@@ -1,17 +1,10 @@
-# PIF job category: POP_CONFIG
-# Vanilla job: astrogarbage_collector
-# Vanilla class: worker
-# Vanilla source: pop_jobs/06_event_jobs.txt
-
 tags = {
 	alloys
 }
-
 weight = {
-	weight = @pif_astrogarbage_collector_job_weight_weight_1
-	mult = value:job_weights_modifier|JOB|astrogarbage_collector|RESOURCE|alloys|
+	weight = @pif_jobs_astrogarbage_collector_weight_weight
 	modifier = {
-		factor = @pif_astrogarbage_collector_job_weight_factor_2
+		factor = @pif_jobs_astrogarbage_collector_weight_modifier_factor_b09f09012c8ba01c
 		is_enslaved = yes
 		can_take_servant_job = no
 		NOT = {
@@ -21,7 +14,7 @@ weight = {
 		}
 	}
 	modifier = {
-		factor = @pif_astrogarbage_collector_job_weight_factor_3
+		factor = @pif_jobs_astrogarbage_collector_weight_modifier_factor_210fdd1b54a57f75
 		OR = {
 			is_non_sapient_robot = yes
 			is_shackled_robot = yes
@@ -32,7 +25,7 @@ weight = {
 		}
 	}
 	modifier = {
-		factor = @pif_astrogarbage_collector_job_weight_factor_4
+		factor = @pif_jobs_astrogarbage_collector_weight_modifier_factor_980ac3431c2d2b1f
 		OR = {
 			is_non_sapient_robot = yes
 			is_shackled_robot = yes
@@ -45,22 +38,11 @@ weight = {
 		}
 	}
 	modifier = {
-		factor = @pif_astrogarbage_collector_job_weight_factor_5
+		factor = @pif_jobs_astrogarbage_collector_weight_modifier_factor_c436fdb807b1ff84
 		can_take_servant_job = yes
 	}
 }
-
 auto_trait_prio = {
 	trait_malleable_forge
 	trait_adaptive_forge
-}
-
-promotion = {
-	time = @pif_astrogarbage_collector_promotion_time_1
-	effect = {
-		pop_amount_change_category = {
-			CATEGORY = worker
-			AMOUNT = local_pop_amount
-		}
-	}
 }

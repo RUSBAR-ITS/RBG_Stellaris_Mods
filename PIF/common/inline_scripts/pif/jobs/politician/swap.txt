@@ -1,8 +1,3 @@
-# PIF job category: SWAP
-# Vanilla job: politician
-# Vanilla class: ruler
-# Vanilla source: pop_jobs/01_ruler_jobs.txt
-
 swappable_data = {
 	default = {
 		condition_string = RULER_JOB_TRIGGER
@@ -191,5 +186,14 @@ swappable_data = {
 		icon = noble
 		desc = job_noble_merchant_desc
 		weight = 20
+	}
+	swap_type = {
+		trigger = {
+			politician_is_sacred_path_elite = yes
+		}
+		name = sacred_path_elite
+		desc = job_sacred_path_elite_desc
+		icon = sacred_path_elite
+		weight = 50
 	}
 }

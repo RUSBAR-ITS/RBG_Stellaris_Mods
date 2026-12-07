@@ -1,16 +1,8 @@
-# PIF building category: LIFECYCLE
-# Vanilla building: building_materiality_engine
-# Vanilla class: regular
-# Vanilla source: buildings/23_shroud_buildings.txt
-
 can_be_ruined = no
-
 can_be_disabled = no
-
 on_built = {
 	materiality_engine_on_built_effect = yes
 }
-
 on_destroy = {
 	if = {
 		limit = {
@@ -19,7 +11,7 @@ on_destroy = {
 		event_target:mindwarden_enclave_country = {
 			add_trust = {
 				who = root.owner
-				amount = -5
+				amount = @pif_buildings_building_materiality_engine_on_destroy_if_event_target_mindwarden_enclave_country_add_trust__4bb6dc2413b43e96
 			}
 		}
 	}

@@ -1,55 +1,46 @@
-# PIF job category: ECONOMY
-# Vanilla job: logistics_drone
-# Vanilla class: complex_drone
-# Vanilla source: pop_jobs/04_gestalt_jobs.txt
-
 resources = {
 	category = planet_traders
 	produces = {
-		trade = @pif_logistics_drone_job_output_output_trade_1
+		trade = @pif_jobs_logistics_drone_resources_produces_trade_eef2cad382c5c057
 	}
 	produces = {
 		trigger = {
 			trader_is_subterranean = yes
 		}
-		trade = @pif_logistics_drone_job_output_output_trade_2
+		trade = @pif_jobs_logistics_drone_resources_produces_trade_eda112b7960a65f2
 	}
 	upkeep = {
 		trigger = {
-			exists = owner
-			owner = {
+			owner? = {
 				is_machine_empire = yes
 			}
 		}
-		energy = @pif_logistics_drone_job_upkeep_upkeep_energy_1
+		energy = @pif_jobs_logistics_drone_resources_upkeep_energy_6fe44fa8cb03d8bc
 	}
 	upkeep = {
 		trigger = {
-			exists = owner
-			owner = {
+			owner? = {
 				is_hive_empire = yes
 			}
 		}
-		minerals = @pif_logistics_drone_job_upkeep_upkeep_minerals_2
+		minerals = @pif_jobs_logistics_drone_resources_upkeep_minerals_80179effff88eee7
 	}
 	upkeep = {
 		trigger = {
-			exists = owner
-			owner = {
+			owner? = {
 				is_machine_empire = yes
 			}
 			trader_is_subterranean = yes
 		}
-		energy = @pif_logistics_drone_job_upkeep_upkeep_energy_3
+		energy = @pif_jobs_logistics_drone_resources_upkeep_energy_11b8df97919ba59b
 	}
 	upkeep = {
 		trigger = {
-			exists = owner
-			owner = {
+			owner? = {
 				is_hive_empire = yes
 			}
 			trader_is_subterranean = yes
 		}
-		minerals = @pif_logistics_drone_job_upkeep_upkeep_minerals_4
+		minerals = @pif_jobs_logistics_drone_resources_upkeep_minerals_a32e64ee9ba4a701
 	}
 }

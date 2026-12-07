@@ -1,21 +1,16 @@
-# PIF building category: ECONOMY
-# Vanilla building: building_lifecrypt_hive_mind_1
-# Vanilla class: regular
-# Vanilla source: buildings/23_shroud_buildings.txt
-
 resources = {
 	category = planet_buildings
 	produces = {
 		trigger = {
 			exists = owner
 		}
-		unity = @pif_building_lifecrypt_hive_mind_1_economic_modifiers_produces_unity_1
+		unity = @pif_buildings_building_lifecrypt_hive_mind_1_resources_produces_unity_9184ac5e6ddb9cbe
 		multiplier = owner.trigger:num_ascension_perks
 	}
 	cost = {
-		minerals = @pif_building_lifecrypt_hive_mind_1_cost_cost_minerals_1
+		minerals = @pif_buildings_building_lifecrypt_hive_mind_1_resources_cost_minerals_dfb30e5ceec103bb
 	}
 	upkeep = {
-		energy = @pif_building_lifecrypt_hive_mind_1_upkeep_upkeep_energy_1
+		energy = @pif_buildings_building_lifecrypt_hive_mind_1_resources_upkeep_energy_333e8532b6756175
 	}
 }

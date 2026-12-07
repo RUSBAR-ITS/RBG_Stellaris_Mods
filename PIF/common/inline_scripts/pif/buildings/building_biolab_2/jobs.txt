@@ -1,8 +1,3 @@
-# PIF building category: JOBS
-# Vanilla building: building_biolab_2
-# Vanilla class: regular
-# Vanilla source: buildings/05_research_buildings.txt
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -14,10 +9,9 @@ triggered_planet_modifier = {
 		}
 	}
 	modifier = {
-		job_biologist_add = @pif_building_biolab_2_jobs_job_biologist_add_1
+		job_biologist_add = @pif_buildings_building_biolab_2_triggered_planet_modifier_modifier_job_biologist_add_15f39dd5068e6331
 	}
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -25,9 +19,8 @@ triggered_planet_modifier = {
 			is_gestalt = yes
 		}
 	}
-	job_calculator_biologist_add = @pif_building_biolab_2_jobs_job_calculator_biologist_add_2
+	job_calculator_biologist_add = @pif_buildings_building_biolab_2_triggered_planet_modifier_job_calculator_biologist_add_befe02d7b7ee0615
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -35,5 +28,5 @@ triggered_planet_modifier = {
 			has_country_flag = fallen_empire_1
 		}
 	}
-	job_fe_archivist_add = @pif_building_biolab_2_jobs_job_fe_archivist_add_3
+	job_fe_archivist_add = @pif_buildings_building_biolab_2_triggered_planet_modifier_job_fe_archivist_add_0143aa02b167d7d0
 }

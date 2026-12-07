@@ -1,10 +1,4 @@
-# PIF building category: AVAILABILITY
-# Vanilla building: building_citadel_of_faith
-# Vanilla class: regular
-# Vanilla source: buildings/08_unity_buildings.txt
-
-planet_limit = @pif_building_citadel_of_faith_limits_planet_limit_1
-
+planet_limit = @pif_buildings_building_citadel_of_faith_planet_limit
 potential = {
 	exists = owner
 	owner = {
@@ -21,9 +15,7 @@ potential = {
 		has_modifier = penal_colony
 	}
 }
-
-allow = {}
-
+allow = { }
 prerequisites = {
 	"tech_transcendent_faith"
 }

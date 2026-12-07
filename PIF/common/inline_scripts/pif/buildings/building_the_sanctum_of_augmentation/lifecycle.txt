@@ -1,14 +1,7 @@
-# PIF building category: LIFECYCLE
-# Vanilla building: building_the_sanctum_of_augmentation
-# Vanilla class: regular
-# Vanilla source: buildings/20_machine_age_buildings.txt
-
 can_demolish = no
-
 convert_to = {
 	building_temple
 }
-
 destroy_trigger = {
 	exists = owner
 	OR = {
@@ -32,7 +25,6 @@ destroy_trigger = {
 		}
 	}
 }
-
 upgrades = {
 	building_the_united_sanctum_of_augmentation
 }

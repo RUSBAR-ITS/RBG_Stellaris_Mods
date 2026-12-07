@@ -1,13 +1,28 @@
-# PIF building category: TPM
-# Vanilla building: building_trophy_vault
-# Vanilla class: regular
-# Vanilla source: buildings/08_unity_buildings.txt
-
 triggered_planet_modifier = {
 	potential = {
-		always = yes
+		owner? = {
+			OR = {
+				NOT = {
+					has_origin = origin_forever_cruise
+				}
+				has_country_flag = forever_cruise_over
+			}
+		}
 	}
-	planet_bio_trophies_unity_produces_add = @pif_building_trophy_vault_economic_modifiers_planet_bio_trophies_unity_produces_add_1
-	planet_bio_trophies_consumer_goods_upkeep_add = @pif_building_trophy_vault_economic_modifiers_planet_bio_trophies_consumer_goods_upkeep_add_2
-	pop_cat_bio_trophy_happiness = @pif_building_trophy_vault_pop_modifiers_pop_cat_bio_trophy_happiness_1
+	planet_bio_trophies_unity_produces_add = @pif_buildings_building_trophy_vault_triggered_planet_modifier_planet_bio_trophies_unity_produces_add_f0ad99af10f129ab
+	planet_bio_trophies_consumer_goods_upkeep_add = @pif_buildings_building_trophy_vault_triggered_planet_modifier_planet_bio_trophies_consumer_goods_upk_df889393758383a8
+	pop_cat_bio_trophy_happiness = @pif_buildings_building_trophy_vault_triggered_planet_modifier_pop_cat_bio_trophy_happiness_02c9fbda8646a6b3
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			has_origin = origin_forever_cruise
+			NOT = {
+				has_country_flag = forever_cruise_over
+			}
+		}
+	}
+	planet_cruise_passengers_unity_produces_add = @pif_buildings_building_trophy_vault_triggered_planet_modifier_planet_cruise_passengers_unity_produce_985e2add1bfc1e8f
+	planet_cruise_passengers_consumer_goods_upkeep_add = @pif_buildings_building_trophy_vault_triggered_planet_modifier_planet_cruise_passengers_consumer_good_57f82404bc22605a
+	pop_cat_cruise_passenger_happiness = @pif_buildings_building_trophy_vault_triggered_planet_modifier_pop_cat_cruise_passenger_happiness_fcffdf5ec4344438
 }

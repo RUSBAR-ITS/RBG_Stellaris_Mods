@@ -1,26 +1,18 @@
-# PIF building category: TPM
-# Vanilla building: building_empyrean_shrine
-# Vanilla class: regular
-# Vanilla source: buildings/13_fallen_empire_buildings.txt
-
 triggered_country_modifier = {
 	potential = {
 		has_shroud_dlc = no
-		exists = owner
-		owner = {
+		owner? = {
 			has_country_flag = breached_shroud
 		}
 	}
-	shroud_delve_cost = -0.25
+	shroud_delve_cost = @pif_buildings_building_empyrean_shrine_triggered_country_modifier_shroud_delve_cost_6ab0b5d70a4adac4
 }
-
 triggered_country_modifier = {
 	potential = {
 		has_shroud_dlc = yes
-		exists = owner
-		owner = {
+		owner? = {
 			has_country_flag = breached_shroud
 		}
 	}
-	shroud_delve_cooldown = -0.1
+	shroud_delve_cooldown = @pif_buildings_building_empyrean_shrine_triggered_country_modifier_shroud_delve_cooldown_a652f9e46a3d0c74
 }

@@ -1,17 +1,18 @@
-# Planetary Infrastructure Framework (PIF)
-# Generated from vanilla districts/05_wilderness_districts.txt
-# Object class: real
-
+@base_cost = 30
+@city_cost = 50
+@biomass_cost = 50
+@wilderness_district_build_long = 480
+@wilderness_district_build_short = 240
 district_orchard_forests = {
 	expansion_planner = yes
-	base_buildtime = @pif_district_orchard_forests_construction_build_time_days
+	base_buildtime = @pif_districts_district_orchard_forests_base_buildtime
+	shared_capacity_modifier = district_farming
 	overlay_icon = GFX_district_food
-	inherits_capped_modifiers_from = district_farming
 	is_uncapped = {
 		is_wilderness_farming_district_uncapped = yes
 	}
-	min_for_deposits_on_planet = @pif_district_orchard_forests_limits_min_for_deposits_on_planet
-	max_for_deposits_on_planet = @pif_district_orchard_forests_limits_max_for_deposits_on_planet
+	min_for_deposits_on_planet = @pif_districts_district_orchard_forests_min_for_deposits_on_planet
+	max_for_deposits_on_planet = @pif_districts_district_orchard_forests_max_for_deposits_on_planet
 	show_on_uncolonized = {
 		uses_district_set = standard
 		exists = from

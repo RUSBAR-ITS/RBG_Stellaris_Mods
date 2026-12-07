@@ -1,42 +1,33 @@
-# PIF job category: ECONOMY
-# Vanilla job: healthcare
-# Vanilla class: specialist
-# Vanilla source: pop_jobs/02_specialist_jobs.txt
-
 resources = {
 	category = planet_doctors
 	upkeep = {
-		consumer_goods = @pif_healthcare_job_upkeep_upkeep_consumer_goods_1
+		consumer_goods = @pif_jobs_healthcare_resources_upkeep_consumer_goods_1674540535306639
 	}
 	produces = {
 		trigger = {
-			exists = planet
-			planet = {
+			colony? = {
 				healthcare_is_genomic_researcher_trigger = yes
 			}
 		}
-		society_research = @pif_healthcare_job_output_output_society_research_1
+		society_research = @pif_jobs_healthcare_resources_produces_society_research_29bb2e4a8735a03c
 	}
 	produces = {
 		trigger = {
-			exists = planet
-			planet = {
+			colony? = {
 				healthcare_is_genomic_researcher_trigger = yes
 			}
-			exists = owner
-			owner = {
+			owner? = {
 				has_completed_genetic_situation = yes
 			}
 		}
-		society_research = @pif_healthcare_job_output_output_society_research_1
+		society_research = @pif_jobs_healthcare_resources_produces_society_research_68624dcac1803397
 	}
 	upkeep = {
 		trigger = {
-			exists = planet
-			planet = {
+			colony? = {
 				healthcare_is_genomic_researcher_trigger = yes
 			}
 		}
-		consumer_goods = @pif_healthcare_job_upkeep_upkeep_consumer_goods_2
+		consumer_goods = @pif_jobs_healthcare_resources_upkeep_consumer_goods_127ab3c8934153b8
 	}
 }

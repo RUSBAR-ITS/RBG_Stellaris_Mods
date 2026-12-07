@@ -1,25 +1,19 @@
-# PIF job category: ECONOMY
-# Vanilla job: haruspex
-# Vanilla class: specialist
-# Vanilla source: pop_jobs/13_machine_age_jobs.txt
-
 resources = {
 	category = planet_bureaucrats
 	produces = {
-		unity = @pif_haruspex_job_output_output_unity_1
-		engineering_research = @pif_haruspex_job_output_output_engineering_research_2
+		unity = @pif_jobs_haruspex_resources_produces_unity_a326bcec2df2506d
+		engineering_research = @pif_jobs_haruspex_resources_produces_engineering_research_6ffdcd06f5a0b13e
 	}
 	produces = {
 		trigger = {
-			exists = owner
-			owner = {
+			owner? = {
 				is_megacorp = yes
 			}
 		}
-		engineering_research = @pif_haruspex_job_output_output_engineering_research_3
-		trade = @pif_haruspex_job_output_output_trade_4
+		engineering_research = @pif_jobs_haruspex_resources_produces_engineering_research_49e5405543719f42
+		trade = @pif_jobs_haruspex_resources_produces_trade_3352f952d3dbe349
 	}
 	upkeep = {
-		consumer_goods = @pif_haruspex_job_upkeep_upkeep_consumer_goods_1
+		consumer_goods = @pif_jobs_haruspex_resources_upkeep_consumer_goods_5b6aafe7888d8d7e
 	}
 }

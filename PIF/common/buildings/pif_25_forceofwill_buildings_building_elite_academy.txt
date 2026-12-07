@@ -1,0 +1,19 @@
+building_elite_academy = {
+	icon = building_golden_academy
+	category = government
+	base_buildtime = @pif_buildings_building_elite_academy_base_buildtime
+	triggered_desc = {
+		text = building_elite_academy_tt
+	}
+	inline_script = "pif/buildings/building_elite_academy/building_config"
+	inline_script = "pif/buildings/building_elite_academy/availability"
+	inline_script = "pif/buildings/building_elite_academy/economy"
+	inline_script = "pif/buildings/building_elite_academy/lifecycle"
+	inline_script = "pif/buildings/building_elite_academy/jobs"
+	inline_script = "pif/buildings/building_elite_academy/country_jobs"
+	inline_script = "pif/buildings/building_elite_academy/economic_modifiers"
+	inline_script = "pif/buildings/building_elite_academy/pop_modifiers"
+	inline_script = "pif/buildings/building_elite_academy/planet_state"
+	inline_script = "pif/buildings/building_elite_academy/tpm"
+	inline_script = "pif/buildings/building_elite_academy/ai"
+}

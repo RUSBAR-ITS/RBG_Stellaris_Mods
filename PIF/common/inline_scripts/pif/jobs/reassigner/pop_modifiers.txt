@@ -1,22 +1,15 @@
-# PIF job category: POP_MODIFIERS
-# Vanilla job: reassigner
-# Vanilla class: specialist
-# Vanilla source: pop_jobs/02_specialist_jobs.txt
-
 triggered_planet_pop_group_modifier_for_species = {
 	potential = {
 		has_trait = trait_zombie
 	}
-	bonus_pop_growth = @pif_reassigner_pop_modifiers_bonus_pop_growth_1
+	bonus_pop_growth = @pif_jobs_reassigner_triggered_planet_pop_group_modifier_for_species_bonus_pop_growth_ef6134e56eba6833
 }
-
 triggered_planet_pop_group_modifier_for_species = {
 	potential = {
 		has_trait = trait_zombie
-		exists = owner
-		owner = {
+		owner? = {
 			has_edict = sacrifice_bounty_zombie
 		}
 	}
-	bonus_pop_growth = @pif_reassigner_pop_modifiers_bonus_pop_growth_1
+	bonus_pop_growth = @pif_jobs_reassigner_triggered_planet_pop_group_modifier_for_species_bonus_pop_growth_79ca6a8c3adfc491
 }

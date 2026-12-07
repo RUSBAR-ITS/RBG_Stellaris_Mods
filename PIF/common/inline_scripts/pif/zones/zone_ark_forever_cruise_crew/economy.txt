@@ -1,0 +1,20 @@
+resources = {
+	category = planet_zones
+	cost = {
+		trigger = {
+			from? = {
+				is_nomadic = no
+			}
+		}
+		minerals = @pif_zones_zone_ark_forever_cruise_crew_resources_cost_minerals_53e7f48235f64415
+	}
+	cost = {
+		trigger = {
+			from? = {
+				is_nomadic = yes
+			}
+		}
+		alloys = @pif_zones_zone_ark_forever_cruise_crew_resources_cost_alloys_3993baff0f49097c
+		mult = @pif_zones_zone_ark_forever_cruise_crew_resources_cost_mult_d827a33616433d19
+	}
+}

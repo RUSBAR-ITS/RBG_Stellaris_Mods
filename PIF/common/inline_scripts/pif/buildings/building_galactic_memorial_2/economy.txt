@@ -1,23 +1,34 @@
-# PIF building category: ECONOMY
-# Vanilla building: building_galactic_memorial_2
-# Vanilla class: regular
-# Vanilla source: buildings/08_unity_buildings.txt
-
 resources = {
 	category = planet_buildings
 	produces = {
 		trigger = {
 			exists = owner
 		}
-		unity = @pif_building_galactic_memorial_2_economic_modifiers_produces_unity_1
+		unity = @pif_buildings_building_galactic_memorial_2_resources_produces_unity_c636eda8576235b0
 		multiplier = owner.trigger:num_ascension_perks
 	}
 	cost = {
-		minerals = @pif_building_galactic_memorial_2_cost_cost_minerals_1
-		exotic_gases = @pif_building_galactic_memorial_2_cost_cost_exotic_gases_2
+		trigger = {
+			from? = {
+				is_nomadic = no
+			}
+		}
+		minerals = @pif_buildings_building_galactic_memorial_2_resources_cost_minerals_5485ea415f208bd8
+	}
+	cost = {
+		trigger = {
+			from? = {
+				is_nomadic = yes
+			}
+		}
+		rare_crystals = @pif_buildings_building_galactic_memorial_2_resources_cost_rare_crystals_49dab33747c91781
+		mult = @pif_buildings_building_galactic_memorial_2_resources_cost_mult_fcb71f4454f04bff
+	}
+	cost = {
+		exotic_gases = @pif_buildings_building_galactic_memorial_2_resources_cost_exotic_gases_660b798d6e08a6e8
 	}
 	upkeep = {
-		minerals = @pif_building_galactic_memorial_2_upkeep_upkeep_minerals_1
-		exotic_gases = @pif_building_galactic_memorial_2_upkeep_upkeep_exotic_gases_2
+		minerals = @pif_buildings_building_galactic_memorial_2_resources_upkeep_minerals_be9619f52731f75b
+		exotic_gases = @pif_buildings_building_galactic_memorial_2_resources_upkeep_exotic_gases_9c26532979164b0e
 	}
 }

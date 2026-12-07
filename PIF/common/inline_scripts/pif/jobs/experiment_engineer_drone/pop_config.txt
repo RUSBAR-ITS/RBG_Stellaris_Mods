@@ -1,19 +1,12 @@
-# PIF job category: POP_CONFIG
-# Vanilla job: experiment_engineer_drone
-# Vanilla class: complex_drone
-# Vanilla source: pop_jobs/16_shroud_jobs.txt
-
 tags = {
 	minerals
 	research
 	experiment_engineer
 }
-
 weight = {
-	weight = @pif_experiment_engineer_drone_job_weight_weight_1
-	mult = value:job_weights_research_modifier|JOB|experiment_engineer_drone|
+	weight = @pif_jobs_experiment_engineer_drone_weight_weight
 	modifier = {
-		factor = @pif_experiment_engineer_drone_job_weight_factor_2
+		factor = @pif_jobs_experiment_engineer_drone_weight_modifier_factor_3244ad39fa5d289a
 		exists = owner
 		years_passed < 1
 		owner = {
@@ -22,7 +15,6 @@ weight = {
 		has_trait = trait_cybernetic
 	}
 }
-
 auto_trait_prio = {
 	trait_intelligent
 	trait_artificial_intelligence

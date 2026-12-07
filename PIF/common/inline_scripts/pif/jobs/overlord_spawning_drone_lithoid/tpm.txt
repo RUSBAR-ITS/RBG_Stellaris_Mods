@@ -1,8 +1,25 @@
-# PIF job category: TPM
-# Vanilla job: overlord_spawning_drone_lithoid
-# Vanilla class: complex_drone
-# Vanilla source: pop_jobs/08_overlord_jobs.txt
-
 triggered_planet_modifier = {
-	fake_pop_growth_mod = @pif_overlord_spawning_drone_lithoid_tpm_fake_pop_growth_mod_1
+	potential = {
+		always = yes
+	}
+	planet_amenities_no_happiness_add = @pif_jobs_overlord_spawning_drone_lithoid_triggered_planet_modifier_planet_amenities_no_happiness_add_4169ba7e9064bbe4
+	mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+}
+triggered_planet_modifier = {
+	fake_pop_growth_mod = @pif_jobs_overlord_spawning_drone_lithoid_triggered_planet_modifier_fake_pop_growth_mod
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			has_origin = origin_necrophage
+		}
+		colony.growing_species? = {
+			NOT = {
+				has_trait = trait_hive_mind
+			}
+		}
+	}
+	modifier = {
+		logistic_growth_mult = @pif_jobs_overlord_spawning_drone_lithoid_triggered_planet_modifier_modifier_logistic_growth_mult_72345dc6f9da397b
+	}
 }

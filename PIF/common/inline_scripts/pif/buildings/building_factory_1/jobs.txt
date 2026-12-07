@@ -1,8 +1,3 @@
-# PIF building category: JOBS
-# Vanilla building: building_factory_1
-# Vanilla class: regular
-# Vanilla source: buildings/04_manufacturing_buildings.txt
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -10,9 +5,8 @@ triggered_planet_modifier = {
 			is_regular_empire = yes
 		}
 	}
-	job_artisan_add = @pif_building_factory_1_jobs_job_artisan_add_1
+	job_artisan_add = @pif_buildings_building_factory_1_triggered_planet_modifier_job_artisan_add_05f98467d042a484
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -21,5 +15,5 @@ triggered_planet_modifier = {
 			is_wilderness_empire = no
 		}
 	}
-	job_artisan_drone_add = @pif_building_factory_1_jobs_job_artisan_drone_add_2
+	job_artisan_drone_add = @pif_buildings_building_factory_1_triggered_planet_modifier_job_artisan_drone_add_4620821c086dd162
 }

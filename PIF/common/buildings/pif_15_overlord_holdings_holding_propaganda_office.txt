@@ -1,13 +1,14 @@
-# Planetary Infrastructure Framework (PIF)
-# Generated from vanilla buildings/15_overlord_holdings.txt
-# Object type: building
-# Building class: holding
-
 holding_propaganda_office = {
-	base_buildtime = @pif_holding_propaganda_office_construction_base_buildtime_1
+	base_buildtime = @pif_buildings_holding_propaganda_office_base_buildtime
 	owner_type = subject_holding
 	icon = holding_propaganda_office
 	category = government
+	triggered_desc = {
+		trigger = {
+			exists = planet.owner.overlord.ideology
+		}
+		text = holding_propaganda_office_ideological_resistance_tt
+	}
 	inline_script = "pif/buildings/holding_propaganda_office/building_config"
 	inline_script = "pif/buildings/holding_propaganda_office/availability"
 	inline_script = "pif/buildings/holding_propaganda_office/economy"

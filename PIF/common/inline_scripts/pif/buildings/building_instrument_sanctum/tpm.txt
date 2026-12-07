@@ -1,6 +1,16 @@
-# PIF building category: TPM
-# Vanilla building: building_instrument_sanctum
-# Vanilla class: regular
-# Vanilla source: buildings/12_event_buildings.txt
-
-# Empty PIF building category hook.
+triggered_country_modifier = {
+	potential = {
+		owner = {
+			is_gestalt = yes
+		}
+	}
+	planet_amenities_mult = @pif_buildings_building_instrument_sanctum_triggered_country_modifier_planet_amenities_mult_222e18ce070b4053
+}
+triggered_country_modifier = {
+	potential = {
+		owner = {
+			is_gestalt = no
+		}
+	}
+	pop_happiness = @pif_buildings_building_instrument_sanctum_triggered_country_modifier_pop_happiness_04c1da69d2203809
+}

@@ -1,13 +1,8 @@
-# PIF building category: ECONOMY
-# Vanilla building: building_gaiaseeders_pc_gaia
-# Vanilla class: regular
-# Vanilla source: buildings/02_government_buildings.txt
-
 resources = {
 	category = planet_buildings
 	cost = {
-		energy = @pif_building_gaiaseeders_pc_gaia_cost_cost_energy_1
-		exotic_gases = @pif_building_gaiaseeders_pc_gaia_cost_cost_exotic_gases_2
+		energy = @pif_buildings_building_gaiaseeders_pc_gaia_resources_cost_energy_b1fc46bd0fd0e99b
+		exotic_gases = @pif_buildings_building_gaiaseeders_pc_gaia_resources_cost_exotic_gases_660b798d6e08a6e8
 	}
 	cost = {
 		trigger = {
@@ -16,11 +11,11 @@ resources = {
 				is_wilderness_empire = yes
 			}
 		}
-		biomass = @pif_building_gaiaseeders_pc_gaia_cost_cost_biomass_3
+		biomass = @pif_buildings_building_gaiaseeders_pc_gaia_resources_cost_biomass_44af9377ad0e07e8
 	}
 	upkeep = {
-		energy = @pif_building_gaiaseeders_pc_gaia_upkeep_upkeep_energy_1
-		exotic_gases = @pif_building_gaiaseeders_pc_gaia_upkeep_upkeep_exotic_gases_2
+		energy = @pif_buildings_building_gaiaseeders_pc_gaia_resources_upkeep_energy_cd570cc3f84c7df5
+		exotic_gases = @pif_buildings_building_gaiaseeders_pc_gaia_resources_upkeep_exotic_gases_9c26532979164b0e
 		multiplier = value:gaiaseeder_cost_mult
 	}
 }

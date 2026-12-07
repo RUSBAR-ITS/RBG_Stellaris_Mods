@@ -1,70 +1,65 @@
-# PIF job category: ECONOMY
-# Vanilla job: entertainer
-# Vanilla class: specialist
-# Vanilla source: pop_jobs/02_specialist_jobs.txt
-
 resources = {
 	category = planet_entertainers
 	produces = {
-		unity = @pif_entertainer_job_output_output_unity_1
+		unity = @pif_jobs_entertainer_resources_produces_unity_244ba5a5b21f791d
 	}
 	upkeep = {
 		trigger = {
 			entertainer_is_duelist_trigger = no
 		}
-		consumer_goods = @pif_entertainer_job_upkeep_upkeep_consumer_goods_1
+		consumer_goods = @pif_jobs_entertainer_resources_upkeep_consumer_goods_7d0096849f43fb99
 	}
 	produces = {
 		trigger = {
 			entertainer_is_curator_trigger = yes
 		}
-		society_research = @pif_entertainer_job_output_output_society_research_2
+		society_research = @pif_jobs_entertainer_resources_produces_society_research_1ab0e566faae28c8
 	}
 	upkeep = {
 		trigger = {
 			entertainer_is_curator_trigger = yes
 			entertainer_is_duelist_trigger = no
 		}
-		consumer_goods = @pif_entertainer_job_upkeep_upkeep_consumer_goods_1
+		consumer_goods = @pif_jobs_entertainer_resources_upkeep_consumer_goods_32d2a7171c33e7ff
 	}
 	upkeep = {
 		trigger = {
 			entertainer_is_curator_trigger = yes
 			entertainer_is_duelist_trigger = yes
 		}
-		alloys = @pif_entertainer_job_upkeep_upkeep_alloys_2
+		alloys = @pif_jobs_entertainer_resources_upkeep_alloys_7d0bd9167d447bbf
 	}
 	produces = {
 		trigger = {
 			entertainer_is_duelist_trigger = yes
 		}
-		unity = @pif_entertainer_job_output_output_unity_1
+		unity = @pif_jobs_entertainer_resources_produces_unity_66ae02fd9d91185e
 	}
 	upkeep = {
 		trigger = {
 			entertainer_is_duelist_trigger = yes
 			entertainer_is_storm_dancer_trigger = no
 		}
-		alloys = @pif_entertainer_job_upkeep_upkeep_alloys_2
+		alloys = @pif_jobs_entertainer_resources_upkeep_alloys_262b217ec52a6ac7
 	}
 	produces = {
 		trigger = {
 			entertainer_is_storm_dancer_trigger = yes
 		}
-		unity = @pif_entertainer_job_output_output_unity_3
+		unity = @pif_jobs_entertainer_resources_produces_unity_47ce4b70050b4b2a
 	}
 	upkeep = {
 		trigger = {
 			entertainer_is_storm_dancer_trigger = yes
 			entertainer_is_duelist_trigger = no
 		}
-		consumer_goods = @pif_entertainer_job_upkeep_upkeep_consumer_goods_1
+		consumer_goods = @pif_jobs_entertainer_resources_upkeep_consumer_goods_6e6a055c2ca01d43
 	}
 	upkeep = {
 		trigger = {
 			entertainer_is_storm_dancer_trigger = yes
 			entertainer_is_duelist_trigger = yes
 		}
-		alloys = @pif_entertainer_job_upkeep_upkeep_alloys_3
+		alloys = @pif_jobs_entertainer_resources_upkeep_alloys_9c33e8589d4a9d01
 	}
 }

@@ -1,10 +1,4 @@
-# PIF building category: AVAILABILITY
-# Vanilla building: building_network_junction
-# Vanilla class: regular
-# Vanilla source: buildings/08_unity_buildings.txt
-
-planet_limit = @pif_building_network_junction_limits_planet_limit_1
-
+planet_limit = @pif_buildings_building_network_junction_planet_limit
 potential = {
 	exists = owner
 	owner = {
@@ -14,15 +8,12 @@ potential = {
 		}
 	}
 }
-
 allow = {
 	has_upgraded_capital = yes
 }
-
 prerequisites = {
 	"tech_colonial_bureaucracy"
 }
-
 show_tech_unlock_if = {
 	is_machine_empire = yes
 	NOT = {

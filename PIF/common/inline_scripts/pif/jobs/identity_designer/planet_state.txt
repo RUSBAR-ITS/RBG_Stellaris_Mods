@@ -1,25 +1,17 @@
-# PIF job category: PLANET_STATE
-# Vanilla job: identity_designer
-# Vanilla class: specialist
-# Vanilla source: pop_jobs/13_machine_age_jobs.txt
-
 triggered_planet_modifier = {
 	potential = {
-		exists = owner
-		owner = {
+		owner? = {
 			NOT = {
 				has_valid_civic = civic_dystopian_society
 			}
 		}
 	}
-	planet_amenities_add = @pif_identity_designer_planet_state_planet_amenities_add_1
+	planet_amenities_add = @pif_jobs_identity_designer_triggered_planet_modifier_planet_amenities_add_e26dcc418b652848
 	mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
 }
-
 triggered_planet_modifier = {
 	potential = {
-		exists = owner
-		owner = {
+		owner? = {
 			exists = ruler
 			ruler = {
 				has_trait = leader_trait_legendary_great_inventor
@@ -29,14 +21,12 @@ triggered_planet_modifier = {
 			}
 		}
 	}
-	planet_amenities_add = @pif_identity_designer_planet_state_planet_amenities_add_2
+	planet_amenities_add = @pif_jobs_identity_designer_triggered_planet_modifier_planet_amenities_add_d374b26f8d8e5477
 	mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
 }
-
 triggered_planet_modifier = {
 	potential = {
-		exists = owner
-		owner = {
+		owner? = {
 			exists = ruler
 			ruler = {
 				has_trait = leader_trait_legendary_great_inventor_2
@@ -46,14 +36,12 @@ triggered_planet_modifier = {
 			}
 		}
 	}
-	planet_amenities_add = @pif_identity_designer_planet_state_planet_amenities_add_3
+	planet_amenities_add = @pif_jobs_identity_designer_triggered_planet_modifier_planet_amenities_add_38f44a0b7aae15ad
 	mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
 }
-
 triggered_planet_modifier = {
 	potential = {
-		exists = owner
-		owner = {
+		owner? = {
 			exists = ruler
 			ruler = {
 				has_trait = leader_trait_legendary_great_inventor_3
@@ -63,20 +51,18 @@ triggered_planet_modifier = {
 			}
 		}
 	}
-	planet_amenities_add = @pif_identity_designer_planet_state_planet_amenities_add_4
+	planet_amenities_add = @pif_jobs_identity_designer_triggered_planet_modifier_planet_amenities_add_4f4e48b4aa3c6fd9
 	mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
 }
-
 triggered_planet_modifier = {
 	potential = {
-		exists = owner
-		owner = {
+		owner? = {
 			has_active_tradition = tr_synthetics_prefabricated_components
 			NOT = {
 				has_valid_civic = civic_dystopian_society
 			}
 		}
 	}
-	planet_amenities_add = @pif_identity_designer_planet_state_planet_amenities_add_3
+	planet_amenities_add = @pif_jobs_identity_designer_triggered_planet_modifier_planet_amenities_add_38af0f1952e1fafc
 	mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
 }

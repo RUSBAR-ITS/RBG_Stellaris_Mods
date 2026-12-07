@@ -1,22 +1,16 @@
-# PIF job category: ECONOMY
-# Vanilla job: overlord_manager
-# Vanilla class: specialist
-# Vanilla source: pop_jobs/08_overlord_jobs.txt
-
 resources = {
 	category = planet_overlord_managers
 	produces = {
-		unity = @pif_overlord_manager_job_output_output_unity_1
-		trade = @pif_overlord_manager_job_output_output_trade_2
+		unity = @pif_jobs_overlord_manager_resources_produces_unity_8b6e9e8338d59973
+		trade = @pif_jobs_overlord_manager_resources_produces_trade_1d16f39037a20da2
 	}
 	upkeep = {
-		consumer_goods = @pif_overlord_manager_job_upkeep_upkeep_consumer_goods_1
+		consumer_goods = @pif_jobs_overlord_manager_resources_upkeep_consumer_goods_ec5c1c096636851b
 	}
 }
-
 overlord_resources = {
 	category = planet_overlord_managers
 	produces = {
-		unity = @pif_overlord_manager_overlord_output_overlord_output_unity_1
+		unity = @pif_jobs_overlord_manager_overlord_resources_produces_unity_a6a6898ad4818a75
 	}
 }

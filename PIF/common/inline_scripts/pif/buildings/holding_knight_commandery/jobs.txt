@@ -1,8 +1,3 @@
-# PIF building category: JOBS
-# Vanilla building: holding_knight_commandery
-# Vanilla class: holding
-# Vanilla source: buildings/15_overlord_holdings.txt
-
 triggered_planet_modifier = {
 	potential = {
 		exists = planet.owner
@@ -10,9 +5,8 @@ triggered_planet_modifier = {
 			is_gestalt = no
 		}
 	}
-	job_overlord_knight_add = @pif_holding_knight_commandery_jobs_job_overlord_knight_add_1
+	job_overlord_knight_add = @pif_buildings_holding_knight_commandery_triggered_planet_modifier_job_overlord_knight_add_7367bcc04c8a5e20
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = planet.owner
@@ -20,5 +14,5 @@ triggered_planet_modifier = {
 			is_gestalt = yes
 		}
 	}
-	job_overlord_knight_drone_add = @pif_holding_knight_commandery_jobs_job_overlord_knight_drone_add_2
+	job_overlord_knight_drone_add = @pif_buildings_holding_knight_commandery_triggered_planet_modifier_job_overlord_knight_drone_add_b0c0131ff2095a2e
 }

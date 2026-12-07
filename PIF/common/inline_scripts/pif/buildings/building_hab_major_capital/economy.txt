@@ -1,23 +1,32 @@
-# PIF building category: ECONOMY
-# Vanilla building: building_hab_major_capital
-# Vanilla class: capital
-# Vanilla source: buildings/00_capital_buildings.txt
-
 resources = {
 	category = planet_buildings_hab_capital
 	cost = {
-		minerals = @pif_building_hab_major_capital_cost_cost_minerals_1
+		trigger = {
+			from? = {
+				is_nomadic = no
+			}
+		}
+		minerals = @pif_buildings_building_hab_major_capital_resources_cost_minerals_dc0016bec345df57
+	}
+	cost = {
+		trigger = {
+			from? = {
+				is_nomadic = yes
+			}
+		}
+		alloys = @pif_buildings_building_hab_major_capital_resources_cost_alloys_b69ae797089b002a
+		mult = @pif_buildings_building_hab_major_capital_resources_cost_mult_6c290a03ea67a835
 	}
 	upkeep = {
-		energy = @pif_building_hab_major_capital_upkeep_upkeep_energy_1
-		alloys = @pif_building_hab_major_capital_upkeep_upkeep_alloys_2
+		energy = @pif_buildings_building_hab_major_capital_resources_upkeep_energy_eae135c8c6f56516
+		alloys = @pif_buildings_building_hab_major_capital_resources_upkeep_alloys_7808041803d6a4c3
 	}
 	upkeep = {
 		trigger = {
-			owner = {
+			owner? = {
 				has_active_tradition = tr_expansion_adopt
 			}
 		}
-		alloys = @pif_building_hab_major_capital_upkeep_upkeep_alloys_3
+		alloys = @pif_buildings_building_hab_major_capital_resources_upkeep_alloys_d919fd66060250e3
 	}
 }

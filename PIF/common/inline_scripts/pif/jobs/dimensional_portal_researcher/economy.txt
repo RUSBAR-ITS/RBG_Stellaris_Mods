@@ -1,86 +1,63 @@
-# PIF job category: ECONOMY
-# Vanilla job: dimensional_portal_researcher
-# Vanilla class: specialist
-# Vanilla source: pop_jobs/06_event_jobs.txt
-
 resources = {
 	category = planet_researchers
 	produces = {
-		physics_research = @pif_dimensional_portal_researcher_job_output_output_physics_research_1
+		physics_research = @pif_jobs_dimensional_portal_researcher_resources_produces_physics_research_69db4e53f9b608d6
 	}
 	produces = {
 		trigger = {
-			planet = {
-				has_planet_flag = dportal_closed
-			}
+			has_carrier_flag = dportal_closed
 		}
-		physics_research = @pif_dimensional_portal_researcher_job_output_output_physics_research_2
+		physics_research = @pif_jobs_dimensional_portal_researcher_resources_produces_physics_research_de13dce7de867081
 	}
 	produces = {
 		trigger = {
-			planet = {
-				has_planet_flag = dportal_energy
-			}
+			has_carrier_flag = dportal_energy
 		}
-		energy = @pif_dimensional_portal_researcher_job_output_output_energy_3
+		energy = @pif_jobs_dimensional_portal_researcher_resources_produces_energy_eba3cbb79390018f
 	}
 	produces = {
 		trigger = {
-			planet = {
-				has_planet_flag = dportal_void
-			}
+			has_carrier_flag = dportal_void
 		}
-		sr_dark_matter = @pif_dimensional_portal_researcher_job_output_output_sr_dark_matter_4
+		sr_dark_matter = @pif_jobs_dimensional_portal_researcher_resources_produces_sr_dark_matter_ce99ef62e1d6a9cd
 	}
 	produces = {
 		trigger = {
-			planet = {
-				has_planet_flag = dportal_void2
-			}
+			has_carrier_flag = dportal_void2
 		}
-		sr_dark_matter = @pif_dimensional_portal_researcher_job_output_output_sr_dark_matter_5
+		sr_dark_matter = @pif_jobs_dimensional_portal_researcher_resources_produces_sr_dark_matter_4272555a7cf6bad7
 	}
 	produces = {
 		trigger = {
-			planet = {
-				has_planet_flag = dportal_trade_normal
-			}
+			has_carrier_flag = dportal_trade_normal
 		}
-		trade = @pif_dimensional_portal_researcher_job_output_output_trade_6
+		trade = @pif_jobs_dimensional_portal_researcher_resources_produces_trade_000e9e13178895a6
 	}
 	produces = {
 		trigger = {
-			planet = {
-				has_planet_flag = dportal_trade_high
-			}
+			has_carrier_flag = dportal_trade_high
 		}
-		trade = @pif_dimensional_portal_researcher_job_output_output_trade_7
+		trade = @pif_jobs_dimensional_portal_researcher_resources_produces_trade_b8698345e78a881f
 	}
 	produces = {
 		trigger = {
-			planet = {
-				has_planet_flag = dportal_trade_low
-			}
+			has_carrier_flag = dportal_trade_low
 		}
-		trade = @pif_dimensional_portal_researcher_job_output_output_trade_8
+		trade = @pif_jobs_dimensional_portal_researcher_resources_produces_trade_a74b626c25f10d58
 	}
 	produces = {
 		trigger = {
-			planet = {
-				has_planet_flag = dportal_trade_crisis
-			}
+			has_carrier_flag = dportal_trade_crisis
 		}
-		trade = @pif_dimensional_portal_researcher_job_output_output_trade_9
+		trade = @pif_jobs_dimensional_portal_researcher_resources_produces_trade_b0a7589d121a8e55
 	}
 	upkeep = {
-		consumer_goods = @pif_dimensional_portal_researcher_job_upkeep_upkeep_consumer_goods_1
+		consumer_goods = @pif_jobs_dimensional_portal_researcher_resources_upkeep_consumer_goods_8ebbe275cad5c3ff
 	}
 	upkeep = {
 		trigger = {
-			planet = {
-				has_planet_flag = dportal_hell
-			}
+			has_carrier_flag = dportal_hell
 		}
-		consumer_goods = @pif_dimensional_portal_researcher_job_upkeep_upkeep_consumer_goods_1
+		consumer_goods = @pif_jobs_dimensional_portal_researcher_resources_upkeep_consumer_goods_0ccb036352034bd7
 	}
 }

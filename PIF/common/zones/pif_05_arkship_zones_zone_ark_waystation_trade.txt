@@ -1,0 +1,13 @@
+zone_ark_waystation_trade = {
+	icon = GFX_district_specialization_trade
+	base_buildtime = @pif_zones_zone_ark_waystation_trade_base_buildtime
+	swap_type = district_ark_waystation_trade
+	swap_type_weight = 5
+	max_buildings = @pif_zone_ark_waystation_trade_building_capacity_max_buildings_1
+	inline_script = "pif/zones/zone_ark_waystation_trade/availability"
+	inline_script = "pif/zones/zone_ark_waystation_trade/zone_config"
+	inline_script = "pif/zones/zone_ark_waystation_trade/economy"
+	inline_script = "pif/zones/zone_ark_waystation_trade/tpm"
+	inline_script = "pif/zones/zone_ark_waystation_trade/lifecycle"
+	inline_script = "pif/zones/zone_ark_waystation_trade/ai"
+}

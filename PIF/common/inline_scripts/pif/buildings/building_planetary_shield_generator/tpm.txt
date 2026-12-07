@@ -1,11 +1,19 @@
-# PIF building category: TPM
-# Vanilla building: building_planetary_shield_generator
-# Vanilla class: regular
-# Vanilla source: buildings/09_army_buildings.txt
-
+planet_modifier = {
+	planet_orbital_bombardment_damage = @pif_buildings_building_planetary_shield_generator_planet_modifier_planet_orbital_bombardment_damage
+}
 triggered_planet_modifier = {
 	potential = {
 		has_cosmic_storms_dlc = yes
 	}
-	planet_storm_devastation_mult = -0.5
+	planet_storm_devastation_mult = @pif_buildings_building_planetary_shield_generator_triggered_planet_modifier_planet_storm_devastation_mult_fc11491c433dd5a9
+}
+triggered_planet_modifier = {
+	potential = {
+		has_cosmic_storms_dlc = yes
+		exists = owner
+		owner = {
+			has_origin = origin_storm_chasers
+		}
+	}
+	planet_jobs_unity_produces_mult = @pif_buildings_building_planetary_shield_generator_triggered_planet_modifier_planet_jobs_unity_produces_mult_98e968740cd430c2
 }

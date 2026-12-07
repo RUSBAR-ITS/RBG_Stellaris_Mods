@@ -1,7 +1,3 @@
-# PIF category: AVAILABILITY
-# Vanilla district: district_mindlink
-# Vanilla source: districts/00_special_districts.txt
-
 potential = {
 	exists = owner
 	is_capital = yes
@@ -9,7 +5,6 @@ potential = {
 		has_menace_perk = menp_behemoth_mind_meld
 	}
 }
-
 allow = {
 	hidden_trigger = {
 		NOR = {
@@ -20,8 +15,13 @@ allow = {
 	}
 	custom_tooltip = {
 		fail_text = arcology_project_construction_fail_tt
-		NOT = {
-			has_planet_flag = arcology_project_construction
+		OR = {
+			owner = {
+				is_nomadic = yes
+			}
+			NOT = {
+				has_carrier_flag = arcology_project_construction
+			}
 		}
 	}
 }

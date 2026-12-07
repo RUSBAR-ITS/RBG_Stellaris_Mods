@@ -1,12 +1,72 @@
-# PIF building category: TPM
-# Vanilla building: building_order_keep
-# Vanilla class: regular
-# Vanilla source: buildings/02_government_buildings.txt
-
+planet_modifier = {
+	job_knight_add = @pif_buildings_building_order_keep_planet_modifier_job_knight_add
+	planet_resettlement_unemployed_destination_mult = @pif_buildings_building_order_keep_planet_modifier_planet_resettlement_unemployed_destination_mult
+}
 triggered_planet_modifier = {
 	potential = {
-		always = yes
+		owner = {
+			has_country_flag = toxoids_7060_A
+		}
 	}
-	job_knight_add = @pif_building_order_keep_jobs_job_knight_add_1
-	planet_resettlement_unemployed_destination_mult = @pif_building_order_keep_pop_modifiers_planet_resettlement_unemployed_destination_mult_1
+	job_knight_add = @pif_buildings_building_order_keep_triggered_planet_modifier_job_knight_add_9d7cee56bd027a5b
+}
+triggered_planet_modifier = {
+	potential = {
+		owner = {
+			NOT = {
+				has_country_flag = quest_over
+			}
+		}
+	}
+	modifier = {
+		job_knight_add = @pif_buildings_building_order_keep_triggered_planet_modifier_modifier_job_knight_add_c8c94d401d94d79d
+	}
+}
+triggered_planet_modifier = {
+	potential = {
+		owner = {
+			has_country_flag = toxoids_7090_a
+		}
+	}
+	planet_stability_add = @pif_buildings_building_order_keep_triggered_planet_modifier_planet_stability_add_ee5dfcca5134fb40
+}
+triggered_planet_modifier = {
+	potential = {
+		owner = {
+			has_country_flag = toxoids_7130_a
+		}
+	}
+	job_knight_add = @pif_buildings_building_order_keep_triggered_planet_modifier_job_knight_add_3a6448f5fc6e7df9
+}
+triggered_planet_modifier = {
+	potential = {
+		owner = {
+			has_country_flag = toxoids_7060_B
+		}
+	}
+	job_knight_add = @pif_buildings_building_order_keep_triggered_planet_modifier_job_knight_add_5054a55f06c2fdc4
+}
+triggered_planet_modifier = {
+	potential = {
+		owner = {
+			has_country_flag = toxoids_7040_c
+		}
+	}
+	job_knight_add = @pif_buildings_building_order_keep_triggered_planet_modifier_job_knight_add_82ca315a8def782b
+}
+triggered_planet_modifier = {
+	potential = {
+		owner = {
+			has_country_flag = toxoids_7095_a
+		}
+	}
+	job_knight_add = @pif_buildings_building_order_keep_triggered_planet_modifier_job_knight_add_084d7cc980358b60
+}
+triggered_planet_modifier = {
+	potential = {
+		owner = {
+			has_country_flag = toxoids_7160_a
+		}
+	}
+	job_knight_add = @pif_buildings_building_order_keep_triggered_planet_modifier_job_knight_add_be480d81b1aa79b3
 }

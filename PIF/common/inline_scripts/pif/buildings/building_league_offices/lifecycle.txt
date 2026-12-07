@@ -1,12 +1,6 @@
-# PIF building category: LIFECYCLE
-# Vanilla building: building_league_offices
-# Vanilla class: regular
-# Vanilla source: buildings/08_unity_buildings.txt
-
 destroy_trigger = {
 	has_modifier = slave_colony
 }
-
 on_queued = {
 	if = {
 		limit = {
@@ -36,7 +30,6 @@ on_queued = {
 		}
 	}
 }
-
 on_unqueued = {
 	unqueue_biomass_effect = yes
 }

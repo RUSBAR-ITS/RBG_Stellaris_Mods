@@ -1,13 +1,9 @@
-# Planetary Infrastructure Framework (PIF)
-# Generated from vanilla zones/04_secondary_zones.txt
-# Object type: zone
-
 zone_industrial_hive = {
 	icon = GFX_district_specialization_industrial
-	base_buildtime = @pif_zone_industrial_hive_construction_zone_build_time_1
-	max_buildings = @pif_zone_industrial_hive_building_capacity_max_buildings_1
+	base_buildtime = @pif_zones_zone_industrial_hive_base_buildtime_770b1d70b4254d47
 	swap_type = district_hive_industrial
 	swap_type_weight = 5
+	max_buildings = @pif_zone_industrial_hive_building_capacity_max_buildings_1
 	inline_script = "pif/zones/zone_industrial_hive/availability"
 	inline_script = "pif/zones/zone_industrial_hive/zone_config"
 	inline_script = "pif/zones/zone_industrial_hive/economy"

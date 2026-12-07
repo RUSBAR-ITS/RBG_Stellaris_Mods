@@ -1,7 +1,10 @@
-# PIF category: AVAILABILITY
-# Vanilla district: district_hab_mining
-# Vanilla source: districts/03_habitat_districts.txt
-
 potential = {
 	uses_district_set = habitat
+}
+prerequisites = {
+	tech_mechanized_mining
+}
+show_tech_unlock_if = {
+	is_nomadic = no
+	is_wilderness_empire = no
 }

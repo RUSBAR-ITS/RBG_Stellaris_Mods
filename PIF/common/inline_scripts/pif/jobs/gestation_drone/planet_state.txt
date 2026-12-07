@@ -1,12 +1,7 @@
-# PIF job category: PLANET_STATE
-# Vanilla job: gestation_drone
-# Vanilla class: complex_drone
-# Vanilla source: pop_jobs/04_gestalt_jobs.txt
-
 triggered_planet_modifier = {
 	potential = {
 		always = yes
 	}
-	planet_amenities_add = @pif_gestation_drone_planet_state_planet_amenities_add_1
+	planet_amenities_add = @pif_jobs_gestation_drone_triggered_planet_modifier_planet_amenities_add_5477aef470fc94de
 	mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
 }

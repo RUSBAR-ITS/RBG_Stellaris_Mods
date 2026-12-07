@@ -1,17 +1,12 @@
-# PIF building category: AVAILABILITY
-# Vanilla building: building_clone_vats
-# Vanilla class: regular
-# Vanilla source: buildings/01_pop_assembly_buildings.txt
-
 planet_limit = {
-	base = @pif_building_clone_vats_limits_base_1
+	base = @pif_buildings_building_clone_vats_planet_limit_base
 	modifier = {
 		exists = owner
 		owner = {
 			has_tradition = tr_cloning_finish
 		}
 		has_upgraded_capital = yes
-		add = @pif_building_clone_vats_limits_add_2
+		add = @pif_buildings_building_clone_vats_planet_limit_modifier_add_1ea22a80484285da
 	}
 	modifier = {
 		exists = owner
@@ -19,7 +14,7 @@ planet_limit = {
 			has_tradition = tr_cloning_finish
 		}
 		has_major_upgraded_capital = yes
-		add = @pif_building_clone_vats_limits_add_2
+		add = @pif_buildings_building_clone_vats_planet_limit_modifier_add_da6c1cba4a807dc0
 	}
 	modifier = {
 		exists = owner
@@ -27,10 +22,9 @@ planet_limit = {
 			has_tradition = tr_cloning_finish
 		}
 		has_fully_upgraded_capital = yes
-		add = @pif_building_clone_vats_limits_add_2
+		add = @pif_buildings_building_clone_vats_planet_limit_modifier_add_bb38d8996d3276c2
 	}
 }
-
 potential = {
 	exists = owner
 	NOT = {
@@ -40,26 +34,14 @@ potential = {
 		owner = {
 			is_ai = no
 		}
-		NOT = {
-			exists = assembling_species
-		}
-		assembling_species = {
-			is_organic_species = yes
-		}
-	}
-	OR = {
-		owner = {
-			is_ai = no
-		}
 		NAND = {
-			free_district_slots = @pif_building_clone_vats_planet_state_free_district_slots_1
-			free_building_slots <= @pif_building_clone_vats_planet_state_free_building_slots_2
-			free_housing <= @pif_building_clone_vats_planet_state_free_housing_3
+			free_district_slots = 0
+			free_building_slots <= 1
+			free_housing <= 0
 			free_jobs <= 0
 		}
 	}
 }
-
 prerequisites = {
 	tech_cloning
 }

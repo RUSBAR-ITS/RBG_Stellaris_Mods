@@ -1,49 +1,37 @@
-# PIF job category: COUNTRY_MODIFIERS
-# Vanilla job: identity_designer
-# Vanilla class: specialist
-# Vanilla source: pop_jobs/13_machine_age_jobs.txt
-
 triggered_country_modifier = {
 	potential = {
-		exists = owner
-		owner = {
+		owner? = {
 			NOT = {
 				has_country_flag = identity_designer_converter
 			}
 		}
 	}
-	planet_pop_assembly_add = @pif_identity_designer_country_modifiers_planet_pop_assembly_add_1
+	planet_pop_assembly_add = @pif_jobs_identity_designer_triggered_country_modifier_planet_pop_assembly_add_a04f0f5563f16b21
 }
-
 triggered_country_modifier = {
 	potential = {
-		exists = owner
-		owner = {
+		owner? = {
 			has_policy_flag = computation_core_production
 		}
 	}
-	foundry_jobs_bonus_workforce_mult = @pif_identity_designer_country_modifiers_foundry_jobs_bonus_workforce_mult_2
-	artisan_jobs_bonus_workforce_mult = @pif_identity_designer_country_modifiers_artisan_jobs_bonus_workforce_mult_3
+	foundry_jobs_bonus_workforce_mult = @pif_jobs_identity_designer_triggered_country_modifier_foundry_jobs_bonus_workforce_mult_5d8e3e3dc0d04a43
+	artisan_jobs_bonus_workforce_mult = @pif_jobs_identity_designer_triggered_country_modifier_artisan_jobs_bonus_workforce_mult_c3ba969b0ac0902e
 }
-
 triggered_country_modifier = {
 	potential = {
-		exists = owner
-		owner = {
+		owner? = {
 			has_policy_flag = computation_core_stability
 		}
 	}
-	bureaucrat_jobs_bonus_workforce_mult = @pif_identity_designer_country_modifiers_bureaucrat_jobs_bonus_workforce_mult_4
+	bureaucrat_jobs_bonus_workforce_mult = @pif_jobs_identity_designer_triggered_country_modifier_bureaucrat_jobs_bonus_workforce_mult_54704af70c52dca6
 }
-
 triggered_country_modifier = {
 	potential = {
-		exists = owner
-		owner = {
+		owner? = {
 			has_policy_flag = computation_core_research
 		}
 	}
-	physicist_jobs_bonus_workforce_mult = @pif_identity_designer_country_modifiers_physicist_jobs_bonus_workforce_mult_5
-	biologist_jobs_bonus_workforce_mult = @pif_identity_designer_country_modifiers_biologist_jobs_bonus_workforce_mult_6
-	engineer_jobs_bonus_workforce_mult = @pif_identity_designer_country_modifiers_engineer_jobs_bonus_workforce_mult_7
+	physicist_jobs_bonus_workforce_mult = @pif_jobs_identity_designer_triggered_country_modifier_physicist_jobs_bonus_workforce_mult_ec77625f3b05b08a
+	biologist_jobs_bonus_workforce_mult = @pif_jobs_identity_designer_triggered_country_modifier_biologist_jobs_bonus_workforce_mult_d91a94a982297ad0
+	engineer_jobs_bonus_workforce_mult = @pif_jobs_identity_designer_triggered_country_modifier_engineer_jobs_bonus_workforce_mult_8a438e4c53db4168
 }

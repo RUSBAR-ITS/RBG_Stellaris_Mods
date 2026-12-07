@@ -1,34 +1,26 @@
-# PIF job category: POP_CONFIG
-# Vanilla job: space_time_anomaly_researcher
-# Vanilla class: specialist
-# Vanilla source: pop_jobs/06_event_jobs.txt
-
 tags = {
 	research
 }
-
 weight = {
-	weight = @pif_space_time_anomaly_researcher_job_weight_weight_1
-	mult = value:job_weights_multiple_resources_modifier|JOB|space_time_anomaly_researcher|RESOURCE1|physics_research|WEIGHT1|0.7|RESOURCE2|engineering_research|WEIGHT2|0.3|
+	weight = @pif_jobs_space_time_anomaly_researcher_weight_weight
 	modifier = {
-		factor = @pif_space_time_anomaly_researcher_job_weight_factor_2
+		factor = @pif_jobs_space_time_anomaly_researcher_weight_modifier_factor_2f000044ede8dbae
 		has_citizenship_rights = no
 		NOT = {
 			has_trait = trait_mechanical
 		}
 	}
 	modifier = {
-		factor = @pif_space_time_anomaly_researcher_job_weight_factor_3
+		factor = @pif_jobs_space_time_anomaly_researcher_weight_modifier_factor_41b9e9d229a52f27
 		has_living_standard = {
 			type = living_standard_academic_privilege
 		}
 	}
 	modifier = {
-		factor = @pif_space_time_anomaly_researcher_job_weight_factor_4
+		factor = @pif_jobs_space_time_anomaly_researcher_weight_modifier_factor_c436fdb807b1ff84
 		can_take_servant_job = yes
 	}
 }
-
 auto_trait_prio = {
 	trait_intelligent
 	trait_artificial_intelligence
@@ -36,14 +28,4 @@ auto_trait_prio = {
 	trait_cyborg_logic_engines
 	trait_malleable_research
 	trait_adaptive_research
-}
-
-promotion = {
-	time = @pif_space_time_anomaly_researcher_promotion_time_1
-	effect = {
-		pop_amount_change_category = {
-			CATEGORY = specialist
-			AMOUNT = local_pop_amount
-		}
-	}
 }

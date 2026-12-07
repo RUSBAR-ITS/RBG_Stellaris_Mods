@@ -1,16 +1,8 @@
-# PIF building category: LIFECYCLE
-# Vanilla building: building_battlement_of_steel
-# Vanilla class: regular
-# Vanilla source: buildings/20_machine_age_buildings.txt
-
 can_be_ruined = no
-
 can_demolish = no
-
 convert_to = {
 	building_temple
 }
-
 destroy_trigger = {
 	exists = owner
 	OR = {
@@ -34,7 +26,6 @@ destroy_trigger = {
 		}
 	}
 }
-
 upgrades = {
 	building_grand_battlements_of_steel
 }

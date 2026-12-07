@@ -1,15 +1,7 @@
-# PIF building category: AVAILABILITY
-# Vanilla building: building_micro_forge
-# Vanilla class: regular
-# Vanilla source: buildings/13_fallen_empire_buildings.txt
-
 can_build = yes
-
-planet_limit = @pif_building_micro_forge_limits_planet_limit_1
-
+planet_limit = @pif_buildings_building_micro_forge_planet_limit
 potential = {
-	exists = owner
-	owner = {
+	owner? = {
 		OR = {
 			is_fallen_empire = yes
 			has_technology = tech_fe_forge_1
@@ -22,11 +14,10 @@ potential = {
 		has_modifier = penal_colony
 	}
 }
-
 allow = {
 	custom_tooltip = {
 		fail_text = ancrel.10004.failtext
-		owner = {
+		owner? = {
 			OR = {
 				check_variable = {
 					which = micro_forge_build_count
@@ -38,5 +29,4 @@ allow = {
 		}
 	}
 }
-
 show_in_tech = tech_fe_forge_1

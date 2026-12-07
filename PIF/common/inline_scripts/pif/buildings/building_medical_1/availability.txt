@@ -1,10 +1,4 @@
-# PIF building category: AVAILABILITY
-# Vanilla building: building_medical_1
-# Vanilla class: regular
-# Vanilla source: buildings/07_amenity_buildings.txt
-
-planet_limit = @pif_building_medical_1_limits_planet_limit_1
-
+planet_limit = @pif_buildings_building_medical_1_planet_limit
 allow = {
 	exists = owner
 	NOR = {
@@ -16,17 +10,22 @@ allow = {
 		is_individual_machine = no
 	}
 	OR = {
-		has_planet_flag = ignore_ai_building_limitations
+		has_carrier_flag = ignore_ai_building_limitations
+		free_amenities < @pif_buildings_building_medical_1_allow_or_free_amenities
 		owner = {
 			is_ai = no
 		}
-		free_amenities < @pif_building_medical_1_availability_thresholds_free_amenities_1
+	}
+	NAND = {
+		buildings_stop_pop = yes
+		owner = {
+			is_ai = yes
+		}
 	}
 	NOT = {
 		has_building = building_low_tech_capital
 	}
 }
-
 prerequisites = {
 	"tech_basic_health"
 }

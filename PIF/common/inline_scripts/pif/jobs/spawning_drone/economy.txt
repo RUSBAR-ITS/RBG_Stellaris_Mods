@@ -1,96 +1,79 @@
-# PIF job category: ECONOMY
-# Vanilla job: spawning_drone
-# Vanilla class: complex_drone
-# Vanilla source: pop_jobs/04_gestalt_jobs.txt
-
 resources = {
 	category = planet_pop_assemblers
 	upkeep = {
 		trigger = {
-			exists = owner
-			owner = {
+			owner? = {
 				is_lithoid_or_infernal_empire = no
 			}
 		}
-		food = @pif_spawning_drone_job_upkeep_upkeep_food_1
+		food = @pif_jobs_spawning_drone_resources_upkeep_food_bb4a649210f91a33
 	}
 	upkeep = {
 		trigger = {
-			exists = owner
-			owner = {
+			owner? = {
 				is_lithoid_empire = yes
 			}
 		}
-		minerals = @pif_spawning_drone_job_upkeep_upkeep_minerals_2
+		minerals = @pif_jobs_spawning_drone_resources_upkeep_minerals_eec1e770e2262ccf
 	}
 	upkeep = {
 		trigger = {
-			exists = owner
-			owner = {
+			owner? = {
 				is_infernal_empire = yes
 			}
 		}
-		alloys = @pif_spawning_drone_job_upkeep_upkeep_alloys_3
+		alloys = @pif_jobs_spawning_drone_resources_upkeep_alloys_8298c36e7b6a8fd1
 	}
 	produces = {
 		trigger = {
-			exists = planet
-			planet = {
+			colony? = {
 				healthcare_is_genomic_researcher_trigger = yes
 			}
 		}
-		society_research = @pif_spawning_drone_job_output_output_society_research_1
+		society_research = @pif_jobs_spawning_drone_resources_produces_society_research_592714568e4107a6
 	}
 	produces = {
 		trigger = {
-			exists = planet
-			planet = {
+			colony? = {
 				healthcare_is_genomic_researcher_trigger = yes
 			}
-			exists = owner
-			owner = {
+			owner? = {
 				has_completed_genetic_situation = yes
 			}
 		}
-		society_research = @pif_spawning_drone_job_output_output_society_research_1
+		society_research = @pif_jobs_spawning_drone_resources_produces_society_research_1d41c1f5d213674e
 	}
 	upkeep = {
 		trigger = {
-			exists = planet
-			planet = {
+			colony? = {
 				healthcare_is_genomic_researcher_trigger = yes
 			}
-			exists = owner
-			owner = {
+			owner? = {
 				is_lithoid_or_infernal_empire = no
 			}
 		}
-		food = @pif_spawning_drone_job_upkeep_upkeep_food_1
+		food = @pif_jobs_spawning_drone_resources_upkeep_food_dd8e43566840f884
 	}
 	upkeep = {
 		trigger = {
-			exists = planet
-			planet = {
+			colony? = {
 				healthcare_is_genomic_researcher_trigger = yes
 			}
-			exists = owner
-			owner = {
+			owner? = {
 				is_lithoid_empire = yes
 			}
 		}
-		minerals = @pif_spawning_drone_job_upkeep_upkeep_minerals_2
+		minerals = @pif_jobs_spawning_drone_resources_upkeep_minerals_24ff3a72a57d9074
 	}
 	upkeep = {
 		trigger = {
-			exists = planet
-			planet = {
+			colony? = {
 				healthcare_is_genomic_researcher_trigger = yes
 			}
-			exists = owner
-			owner = {
+			owner? = {
 				is_infernal_empire = yes
 			}
 		}
-		alloys = @pif_spawning_drone_job_upkeep_upkeep_alloys_3
+		alloys = @pif_jobs_spawning_drone_resources_upkeep_alloys_9c87a456a44305fd
 	}
 }

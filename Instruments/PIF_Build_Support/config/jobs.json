@@ -1,0 +1,104 @@
+{
+  "source": "pop_jobs",
+  "hooks": [
+    "swap",
+    "availability",
+    "pop_config",
+    "economy",
+    "planet_state",
+    "country_modifiers",
+    "pop_modifiers",
+    "economic_modifiers",
+    "tpm"
+  ],
+  "fields": {
+    "root": [
+      "category",
+      "purge"
+    ],
+    "swap": [
+      "swappable_data"
+    ],
+    "availability": [
+      "is_capped_by_modifier",
+      "possible",
+      "possible_pre_triggers",
+      "possible_precalc"
+    ],
+    "pop_config": [
+      "allow_only_same_rank_pops",
+      "auto_generate_description",
+      "auto_trait_prio",
+      "can_be_automated",
+      "can_set_priority",
+      "contributes_to_diplo_weight",
+      "count_as_available_for_ai",
+      "demotion",
+      "exempt_from_ai_amenity_prioritization",
+      "first_come_first_served",
+      "ignores_sapience",
+      "leader_background_class_weight",
+      "leader_background_ethic_weight",
+      "leader_background_weight",
+      "promotion",
+      "tags",
+      "triggered_tags",
+      "weight"
+    ],
+    "economy": [
+      "overlord_resources",
+      "resources"
+    ],
+    "tpm": [
+      "country_modifier",
+      "planet_modifier",
+      "system_modifier",
+      "triggered_country_modifier",
+      "triggered_planet_modifier",
+      "triggered_planet_pop_group_modifier_for_all",
+      "triggered_planet_pop_group_modifier_for_species"
+    ]
+  },
+  "boolean_settings": [
+    "allow_only_same_rank_pops",
+    "auto_generate_description",
+    "can_be_automated",
+    "can_set_priority",
+    "contributes_to_diplo_weight",
+    "count_as_available_for_ai",
+    "exempt_from_ai_amenity_prioritization",
+    "first_come_first_served",
+    "ignores_sapience",
+    "is_capped_by_modifier"
+  ],
+  "modifier_routing": {
+    "carriers": [
+      "country_modifier",
+      "planet_modifier",
+      "system_modifier",
+      "triggered_country_modifier",
+      "triggered_planet_modifier",
+      "triggered_planet_pop_group_modifier_for_all",
+      "triggered_planet_pop_group_modifier_for_species"
+    ],
+    "ignore": [
+      "potential",
+      "trigger",
+      "key",
+      "mult"
+    ],
+    "fixed": {
+      "country_modifier": "country_modifiers",
+      "triggered_country_modifier": "country_modifiers",
+      "triggered_planet_pop_group_modifier_for_all": "pop_modifiers",
+      "triggered_planet_pop_group_modifier_for_species": "pop_modifiers",
+      "system_modifier": "tpm"
+    },
+    "patterns": {
+      "economic_modifiers": ".*(?:produces|upkeep|trade_value).*",
+      "planet_state": "planet_(?:housing|amenities|crime|stability|defense_armies|building_slots).*",
+      "pop_modifiers": "(?:pop_|planet_pop|species_|logistic_growth|bonus_pop_growth).*",
+      "country_modifiers": "(?:country_|ship_|starbase_|leader_|biomorphosis_).*"
+    }
+  }
+}

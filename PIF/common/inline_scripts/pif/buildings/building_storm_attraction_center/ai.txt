@@ -1,12 +1,7 @@
-# PIF building category: AI
-# Vanilla building: building_storm_attraction_center
-# Vanilla class: regular
-# Vanilla source: buildings/19_cosmic_storm_buildings.txt
-
 custom_storm_ai_weight = {
-	weight = @pif_building_storm_attraction_center_ai_weight_1
+	weight = @pif_buildings_building_storm_attraction_center_custom_storm_ai_weight_weight
 	modifier = {
-		add = @pif_building_storm_attraction_center_ai_add_2
+		add = @pif_buildings_building_storm_attraction_center_custom_storm_ai_weight_modifier_add_149361193a3fb007
 		AND = {
 			exists = owner
 			owner = {
@@ -15,7 +10,7 @@ custom_storm_ai_weight = {
 		}
 	}
 	modifier = {
-		add = @pif_building_storm_attraction_center_ai_add_3
+		add = @pif_buildings_building_storm_attraction_center_custom_storm_ai_weight_modifier_add_2b156c897e3598ec
 		AND = {
 			exists = owner
 			owner = {
@@ -24,7 +19,7 @@ custom_storm_ai_weight = {
 		}
 	}
 	modifier = {
-		add = @pif_building_storm_attraction_center_ai_add_2
+		add = @pif_buildings_building_storm_attraction_center_custom_storm_ai_weight_modifier_add_4dbe5a72e18aacaa
 		AND = {
 			exists = owner
 			owner = {
@@ -33,8 +28,8 @@ custom_storm_ai_weight = {
 		}
 	}
 	modifier = {
-		set = 0
-		solar_system = {
+		set = @pif_buildings_building_storm_attraction_center_custom_storm_ai_weight_modifier_set_046a6fbc078ee710
+		solar_system? = {
 			cosmic_storm_influence_value > 0.75
 		}
 	}

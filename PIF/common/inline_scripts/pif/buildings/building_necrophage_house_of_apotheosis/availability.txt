@@ -1,10 +1,4 @@
-# PIF building category: AVAILABILITY
-# Vanilla building: building_necrophage_house_of_apotheosis
-# Vanilla class: regular
-# Vanilla source: buildings/01_pop_assembly_buildings.txt
-
 can_build = no
-
 potential = {
 	exists = owner
 	owner = {
@@ -17,7 +11,6 @@ potential = {
 		is_ai = no
 	}
 }
-
 allow = {
 	hidden_trigger = {
 		if = {
@@ -32,11 +25,9 @@ allow = {
 		}
 	}
 }
-
 prerequisites = {
 	tech_glandular_acclimation
 }
-
 show_tech_unlock_if = {
 	has_origin = origin_necrophage
 	has_trait = trait_necrophage

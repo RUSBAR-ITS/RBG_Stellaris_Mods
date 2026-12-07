@@ -1,11 +1,7 @@
-# PIF category: ECONOMIC
-# Vanilla district: district_resort
-# Vanilla source: districts/00_urban_districts.txt
-
 resources = {
 	category = planet_districts_cities
 	cost = {
-		minerals = @pif_district_resort_construction_build_cost_minerals
+		minerals = @pif_districts_district_resort_resources_cost_minerals_2034a7deb7b6e150
 		trigger = {
 			NOT = {
 				has_modifier = wooden_planet
@@ -13,13 +9,13 @@ resources = {
 		}
 	}
 	cost = {
-		food = @pif_district_resort_construction_build_cost_food
+		food = @pif_districts_district_resort_resources_cost_food_8c340616f2c4ad1d
 		trigger = {
 			has_modifier = wooden_planet
 		}
 	}
 	upkeep = {
-		energy = @pif_district_resort_economy_district_upkeep_energy
+		energy = @pif_districts_district_resort_resources_upkeep_energy_e876a8eab9ed1d0f
 		trigger = {
 			NOT = {
 				has_modifier = wooden_planet
@@ -27,7 +23,7 @@ resources = {
 		}
 	}
 	upkeep = {
-		food = @pif_district_resort_economy_district_upkeep_food
+		food = @pif_districts_district_resort_resources_upkeep_food_5a832e0a35c1ca11
 		trigger = {
 			has_modifier = wooden_planet
 		}

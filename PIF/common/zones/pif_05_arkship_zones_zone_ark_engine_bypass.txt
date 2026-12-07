@@ -1,0 +1,13 @@
+zone_ark_engine_bypass = {
+	icon = GFX_district_specialization_ark_reactor
+	base_buildtime = @pif_zones_zone_ark_engine_bypass_base_buildtime_b3a98058c518a4e4
+	swap_type = district_ark_engine_bypass
+	swap_type_weight = 5
+	max_buildings = @pif_zone_ark_engine_bypass_building_capacity_max_buildings_1
+	inline_script = "pif/zones/zone_ark_engine_bypass/availability"
+	inline_script = "pif/zones/zone_ark_engine_bypass/zone_config"
+	inline_script = "pif/zones/zone_ark_engine_bypass/economy"
+	inline_script = "pif/zones/zone_ark_engine_bypass/tpm"
+	inline_script = "pif/zones/zone_ark_engine_bypass/lifecycle"
+	inline_script = "pif/zones/zone_ark_engine_bypass/ai"
+}

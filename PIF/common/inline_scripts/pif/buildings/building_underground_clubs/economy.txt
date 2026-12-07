@@ -1,24 +1,35 @@
-# PIF building category: ECONOMY
-# Vanilla building: building_underground_clubs
-# Vanilla class: branch
-# Vanilla source: buildings/14_branch_office_buildings.txt
-
 resources = {
 	category = planet_branch_office_buildings
 	cost = {
-		influence = @pif_building_underground_clubs_cost_cost_influence_1
-		minerals = @pif_building_underground_clubs_cost_cost_minerals_2
+		trigger = {
+			from? = {
+				is_nomadic = no
+			}
+		}
+		minerals = @pif_buildings_building_underground_clubs_resources_cost_minerals_74b8766ebff26e4c
+	}
+	cost = {
+		trigger = {
+			from? = {
+				is_nomadic = yes
+			}
+		}
+		alloys = @pif_buildings_building_underground_clubs_resources_cost_alloys_aac44934615b6ce7
+		mult = @pif_buildings_building_underground_clubs_resources_cost_mult_d97ce6e4a9826a6d
+	}
+	cost = {
+		influence = @pif_buildings_building_underground_clubs_resources_cost_influence_6c3b3c866aea45a6
 	}
 	cost = {
 		trigger = {
 			owner = {
-				has_authority = auth_corporate
+				is_megacorp = yes
 			}
 		}
-		influence = @pif_building_underground_clubs_cost_cost_influence_1
+		influence = @pif_buildings_building_underground_clubs_resources_cost_influence_42cac4644c742237
 	}
 	produces = {
-		energy = @pif_building_underground_clubs_economic_modifiers_produces_energy_1
+		energy = @pif_buildings_building_underground_clubs_resources_produces_energy_00d43929844e5fa6
 		mult = value:branch_office_value_for_buildings
 	}
 }

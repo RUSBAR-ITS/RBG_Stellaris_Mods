@@ -1,13 +1,68 @@
-# PIF building category: TPM
-# Vanilla building: building_corporate_clinics
-# Vanilla class: branch
-# Vanilla source: buildings/14_branch_office_buildings.txt
-
+triggered_planet_modifier = {
+	potential = {
+		branch_office_owner = {
+			is_criminal_syndicate = yes
+			NOT = {
+				is_legit_or_legal_criminal = yes
+			}
+		}
+	}
+	planet_crime_add = @pif_buildings_building_corporate_clinics_triggered_planet_modifier_planet_crime_add_1cf60624d4a8da69
+	mult = branch_office_owner.value:scripted_modifier_mult|MODIFIER|branch_office_holding_crime_mult|
+}
+triggered_planet_modifier = {
+	potential = {
+		branch_office_owner = {
+			is_criminal_syndicate = yes
+			is_legit_or_legal_criminal = yes
+		}
+	}
+	planet_crime_floor_add = @pif_buildings_building_corporate_clinics_triggered_planet_modifier_planet_crime_floor_add_a4c1e7f3181b2493
+}
 triggered_planet_modifier = {
 	potential = {
 		always = yes
 	}
-	job_healthcare_add = @pif_building_corporate_clinics_jobs_job_healthcare_add_1
-	job_healthcare_amenities_add = @pif_building_corporate_clinics_jobs_job_healthcare_amenities_add_3
-	planet_doctors_trade_produces_add = @pif_building_corporate_clinics_economic_modifiers_planet_doctors_trade_produces_add_4
+	job_healthcare_add = @pif_buildings_building_corporate_clinics_triggered_planet_modifier_job_healthcare_add_3bf1f4032250d07e
+	job_healthcare_amenities_add = @pif_buildings_building_corporate_clinics_triggered_planet_modifier_job_healthcare_amenities_add_5330189ff4bf60c3
+	planet_doctors_trade_produces_add = @pif_buildings_building_corporate_clinics_triggered_planet_modifier_planet_doctors_trade_produces_add_bc6215be597a6054
+}
+triggered_planet_modifier = {
+	potential = {
+		branch_office_owner = {
+			OR = {
+				is_criminal_syndicate = no
+				AND = {
+					is_criminal_syndicate = yes
+					is_legit_or_legal_criminal = yes
+				}
+			}
+		}
+	}
+	job_healthcare_add = @pif_buildings_building_corporate_clinics_triggered_planet_modifier_job_healthcare_add_2b7438184d03f3a9
+}
+triggered_planet_modifier = {
+	potential = {
+		branch_office_owner = {
+			is_criminal_syndicate = yes
+			NOT = {
+				is_legit_or_legal_criminal = yes
+			}
+		}
+	}
+	job_criminal_add = @pif_buildings_building_corporate_clinics_triggered_planet_modifier_job_criminal_add_3c4ce5e1fa268b56
+}
+triggered_planet_modifier = {
+	potential = {
+		branch_office_owner = {
+			AND = {
+				has_valid_civic = civic_private_healthcare_corporate
+				OR = {
+					has_valid_civic = civic_corporate_toxic_baths
+					has_valid_civic = civic_corporate_toxic_baths_individual_machine
+				}
+			}
+		}
+	}
+	planet_doctors_trade_produces_add = @pif_buildings_building_corporate_clinics_triggered_planet_modifier_planet_doctors_trade_produces_add_9d442d8c84333fbb
 }

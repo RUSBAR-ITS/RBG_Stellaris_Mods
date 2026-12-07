@@ -1,15 +1,6 @@
-# PIF building category: JOBS
-# Vanilla building: building_necrophage_house_of_apotheosis
-# Vanilla class: regular
-# Vanilla source: buildings/01_pop_assembly_buildings.txt
-
-triggered_planet_modifier = {
-	potential = {
-		always = yes
-	}
-	job_necro_apprentice_add = @pif_building_necrophage_house_of_apotheosis_jobs_job_necro_apprentice_add_1
+planet_modifier = {
+	job_necro_apprentice_add = @pif_buildings_building_necrophage_house_of_apotheosis_planet_modifier_job_necro_apprentice_add
 }
-
 triggered_planet_modifier = {
 	potential = {
 		is_planet_class = pc_hive
@@ -18,5 +9,5 @@ triggered_planet_modifier = {
 			is_hive_empire = yes
 		}
 	}
-	job_necro_apprentice_add = @pif_building_necrophage_house_of_apotheosis_jobs_job_necro_apprentice_add_2
+	job_necro_apprentice_add = @pif_buildings_building_necrophage_house_of_apotheosis_triggered_planet_modifier_job_necro_apprentice_add_aed92fe49a7c2f01
 }

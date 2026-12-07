@@ -1,8 +1,3 @@
-# PIF building category: LIFECYCLE
-# Vanilla building: wildlife_ranch_2
-# Vanilla class: special
-# Vanilla source: buildings/21_grand_archive_buildings.txt
-
 destroy_trigger = {
 	owner = {
 		OR = {
@@ -15,14 +10,12 @@ destroy_trigger = {
 		}
 	}
 }
-
 convert_to = {
 	hunting_grounds_2
 	wildlife_sanctuary_2
 	primal_arena_2
 	symbiosis_nexus_2
 }
-
 upgrades = {
 	"wildlife_ranch_3"
 }

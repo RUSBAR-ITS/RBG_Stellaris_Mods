@@ -1,18 +1,12 @@
-# PIF job category: COUNTRY_MODIFIERS
-# Vanilla job: calculator_biologist
-# Vanilla class: complex_drone
-# Vanilla source: pop_jobs/04_gestalt_jobs.txt
-
 triggered_country_modifier = {
 	potential = {
 		local_or_sector_governor_has_trait = {
 			TRAIT = leader_trait_academia_recruiter
 		}
 	}
-	country_naval_cap_add = @pif_calculator_biologist_country_modifiers_country_naval_cap_add_1
-	mult = planet.modifier:job_researcher_naval_cap_add
+	country_naval_cap_add = @pif_jobs_calculator_biologist_triggered_country_modifier_country_naval_cap_add_652698e3b753527e
+	mult = colony.modifier:job_researcher_naval_cap_add
 }
-
 triggered_country_modifier = {
 	potential = {
 		exists = owner
@@ -20,5 +14,5 @@ triggered_country_modifier = {
 			has_crisis_level = crisis_hyperthermia_level_4
 		}
 	}
-	country_naval_cap_add = @pif_calculator_biologist_country_modifiers_country_naval_cap_add_2
+	country_naval_cap_add = @pif_jobs_calculator_biologist_triggered_country_modifier_country_naval_cap_add_aa81e11ba9fe131a
 }

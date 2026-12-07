@@ -1,8 +1,3 @@
-# PIF job category: POP_CONFIG
-# Vanilla job: munitions_decommissioning_unit_lithoid
-# Vanilla class: complex_drone
-# Vanilla source: pop_jobs/11_astral_planes_jobs.txt
-
 auto_trait_prio = {
 	trait_intelligent
 	trait_artificial_intelligence
@@ -10,14 +5,4 @@ auto_trait_prio = {
 	trait_cyborg_logic_engines
 	trait_malleable_research
 	trait_adaptive_research
-}
-
-promotion = {
-	time = @pif_munitions_decommissioning_unit_lithoid_promotion_time_1
-	effect = {
-		pop_amount_change_category = {
-			CATEGORY = complex_drone
-			AMOUNT = local_pop_amount
-		}
-	}
 }

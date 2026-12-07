@@ -1,8 +1,3 @@
-# PIF building category: JOBS
-# Vanilla building: building_advanced_storm_repellent_center
-# Vanilla class: regular
-# Vanilla source: buildings/19_cosmic_storm_buildings.txt
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -14,10 +9,9 @@ triggered_planet_modifier = {
 		}
 	}
 	modifier = {
-		job_physicist_add = @pif_building_advanced_storm_repellent_center_jobs_job_physicist_add_1
+		job_physicist_add = @pif_buildings_building_advanced_storm_repellent_center_triggered_planet_modifier_modifier_job_physicist_add_ead1e81595224943
 	}
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -25,9 +19,8 @@ triggered_planet_modifier = {
 			is_gestalt = yes
 		}
 	}
-	job_calculator_physicist_add = @pif_building_advanced_storm_repellent_center_jobs_job_calculator_physicist_add_2
+	job_calculator_physicist_add = @pif_buildings_building_advanced_storm_repellent_center_triggered_planet_modifier_job_calculator_physicist_add_0e92eef8be0fe29b
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -35,5 +28,5 @@ triggered_planet_modifier = {
 			has_country_flag = fallen_empire_1
 		}
 	}
-	job_fe_archivist_add = @pif_building_advanced_storm_repellent_center_jobs_job_fe_archivist_add_3
+	job_fe_archivist_add = @pif_buildings_building_advanced_storm_repellent_center_triggered_planet_modifier_job_fe_archivist_add_18938568726df4d7
 }

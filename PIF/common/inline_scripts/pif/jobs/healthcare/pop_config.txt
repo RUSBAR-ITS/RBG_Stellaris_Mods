@@ -1,37 +1,31 @@
-# PIF job category: POP_CONFIG
-# Vanilla job: healthcare
-# Vanilla class: specialist
-# Vanilla source: pop_jobs/02_specialist_jobs.txt
-
 tags = {
 	pop_growth
 	pop_assembly
 	amenities
 }
-
 weight = {
-	weight = @pif_healthcare_job_weight_weight_1
+	weight = @pif_jobs_healthcare_weight_weight_afd88186864fd345
 	mult = value:scripted_modifier_job_weight_mult|MODIFIER|pop_job_amenities_mult|
 	modifier = {
-		factor = @pif_healthcare_job_weight_factor_2
+		factor = @pif_jobs_healthcare_weight_modifier_factor_f9fb34f722063290
 		has_citizenship_rights = no
 		NOT = {
 			has_trait = trait_mechanical
 		}
 	}
 	modifier = {
-		factor = @pif_healthcare_job_weight_factor_3
+		factor = @pif_jobs_healthcare_weight_modifier_factor_46f1809779bb986d
 		can_take_servant_job = yes
 	}
 	modifier = {
-		factor = @pif_healthcare_job_weight_factor_4
+		factor = @pif_jobs_healthcare_weight_modifier_factor_3d7585f7db1320ba
 		owner = {
 			has_valid_civic = civic_private_healthcare_corporate
 		}
 	}
 	modifier = {
-		factor = @pif_healthcare_job_weight_factor_5
-		planet = {
+		factor = @pif_jobs_healthcare_weight_modifier_factor_44a05df84625f53e
+		colony = {
 			has_branch_office = yes
 			branch_office_owner = {
 				has_valid_civic = civic_private_healthcare_corporate
@@ -39,33 +33,36 @@ weight = {
 		}
 	}
 	modifier = {
-		factor = @pif_healthcare_job_weight_factor_6
+		factor = @pif_jobs_healthcare_weight_modifier_factor_6fa83fba7677707c
 		is_enslaved = yes
 		has_slavery_type = {
 			type = slavery_indentured
 		}
 	}
 	modifier = {
-		factor = @pif_healthcare_job_weight_factor_7
-		planet = {
+		factor = @pif_jobs_healthcare_weight_modifier_factor_b4bb48700e18ec42
+		colony = {
 			healthcare_is_genomic_researcher_trigger = yes
 		}
 	}
 	modifier = {
-		factor = @pif_healthcare_job_weight_factor_8
-		planet = {
+		factor = @pif_jobs_healthcare_weight_modifier_factor_b5f3ec25b8f8ef8d
+		colony = {
 			free_amenities < 0
 			has_available_jobs = healthcare
 		}
 	}
 }
-
-promotion = {
-	time = @pif_healthcare_promotion_time_1
-	effect = {
-		pop_amount_change_category = {
-			CATEGORY = specialist
-			AMOUNT = local_pop_amount
+leader_background_class_weight = {
+	scientist = @pif_jobs_healthcare_leader_background_class_weight_scientist
+}
+leader_background_ethic_weight = {
+	ethic_pacifist = @pif_jobs_healthcare_leader_background_ethic_weight_ethic_pacifist
+	ethic_materialist = {
+		base = @pif_jobs_healthcare_leader_background_ethic_weight_ethic_materialist_base
+		modifier = {
+			add = @pif_jobs_healthcare_leader_background_ethic_weight_ethic_materialist_modifier_add_7e9ea7fa4cda0895
+			healthcare_is_genomic_researcher_trigger = yes
 		}
 	}
 }

@@ -1,16 +1,27 @@
-# PIF building category: ECONOMY
-# Vanilla building: building_instrument_sanctum
-# Vanilla class: regular
-# Vanilla source: buildings/12_event_buildings.txt
-
 resources = {
 	category = planet_buildings
 	cost = {
-		minerals = @pif_building_instrument_sanctum_cost_cost_minerals_1
-		sr_zro = @pif_building_instrument_sanctum_cost_cost_sr_zro_2
+		trigger = {
+			from? = {
+				is_nomadic = no
+			}
+		}
+		minerals = @pif_buildings_building_instrument_sanctum_resources_cost_minerals_5485ea415f208bd8
+	}
+	cost = {
+		trigger = {
+			from? = {
+				is_nomadic = yes
+			}
+		}
+		alloys = @pif_buildings_building_instrument_sanctum_resources_cost_alloys_c458cfce19bb4533
+		mult = @pif_buildings_building_instrument_sanctum_resources_cost_mult_fcb71f4454f04bff
+	}
+	cost = {
+		sr_zro = @pif_buildings_building_instrument_sanctum_resources_cost_sr_zro_0238c4453977e56c
 	}
 	upkeep = {
-		energy = @pif_building_instrument_sanctum_upkeep_upkeep_energy_1
-		sr_zro = @pif_building_instrument_sanctum_upkeep_upkeep_sr_zro_2
+		energy = @pif_buildings_building_instrument_sanctum_resources_upkeep_energy_cd570cc3f84c7df5
+		sr_zro = @pif_buildings_building_instrument_sanctum_resources_upkeep_sr_zro_ac1d67063358cf31
 	}
 }

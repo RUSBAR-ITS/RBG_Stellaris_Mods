@@ -1,0 +1,17 @@
+zone_rural_fortress_wilderness = {
+	icon = GFX_district_specialization_wilderness_fortress
+	base_buildtime = @pif_zones_zone_rural_fortress_wilderness_base_buildtime
+	triggered_desc = {
+		trigger = {
+			always = yes
+		}
+		text = zone_fortress_triggered_desc
+	}
+	max_buildings = @pif_zone_rural_fortress_wilderness_building_capacity_max_buildings_1
+	inline_script = "pif/zones/zone_rural_fortress_wilderness/availability"
+	inline_script = "pif/zones/zone_rural_fortress_wilderness/zone_config"
+	inline_script = "pif/zones/zone_rural_fortress_wilderness/economy"
+	inline_script = "pif/zones/zone_rural_fortress_wilderness/tpm"
+	inline_script = "pif/zones/zone_rural_fortress_wilderness/lifecycle"
+	inline_script = "pif/zones/zone_rural_fortress_wilderness/ai"
+}

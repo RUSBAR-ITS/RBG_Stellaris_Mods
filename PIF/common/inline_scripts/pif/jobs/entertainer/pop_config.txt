@@ -1,26 +1,20 @@
-# PIF job category: POP_CONFIG
-# Vanilla job: entertainer
-# Vanilla class: specialist
-# Vanilla source: pop_jobs/02_specialist_jobs.txt
-
 tags = {
 	amenities
 	unity
+	entertainer
 }
-
 weight = {
-	weight = @pif_entertainer_job_weight_weight_1
-	mult = value:job_weights_modifier|JOB|entertainer|RESOURCE|unity|FACTOR|0.25|
+	weight = @pif_jobs_entertainer_weight_weight_afd88186864fd345
 	mult = value:scripted_modifier_job_weight_mult|MODIFIER|pop_job_amenities_mult|
 	modifier = {
-		factor = @pif_entertainer_job_weight_factor_2
+		factor = @pif_jobs_entertainer_weight_modifier_factor_f9fb34f722063290
 		has_citizenship_rights = no
 		NOT = {
 			has_trait = trait_mechanical
 		}
 	}
 	modifier = {
-		factor = @pif_entertainer_job_weight_factor_3
+		factor = @pif_jobs_entertainer_weight_modifier_factor_38ce6c661db99e06
 		has_trait = trait_robot_domestic_protocols
 		OR = {
 			is_non_sapient_robot = yes
@@ -28,21 +22,19 @@ weight = {
 		}
 	}
 	modifier = {
-		factor = @pif_entertainer_job_weight_factor_4
+		factor = @pif_jobs_entertainer_weight_modifier_factor_c572b70741f5918d
 		is_domestic_servant = yes
 	}
 	modifier = {
-		factor = @pif_entertainer_job_weight_factor_5
+		factor = @pif_jobs_entertainer_weight_modifier_factor_f4b763238c1b93d3
 	}
 	modifier = {
-		add = @pif_entertainer_job_weight_add_6
-		exists = planet
-		planet = {
+		add = @pif_jobs_entertainer_weight_modifier_add_7aa753ba0d421ea4
+		colony? = {
 			has_modifier = artistic_boom
 		}
 	}
 }
-
 auto_trait_prio = {
 	trait_charismatic
 	trait_crafted_smiles
@@ -51,13 +43,57 @@ auto_trait_prio = {
 	trait_malleable_ameneties
 	trait_adaptive_amenities
 }
-
-promotion = {
-	time = @pif_entertainer_promotion_time_1
-	effect = {
-		pop_amount_change_category = {
-			CATEGORY = specialist
-			AMOUNT = local_pop_amount
+leader_background_class_weight = {
+	official = @pif_jobs_entertainer_leader_background_class_weight_official
+	commander = {
+		base = @pif_jobs_entertainer_leader_background_class_weight_commander_base
+		modifier = {
+			add = @pif_jobs_entertainer_leader_background_class_weight_commander_modifier_add_abc4f60f8618d5eb
+			OR = {
+				AND = {
+					entertainer_is_duelist_trigger = yes
+					entertainer_is_storm_dancer_trigger = no
+				}
+				AND = {
+					entertainer_is_duelist_trigger = yes
+					entertainer_is_storm_dancer_trigger = yes
+				}
+			}
+		}
+	}
+}
+leader_background_ethic_weight = {
+	ethic_militarist = {
+		base = @pif_jobs_entertainer_leader_background_ethic_weight_ethic_militarist_base
+		modifier = {
+			add = @pif_jobs_entertainer_leader_background_ethic_weight_ethic_militarist_modifier_add_59cf0f6ae18f1e20
+			OR = {
+				AND = {
+					entertainer_is_duelist_trigger = yes
+					entertainer_is_storm_dancer_trigger = no
+				}
+				AND = {
+					entertainer_is_duelist_trigger = yes
+					entertainer_is_storm_dancer_trigger = yes
+				}
+				AND = {
+					entertainer_is_duelist_trigger = yes
+					entertainer_is_curator_trigger = yes
+				}
+			}
+		}
+	}
+	ethic_pacifist = {
+		base = @pif_jobs_entertainer_leader_background_ethic_weight_ethic_pacifist_base
+		modifier = {
+			add = @pif_jobs_entertainer_leader_background_ethic_weight_ethic_pacifist_modifier_add_f9a4ab76476ff98b
+			OR = {
+				entertainer_is_curator_trigger = yes
+				AND = {
+					entertainer_is_duelist_trigger = no
+					entertainer_is_storm_dancer_trigger = yes
+				}
+			}
 		}
 	}
 }

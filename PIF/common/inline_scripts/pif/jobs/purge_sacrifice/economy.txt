@@ -1,22 +1,24 @@
-# PIF job category: ECONOMY
-# Vanilla job: purge_sacrifice
-# Vanilla class: special_other
-# Vanilla source: pop_jobs/00_other_jobs.txt
-
 resources = {
-	category = pop_category_purge
+	category = planet_purge_jobs
 	produces = {
-		unity = @pif_purge_sacrifice_job_output_output_unity_1
+		unity = @pif_jobs_purge_sacrifice_resources_produces_unity_984ec6d8875e8009
 	}
 	produces = {
 		trigger = {
-			exists = owner
-			owner = {
-				has_patron_relation = {
-					patron = the_eater_of_worlds
+			owner? = {
+				OR = {
+					has_patron_relation = {
+						patron = the_eater_of_worlds
+					}
+				}
+				AND = {
+					has_origin = origin_nomadic_purger
+					overlord? = {
+						has_country_flag = devour_war_active
+					}
 				}
 			}
 		}
-		sr_zro = @pif_purge_sacrifice_job_output_output_sr_zro_2
+		sr_zro = @pif_jobs_purge_sacrifice_resources_produces_sr_zro_b3c140ef028775ce
 	}
 }

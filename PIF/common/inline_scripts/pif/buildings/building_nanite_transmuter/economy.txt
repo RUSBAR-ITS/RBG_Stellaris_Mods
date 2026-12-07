@@ -1,12 +1,21 @@
-# PIF building category: ECONOMY
-# Vanilla building: building_nanite_transmuter
-# Vanilla class: regular
-# Vanilla source: buildings/04_manufacturing_buildings.txt
-
 resources = {
 	category = planet_buildings
 	cost = {
-		minerals = @pif_building_nanite_transmuter_cost_cost_minerals_1
+		trigger = {
+			from? = {
+				is_nomadic = no
+			}
+		}
+		minerals = @pif_buildings_building_nanite_transmuter_resources_cost_minerals_5485ea415f208bd8
+	}
+	cost = {
+		trigger = {
+			from? = {
+				is_nomadic = yes
+			}
+		}
+		volatile_motes = @pif_buildings_building_nanite_transmuter_resources_cost_volatile_motes_e0c09d1b487b4c1b
+		mult = @pif_buildings_building_nanite_transmuter_resources_cost_mult_fcb71f4454f04bff
 	}
 	produces = {
 		trigger = {
@@ -16,12 +25,12 @@ resources = {
 				}
 			}
 		}
-		rare_crystals = @pif_building_nanite_transmuter_economic_modifiers_produces_rare_crystals_1
-		volatile_motes = @pif_building_nanite_transmuter_economic_modifiers_produces_volatile_motes_2
-		exotic_gases = @pif_building_nanite_transmuter_economic_modifiers_produces_exotic_gases_3
+		rare_crystals = @pif_buildings_building_nanite_transmuter_resources_produces_rare_crystals_930334146c08888a
+		volatile_motes = @pif_buildings_building_nanite_transmuter_resources_produces_volatile_motes_10bdf30852803f76
+		exotic_gases = @pif_buildings_building_nanite_transmuter_resources_produces_exotic_gases_0c4c973d90c204ed
 	}
 	upkeep = {
-		nanites = @pif_building_nanite_transmuter_upkeep_upkeep_nanites_1
-		energy = @pif_building_nanite_transmuter_upkeep_upkeep_energy_2
+		nanites = @pif_buildings_building_nanite_transmuter_resources_upkeep_nanites_1de3f858eb4b8a79
+		energy = @pif_buildings_building_nanite_transmuter_resources_upkeep_energy_cd570cc3f84c7df5
 	}
 }

@@ -1,0 +1,59 @@
+planet_modifier = {
+	planet_housing_add = @pif_districts_district_ark_generator_planet_modifier_planet_housing_add
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			has_valid_civic = civic_agrarian_idyll
+		}
+	}
+	modifier = {
+		planet_housing_add = @pif_districts_district_ark_generator_triggered_planet_modifier_modifier_planet_housing_add_a84b4faac190a718
+	}
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_gestalt = yes
+		}
+	}
+	modifier = {
+		planet_housing_add = @pif_districts_district_ark_generator_triggered_planet_modifier_modifier_planet_housing_add_61b08514cb3fb302
+	}
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_regular_empire = yes
+			is_fallen_empire_spiritualist = no
+		}
+	}
+	modifier = {
+		job_technician_add = @pif_districts_district_ark_generator_triggered_planet_modifier_modifier_job_technician_add_e13c463f60d5e115
+	}
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_fallen_empire_spiritualist = yes
+		}
+	}
+	modifier = {
+		job_fe_acolyte_generator_add = @pif_districts_district_ark_generator_triggered_planet_modifier_modifier_job_fe_acolyte_generator_add_e35871c1e1d66067
+	}
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_gestalt = yes
+		}
+	}
+	modifier = {
+		job_technician_drone_add = @pif_districts_district_ark_generator_triggered_planet_modifier_modifier_job_technician_drone_add_40be606b2677e39d
+	}
+}

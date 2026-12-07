@@ -1,0 +1,14 @@
+resources = {
+	category = planet_cruise_passengers
+	produces = {
+		trigger = {
+			owner? = {
+				is_hospitality_servitor_empire = no
+			}
+		}
+		unity = @pif_jobs_cruise_passenger_unemployment_resources_produces_unity_2ba2e2c0ffcb9f63
+	}
+	upkeep = {
+		consumer_goods = @pif_jobs_cruise_passenger_unemployment_resources_upkeep_consumer_goods_4079c5bbeb1f9b63
+	}
+}

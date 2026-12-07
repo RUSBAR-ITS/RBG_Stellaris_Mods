@@ -1,23 +1,18 @@
-# PIF building category: ECONOMY
-# Vanilla building: building_brain_node_3
-# Vanilla class: regular
-# Vanilla source: buildings/21_wilderness_buildings.txt
-
 resources = {
 	category = planet_research_buildings
 	cost = {
-		minerals = @pif_building_brain_node_3_cost_cost_minerals_1
-		biomass = @pif_building_brain_node_3_cost_cost_biomass_2
-		exotic_gases = @pif_building_brain_node_3_cost_cost_exotic_gases_3
+		minerals = @pif_buildings_building_brain_node_3_resources_cost_minerals_dccae585425cc8ab
+		biomass = @pif_buildings_building_brain_node_3_resources_cost_biomass_7c6f3ae7c6943e1a
+		exotic_gases = @pif_buildings_building_brain_node_3_resources_cost_exotic_gases_a75d21e274f40204
 	}
 	upkeep = {
-		energy = @pif_building_brain_node_3_upkeep_upkeep_energy_1
-		exotic_gases = @pif_building_brain_node_3_upkeep_upkeep_exotic_gases_2
+		energy = @pif_buildings_building_brain_node_3_resources_upkeep_energy_02cab08513251987
+		exotic_gases = @pif_buildings_building_brain_node_3_resources_upkeep_exotic_gases_3dc079bdc59f2dae
 	}
 	upkeep = {
 		trigger = {
-			has_planet_flag = has_science_ministry
+			has_carrier_flag = has_science_ministry
 		}
-		energy = @pif_building_brain_node_3_upkeep_upkeep_energy_3
+		energy = @pif_buildings_building_brain_node_3_resources_upkeep_energy_5cf9c8bbec923901
 	}
 }

@@ -1,15 +1,26 @@
-# PIF building category: ECONOMY
-# Vanilla building: building_nuumismatic_shrine
-# Vanilla class: regular
-# Vanilla source: buildings/12_event_buildings.txt
-
 resources = {
 	cost = {
-		minerals = @pif_building_nuumismatic_shrine_cost_cost_minerals_1
-		trade = @pif_building_nuumismatic_shrine_cost_cost_trade_2
+		trigger = {
+			from? = {
+				is_nomadic = no
+			}
+		}
+		minerals = @pif_buildings_building_nuumismatic_shrine_resources_cost_minerals_5485ea415f208bd8
+	}
+	cost = {
+		trigger = {
+			from? = {
+				is_nomadic = yes
+			}
+		}
+		rare_crystals = @pif_buildings_building_nuumismatic_shrine_resources_cost_rare_crystals_49dab33747c91781
+		mult = @pif_buildings_building_nuumismatic_shrine_resources_cost_mult_fcb71f4454f04bff
+	}
+	cost = {
+		trade = @pif_buildings_building_nuumismatic_shrine_resources_cost_trade_255d1047bb175c2f
 	}
 	upkeep = {
-		trade = @pif_building_nuumismatic_shrine_upkeep_upkeep_trade_1
+		trade = @pif_buildings_building_nuumismatic_shrine_resources_upkeep_trade_21e10e8c62f96a7b
 	}
 	category = planet_buildings
 }

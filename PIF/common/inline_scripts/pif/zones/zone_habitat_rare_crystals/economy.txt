@@ -1,10 +1,20 @@
-# PIF zone category: ECONOMY
-# Vanilla zone: zone_habitat_rare_crystals
-# Vanilla source: zones/01_habitat_zones.txt
-
 resources = {
 	category = planet_zones
 	cost = {
-		minerals = @pif_zone_habitat_rare_crystals_construction_zone_construction_cost_minerals_2
+		trigger = {
+			from? = {
+				is_nomadic = no
+			}
+		}
+		minerals = @pif_zones_zone_habitat_rare_crystals_resources_cost_minerals_2e7aac72af931336
+	}
+	cost = {
+		trigger = {
+			from? = {
+				is_nomadic = yes
+			}
+		}
+		alloys = @pif_zones_zone_habitat_rare_crystals_resources_cost_alloys_8984682b533df6c6
+		mult = @pif_zones_zone_habitat_rare_crystals_resources_cost_mult_d827a33616433d19
 	}
 }

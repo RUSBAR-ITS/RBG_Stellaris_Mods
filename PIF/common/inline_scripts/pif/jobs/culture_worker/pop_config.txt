@@ -1,6 +1,29 @@
-# PIF job category: POP_CONFIG
-# Vanilla job: culture_worker
-# Vanilla class: specialist
-# Vanilla source: pop_jobs/02_specialist_jobs.txt
-
-# Empty PIF job category hook.
+tags = {
+	amenities
+	unity
+}
+weight = {
+	weight = @pif_jobs_culture_worker_weight_weight
+	modifier = {
+		factor = @pif_jobs_culture_worker_weight_modifier_factor_03f51059834584a6
+		has_citizenship_rights = no
+	}
+	modifier = {
+		factor = @pif_jobs_culture_worker_weight_modifier_factor_49629368e796c4b2
+		is_enslaved = yes
+		has_slavery_type = {
+			type = slavery_indentured
+		}
+	}
+}
+auto_trait_prio = {
+	trait_charismatic
+	trait_crafted_smiles
+	trait_robot_emotion_emulators
+	trait_cyborg_stainless_steel_smile
+	trait_malleable_ameneties
+	trait_adaptive_amenities
+}
+leader_background_class_weight = {
+	official = @pif_jobs_culture_worker_leader_background_class_weight_official
+}

@@ -1,8 +1,3 @@
-# PIF building category: JOBS
-# Vanilla building: building_battlement_of_steel
-# Vanilla class: regular
-# Vanilla source: buildings/20_machine_age_buildings.txt
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -10,9 +5,8 @@ triggered_planet_modifier = {
 			is_regular_empire = yes
 		}
 	}
-	job_bureaucrat_add = @pif_building_battlement_of_steel_jobs_job_bureaucrat_add_1
+	job_bureaucrat_add = @pif_buildings_building_battlement_of_steel_triggered_planet_modifier_job_bureaucrat_add_9493257dc0cbb846
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -20,9 +14,8 @@ triggered_planet_modifier = {
 			is_regular_empire = no
 		}
 	}
-	job_coordinator_add = @pif_building_battlement_of_steel_jobs_job_coordinator_add_2
+	job_coordinator_add = @pif_buildings_building_battlement_of_steel_triggered_planet_modifier_job_coordinator_add_885b5dd1e0d1fd85
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -30,15 +23,12 @@ triggered_planet_modifier = {
 			is_gestalt = no
 		}
 		NOT = {
-			has_zone = {
-				zone = zone_habitat_knights
-			}
+			has_knights_zone = yes
 			has_modifier = slave_colony
 		}
 	}
-	job_soldier_add = @pif_building_battlement_of_steel_jobs_job_soldier_add_3
+	job_soldier_add = @pif_buildings_building_battlement_of_steel_triggered_planet_modifier_job_soldier_add_9950b752a1916749
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -46,32 +36,26 @@ triggered_planet_modifier = {
 			is_gestalt = no
 		}
 		NOT = {
-			has_zone = {
-				zone = zone_habitat_knights
-			}
+			has_knights_zone = yes
 		}
 		has_modifier = slave_colony
 	}
-	job_battle_thrall_add = @pif_building_battlement_of_steel_jobs_job_battle_thrall_add_4
+	job_battle_thrall_add = @pif_buildings_building_battlement_of_steel_triggered_planet_modifier_job_battle_thrall_add_d707a3a20cc16daa
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
 		owner = {
 			is_gestalt = no
 		}
-		has_zone = {
-			zone = zone_habitat_knights
-		}
+		has_knights_zone = yes
 		NOT = {
 			has_modifier = slave_colony
 		}
 	}
-	job_knight_add = @pif_building_battlement_of_steel_jobs_job_knight_add_5
-	mult = @pif_building_battlement_of_steel_jobs_job_knight_add_6
+	job_knight_add = @pif_buildings_building_battlement_of_steel_triggered_planet_modifier_job_knight_add_26bbae23e7895eaa
+	mult = @pif_buildings_building_battlement_of_steel_triggered_planet_modifier_mult_d36cc7ead15c2e2f
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -79,5 +63,5 @@ triggered_planet_modifier = {
 			is_gestalt = yes
 		}
 	}
-	job_warrior_drone_add = @pif_building_battlement_of_steel_jobs_job_warrior_drone_add_7
+	job_warrior_drone_add = @pif_buildings_building_battlement_of_steel_triggered_planet_modifier_job_warrior_drone_add_f51987687c1b92c9
 }

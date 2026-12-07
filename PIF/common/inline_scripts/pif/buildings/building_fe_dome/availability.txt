@@ -1,30 +1,21 @@
-# PIF building category: AVAILABILITY
-# Vanilla building: building_fe_dome
-# Vanilla class: regular
-# Vanilla source: buildings/13_fallen_empire_buildings.txt
-
 can_build = no
-
 potential = {
-	exists = owner
-	owner = {
+	owner? = {
 		OR = {
 			is_fallen_empire = yes
 			has_technology = tech_fe_dome_2
 			has_country_flag = fe_sky_dome_can_build
 		}
 	}
-	NOT = {
+	NOR = {
 		has_modifier = slave_colony
 		has_modifier = penal_colony
 	}
 }
-
 allow = {
 	custom_tooltip = {
 		fail_text = ancrel.10004.failtext
-		exists = owner
-		owner = {
+		owner? = {
 			OR = {
 				check_variable = {
 					which = fe_sky_dome_upgrade_count
@@ -36,5 +27,4 @@ allow = {
 		}
 	}
 }
-
 show_in_tech = tech_fe_dome_2

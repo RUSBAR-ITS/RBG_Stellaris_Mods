@@ -1,0 +1,20 @@
+unlock = {
+	hidden_trigger = {
+		exists = owner
+		owner = {
+			is_wilderness_empire = no
+		}
+	}
+}
+potential = {
+	hidden_trigger = {
+		owner? = {
+			has_technology = tech_engineering_1
+		}
+	}
+}
+show_in_tech = tech_engineering_1
+show_tech_unlock_if = {
+	is_nomadic = yes
+	has_origin = origin_forever_cruise
+}

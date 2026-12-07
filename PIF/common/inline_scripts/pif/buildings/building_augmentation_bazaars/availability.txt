@@ -1,10 +1,4 @@
-# PIF building category: AVAILABILITY
-# Vanilla building: building_augmentation_bazaars
-# Vanilla class: regular
-# Vanilla source: buildings/20_machine_age_buildings.txt
-
-planet_limit = @pif_building_augmentation_bazaars_limits_planet_limit_1
-
+planet_limit = @pif_buildings_building_augmentation_bazaars_planet_limit
 potential = {
 	exists = owner
 	owner = {
@@ -17,7 +11,6 @@ potential = {
 		has_modifier = slave_colony
 	}
 }
-
 allow = {
 	always = yes
 }

@@ -1,62 +1,39 @@
-# PIF job category: ECONOMY
-# Vanilla job: purge_labor_camps
-# Vanilla class: special_other
-# Vanilla source: pop_jobs/00_other_jobs.txt
-
 resources = {
-	category = pop_category_purge
+	category = planet_purge_jobs
 	produces = {
-		food = @pif_purge_labor_camps_job_output_output_food_1
-		minerals = @pif_purge_labor_camps_job_output_output_minerals_2
+		food = @pif_jobs_purge_labor_camps_resources_produces_food_bb3ed2e178b88f08
+		minerals = @pif_jobs_purge_labor_camps_resources_produces_minerals_569be9df340d340d
 	}
 	produces = {
 		trigger = {
-			exists = owner
-			owner = {
-				has_valid_civic = civic_fanatic_purifiers
-			}
-		}
-		unity = @pif_purge_labor_camps_job_output_output_unity_3
-	}
-	produces = {
-		trigger = {
-			exists = owner
-			owner = {
-				has_valid_civic = civic_hive_devouring_swarm
-			}
-		}
-		society_research = @pif_purge_labor_camps_job_output_output_society_research_4
-	}
-	produces = {
-		trigger = {
-			planet = {
+			colony = {
 				has_active_building = building_food_processing_facility
 			}
 		}
-		food = @pif_purge_labor_camps_job_output_output_food_5
+		food = @pif_jobs_purge_labor_camps_resources_produces_food_13672eed3f210270
 	}
 	produces = {
 		trigger = {
-			planet = {
+			colony = {
 				has_active_building = building_food_processing_center
 			}
 		}
-		food = @pif_purge_labor_camps_job_output_output_food_6
+		food = @pif_jobs_purge_labor_camps_resources_produces_food_b73d0471b48731a3
 	}
 	produces = {
 		trigger = {
-			planet = {
+			colony = {
 				has_active_building = building_mineral_purification_plant
 			}
 		}
-		minerals = @pif_purge_labor_camps_job_output_output_minerals_7
+		minerals = @pif_jobs_purge_labor_camps_resources_produces_minerals_9297a05fd6dbfd40
 	}
 	produces = {
 		trigger = {
-			planet = {
+			colony = {
 				has_active_building = building_mineral_purification_hub
 			}
 		}
-		minerals = @pif_purge_labor_camps_job_output_output_minerals_8
+		minerals = @pif_jobs_purge_labor_camps_resources_produces_minerals_d0840a539ddcf6ee
 	}
 }

@@ -1,8 +1,3 @@
-# PIF building category: LIFECYCLE
-# Vanilla building: building_volcanic_forge_1
-# Vanilla class: regular
-# Vanilla source: buildings/02_government_buildings.txt
-
 destroy_trigger = {
 	OR = {
 		is_planet_class = pc_city
@@ -16,13 +11,11 @@ destroy_trigger = {
 		}
 	}
 }
-
 on_destroy = {
-	planet_event = {
+	carrier_event = {
 		id = infernals.32
 	}
 }
-
 upgrades = {
 	building_volcanic_forge_2
 }

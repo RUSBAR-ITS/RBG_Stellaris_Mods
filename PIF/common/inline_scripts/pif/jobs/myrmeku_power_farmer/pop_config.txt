@@ -1,17 +1,9 @@
-# PIF job category: POP_CONFIG
-# Vanilla job: myrmeku_power_farmer
-# Vanilla class: specialist
-# Vanilla source: pop_jobs/06_event_jobs.txt
-
 tags = {
 	energy
 }
-
 weight = {
-	weight = @pif_myrmeku_power_farmer_job_weight_weight_1
-	mult = value:job_weights_modifier|JOB|myrmeku_power_farmer|RESOURCE|energy|
+	weight = @pif_jobs_myrmeku_power_farmer_weight_weight
 }
-
 auto_trait_prio = {
 	trait_ingenious
 	trait_technical_skill
@@ -19,14 +11,4 @@ auto_trait_prio = {
 	trait_cyborg_superconductive
 	trait_malleable_energy
 	trait_adaptive_energy
-}
-
-promotion = {
-	time = @pif_myrmeku_power_farmer_promotion_time_1
-	effect = {
-		pop_amount_change_category = {
-			CATEGORY = specialist
-			AMOUNT = local_pop_amount
-		}
-	}
 }

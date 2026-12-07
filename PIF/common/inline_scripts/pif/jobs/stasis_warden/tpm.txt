@@ -1,6 +1,52 @@
-# PIF job category: TPM
-# Vanilla job: stasis_warden
-# Vanilla class: specialist
-# Vanilla source: pop_jobs/06_event_jobs.txt
-
-# Empty PIF job category hook.
+triggered_planet_modifier = {
+	potential = {
+		colony? = {
+			has_modifier = anticrime_campaign
+		}
+	}
+	planet_crime_add = @pif_jobs_stasis_warden_triggered_planet_modifier_planet_crime_add_b05830cf091b357d
+}
+triggered_planet_modifier = {
+	potential = {
+		owner.ruler? = {
+			has_trait = leader_trait_legendary_harsh_ruler
+		}
+	}
+	pop_happiness = @pif_jobs_stasis_warden_triggered_planet_modifier_pop_happiness_c5ee1b67dcf835fc
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			is_oligarchic_authority = yes
+			OR = {
+				has_country_flag = synth_physical
+				has_country_flag = synth_virtual
+			}
+		}
+	}
+	planet_jobs_ruler_produces_mult = @pif_jobs_stasis_warden_triggered_planet_modifier_planet_jobs_ruler_produces_mult_5ad506d5e297e078
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			is_dictatorial_authority = yes
+			is_mutation_authority = yes
+			NOT = {
+				has_origin = origin_evolutionary_predators
+			}
+		}
+	}
+	planet_crime_add = @pif_jobs_stasis_warden_triggered_planet_modifier_planet_crime_add_6bee8583db86f601
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			has_country_flag = maverick_citizens_flag
+		}
+	}
+	planet_stability_add = @pif_jobs_stasis_warden_triggered_planet_modifier_planet_stability_add_b610b0c70bfd0cea
+}
+triggered_planet_modifier = {
+	planet_stability_add = @pif_jobs_stasis_warden_triggered_planet_modifier_planet_stability_add_894b4e66d5dfbd2a
+	mult = colony.modifier:job_enforcer_stability_add
+}

@@ -1,8 +1,3 @@
-# PIF building category: TPM
-# Vanilla building: holding_transcendental_retreat
-# Vanilla class: holding
-# Vanilla source: buildings/15_overlord_holdings.txt
-
 triggered_planet_modifier = {
 	potential = {
 		exists = planet.owner
@@ -10,9 +5,8 @@ triggered_planet_modifier = {
 			has_ascension_path = yes
 		}
 	}
-	monthly_loyalty = @pif_holding_transcendental_retreat_tpm_monthly_loyalty_1
+	monthly_loyalty = @pif_buildings_holding_transcendental_retreat_triggered_planet_modifier_monthly_loyalty_db1eb51bc93d46c4
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = planet.owner
@@ -20,5 +14,38 @@ triggered_planet_modifier = {
 			has_ascension_path = no
 		}
 	}
-	monthly_loyalty = @pif_holding_transcendental_retreat_tpm_monthly_loyalty_2
+	monthly_loyalty = @pif_buildings_holding_transcendental_retreat_triggered_planet_modifier_monthly_loyalty_4144294854f44b06
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_natural_design_empire = yes
+		}
+	}
+	planet_jobs_produces_mult = @pif_buildings_holding_transcendental_retreat_triggered_planet_modifier_planet_jobs_produces_mult_fb435f264800ae36
+}
+triggered_planet_modifier = {
+	potential = {
+		planet.owner = {
+			is_gestalt = no
+		}
+	}
+	job_overlord_healthcare_add = @pif_buildings_holding_transcendental_retreat_triggered_planet_modifier_job_overlord_healthcare_add_08d0d5cac7209eff
+}
+triggered_planet_modifier = {
+	potential = {
+		planet.owner = {
+			is_hive_empire = yes
+		}
+	}
+	job_overlord_spawning_drone_add = @pif_buildings_holding_transcendental_retreat_triggered_planet_modifier_job_overlord_spawning_drone_add_49083a32eb2462f2
+}
+triggered_planet_modifier = {
+	potential = {
+		planet.owner = {
+			is_machine_empire = yes
+		}
+	}
+	job_overlord_replicator_add = @pif_buildings_holding_transcendental_retreat_triggered_planet_modifier_job_overlord_replicator_add_f7f93b5d3e58ee75
 }

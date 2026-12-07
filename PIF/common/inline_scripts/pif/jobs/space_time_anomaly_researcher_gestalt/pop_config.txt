@@ -1,32 +1,24 @@
-# PIF job category: POP_CONFIG
-# Vanilla job: space_time_anomaly_researcher_gestalt
-# Vanilla class: complex_drone
-# Vanilla source: pop_jobs/06_event_jobs.txt
-
 tags = {
 	research
 }
-
 weight = {
-	weight = @pif_space_time_anomaly_researcher_gestalt_job_weight_weight_1
-	mult = value:job_weights_multiple_resources_modifier|JOB|space_time_anomaly_researcher_gestalt|RESOURCE1|physics_research|WEIGHT1|0.7|RESOURCE2|engineering_research|WEIGHT2|0.3|
+	weight = @pif_jobs_space_time_anomaly_researcher_gestalt_weight_weight
 	modifier = {
-		factor = @pif_space_time_anomaly_researcher_gestalt_job_weight_factor_2
+		factor = @pif_jobs_space_time_anomaly_researcher_gestalt_weight_modifier_factor_2f000044ede8dbae
 		has_citizenship_rights = no
 		NOT = {
 			has_trait = trait_mechanical
 		}
 	}
 	modifier = {
-		factor = @pif_space_time_anomaly_researcher_gestalt_job_weight_factor_3
+		factor = @pif_jobs_space_time_anomaly_researcher_gestalt_weight_modifier_factor_c436fdb807b1ff84
 		can_take_servant_job = yes
 	}
 	modifier = {
-		factor = @pif_space_time_anomaly_researcher_gestalt_job_weight_factor_4
+		factor = @pif_jobs_space_time_anomaly_researcher_gestalt_weight_modifier_factor_8e1856dd67a684ca
 		has_trait = trait_cyborg_creed_of_research
 	}
 }
-
 auto_trait_prio = {
 	trait_intelligent
 	trait_artificial_intelligence
@@ -34,14 +26,4 @@ auto_trait_prio = {
 	trait_cyborg_logic_engines
 	trait_malleable_research
 	trait_adaptive_research
-}
-
-promotion = {
-	time = @pif_space_time_anomaly_researcher_gestalt_promotion_time_1
-	effect = {
-		pop_amount_change_category = {
-			CATEGORY = complex_drone
-			AMOUNT = local_pop_amount
-		}
-	}
 }

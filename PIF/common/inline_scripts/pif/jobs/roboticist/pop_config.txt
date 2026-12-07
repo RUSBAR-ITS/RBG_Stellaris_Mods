@@ -1,28 +1,18 @@
-# PIF job category: POP_CONFIG
-# Vanilla job: roboticist
-# Vanilla class: specialist
-# Vanilla source: pop_jobs/02_specialist_jobs.txt
-
 tags = {
 	pop_assembly
 }
-
 weight = {
-	weight = @pif_roboticist_job_weight_weight_1
+	weight = @pif_jobs_roboticist_weight_weight
 	modifier = {
-		factor = @pif_roboticist_job_weight_factor_2
+		factor = @pif_jobs_roboticist_weight_modifier_factor_dd012d984450f9f0
 		owner = {
 			is_synthetic_empire = yes
 		}
 	}
 }
-
-promotion = {
-	time = @pif_roboticist_promotion_time_1
-	effect = {
-		pop_amount_change_category = {
-			CATEGORY = specialist
-			AMOUNT = local_pop_amount
-		}
-	}
+leader_background_class_weight = {
+	scientist = @pif_jobs_roboticist_leader_background_class_weight_scientist
+}
+leader_background_ethic_weight = {
+	ethic_materialist = @pif_jobs_roboticist_leader_background_ethic_weight_ethic_materialist
 }

@@ -1,10 +1,5 @@
-# PIF zone category: AVAILABILITY
-# Vanilla zone: zone_habitat_knights
-# Vanilla source: zones/01_habitat_zones.txt
-
 potential = {
-	exists = owner
-	owner = {
+	owner? = {
 		has_origin = origin_toxic_knights
 		NOT = {
 			has_country_flag = quest_abandoned
@@ -15,11 +10,9 @@ potential = {
 		has_building = building_order_castle
 	}
 }
-
 unlock = {
 	hidden_trigger = {
-		exists = owner
-		owner = {
+		owner? = {
 			has_origin = origin_toxic_knights
 			NOT = {
 				has_country_flag = quest_abandoned

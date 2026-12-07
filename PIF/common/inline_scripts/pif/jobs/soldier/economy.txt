@@ -1,24 +1,19 @@
-# PIF job category: ECONOMY
-# Vanilla job: soldier
-# Vanilla class: specialist
-# Vanilla source: pop_jobs/02_specialist_jobs.txt
-
 resources = {
 	category = planet_soldiers
 	produces = {
 		trigger = {
 			soldier_is_necromancer = yes
 		}
-		society_research = @pif_soldier_job_output_output_society_research_1
-		engineering_research = @pif_soldier_job_output_output_engineering_research_2
+		society_research = @pif_jobs_soldier_resources_produces_society_research_454cb25588f79b38
+		engineering_research = @pif_jobs_soldier_resources_produces_engineering_research_898a1abeac98b4f1
 	}
 	upkeep = {
 		trigger = {
 			soldier_is_necromancer = yes
 		}
-		consumer_goods = @pif_soldier_job_upkeep_upkeep_consumer_goods_1
+		consumer_goods = @pif_jobs_soldier_resources_upkeep_consumer_goods_9bdc1912205ead15
 	}
 	upkeep = {
-		alloys = @pif_soldier_job_upkeep_upkeep_alloys_2
+		alloys = @pif_jobs_soldier_resources_upkeep_alloys_07db4d75ef494d45
 	}
 }

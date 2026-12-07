@@ -1,19 +1,14 @@
-# PIF job category: ECONOMY
-# Vanilla job: neural_chip
-# Vanilla class: special_other
-# Vanilla source: pop_jobs/13_machine_age_jobs.txt
-
 resources = {
 	category = planet_neural_chips
 	produces = {
-		society_research = @pif_neural_chip_job_output_output_society_research_1
-		engineering_research = @pif_neural_chip_job_output_output_engineering_research_2
-		physics_research = @pif_neural_chip_job_output_output_physics_research_3
-		advanced_logic = @pif_neural_chip_job_output_output_advanced_logic_4
+		society_research = @pif_jobs_neural_chip_resources_produces_society_research_51f5b72c4f2a1f60
+		engineering_research = @pif_jobs_neural_chip_resources_produces_engineering_research_3ff8bc9823d6fdae
+		physics_research = @pif_jobs_neural_chip_resources_produces_physics_research_3fcf58a014e0f83b
+		advanced_logic = @pif_jobs_neural_chip_resources_produces_advanced_logic_ffbfbf2697164504
 		mult = value:num_chip_slave
 	}
 	upkeep = {
-		energy = @pif_neural_chip_job_upkeep_upkeep_energy_1
+		energy = @pif_jobs_neural_chip_resources_upkeep_energy_494f5d52378add9a
 		mult = value:num_chip_slave_halved
 	}
 }

@@ -1,80 +1,61 @@
-# PIF job category: POP_CONFIG
-# Vanilla job: warrior_drone
-# Vanilla class: complex_drone
-# Vanilla source: pop_jobs/04_gestalt_jobs.txt
-
 tags = {
 	soldier
 }
-
 weight = {
-	weight = @pif_warrior_drone_job_weight_weight_1
+	weight = @pif_jobs_warrior_drone_weight_weight
 	modifier = {
-		weight = @pif_warrior_drone_job_weight_weight_2
-		exists = owner
-		owner = {
+		weight = @pif_jobs_warrior_drone_weight_modifier_weight_d1399581885d2932
+		owner? = {
 			is_at_war = yes
 		}
 	}
 	modifier = {
-		factor = @pif_warrior_drone_job_weight_factor_3
-		planet = {
-			exists = leader
-			leader = {
+		factor = @pif_jobs_warrior_drone_weight_modifier_factor_bc83ce53b95040b6
+		colony = {
+			leader? = {
 				leader_class = commander
 			}
 		}
 	}
 	modifier = {
-		factor = @pif_warrior_drone_job_weight_factor_4
+		factor = @pif_jobs_warrior_drone_weight_modifier_factor_50720bf14b2e0106
 		has_trait = trait_resilient
 	}
 	modifier = {
-		factor = @pif_warrior_drone_job_weight_factor_4
+		factor = @pif_jobs_warrior_drone_weight_modifier_factor_d26d0e8001cb0bea
 		has_trait = trait_very_strong
 	}
 	modifier = {
-		factor = @pif_warrior_drone_job_weight_factor_5
+		factor = @pif_jobs_warrior_drone_weight_modifier_factor_d134258ffc85caf1
 		has_trait = trait_strong
 	}
 	modifier = {
-		factor = @pif_warrior_drone_job_weight_factor_6
+		factor = @pif_jobs_warrior_drone_weight_modifier_factor_2efedf0dfddea4cb
 		has_trait = trait_weak
 	}
 	modifier = {
-		factor = @pif_warrior_drone_job_weight_factor_7
-		exists = owner
+		factor = @pif_jobs_warrior_drone_weight_modifier_factor_160ad9979f8d13c7
 		years_passed < 1
-		owner = {
+		owner? = {
 			has_valid_civic = civic_machine_assimilator
 		}
 		has_trait = trait_cybernetic
 	}
 	modifier = {
-		factor = @pif_warrior_drone_job_weight_factor_8
-		planet = {
+		factor = @pif_jobs_warrior_drone_weight_modifier_factor_b9107ba935e3dc29
+		colony = {
 			pop_amount < 1200
 		}
-		owner = {
+		owner? = {
 			is_ai = yes
 		}
 	}
 	modifier = {
-		factor = @pif_warrior_drone_job_weight_factor_9
+		factor = @pif_jobs_warrior_drone_weight_modifier_factor_d84b07f24703e826
 		has_trait = trait_lithoid
 	}
 	modifier = {
-		factor = @pif_warrior_drone_job_weight_factor_10
+		factor = @pif_jobs_warrior_drone_weight_modifier_factor_8cb210038c77c195
 		has_trait = trait_cybernetic
-	}
-}
-
-promotion = {
-	time = @pif_warrior_drone_promotion_time_1
-	effect = {
-		pop_amount_change_category = {
-			CATEGORY = complex_drone
-			AMOUNT = local_pop_amount
-		}
 	}
 }

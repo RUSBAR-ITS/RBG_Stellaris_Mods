@@ -1,15 +1,6 @@
-# PIF building category: TPM
-# Vanilla building: holding_produce_requisitorium
-# Vanilla class: holding
-# Vanilla source: buildings/15_overlord_holdings.txt
-
-triggered_planet_modifier = {
-	potential = {
-		always = yes
-	}
-	monthly_loyalty = @pif_holding_produce_requisitorium_tpm_monthly_loyalty_1
+planet_modifier = {
+	monthly_loyalty = @pif_buildings_holding_produce_requisitorium_planet_modifier_monthly_loyalty
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner.overlord
@@ -17,5 +8,5 @@ triggered_planet_modifier = {
 			country_uses_consumer_goods = yes
 		}
 	}
-	monthly_loyalty = @pif_holding_produce_requisitorium_tpm_monthly_loyalty_1
+	monthly_loyalty = @pif_buildings_holding_produce_requisitorium_triggered_planet_modifier_monthly_loyalty_263647b75757ccee
 }

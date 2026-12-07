@@ -1,10 +1,4 @@
-# PIF building category: AVAILABILITY
-# Vanilla building: building_corporate_monument
-# Vanilla class: regular
-# Vanilla source: buildings/08_unity_buildings.txt
-
-planet_limit = @pif_building_corporate_monument_limits_planet_limit_1
-
+planet_limit = @pif_buildings_building_corporate_monument_planet_limit
 potential = {
 	exists = owner
 	NOT = {
@@ -12,17 +6,13 @@ potential = {
 	}
 	owner = {
 		is_megacorp = yes
-		is_memorialist_empire = no
-		is_entropy_drinkers_empire = no
+		can_have_default_memorial = yes
 	}
 }
-
 prerequisites = {
 	"tech_cultural_heritage"
 }
-
 show_tech_unlock_if = {
 	is_megacorp = yes
-	is_memorialist_empire = no
-	is_entropy_drinkers_empire = no
+	can_have_default_memorial = yes
 }

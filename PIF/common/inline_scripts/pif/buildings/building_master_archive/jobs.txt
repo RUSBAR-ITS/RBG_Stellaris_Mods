@@ -1,19 +1,12 @@
-# PIF building category: JOBS
-# Vanilla building: building_master_archive
-# Vanilla class: regular
-# Vanilla source: buildings/13_fallen_empire_buildings.txt
-
 triggered_planet_modifier = {
 	potential = {
-		exists = owner
-		owner = {
+		owner? = {
 			is_fallen_empire = yes
 		}
 	}
-	job_fe_archivist_add = @pif_building_master_archive_jobs_job_fe_archivist_add_1
-	job_fe_archivist_automated_workforce_mult = @pif_building_master_archive_jobs_job_fe_archivist_automated_workforce_mult_2
+	job_fe_archivist_add = @pif_buildings_building_master_archive_triggered_planet_modifier_job_fe_archivist_add_a9df8c0cc9290306
+	job_fe_archivist_automated_workforce_mult = @pif_buildings_building_master_archive_triggered_planet_modifier_job_fe_archivist_automated_workforce_m_2ec2e9822182d0e2
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -25,12 +18,11 @@ triggered_planet_modifier = {
 		}
 	}
 	modifier = {
-		job_physicist_add = @pif_building_master_archive_jobs_job_physicist_add_3
-		job_biologist_add = @pif_building_master_archive_jobs_job_biologist_add_4
-		job_engineer_add = @pif_building_master_archive_jobs_job_engineer_add_5
+		job_physicist_add = @pif_buildings_building_master_archive_triggered_planet_modifier_modifier_job_physicist_add_e1aaf21be3ffefaf
+		job_biologist_add = @pif_buildings_building_master_archive_triggered_planet_modifier_modifier_job_biologist_add_dd26e20a7177fc85
+		job_engineer_add = @pif_buildings_building_master_archive_triggered_planet_modifier_modifier_job_engineer_add_e2fb754e31274eda
 	}
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -38,11 +30,10 @@ triggered_planet_modifier = {
 			is_hive_empire = yes
 		}
 	}
-	job_calculator_physicist_add = @pif_building_master_archive_jobs_job_calculator_physicist_add_6
-	job_calculator_biologist_add = @pif_building_master_archive_jobs_job_calculator_biologist_add_7
-	job_calculator_engineer_add = @pif_building_master_archive_jobs_job_calculator_engineer_add_8
+	job_calculator_physicist_add = @pif_buildings_building_master_archive_triggered_planet_modifier_job_calculator_physicist_add_e591245ececd1bd1
+	job_calculator_biologist_add = @pif_buildings_building_master_archive_triggered_planet_modifier_job_calculator_biologist_add_fdd2f86936702dc6
+	job_calculator_engineer_add = @pif_buildings_building_master_archive_triggered_planet_modifier_job_calculator_engineer_add_772cffc62d232f05
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -50,11 +41,10 @@ triggered_planet_modifier = {
 			is_machine_empire = yes
 		}
 	}
-	job_calculator_physicist_add = @pif_building_master_archive_jobs_job_calculator_physicist_add_6
-	job_calculator_biologist_add = @pif_building_master_archive_jobs_job_calculator_biologist_add_7
-	job_calculator_engineer_add = @pif_building_master_archive_jobs_job_calculator_engineer_add_8
+	job_calculator_physicist_add = @pif_buildings_building_master_archive_triggered_planet_modifier_job_calculator_physicist_add_f12e61a9ddb15160
+	job_calculator_biologist_add = @pif_buildings_building_master_archive_triggered_planet_modifier_job_calculator_biologist_add_c2c80ee4eca51b6f
+	job_calculator_engineer_add = @pif_buildings_building_master_archive_triggered_planet_modifier_job_calculator_engineer_add_0e9db602416c5dd9
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -62,32 +52,74 @@ triggered_planet_modifier = {
 			has_country_flag = fallen_empire_1
 		}
 	}
-	job_fe_archivist_add = @pif_building_master_archive_jobs_job_fe_archivist_add_9
-	job_fe_archivist_add = @pif_building_master_archive_jobs_job_fe_archivist_add_9
-	job_fe_archivist_add = @pif_building_master_archive_jobs_job_fe_archivist_add_9
+	job_fe_archivist_add = @pif_buildings_building_master_archive_triggered_planet_modifier_job_fe_archivist_add_3a12400038a1c18f
 }
-
 triggered_planet_modifier = {
 	potential = {
-		exists = owner
-		owner = {
+		owner? = {
 			is_gestalt = no
+			NOT = {
+				has_country_flag = virtuality_traditions_unlocked
+			}
 		}
 	}
-	job_physicist_automated_workforce_mult = @pif_building_master_archive_jobs_job_physicist_automated_workforce_mult_10
-	job_biologist_automated_workforce_mult = @pif_building_master_archive_jobs_job_biologist_automated_workforce_mult_11
-	job_engineer_automated_workforce_mult = @pif_building_master_archive_jobs_job_engineer_automated_workforce_mult_12
+	job_physicist_automated_workforce_mult = @pif_buildings_building_master_archive_triggered_planet_modifier_job_physicist_automated_workforce_mult_98275f79b73f783f
 }
-
 triggered_planet_modifier = {
 	potential = {
-		exists = owner
-		owner = {
+		owner? = {
 			is_gestalt = yes
 			is_wilderness_empire = no
+			NOT = {
+				has_country_flag = virtuality_traditions_unlocked
+			}
 		}
 	}
-	job_calculator_physicist_automated_workforce_mult = @pif_building_master_archive_jobs_job_calculator_physicist_automated_workforce_mult_13
-	job_calculator_biologist_automated_workforce_mult = @pif_building_master_archive_jobs_job_calculator_biologist_automated_workforce_mult_14
-	job_calculator_engineer_automated_workforce_mult = @pif_building_master_archive_jobs_job_calculator_engineer_automated_workforce_mult_15
+	job_calculator_physicist_automated_workforce_mult = @pif_buildings_building_master_archive_triggered_planet_modifier_job_calculator_physicist_automated_wor_f57f62f629cb0883
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			is_gestalt = no
+			NOT = {
+				has_country_flag = virtuality_traditions_unlocked
+			}
+		}
+	}
+	job_biologist_automated_workforce_mult = @pif_buildings_building_master_archive_triggered_planet_modifier_job_biologist_automated_workforce_mult_ef46e75fc3af4554
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			is_gestalt = yes
+			is_wilderness_empire = no
+			NOT = {
+				has_country_flag = virtuality_traditions_unlocked
+			}
+		}
+	}
+	job_calculator_biologist_automated_workforce_mult = @pif_buildings_building_master_archive_triggered_planet_modifier_job_calculator_biologist_automated_wor_bfdda2c06eb47c44
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			is_gestalt = no
+			NOT = {
+				has_country_flag = virtuality_traditions_unlocked
+			}
+		}
+	}
+	job_engineer_automated_workforce_mult = @pif_buildings_building_master_archive_triggered_planet_modifier_job_engineer_automated_workforce_mult_e499923396e82a7d
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			is_gestalt = yes
+			is_wilderness_empire = no
+			NOT = {
+				has_country_flag = virtuality_traditions_unlocked
+			}
+		}
+	}
+	job_calculator_engineer_automated_workforce_mult = @pif_buildings_building_master_archive_triggered_planet_modifier_job_calculator_engineer_automated_work_43cfc35683aa999d
 }

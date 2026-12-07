@@ -1,8 +1,3 @@
-# PIF building category: LIFECYCLE
-# Vanilla building: holding_park_ranger_lodge
-# Vanilla class: holding
-# Vanilla source: buildings/15_overlord_holdings.txt
-
 destroy_trigger = {
 	OR = {
 		is_planet_class = pc_city
@@ -11,7 +6,6 @@ destroy_trigger = {
 		is_planet_class = pc_relic
 	}
 }
-
 on_built = {
 	planet = {
 		add_blocker = {
@@ -19,14 +13,8 @@ on_built = {
 		}
 	}
 }
-
 on_destroy = {
 	planet = {
-		if = {
-			limit = {
-				has_deposit = d_nature_preserve_blocker
-			}
-			remove_deposit = d_nature_preserve_blocker
-		}
+		remove_deposit = d_nature_preserve_blocker
 	}
 }

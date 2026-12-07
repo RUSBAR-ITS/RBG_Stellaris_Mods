@@ -1,0 +1,13 @@
+unlock = {
+	custom_tooltip = {
+		fail_text = zone_unavailable_tech_doctrine_navy_size_1
+		OR = {
+			is_capital = yes
+			owner? = {
+				has_tech_or_functional_civic = {
+					TECH = tech_doctrine_navy_size_1
+				}
+			}
+		}
+	}
+}

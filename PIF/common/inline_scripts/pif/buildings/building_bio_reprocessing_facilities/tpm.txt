@@ -1,6 +1,41 @@
-# PIF building category: TPM
-# Vanilla building: building_bio_reprocessing_facilities
-# Vanilla class: branch
-# Vanilla source: buildings/14_branch_office_buildings.txt
-
-# Empty PIF building category hook.
+triggered_planet_modifier = {
+	potential = {
+		always = yes
+	}
+	job_farmer_add = @pif_buildings_building_bio_reprocessing_facilities_triggered_planet_modifier_job_farmer_add_68dd98f30e38e654
+	job_criminal_add = @pif_buildings_building_bio_reprocessing_facilities_triggered_planet_modifier_job_criminal_add_1a6737c0f87bcc9d
+}
+triggered_planet_modifier = {
+	planet_crime_add = @pif_buildings_building_bio_reprocessing_facilities_triggered_planet_modifier_planet_crime_add
+	mult = branch_office_owner.value:scripted_modifier_mult|MODIFIER|branch_office_holding_crime_mult|
+}
+triggered_planet_modifier = {
+	potential = {
+		always = yes
+	}
+	planet_farmers_trade_produces_add = @pif_buildings_building_bio_reprocessing_facilities_triggered_planet_modifier_planet_farmers_trade_produces_add_ad8592b57b1d3109
+}
+triggered_planet_modifier = {
+	potential = {
+		branch_office_owner = {
+			is_anglers_empire = yes
+		}
+	}
+	planet_farmers_trade_produces_add = @pif_buildings_building_bio_reprocessing_facilities_triggered_planet_modifier_planet_farmers_trade_produces_add_d74498b9ef5d3013
+}
+triggered_planet_modifier = {
+	potential = {
+		branch_office_owner = {
+			has_valid_civic = civic_permanent_employment
+		}
+	}
+	planet_farmers_trade_produces_add = @pif_buildings_building_bio_reprocessing_facilities_triggered_planet_modifier_planet_farmers_trade_produces_add_74488fe70425e0b5
+}
+triggered_planet_modifier = {
+	potential = {
+		branch_office_owner = {
+			has_valid_civic = civic_corporate_deep_sleep
+		}
+	}
+	planet_farmers_trade_produces_add = @pif_buildings_building_bio_reprocessing_facilities_triggered_planet_modifier_planet_farmers_trade_produces_add_5f913449bf035c63
+}

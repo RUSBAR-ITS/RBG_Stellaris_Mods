@@ -1,38 +1,28 @@
-# PIF job category: POP_CONFIG
-# Vanilla job: production_overseer
-# Vanilla class: specialist
-# Vanilla source: pop_jobs/16_shroud_jobs.txt
-
-can_be_automated = @pif_production_overseer_job_flags_can_be_automated_1
-
+can_be_automated = @pif_jobs_production_overseer_can_be_automated
 tags = {
 	unity
 }
-
 weight = {
-	weight = @pif_production_overseer_job_weight_weight_1
-	mult = value:job_weights_modifier|JOB|production_overseer|RESOURCE|unity|
+	weight = @pif_jobs_production_overseer_weight_weight_afd88186864fd345
 	mult = value:scripted_modifier_job_weight_mult|MODIFIER|pop_job_amenities_mult|
 	modifier = {
-		factor = @pif_production_overseer_job_weight_factor_2
+		factor = @pif_jobs_production_overseer_weight_modifier_factor_f9fb34f722063290
 		has_citizenship_rights = no
 		NOT = {
 			has_trait = trait_mechanical
 		}
 	}
 	modifier = {
-		factor = @pif_production_overseer_job_weight_factor_3
+		factor = @pif_jobs_production_overseer_weight_modifier_factor_46f1809779bb986d
 		can_take_servant_job = yes
 	}
 	modifier = {
-		factor = @pif_production_overseer_job_weight_factor_4
-		exists = owner
-		owner = {
+		factor = @pif_jobs_production_overseer_weight_modifier_factor_f9370cf38af03877
+		owner? = {
 			is_tankbound_empire = yes
 		}
 	}
 }
-
 auto_trait_prio = {
 	trait_traditional
 	trait_expressed_tradition

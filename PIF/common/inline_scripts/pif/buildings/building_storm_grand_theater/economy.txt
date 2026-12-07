@@ -1,16 +1,27 @@
-# PIF building category: ECONOMY
-# Vanilla building: building_storm_grand_theater
-# Vanilla class: regular
-# Vanilla source: buildings/19_cosmic_storm_buildings.txt
-
 resources = {
 	category = planet_buildings_storm_tech
 	cost = {
-		minerals = @pif_building_storm_grand_theater_cost_cost_minerals_1
-		volatile_motes = @pif_building_storm_grand_theater_cost_cost_volatile_motes_2
+		trigger = {
+			from? = {
+				is_nomadic = no
+			}
+		}
+		minerals = @pif_buildings_building_storm_grand_theater_resources_cost_minerals_59a0f0de51fde781
+	}
+	cost = {
+		trigger = {
+			from? = {
+				is_nomadic = yes
+			}
+		}
+		alloys = @pif_buildings_building_storm_grand_theater_resources_cost_alloys_e6eb1de1928c2ba5
+		mult = @pif_buildings_building_storm_grand_theater_resources_cost_mult_ba276e84245abaa6
+	}
+	cost = {
+		volatile_motes = @pif_buildings_building_storm_grand_theater_resources_cost_volatile_motes_404ad472252abc69
 	}
 	upkeep = {
-		energy = @pif_building_storm_grand_theater_upkeep_upkeep_energy_1
-		volatile_motes = @pif_building_storm_grand_theater_upkeep_upkeep_volatile_motes_2
+		energy = @pif_buildings_building_storm_grand_theater_resources_upkeep_energy_e7674f5ab3c4c358
+		volatile_motes = @pif_buildings_building_storm_grand_theater_resources_upkeep_volatile_motes_2cd7ab6f1a8c3d72
 	}
 }

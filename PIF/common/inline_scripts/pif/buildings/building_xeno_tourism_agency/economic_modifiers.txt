@@ -1,29 +1,22 @@
-# PIF building category: ECONOMIC_MODIFIERS
-# Vanilla building: building_xeno_tourism_agency
-# Vanilla class: branch
-# Vanilla source: buildings/14_branch_office_buildings.txt
-
 triggered_planet_modifier = {
 	potential = {
 		always = yes
 	}
-	planet_entertainers_trade_produces_add = @pif_building_xeno_tourism_agency_economic_modifiers_planet_entertainers_trade_produces_add_1
+	planet_entertainers_trade_produces_add = @pif_buildings_building_xeno_tourism_agency_triggered_planet_modifier_planet_entertainers_trade_produces_add_8897c84fd3affba9
 }
-
 triggered_planet_modifier = {
 	potential = {
 		branch_office_owner = {
 			has_civic = civic_corporate_dimensional_worship
 		}
 	}
-	planet_entertainers_trade_produces_add = @pif_building_xeno_tourism_agency_economic_modifiers_planet_entertainers_trade_produces_add_1
+	planet_entertainers_trade_produces_add = @pif_buildings_building_xeno_tourism_agency_triggered_planet_modifier_planet_entertainers_trade_produces_add_80dc08d5d39a263b
 }
-
 triggered_planet_modifier = {
 	potential = {
 		branch_office_owner = {
 			has_civic = civic_death_cult_corporate
 		}
 	}
-	planet_entertainers_trade_produces_add = @pif_building_xeno_tourism_agency_economic_modifiers_planet_entertainers_trade_produces_add_1
+	planet_entertainers_trade_produces_add = @pif_buildings_building_xeno_tourism_agency_triggered_planet_modifier_planet_entertainers_trade_produces_add_8827e5498e35c06a
 }

@@ -1,6 +1,5 @@
-# PIF building category: TPM
-# Vanilla building: building_slave_processing
-# Vanilla class: regular
-# Vanilla source: buildings/02_government_buildings.txt
-
-# Empty PIF building category hook.
+planet_modifier = {
+	pop_slave_bonus_workforce_mult = @pif_buildings_building_slave_processing_planet_modifier_pop_slave_bonus_workforce_mult
+	pop_slave_political_power = @pif_buildings_building_slave_processing_planet_modifier_pop_slave_political_power
+	planet_resettlement_unemployed_mult = @pif_buildings_building_slave_processing_planet_modifier_planet_resettlement_unemployed_mult
+}

@@ -1,8 +1,3 @@
-# PIF building category: LIFECYCLE
-# Vanilla building: building_sensorium_3
-# Vanilla class: regular
-# Vanilla source: buildings/08_unity_buildings.txt
-
 destroy_trigger = {
 	exists = owner
 	OR = {
@@ -10,14 +5,12 @@ destroy_trigger = {
 		owner = {
 			OR = {
 				is_hive_empire = no
-				is_memorialist_empire = yes
-				is_entropy_drinkers_empire = yes
+				can_have_default_memorial = no
 				is_wilderness_empire = yes
 			}
 		}
 	}
 }
-
 convert_to = {
 	building_corporate_forum
 	building_hypercomms_forum

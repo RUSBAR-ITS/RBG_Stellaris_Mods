@@ -1,19 +1,14 @@
-# PIF job category: ECONOMY
-# Vanilla job: squire
-# Vanilla class: worker
-# Vanilla source: pop_jobs/03_worker_jobs.txt
-
 resources = {
 	category = planet_squires
 	upkeep = {
-		alloys = @pif_squire_job_upkeep_upkeep_alloys_1
+		alloys = @pif_jobs_squire_resources_upkeep_alloys_6a94ea34b1af4a96
 	}
 	upkeep = {
 		trigger = {
-			planet = {
+			colony = {
 				has_modifier = syamelles_curse_habitat
 			}
 		}
-		alloys = @pif_squire_job_upkeep_upkeep_alloys_1
+		alloys = @pif_jobs_squire_resources_upkeep_alloys_9d3c208b522a7cdf
 	}
 }

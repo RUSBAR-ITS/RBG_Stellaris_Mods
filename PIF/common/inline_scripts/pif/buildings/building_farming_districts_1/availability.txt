@@ -1,18 +1,15 @@
-# PIF building category: AVAILABILITY
-# Vanilla building: building_farming_districts_1
-# Vanilla class: regular
-# Vanilla source: buildings/03_resource_buildings.txt
-
-planet_limit = @pif_building_farming_districts_1_limits_planet_limit_1
-
+planet_limit = @pif_buildings_building_farming_districts_1_planet_limit
 potential = {
 	exists = owner
 	owner = {
 		is_wilderness_empire = no
+		is_nomadic = no
 	}
 	has_any_capped_planet_farming_district = yes
 }
-
 prerequisites = {
 	tech_industrial_farming
+}
+show_tech_unlock_if = {
+	is_nomadic = no
 }

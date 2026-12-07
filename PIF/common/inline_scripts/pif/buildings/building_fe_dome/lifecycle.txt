@@ -1,12 +1,8 @@
-# PIF building category: LIFECYCLE
-# Vanilla building: building_fe_dome
-# Vanilla class: regular
-# Vanilla source: buildings/13_fallen_empire_buildings.txt
-
 destroy_trigger = {
-	always = no
+	owner? = {
+		has_country_flag = forever_cruise_over
+	}
 }
-
 on_queued = {
 	if = {
 		limit = {
@@ -31,21 +27,20 @@ on_queued = {
 		limit = {
 			is_variable_set = local_spent_biomass
 		}
-		owner = {
+		owner? = {
 			global_biomass_spender = yes
 		}
 	}
-	owner = {
+	owner? = {
 		subtract_variable = {
 			which = fe_sky_dome_upgrade_count
 			value = 1
 		}
 	}
 }
-
 on_unqueued = {
 	unqueue_biomass_effect = yes
-	owner = {
+	owner? = {
 		change_variable = {
 			which = fe_sky_dome_upgrade_count
 			value = 1

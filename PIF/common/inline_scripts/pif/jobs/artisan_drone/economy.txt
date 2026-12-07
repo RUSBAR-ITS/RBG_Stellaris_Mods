@@ -1,51 +1,41 @@
-# PIF job category: ECONOMY
-# Vanilla job: artisan_drone
-# Vanilla class: complex_drone
-# Vanilla source: pop_jobs/04_gestalt_jobs.txt
-
 resources = {
 	category = planet_artisans
 	produces = {
-		consumer_goods = @pif_artisan_drone_job_output_output_consumer_goods_1
+		consumer_goods = @pif_jobs_artisan_drone_resources_produces_consumer_goods_2b51dc419116191b
 	}
 	upkeep = {
 		trigger = {
 			industrial_jobs_are_catalytic_trigger = no
 		}
-		minerals = @pif_artisan_drone_job_upkeep_upkeep_minerals_1
+		minerals = @pif_jobs_artisan_drone_resources_upkeep_minerals_cb048f8eb43b370a
 	}
 	upkeep = {
 		trigger = {
 			industrial_jobs_are_catalytic_trigger = yes
 		}
-		food = @pif_artisan_drone_job_upkeep_upkeep_food_2
+		food = @pif_jobs_artisan_drone_resources_upkeep_food_2d64945ef9ced975
 	}
 	produces = {
 		trigger = {
-			planet = {
-				has_planet_flag = has_produce_requisitorium
-				exists = owner.overlord
-				owner.overlord = {
-					country_uses_consumer_goods = yes
-				}
+			has_carrier_flag = has_produce_requisitorium
+			owner.overlord? = {
+				country_uses_consumer_goods = yes
 			}
 		}
-		consumer_goods = @pif_artisan_drone_job_output_output_consumer_goods_2
+		consumer_goods = @pif_jobs_artisan_drone_resources_produces_consumer_goods_1a2db20fb37f6095
 	}
 }
-
 overlord_resources = {
 	category = planet_requisitioned_consumer_goods
 	produces = {
 		trigger = {
-			planet = {
-				has_planet_flag = has_produce_requisitorium
-				exists = owner.overlord
-				owner.overlord = {
+			colony = {
+				has_carrier_flag = has_produce_requisitorium
+				owner.overlord? = {
 					country_uses_consumer_goods = yes
 				}
 			}
 		}
-		consumer_goods = @pif_artisan_drone_overlord_output_overlord_output_consumer_goods_1
+		consumer_goods = @pif_jobs_artisan_drone_overlord_resources_produces_consumer_goods_3221d733ae7ac034
 	}
 }

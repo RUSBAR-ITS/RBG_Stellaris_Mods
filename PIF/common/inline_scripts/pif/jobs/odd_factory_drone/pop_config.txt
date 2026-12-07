@@ -1,34 +1,16 @@
-# PIF job category: POP_CONFIG
-# Vanilla job: odd_factory_drone
-# Vanilla class: simple_drone
-# Vanilla source: pop_jobs/06_event_jobs.txt
-
 tags = {
 	alloys
 }
-
 weight = {
-	weight = @pif_odd_factory_drone_job_weight_weight_1
-	mult = value:job_weights_modifier|JOB|odd_factory_drone|RESOURCE|alloys|
+	weight = @pif_jobs_odd_factory_drone_weight_weight
 	modifier = {
-		factor = @pif_odd_factory_drone_job_weight_factor_2
-		planet = {
+		factor = @pif_jobs_odd_factory_drone_weight_modifier_factor_16f0a5aecb74d7d0
+		colony? = {
 			pop_amount < 200
 		}
 	}
 }
-
 auto_trait_prio = {
 	trait_malleable_forge
 	trait_adaptive_forge
-}
-
-promotion = {
-	time = @pif_odd_factory_drone_promotion_time_1
-	effect = {
-		pop_amount_change_category = {
-			CATEGORY = simple_drone
-			AMOUNT = local_pop_amount
-		}
-	}
 }

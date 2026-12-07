@@ -1,6 +1,51 @@
-# PIF building category: TPM
-# Vanilla building: building_paragon_memory_vaults
-# Vanilla class: regular
-# Vanilla source: buildings/17_paragon_buildings.txt
-
-# Empty PIF building category hook.
+triggered_country_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_memory_vault_empire = yes
+		}
+	}
+	species_leader_exp_gain = @pif_buildings_building_paragon_memory_vaults_triggered_country_modifier_species_leader_exp_gain_9eea5446b8f2af1f
+}
+triggered_country_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_memory_vault_empire = yes
+			is_variable_set = paragon_memory_vault
+		}
+	}
+	species_leader_exp_gain = @pif_buildings_building_paragon_memory_vaults_triggered_country_modifier_species_leader_exp_gain_bc472c4e6e910e7d
+	mult = owner.paragon_memory_vault
+}
+triggered_country_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_memory_vault_empire = yes
+		}
+	}
+	country_unity_produces_mult = @pif_buildings_building_paragon_memory_vaults_triggered_country_modifier_country_unity_produces_mult_a6fadf18afc98afc
+}
+triggered_country_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_memory_vault_empire = yes
+			is_variable_set = paragon_memory_vault
+		}
+	}
+	country_unity_produces_mult = @pif_buildings_building_paragon_memory_vaults_triggered_country_modifier_country_unity_produces_mult_d1e619d681ef9fba
+	mult = owner.paragon_memory_vault
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_wilderness_empire = yes
+			has_tradition = tr_purity_finish
+		}
+	}
+	planet_building_build_speed_mult = @pif_buildings_building_paragon_memory_vaults_triggered_planet_modifier_planet_building_build_speed_mult_9f9683fa61e49152
+	planet_decision_enact_speed_mult = @pif_buildings_building_paragon_memory_vaults_triggered_planet_modifier_planet_decision_enact_speed_mult_2180c8b8b6cd95eb
+}

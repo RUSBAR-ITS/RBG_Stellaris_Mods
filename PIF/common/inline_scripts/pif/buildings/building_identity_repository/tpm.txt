@@ -1,6 +1,4 @@
-# PIF building category: TPM
-# Vanilla building: building_identity_repository
-# Vanilla class: regular
-# Vanilla source: buildings/20_machine_age_buildings.txt
-
-# Empty PIF building category hook.
+triggered_planet_modifier = {
+	robotic_pop_bonus_workforce_mult = @pif_buildings_building_identity_repository_triggered_planet_modifier_robotic_pop_bonus_workforce_mult
+	mult = owner.value:identity_repository_scaling_mult
+}

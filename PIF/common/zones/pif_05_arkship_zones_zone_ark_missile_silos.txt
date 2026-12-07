@@ -1,0 +1,14 @@
+zone_ark_missile_silos = {
+	icon = GFX_district_specialization_missile
+	base_buildtime = @pif_zones_zone_ark_missile_silos_base_buildtime
+	triggered_desc = {
+		text = zone_ark_missile_silos_module_synergy_tt
+	}
+	max_buildings = @pif_zone_ark_missile_silos_building_capacity_max_buildings_1
+	inline_script = "pif/zones/zone_ark_missile_silos/availability"
+	inline_script = "pif/zones/zone_ark_missile_silos/zone_config"
+	inline_script = "pif/zones/zone_ark_missile_silos/economy"
+	inline_script = "pif/zones/zone_ark_missile_silos/tpm"
+	inline_script = "pif/zones/zone_ark_missile_silos/lifecycle"
+	inline_script = "pif/zones/zone_ark_missile_silos/ai"
+}

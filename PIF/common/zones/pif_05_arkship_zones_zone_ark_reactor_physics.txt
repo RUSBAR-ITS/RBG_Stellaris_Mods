@@ -1,0 +1,13 @@
+zone_ark_reactor_physics = {
+	icon = GFX_district_specialization_physics
+	base_buildtime = @pif_zones_zone_ark_reactor_physics_base_buildtime_a46d3760522b525f
+	swap_type = district_ark_generator_physics
+	swap_type_weight = 5
+	max_buildings = @pif_zone_ark_reactor_physics_building_capacity_max_buildings_1
+	inline_script = "pif/zones/zone_ark_reactor_physics/availability"
+	inline_script = "pif/zones/zone_ark_reactor_physics/zone_config"
+	inline_script = "pif/zones/zone_ark_reactor_physics/economy"
+	inline_script = "pif/zones/zone_ark_reactor_physics/tpm"
+	inline_script = "pif/zones/zone_ark_reactor_physics/lifecycle"
+	inline_script = "pif/zones/zone_ark_reactor_physics/ai"
+}

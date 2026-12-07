@@ -1,21 +1,12 @@
-# PIF building category: TPM
-# Vanilla building: building_lathe_cogitator
-# Vanilla class: regular
-# Vanilla source: buildings/20_machine_age_buildings.txt
-
-triggered_planet_modifier = {
-	potential = {
-		always = yes
-	}
-	planet_amenities_add = @pif_building_lathe_cogitator_planet_state_planet_amenities_add_1
-	planet_jobs_produces_mult = @pif_building_lathe_cogitator_economic_modifiers_planet_jobs_produces_mult_1
+planet_modifier = {
+	planet_amenities_add = @pif_buildings_building_lathe_cogitator_planet_modifier_planet_amenities_add
+	planet_jobs_produces_mult = @pif_buildings_building_lathe_cogitator_planet_modifier_planet_jobs_produces_mult
 }
-
 triggered_country_modifier = {
 	potential = {
 		has_active_building = building_lathe_cogitator
 	}
-	country_naval_cap_mult = 0.01
-	ship_experience_gain_mult = 0.02
+	country_naval_cap_mult = @pif_buildings_building_lathe_cogitator_triggered_country_modifier_country_naval_cap_mult_5e071620d8c79e80
+	ship_experience_gain_mult = @pif_buildings_building_lathe_cogitator_triggered_country_modifier_ship_experience_gain_mult_646e12f8696be957
 	mult = value:num_chip_slave_raw
 }

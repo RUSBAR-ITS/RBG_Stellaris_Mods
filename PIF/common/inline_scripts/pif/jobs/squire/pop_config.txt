@@ -1,26 +1,12 @@
-# PIF job category: POP_CONFIG
-# Vanilla job: squire
-# Vanilla class: worker
-# Vanilla source: pop_jobs/03_worker_jobs.txt
-
 tags = {
 	soldier
 	amenities
 }
-
-count_as_available_for_ai = @pif_squire_job_flags_count_as_available_for_ai_2
-
+count_as_available_for_ai = @pif_jobs_squire_count_as_available_for_ai
 weight = {
-	weight = @pif_squire_job_weight_weight_1
-	factor = @pif_squire_job_weight_factor_2
+	weight = @pif_jobs_squire_weight_weight
+	mult = @pif_jobs_squire_weight_mult
 }
-
-promotion = {
-	time = @pif_squire_promotion_time_1
-	effect = {
-		pop_amount_change_category = {
-			CATEGORY = worker
-			AMOUNT = local_pop_amount
-		}
-	}
+leader_background_class_weight = {
+	commander = @pif_jobs_squire_leader_background_class_weight_commander
 }

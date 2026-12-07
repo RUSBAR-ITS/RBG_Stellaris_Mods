@@ -1,25 +1,20 @@
-# PIF building category: ECONOMY
-# Vanilla building: building_fe_clinic_2
-# Vanilla class: regular
-# Vanilla source: buildings/13_fallen_empire_buildings.txt
-
 resources = {
 	category = planet_buildings
 	cost = {
-		alloys = @pif_building_fe_clinic_2_cost_cost_alloys_1
-		sr_dark_matter = @pif_building_fe_clinic_2_cost_cost_sr_dark_matter_2
+		alloys = @pif_buildings_building_fe_clinic_2_resources_cost_alloys_d44b6758da0beaf9
+		sr_dark_matter = @pif_buildings_building_fe_clinic_2_resources_cost_sr_dark_matter_e7fb7bdd7d0da996
 	}
 	upkeep = {
-		sr_dark_matter = @pif_building_fe_clinic_2_upkeep_upkeep_sr_dark_matter_1
-		alloys = @pif_building_fe_clinic_2_upkeep_upkeep_alloys_2
-		energy = @pif_building_fe_clinic_2_upkeep_upkeep_energy_3
+		sr_dark_matter = @pif_buildings_building_fe_clinic_2_resources_upkeep_sr_dark_matter_72c1ea53032d2d89
+		alloys = @pif_buildings_building_fe_clinic_2_resources_upkeep_alloys_97ef3e04cb7dd70f
+		energy = @pif_buildings_building_fe_clinic_2_resources_upkeep_energy_cd570cc3f84c7df5
 	}
 	cost = {
 		trigger = {
-			owner = {
+			owner? = {
 				is_wilderness_empire = yes
 			}
 		}
-		biomass = @pif_building_fe_clinic_2_cost_cost_biomass_3
+		biomass = @pif_buildings_building_fe_clinic_2_resources_cost_biomass_745683bd83e86c9b
 	}
 }

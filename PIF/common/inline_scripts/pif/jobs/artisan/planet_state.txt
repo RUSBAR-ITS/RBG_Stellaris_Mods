@@ -1,19 +1,13 @@
-# PIF job category: PLANET_STATE
-# Vanilla job: artisan
-# Vanilla class: specialist
-# Vanilla source: pop_jobs/02_specialist_jobs.txt
-
 triggered_planet_modifier = {
 	potential = {
 		artisan_is_pearl_diver_trigger = yes
-		exists = owner
-		owner = {
+		owner? = {
 			has_valid_civic = civic_agrarian_idyll
 			NOT = {
 				has_valid_civic = civic_dystopian_society
 			}
 		}
 	}
-	planet_amenities_add = @pif_artisan_planet_state_planet_amenities_add_1
+	planet_amenities_add = @pif_jobs_artisan_triggered_planet_modifier_planet_amenities_add_1ed25f613bbd7a2d
 	mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
 }

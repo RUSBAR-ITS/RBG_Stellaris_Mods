@@ -1,0 +1,27 @@
+resources = {
+	category = planet_buildings
+	cost = {
+		trigger = {
+			from? = {
+				is_nomadic = no
+			}
+		}
+		minerals = @pif_buildings_building_forever_cruise_crew_service_resources_cost_minerals_5485ea415f208bd8
+	}
+	cost = {
+		trigger = {
+			from? = {
+				is_nomadic = yes
+			}
+		}
+		rare_crystals = @pif_buildings_building_forever_cruise_crew_service_resources_cost_rare_crystals_49dab33747c91781
+		mult = @pif_buildings_building_forever_cruise_crew_service_resources_cost_mult_fcb71f4454f04bff
+	}
+	cost = {
+		rare_crystals = @pif_buildings_building_forever_cruise_crew_service_resources_cost_rare_crystals_5c0e70488d118b66
+	}
+	upkeep = {
+		energy = @pif_buildings_building_forever_cruise_crew_service_resources_upkeep_energy_cd570cc3f84c7df5
+		rare_crystals = @pif_buildings_building_forever_cruise_crew_service_resources_upkeep_rare_crystals_b518dba8e4eba8ef
+	}
+}

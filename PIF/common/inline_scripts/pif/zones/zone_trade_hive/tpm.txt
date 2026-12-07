@@ -1,7 +1,3 @@
-# PIF zone category: TPM
-# Vanilla zone: zone_trade_hive
-# Vanilla source: zones/04_secondary_zones.txt
-
 triggered_district_planet_modifier = {
 	potential = {
 		exists = owner
@@ -12,9 +8,8 @@ triggered_district_planet_modifier = {
 		planet_is_ecu_equivalent = no
 		planet_is_ring_world_equivalent = no
 	}
-	job_trader_add = @pif_zone_trade_hive_jobs_trade_job_amount_job_trader_add_1
+	job_trader_add = @pif_zones_zone_trade_hive_triggered_district_planet_modifier_job_trader_add_d79a2cad71e0db3d
 }
-
 triggered_district_planet_modifier = {
 	potential = {
 		exists = owner
@@ -26,10 +21,9 @@ triggered_district_planet_modifier = {
 		planet_is_ecu_equivalent = no
 		planet_is_ring_world_equivalent = no
 	}
-	job_trader_add = @pif_zone_trade_hive_jobs_trade_job_amount_job_trader_add_1
-	mult = @pif_zone_trade_hive_jobs_trade_district_modifier_scaling_multiplier_2
+	job_trader_add = @pif_zones_zone_trade_hive_triggered_district_planet_modifier_job_trader_add_f9e691ae256ec6e1
+	mult = @pif_zones_zone_trade_hive_triggered_district_planet_modifier_mult_5140fa1dbc3197c1
 }
-
 triggered_district_planet_modifier = {
 	potential = {
 		exists = owner
@@ -38,10 +32,9 @@ triggered_district_planet_modifier = {
 		}
 		planet_is_habitat_equivalent = yes
 	}
-	job_trader_add = @pif_zone_trade_hive_jobs_trade_job_amount_job_trader_add_1
+	job_trader_add = @pif_zones_zone_trade_hive_triggered_district_planet_modifier_job_trader_add_ce6449b6bfd7e47d
 	mult = owner.value:hab_void_dweller_jobs
 }
-
 triggered_district_planet_modifier = {
 	potential = {
 		exists = owner
@@ -51,10 +44,9 @@ triggered_district_planet_modifier = {
 		}
 		planet_is_habitat_equivalent = yes
 	}
-	job_trader_add = @pif_zone_trade_hive_jobs_trade_job_amount_job_trader_add_1
+	job_trader_add = @pif_zones_zone_trade_hive_triggered_district_planet_modifier_job_trader_add_c00a2c0bbebf426b
 	mult = owner.value:hab_void_dweller_jobs_mult|MULT|0.5|
 }
-
 triggered_district_planet_modifier = {
 	potential = {
 		exists = owner
@@ -63,10 +55,9 @@ triggered_district_planet_modifier = {
 		}
 		planet_is_ecu_equivalent = yes
 	}
-	job_trader_add = @pif_zone_trade_hive_jobs_trade_job_amount_job_trader_add_1
-	mult = @pif_zone_trade_hive_jobs_trade_district_modifier_scaling_multiplier_3
+	job_trader_add = @pif_zones_zone_trade_hive_triggered_district_planet_modifier_job_trader_add_4669df71f6a6012d
+	mult = @pif_zones_zone_trade_hive_triggered_district_planet_modifier_mult_c7d49c85dcfb2057
 }
-
 triggered_district_planet_modifier = {
 	potential = {
 		exists = owner
@@ -76,10 +67,9 @@ triggered_district_planet_modifier = {
 		}
 		planet_is_ecu_equivalent = yes
 	}
-	job_trader_add = @pif_zone_trade_hive_jobs_trade_job_amount_job_trader_add_1
-	mult = @pif_zone_trade_hive_jobs_trade_district_modifier_scaling_multiplier_4
+	job_trader_add = @pif_zones_zone_trade_hive_triggered_district_planet_modifier_job_trader_add_9ed0152762d81000
+	mult = @pif_zones_zone_trade_hive_triggered_district_planet_modifier_mult_856aadf7b9978158
 }
-
 triggered_district_planet_modifier = {
 	potential = {
 		exists = owner
@@ -88,10 +78,9 @@ triggered_district_planet_modifier = {
 		}
 		planet_is_ring_world_equivalent = yes
 	}
-	job_trader_add = @pif_zone_trade_hive_jobs_trade_job_amount_job_trader_add_1
-	mult = @pif_zone_trade_hive_jobs_trade_district_modifier_scaling_multiplier_5
+	job_trader_add = @pif_zones_zone_trade_hive_triggered_district_planet_modifier_job_trader_add_66bdb3956e4f5f85
+	mult = @pif_zones_zone_trade_hive_triggered_district_planet_modifier_mult_b1e851ee6991de06
 }
-
 triggered_district_planet_modifier = {
 	potential = {
 		exists = owner
@@ -101,10 +90,19 @@ triggered_district_planet_modifier = {
 		}
 		planet_is_ring_world_equivalent = yes
 	}
-	job_trader_add = @pif_zone_trade_hive_jobs_trade_job_amount_job_trader_add_1
-	mult = @pif_zone_trade_hive_jobs_trade_district_modifier_scaling_multiplier_6
+	job_trader_add = @pif_zones_zone_trade_hive_triggered_district_planet_modifier_job_trader_add_7f447ae43348da1e
+	mult = @pif_zones_zone_trade_hive_triggered_district_planet_modifier_mult_c5ec1965e30b8731
 }
-
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_regular_empire = yes
+			is_nomadic = yes
+		}
+	}
+	job_trader_add = @pif_zones_zone_trade_hive_triggered_district_planet_modifier_job_trader_add_3ebcebe7ce10c5e3
+}
 triggered_district_planet_modifier = {
 	potential = {
 		exists = owner
@@ -115,9 +113,8 @@ triggered_district_planet_modifier = {
 		planet_is_ecu_equivalent = no
 		planet_is_ring_world_equivalent = no
 	}
-	job_logistics_drone_add = @pif_zone_trade_hive_jobs_services_job_amount_job_logistics_drone_add_1
+	job_logistics_drone_add = @pif_zones_zone_trade_hive_triggered_district_planet_modifier_job_logistics_drone_add_1e2a1c81dc5528ca
 }
-
 triggered_district_planet_modifier = {
 	potential = {
 		exists = owner
@@ -129,10 +126,9 @@ triggered_district_planet_modifier = {
 		planet_is_ecu_equivalent = no
 		planet_is_ring_world_equivalent = no
 	}
-	job_logistics_drone_add = @pif_zone_trade_hive_jobs_services_job_amount_job_logistics_drone_add_1
-	mult = @pif_zone_trade_hive_jobs_services_district_modifier_scaling_multiplier_2
+	job_logistics_drone_add = @pif_zones_zone_trade_hive_triggered_district_planet_modifier_job_logistics_drone_add_86cf12bfbb84720e
+	mult = @pif_zones_zone_trade_hive_triggered_district_planet_modifier_mult_ba0d0f26e51ea04c
 }
-
 triggered_district_planet_modifier = {
 	potential = {
 		exists = owner
@@ -141,10 +137,9 @@ triggered_district_planet_modifier = {
 		}
 		planet_is_habitat_equivalent = yes
 	}
-	job_logistics_drone_add = @pif_zone_trade_hive_jobs_services_job_amount_job_logistics_drone_add_1
+	job_logistics_drone_add = @pif_zones_zone_trade_hive_triggered_district_planet_modifier_job_logistics_drone_add_69bc07bd41e6442c
 	mult = owner.value:hab_void_dweller_jobs
 }
-
 triggered_district_planet_modifier = {
 	potential = {
 		exists = owner
@@ -154,10 +149,9 @@ triggered_district_planet_modifier = {
 		}
 		planet_is_habitat_equivalent = yes
 	}
-	job_logistics_drone_add = @pif_zone_trade_hive_jobs_services_job_amount_job_logistics_drone_add_1
+	job_logistics_drone_add = @pif_zones_zone_trade_hive_triggered_district_planet_modifier_job_logistics_drone_add_1f7c66a984440d6a
 	mult = owner.value:hab_void_dweller_jobs_mult|MULT|0.5|
 }
-
 triggered_district_planet_modifier = {
 	potential = {
 		exists = owner
@@ -166,10 +160,9 @@ triggered_district_planet_modifier = {
 		}
 		planet_is_ecu_equivalent = yes
 	}
-	job_logistics_drone_add = @pif_zone_trade_hive_jobs_services_job_amount_job_logistics_drone_add_1
-	mult = @pif_zone_trade_hive_jobs_services_district_modifier_scaling_multiplier_3
+	job_logistics_drone_add = @pif_zones_zone_trade_hive_triggered_district_planet_modifier_job_logistics_drone_add_20ed388f8ebe71da
+	mult = @pif_zones_zone_trade_hive_triggered_district_planet_modifier_mult_29452afbcd385cd5
 }
-
 triggered_district_planet_modifier = {
 	potential = {
 		exists = owner
@@ -179,10 +172,9 @@ triggered_district_planet_modifier = {
 		}
 		planet_is_ecu_equivalent = yes
 	}
-	job_logistics_drone_add = @pif_zone_trade_hive_jobs_services_job_amount_job_logistics_drone_add_1
-	mult = @pif_zone_trade_hive_jobs_services_district_modifier_scaling_multiplier_4
+	job_logistics_drone_add = @pif_zones_zone_trade_hive_triggered_district_planet_modifier_job_logistics_drone_add_a2f19917bdfff894
+	mult = @pif_zones_zone_trade_hive_triggered_district_planet_modifier_mult_fabf7f74251518d6
 }
-
 triggered_district_planet_modifier = {
 	potential = {
 		exists = owner
@@ -191,10 +183,9 @@ triggered_district_planet_modifier = {
 		}
 		planet_is_ring_world_equivalent = yes
 	}
-	job_logistics_drone_add = @pif_zone_trade_hive_jobs_services_job_amount_job_logistics_drone_add_1
-	mult = @pif_zone_trade_hive_jobs_services_district_modifier_scaling_multiplier_5
+	job_logistics_drone_add = @pif_zones_zone_trade_hive_triggered_district_planet_modifier_job_logistics_drone_add_4c86ca0728017245
+	mult = @pif_zones_zone_trade_hive_triggered_district_planet_modifier_mult_af4b5c399b445c86
 }
-
 triggered_district_planet_modifier = {
 	potential = {
 		exists = owner
@@ -204,17 +195,22 @@ triggered_district_planet_modifier = {
 		}
 		planet_is_ring_world_equivalent = yes
 	}
-	job_logistics_drone_add = @pif_zone_trade_hive_jobs_services_job_amount_job_logistics_drone_add_1
-	mult = @pif_zone_trade_hive_jobs_services_district_modifier_scaling_multiplier_6
+	job_logistics_drone_add = @pif_zones_zone_trade_hive_triggered_district_planet_modifier_job_logistics_drone_add_ed0cbc9314363b96
+	mult = @pif_zones_zone_trade_hive_triggered_district_planet_modifier_mult_60b64b2f8c5beec1
 }
-
-triggered_planet_modifier = {
+triggered_district_planet_modifier = {
 	potential = {
-		always = yes
+		exists = owner
+		owner = {
+			is_gestalt = yes
+			is_nomadic = yes
+		}
 	}
+	job_logistics_drone_add = @pif_zones_zone_trade_hive_triggered_district_planet_modifier_job_logistics_drone_add_93872d86a14c02e7
+}
+planet_modifier = {
 	zone_building_slots_add = @pif_zone_trade_hive_building_capacity_max_buildings_1
 }
-
 triggered_district_planet_modifier = {
-	planet_housing_add = @pif_zone_trade_hive_housing_planet_housing_add_1
+	planet_housing_add = @pif_zones_zone_trade_hive_triggered_district_planet_modifier_planet_housing_add_2239ecc86f2339a8
 }

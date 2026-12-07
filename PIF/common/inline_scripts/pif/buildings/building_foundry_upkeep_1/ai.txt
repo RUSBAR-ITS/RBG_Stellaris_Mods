@@ -1,10 +1,5 @@
-# PIF building category: AI
-# Vanilla building: building_foundry_upkeep_1
-# Vanilla class: regular
-# Vanilla source: buildings/04_manufacturing_buildings.txt
-
 ai_resource_production = {
-	minerals = @pif_building_foundry_upkeep_1_ai_minerals_1
+	minerals = @pif_buildings_building_foundry_upkeep_1_ai_resource_production_minerals_069ee241fd57e4e0
 	trigger = {
 		exists = owner
 		owner = {
@@ -13,9 +8,8 @@ ai_resource_production = {
 		has_any_foundry_zone = yes
 	}
 }
-
 ai_resource_production = {
-	food = @pif_building_foundry_upkeep_1_ai_food_2
+	food = @pif_buildings_building_foundry_upkeep_1_ai_resource_production_food_96b12af94a3ef201
 	trigger = {
 		exists = owner
 		owner = {

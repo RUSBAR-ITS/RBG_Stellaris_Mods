@@ -1,17 +1,11 @@
-# PIF job category: POP_CONFIG
-# Vanilla job: skywatcher_drone
-# Vanilla class: complex_drone
-# Vanilla source: pop_jobs/15_biogenesis_jobs.txt
-
 tags = {
 	soldier
 }
-
 weight = {
-	weight = @pif_skywatcher_drone_job_weight_weight_1
+	weight = @pif_jobs_skywatcher_drone_weight_weight
 	modifier = {
-		factor = @pif_skywatcher_drone_job_weight_factor_2
-		planet = {
+		factor = @pif_jobs_skywatcher_drone_weight_modifier_factor_f94962f2ebb9d833
+		colony? = {
 			exists = leader
 			leader = {
 				leader_class = commander
@@ -19,23 +13,23 @@ weight = {
 		}
 	}
 	modifier = {
-		factor = @pif_skywatcher_drone_job_weight_factor_3
+		factor = @pif_jobs_skywatcher_drone_weight_modifier_factor_50720bf14b2e0106
 		has_trait = trait_resilient
 	}
 	modifier = {
-		factor = @pif_skywatcher_drone_job_weight_factor_3
+		factor = @pif_jobs_skywatcher_drone_weight_modifier_factor_d26d0e8001cb0bea
 		has_trait = trait_very_strong
 	}
 	modifier = {
-		factor = @pif_skywatcher_drone_job_weight_factor_4
+		factor = @pif_jobs_skywatcher_drone_weight_modifier_factor_d134258ffc85caf1
 		has_trait = trait_strong
 	}
 	modifier = {
-		factor = @pif_skywatcher_drone_job_weight_factor_5
+		factor = @pif_jobs_skywatcher_drone_weight_modifier_factor_2efedf0dfddea4cb
 		has_trait = trait_weak
 	}
 	modifier = {
-		factor = @pif_skywatcher_drone_job_weight_factor_6
+		factor = @pif_jobs_skywatcher_drone_weight_modifier_factor_3244ad39fa5d289a
 		exists = owner
 		years_passed < 1
 		owner = {
@@ -44,8 +38,8 @@ weight = {
 		has_trait = trait_cybernetic
 	}
 	modifier = {
-		factor = @pif_skywatcher_drone_job_weight_factor_7
-		planet = {
+		factor = @pif_jobs_skywatcher_drone_weight_modifier_factor_fdafac441a1e35b0
+		colony? = {
 			pop_amount < 1200
 		}
 		owner = {
@@ -53,21 +47,11 @@ weight = {
 		}
 	}
 	modifier = {
-		factor = @pif_skywatcher_drone_job_weight_factor_8
+		factor = @pif_jobs_skywatcher_drone_weight_modifier_factor_d84b07f24703e826
 		has_trait = trait_lithoid
 	}
 	modifier = {
-		factor = @pif_skywatcher_drone_job_weight_factor_9
+		factor = @pif_jobs_skywatcher_drone_weight_modifier_factor_8cb210038c77c195
 		has_trait = trait_cybernetic
-	}
-}
-
-promotion = {
-	time = @pif_skywatcher_drone_promotion_time_1
-	effect = {
-		pop_amount_change_category = {
-			CATEGORY = complex_drone
-			AMOUNT = local_pop_amount
-		}
 	}
 }

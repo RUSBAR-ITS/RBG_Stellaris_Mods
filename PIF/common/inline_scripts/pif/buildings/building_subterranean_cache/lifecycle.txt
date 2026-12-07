@@ -1,10 +1,4 @@
-# PIF building category: LIFECYCLE
-# Vanilla building: building_subterranean_cache
-# Vanilla class: regular
-# Vanilla source: buildings/21_wilderness_buildings.txt
-
 can_demolish = yes
-
 on_queued = {
 	if = {
 		limit = {
@@ -34,7 +28,6 @@ on_queued = {
 		}
 	}
 }
-
 on_unqueued = {
 	unqueue_biomass_effect = yes
 }

@@ -1,32 +1,25 @@
-# PIF building category: ECONOMIC_MODIFIERS
-# Vanilla building: building_industrial_subsidiary
-# Vanilla class: branch
-# Vanilla source: buildings/14_branch_office_buildings.txt
-
 triggered_planet_modifier = {
 	potential = {
 		always = yes
 	}
-	planet_artisans_trade_produces_add = @pif_building_industrial_subsidiary_economic_modifiers_planet_artisans_trade_produces_add_3
-	planet_metallurgists_trade_produces_add = @pif_building_industrial_subsidiary_economic_modifiers_planet_metallurgists_trade_produces_add_4
+	planet_artisans_trade_produces_add = @pif_buildings_building_industrial_subsidiary_triggered_planet_modifier_planet_artisans_trade_produces_add_23eac27ceb43b87d
+	planet_metallurgists_trade_produces_add = @pif_buildings_building_industrial_subsidiary_triggered_planet_modifier_planet_metallurgists_trade_produces_ad_05dbaa939199df16
 }
-
 triggered_planet_modifier = {
 	potential = {
 		branch_office_owner = {
 			has_valid_civic = civic_corporate_scavengers
 		}
 	}
-	planet_artisans_trade_produces_add = @pif_building_industrial_subsidiary_economic_modifiers_planet_artisans_trade_produces_add_3
-	planet_metallurgists_trade_produces_add = @pif_building_industrial_subsidiary_economic_modifiers_planet_metallurgists_trade_produces_add_4
+	planet_artisans_trade_produces_add = @pif_buildings_building_industrial_subsidiary_triggered_planet_modifier_planet_artisans_trade_produces_add_7ff7b12f63980f1a
+	planet_metallurgists_trade_produces_add = @pif_buildings_building_industrial_subsidiary_triggered_planet_modifier_planet_metallurgists_trade_produces_ad_3503ea62510bc18d
 }
-
 triggered_planet_modifier = {
 	potential = {
 		branch_office_owner = {
 			has_valid_civic = civic_corporate_relentless_industrialists
 		}
 	}
-	planet_artisans_trade_produces_add = @pif_building_industrial_subsidiary_economic_modifiers_planet_artisans_trade_produces_add_3
-	planet_metallurgists_trade_produces_add = @pif_building_industrial_subsidiary_economic_modifiers_planet_metallurgists_trade_produces_add_4
+	planet_artisans_trade_produces_add = @pif_buildings_building_industrial_subsidiary_triggered_planet_modifier_planet_artisans_trade_produces_add_c6dfb41d182d4297
+	planet_metallurgists_trade_produces_add = @pif_buildings_building_industrial_subsidiary_triggered_planet_modifier_planet_metallurgists_trade_produces_ad_38ac658d1ca64d9e
 }

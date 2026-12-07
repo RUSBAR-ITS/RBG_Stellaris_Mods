@@ -1,10 +1,20 @@
-# PIF zone category: ECONOMY
-# Vanilla zone: zone_betharian_hive
-# Vanilla source: zones/04_secondary_zones.txt
-
 resources = {
 	category = planet_zones
 	cost = {
-		minerals = @pif_zone_betharian_hive_construction_zone_construction_cost_minerals_2
+		trigger = {
+			from? = {
+				is_nomadic = no
+			}
+		}
+		minerals = @pif_zones_zone_betharian_hive_resources_cost_minerals_dfc1fb8e016e6b24
+	}
+	cost = {
+		trigger = {
+			from? = {
+				is_nomadic = yes
+			}
+		}
+		alloys = @pif_zones_zone_betharian_hive_resources_cost_alloys_bdfc5b63fc0dbd67
+		mult = @pif_zones_zone_betharian_hive_resources_cost_mult_d827a33616433d19
 	}
 }

@@ -1,8 +1,3 @@
-# PIF building category: JOBS
-# Vanilla building: building_toxic_bath
-# Vanilla class: regular
-# Vanilla source: buildings/07_amenity_buildings.txt
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -10,9 +5,8 @@ triggered_planet_modifier = {
 			is_gestalt = no
 		}
 	}
-	job_bath_attendant_add = @pif_building_toxic_bath_jobs_job_bath_attendant_add_1
+	job_bath_attendant_add = @pif_buildings_building_toxic_bath_triggered_planet_modifier_job_bath_attendant_add_324423da7e6cb08b
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -33,10 +27,9 @@ triggered_planet_modifier = {
 			}
 		}
 	}
-	job_bath_attendant_add = @pif_building_toxic_bath_jobs_job_bath_attendant_add_1
+	job_bath_attendant_add = @pif_buildings_building_toxic_bath_triggered_planet_modifier_job_bath_attendant_add_e82afd7df7890bec
 	mult = value:bath_attendant_skill|MULT|0.1|
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -61,10 +54,9 @@ triggered_planet_modifier = {
 			}
 		}
 	}
-	job_bath_attendant_add = @pif_building_toxic_bath_jobs_job_bath_attendant_add_1
+	job_bath_attendant_add = @pif_buildings_building_toxic_bath_triggered_planet_modifier_job_bath_attendant_add_226160efa1795a9d
 	mult = value:bath_attendant_skill|MULT|0.05|
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -72,5 +64,5 @@ triggered_planet_modifier = {
 			is_gestalt = yes
 		}
 	}
-	job_bath_attendant_machine_add = @pif_building_toxic_bath_jobs_job_bath_attendant_machine_add_2
+	job_bath_attendant_machine_add = @pif_buildings_building_toxic_bath_triggered_planet_modifier_job_bath_attendant_machine_add_fdeb9a0cbaccd36c
 }

@@ -1,18 +1,11 @@
-# PIF building category: AVAILABILITY
-# Vanilla building: building_sanctuary_of_toil
-# Vanilla class: regular
-# Vanilla source: buildings/20_machine_age_buildings.txt
-
-planet_limit = @pif_building_sanctuary_of_toil_limits_planet_limit_1
-
+planet_limit = @pif_buildings_building_sanctuary_of_toil_planet_limit
 empire_limit = {
-	base = @pif_building_sanctuary_of_toil_limits_base_2
+	base = @pif_buildings_building_sanctuary_of_toil_empire_limit_base
 	modifier = {
-		mult = @pif_building_sanctuary_of_toil_limits_mult_3
+		mult = @pif_buildings_building_sanctuary_of_toil_empire_limit_modifier_mult_31d4d6c04db4673e
 		has_country_flag = cybernetic_creed_labor
 	}
 }
-
 potential = {
 	NOR = {
 		has_modifier = resort_colony
@@ -29,7 +22,6 @@ potential = {
 		}
 	}
 }
-
 allow = {
 	has_upgraded_capital = yes
 	hidden_trigger = {

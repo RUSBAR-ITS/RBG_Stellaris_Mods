@@ -1,18 +1,12 @@
-# PIF building category: AI
-# Vanilla building: building_mineral_purification_plant
-# Vanilla class: regular
-# Vanilla source: buildings/03_resource_buildings.txt
-
 ai_resource_production = {
-	minerals = @pif_building_mineral_purification_plant_ai_minerals_1
+	minerals = @pif_buildings_building_mineral_purification_plant_ai_resource_production_minerals_d4635d0838530d7d
 	trigger = {
 		has_any_mining_zone = yes
 	}
 }
-
 ai_resource_production = {
-	minerals = @pif_building_mineral_purification_plant_ai_minerals_2
-	energy = @pif_building_mineral_purification_plant_ai_energy_3
+	minerals = @pif_buildings_building_mineral_purification_plant_ai_resource_production_minerals_69b3b1c39068f8f2
+	energy = @pif_buildings_building_mineral_purification_plant_ai_resource_production_energy_860ccaef208c0285
 	trigger = {
 		has_zone = {
 			zone = zone_betharian

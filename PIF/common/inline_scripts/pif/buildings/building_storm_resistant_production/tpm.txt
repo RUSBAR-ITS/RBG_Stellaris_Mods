@@ -1,6 +1,65 @@
-# PIF building category: TPM
-# Vanilla building: building_storm_resistant_production
-# Vanilla class: regular
-# Vanilla source: buildings/19_cosmic_storm_buildings.txt
-
-# Empty PIF building category hook.
+triggered_planet_modifier = {
+	potential = {
+		has_cosmic_storms_dlc = yes
+		exists = owner
+		owner = {
+			has_origin = origin_storm_chasers
+		}
+	}
+	planet_jobs_unity_produces_mult = @pif_buildings_building_storm_resistant_production_triggered_planet_modifier_planet_jobs_unity_produces_mult_98e968740cd430c2
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		solar_system? = {
+			has_star_flag = storm_system
+		}
+	}
+	modifier = {
+		planet_miners_minerals_produces_add = @pif_buildings_building_storm_resistant_production_triggered_planet_modifier_modifier_planet_miners_minerals_produc_53f248cc52b54699
+		planet_farmers_food_produces_add = @pif_buildings_building_storm_resistant_production_triggered_planet_modifier_modifier_planet_farmers_food_produces__1c07efa0f3cb0133
+		planet_technician_energy_produces_add = @pif_buildings_building_storm_resistant_production_triggered_planet_modifier_modifier_planet_technician_energy_prod_8a86ce573af3f907
+	}
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_gestalt = no
+			is_tankbound_empire = no
+		}
+	}
+	job_clerk_add = @pif_buildings_building_storm_resistant_production_triggered_planet_modifier_job_clerk_add_797ad1cbb4bfe4d4
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_tankbound_empire = yes
+		}
+	}
+	job_production_overseer_add = @pif_buildings_building_storm_resistant_production_triggered_planet_modifier_job_production_overseer_add_9475a6454527d8b2
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_gestalt = yes
+		}
+	}
+	job_logistics_drone_add = @pif_buildings_building_storm_resistant_production_triggered_planet_modifier_job_logistics_drone_add_7daaef10297792b5
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_galactic_community_member = yes
+		}
+	}
+	modifier = {
+		planet_miners_produces_mult = @pif_buildings_building_storm_resistant_production_triggered_planet_modifier_modifier_planet_miners_produces_mult_7b00090ec1d0b82f
+		planet_farmers_produces_mult = @pif_buildings_building_storm_resistant_production_triggered_planet_modifier_modifier_planet_farmers_produces_mult_017b67a3fb62a3c5
+		planet_technician_produces_mult = @pif_buildings_building_storm_resistant_production_triggered_planet_modifier_modifier_planet_technician_produces_mu_9c32f75257a50d68
+	}
+	mult = value:storm_building_production_multiplier
+}

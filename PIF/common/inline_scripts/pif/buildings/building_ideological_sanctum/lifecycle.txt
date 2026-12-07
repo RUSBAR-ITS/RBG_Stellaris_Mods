@@ -1,0 +1,20 @@
+destroy_trigger = {
+	owner? = {
+		OR = {
+			is_machine_empire = yes
+			is_gestalt = yes
+			NOT = {
+				exists = ideology
+			}
+			ideology = {
+				is_spiritualist = no
+			}
+		}
+	}
+}
+convert_to = {
+	building_ideological_citadel
+	building_ideological_grand_creche
+	building_ideological_nexus
+}
+can_be_ruined = no

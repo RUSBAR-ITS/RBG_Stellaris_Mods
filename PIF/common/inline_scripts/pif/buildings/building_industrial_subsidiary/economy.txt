@@ -1,28 +1,39 @@
-# PIF building category: ECONOMY
-# Vanilla building: building_industrial_subsidiary
-# Vanilla class: branch
-# Vanilla source: buildings/14_branch_office_buildings.txt
-
 resources = {
 	category = planet_branch_office_buildings
 	cost = {
-		influence = @pif_building_industrial_subsidiary_cost_cost_influence_1
-		minerals = @pif_building_industrial_subsidiary_cost_cost_minerals_2
+		trigger = {
+			from? = {
+				is_nomadic = no
+			}
+		}
+		minerals = @pif_buildings_building_industrial_subsidiary_resources_cost_minerals_74b8766ebff26e4c
+	}
+	cost = {
+		trigger = {
+			from? = {
+				is_nomadic = yes
+			}
+		}
+		volatile_motes = @pif_buildings_building_industrial_subsidiary_resources_cost_volatile_motes_8e65dfae40df745c
+		mult = @pif_buildings_building_industrial_subsidiary_resources_cost_mult_d97ce6e4a9826a6d
+	}
+	cost = {
+		influence = @pif_buildings_building_industrial_subsidiary_resources_cost_influence_6c3b3c866aea45a6
 	}
 	cost = {
 		trigger = {
 			owner = {
-				has_authority = auth_corporate
+				is_megacorp = yes
 			}
 		}
-		influence = @pif_building_industrial_subsidiary_cost_cost_influence_1
+		influence = @pif_buildings_building_industrial_subsidiary_resources_cost_influence_42cac4644c742237
 	}
 	produces = {
-		alloys = @pif_building_industrial_subsidiary_economic_modifiers_produces_alloys_1
-		consumer_goods = @pif_building_industrial_subsidiary_economic_modifiers_produces_consumer_goods_2
+		alloys = @pif_buildings_building_industrial_subsidiary_resources_produces_alloys_dc3a73a2ad82fa50
+		consumer_goods = @pif_buildings_building_industrial_subsidiary_resources_produces_consumer_goods_2e0b09c949b9816d
 		mult = value:branch_office_value_for_buildings
 	}
 	upkeep = {
-		energy = @pif_building_industrial_subsidiary_upkeep_upkeep_energy_1
+		energy = @pif_buildings_building_industrial_subsidiary_resources_upkeep_energy_b05ad8aa74d49ea2
 	}
 }

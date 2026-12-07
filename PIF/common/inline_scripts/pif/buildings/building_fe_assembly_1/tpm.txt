@@ -1,12 +1,16 @@
-# PIF building category: TPM
-# Vanilla building: building_fe_assembly_1
-# Vanilla class: regular
-# Vanilla source: buildings/13_fallen_empire_buildings.txt
-
 triggered_planet_modifier = {
 	potential = {
-		exists = owner
-		owner = {
+		owner? = {
+			is_wilderness_empire = yes
+			has_tradition = tr_purity_finish
+		}
+	}
+	planet_building_build_speed_mult = @pif_buildings_building_fe_assembly_1_triggered_planet_modifier_planet_building_build_speed_mult_36de3a493200833a
+	planet_decision_enact_speed_mult = @pif_buildings_building_fe_assembly_1_triggered_planet_modifier_planet_decision_enact_speed_mult_fa5411a1281b0b16
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
 			OR = {
 				has_origin = origin_mechanists
 				is_individual_machine = yes
@@ -17,35 +21,74 @@ triggered_planet_modifier = {
 			has_auto_modding_trait = yes
 		}
 	}
-	modifier = {
-		auto_mod_monthly_add = @pif_building_fe_assembly_1_tpm_auto_mod_monthly_add_1
-	}
+	auto_mod_monthly_add = @pif_buildings_building_fe_assembly_1_triggered_planet_modifier_auto_mod_monthly_add_17bb671a0b1aa8fd
 }
-
 triggered_planet_modifier = {
 	potential = {
-		exists = owner
-		owner = {
+		owner? = {
+			has_country_flag = synth_unscheduled_updates
+		}
+	}
+	planet_pop_assembly_mult = @pif_buildings_building_fe_assembly_1_triggered_planet_modifier_planet_pop_assembly_mult_22848719a749c007
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
 			has_country_flag = synth_safe_updates
 		}
 	}
-	modifier = {
-		planet_pop_assembly_mult = @pif_building_fe_assembly_1_pop_modifiers_planet_pop_assembly_mult_2
-		planet_stability_add = @pif_building_fe_assembly_1_planet_state_planet_stability_add_1
-	}
+	planet_pop_assembly_mult = @pif_buildings_building_fe_assembly_1_triggered_planet_modifier_planet_pop_assembly_mult_d017ff3a67f0b45c
+	planet_stability_add = @pif_buildings_building_fe_assembly_1_triggered_planet_modifier_planet_stability_add_766d7ac448bdc967
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
 		owner = {
+			is_gestalt = no
+		}
+	}
+	job_roboticist_add = @pif_buildings_building_fe_assembly_1_triggered_planet_modifier_job_roboticist_add_858019b9af6fe30d
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_gestalt = yes
+		}
+	}
+	job_replicator_add = @pif_buildings_building_fe_assembly_1_triggered_planet_modifier_job_replicator_add_49709fb90aba44ca
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			is_gestalt = no
+			NOT = {
+				has_country_flag = virtuality_traditions_unlocked
+			}
+		}
+	}
+	job_roboticist_automated_workforce_mult = @pif_buildings_building_fe_assembly_1_triggered_planet_modifier_job_roboticist_automated_workforce_mul_cb5a4afd6139c204
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			is_gestalt = yes
+			is_wilderness_empire = no
+			NOT = {
+				has_country_flag = virtuality_traditions_unlocked
+			}
+		}
+	}
+	job_replicator_automated_workforce_mult = @pif_buildings_building_fe_assembly_1_triggered_planet_modifier_job_replicator_automated_workforce_mul_65e70c6e7e5f1e11
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
 			is_machine_empire = yes
 		}
 		any_owned_pop_group = {
 			has_auto_modding_trait = yes
 		}
 	}
-	modifier = {
-		auto_mod_monthly_add = @pif_building_fe_assembly_1_tpm_auto_mod_monthly_add_1
-	}
+	auto_mod_monthly_add = @pif_buildings_building_fe_assembly_1_triggered_planet_modifier_auto_mod_monthly_add_a2c199cc59eea034
 }

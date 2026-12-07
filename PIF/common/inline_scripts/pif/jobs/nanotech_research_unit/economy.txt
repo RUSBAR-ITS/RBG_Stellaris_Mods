@@ -1,39 +1,31 @@
-# PIF job category: ECONOMY
-# Vanilla job: nanotech_research_unit
-# Vanilla class: complex_drone
-# Vanilla source: pop_jobs/13_machine_age_jobs.txt
-
 resources = {
 	category = planet_researchers
 	produces = {
-		physics_research = @pif_nanotech_research_unit_job_output_output_physics_research_1
-		engineering_research = @pif_nanotech_research_unit_job_output_output_engineering_research_2
-		society_research = @pif_nanotech_research_unit_job_output_output_society_research_3
+		physics_research = @pif_jobs_nanotech_research_unit_resources_produces_physics_research_69db4e53f9b608d6
+		engineering_research = @pif_jobs_nanotech_research_unit_resources_produces_engineering_research_4f56fc404aebf828
+		society_research = @pif_jobs_nanotech_research_unit_resources_produces_society_research_8030068ce8db6723
 	}
 	upkeep = {
-		energy = @pif_nanotech_research_unit_job_upkeep_upkeep_energy_1
-		nanites = @pif_nanotech_research_unit_job_upkeep_upkeep_nanites_2
+		energy = @pif_jobs_nanotech_research_unit_resources_upkeep_energy_b7cd616dc6aef1c1
+		nanites = @pif_jobs_nanotech_research_unit_resources_upkeep_nanites_e62a4bdc6ec9b34a
 	}
 	upkeep = {
 		trigger = {
-			planet = {
-				has_planet_flag = has_science_ministry
-			}
+			has_carrier_flag = has_science_ministry
 		}
-		energy = @pif_nanotech_research_unit_job_upkeep_upkeep_energy_3
+		energy = @pif_jobs_nanotech_research_unit_resources_upkeep_energy_041e0edc71b423c9
 	}
 }
-
 overlord_resources = {
 	category = planet_requisitioned_research
 	produces = {
 		trigger = {
-			planet = {
-				has_planet_flag = has_science_ministry
+			colony? = {
+				has_carrier_flag = has_science_ministry
 			}
 		}
-		physics_research = @pif_nanotech_research_unit_overlord_output_overlord_output_physics_research_1
-		engineering_research = @pif_nanotech_research_unit_overlord_output_overlord_output_engineering_research_2
-		society_research = @pif_nanotech_research_unit_overlord_output_overlord_output_society_research_3
+		physics_research = @pif_jobs_nanotech_research_unit_overlord_resources_produces_physics_research_569f6dbfa3d2f7cb
+		engineering_research = @pif_jobs_nanotech_research_unit_overlord_resources_produces_engineering_research_1489145ff9319be1
+		society_research = @pif_jobs_nanotech_research_unit_overlord_resources_produces_society_research_93fc887412fd845c
 	}
 }

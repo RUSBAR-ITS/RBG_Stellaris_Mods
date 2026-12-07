@@ -1,8 +1,3 @@
-# PIF building category: PLANET_STATE
-# Vanilla building: holding_noble_vacation_homes
-# Vanilla class: holding
-# Vanilla source: buildings/15_overlord_holdings.txt
-
 triggered_planet_modifier = {
 	potential = {
 		exists = planet.owner
@@ -10,5 +5,14 @@ triggered_planet_modifier = {
 			is_gestalt = no
 		}
 	}
-	planet_amenities_add = @pif_holding_noble_vacation_homes_planet_state_planet_amenities_add_1
+	planet_amenities_add = @pif_buildings_holding_noble_vacation_homes_triggered_planet_modifier_planet_amenities_add_29f670b4fa034c03
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = planet.owner
+		planet.owner = {
+			is_gestalt = yes
+		}
+	}
+	planet_amenities_no_happiness_add = @pif_buildings_holding_noble_vacation_homes_triggered_planet_modifier_planet_amenities_no_happiness_add_5d4571f0ebef7d6a
 }

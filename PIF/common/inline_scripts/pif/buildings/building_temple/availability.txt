@@ -1,8 +1,3 @@
-# PIF building category: AVAILABILITY
-# Vanilla building: building_temple
-# Vanilla class: regular
-# Vanilla source: buildings/08_unity_buildings.txt
-
 potential = {
 	exists = owner
 	owner = {
@@ -17,14 +12,21 @@ potential = {
 	NOT = {
 		has_modifier = slave_colony
 	}
+	OR = {
+		has_carrier_flag = ignore_ai_building_limitations
+		owner = {
+			is_ai = no
+		}
+		num_buildings = {
+			type = building_temple
+			value < 2
+		}
+	}
 }
-
-allow = {}
-
+allow = { }
 prerequisites = {
 	"tech_planetary_government"
 }
-
 show_tech_unlock_if = {
 	OR = {
 		is_spiritualist = yes

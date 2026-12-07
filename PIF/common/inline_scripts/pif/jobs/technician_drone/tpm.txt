@@ -1,6 +1,23 @@
-# PIF job category: TPM
-# Vanilla job: technician_drone
-# Vanilla class: simple_drone
-# Vanilla source: pop_jobs/04_gestalt_jobs.txt
-
-# Empty PIF job category hook.
+triggered_planet_modifier = {
+	potential = {
+		technician_is_fuel_chemist_trigger = yes
+	}
+	ship_speed_mult = @pif_jobs_technician_drone_triggered_planet_modifier_ship_speed_mult_26c905cecbc98aa0
+}
+triggered_planet_modifier = {
+	potential = {
+		technician_is_shield_tuner_trigger = yes
+	}
+	ship_shield_mult = @pif_jobs_technician_drone_triggered_planet_modifier_ship_shield_mult_3a801d3d8b32ccf8
+	ship_shield_regen_mult = @pif_jobs_technician_drone_triggered_planet_modifier_ship_shield_regen_mult_0980dcc6f4637cc7
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			has_active_tenet = tenet_autonomy
+			is_nomadic = no
+		}
+	}
+	planet_amenities_no_happiness_add = @pif_jobs_technician_drone_triggered_planet_modifier_planet_amenities_no_happiness_add_82eb3f659a7b7b13
+	mult = owner.modifier:tenet_autonomy_amenities_modifier
+}

@@ -1,8 +1,3 @@
-# PIF building category: AVAILABILITY
-# Vanilla building: building_resource_silo
-# Vanilla class: regular
-# Vanilla source: buildings/03_resource_buildings.txt
-
 potential = {
 	NOR = {
 		has_modifier = resort_colony
@@ -13,7 +8,6 @@ potential = {
 		is_wilderness_empire = no
 	}
 }
-
 allow = {
 	exists = owner
 	hidden_trigger = {
@@ -38,16 +32,17 @@ allow = {
 							has_technology = tech_mega_engineering
 						}
 					}
+					owner = {
+						country_near_tangible_resource_cap = yes
+					}
 				}
 			}
 		}
 	}
 }
-
 prerequisites = {
 	"tech_basic_industry"
 }
-
 show_tech_unlock_if = {
 	is_wilderness_empire = no
 }

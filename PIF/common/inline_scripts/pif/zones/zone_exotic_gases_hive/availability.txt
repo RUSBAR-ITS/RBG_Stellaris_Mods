@@ -1,17 +1,14 @@
-# PIF zone category: AVAILABILITY
-# Vanilla zone: zone_exotic_gases_hive
-# Vanilla source: zones/04_secondary_zones.txt
-
 potential = {
 	has_exotic_gases_deposit = yes
 }
-
 unlock = {
 	hidden_trigger = {
 		has_exotic_gases_deposit = yes
-		exists = owner
 	}
-	owner = {
+	owner? = {
 		has_technology = tech_mine_exotic_gases
 	}
+}
+planet_limit = {
+	base = @pif_zones_zone_exotic_gases_hive_planet_limit_base_1b3e9126428d8985
 }

@@ -1,6 +1,9 @@
-# PIF building category: TPM
-# Vanilla building: building_corporate_forum
-# Vanilla class: regular
-# Vanilla source: buildings/08_unity_buildings.txt
-
-# Empty PIF building category hook.
+triggered_planet_modifier = {
+	potential = {
+		owner = {
+			has_active_tenet = tenet_homogeneity
+		}
+	}
+	founder_species_growth_mult = @pif_buildings_building_corporate_forum_triggered_planet_modifier_founder_species_growth_mult_49226163fd87355f
+	mult = owner.modifier:non_gestalt_memorials_species_growth_mult
+}

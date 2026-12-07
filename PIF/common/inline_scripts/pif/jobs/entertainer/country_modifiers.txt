@@ -1,11 +1,16 @@
-# PIF job category: COUNTRY_MODIFIERS
-# Vanilla job: entertainer
-# Vanilla class: specialist
-# Vanilla source: pop_jobs/02_specialist_jobs.txt
-
 triggered_country_modifier = {
 	potential = {
 		entertainer_is_duelist_trigger = yes
 	}
-	country_naval_cap_add = @pif_entertainer_country_modifiers_country_naval_cap_add_1
+	country_naval_cap_add = @pif_jobs_entertainer_triggered_country_modifier_country_naval_cap_add_cd01f2c40e0ee453
+}
+triggered_country_modifier = {
+	potential = {
+		owner? = {
+			is_gestalt = no
+			has_active_tenet = tenet_spectacle_of_authority
+		}
+	}
+	country_edict_fund_add = @pif_jobs_entertainer_triggered_country_modifier_country_edict_fund_add_d40b7ce6273d82a9
+	mult = owner.modifier:tenet_spectacle_of_authority_edict_modifier
 }

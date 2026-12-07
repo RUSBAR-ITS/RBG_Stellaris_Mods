@@ -1,13 +1,21 @@
-# PIF building category: JOBS
-# Vanilla building: building_fe_sky_dome
-# Vanilla class: regular
-# Vanilla source: buildings/13_fallen_empire_buildings.txt
-
 triggered_planet_modifier = {
 	potential = {
-		owner = {
+		owner? = {
 			has_valid_civic = civic_machine_servitor
+			is_hospitality_servitor_empire = no
 		}
 	}
-	job_bio_trophy_add = @pif_building_fe_sky_dome_jobs_job_bio_trophy_add_1
+	job_bio_trophy_add = @pif_buildings_building_fe_sky_dome_triggered_planet_modifier_job_bio_trophy_add_455100d94931acd4
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			has_origin = origin_forever_cruise
+			NOR = {
+				has_country_flag = forever_cruise_over
+				has_country_flag = suspended_passenger_services
+			}
+		}
+	}
+	job_cruise_passenger_add = @pif_buildings_building_fe_sky_dome_triggered_planet_modifier_job_cruise_passenger_add_18155b656893dc3d
 }

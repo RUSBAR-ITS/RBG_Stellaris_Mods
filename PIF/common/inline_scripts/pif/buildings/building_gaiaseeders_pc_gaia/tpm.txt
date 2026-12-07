@@ -1,6 +1,11 @@
-# PIF building category: TPM
-# Vanilla building: building_gaiaseeders_pc_gaia
-# Vanilla class: regular
-# Vanilla source: buildings/02_government_buildings.txt
-
-# Empty PIF building category hook.
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_wilderness_empire = yes
+			has_tradition = tr_purity_finish
+		}
+	}
+	planet_building_build_speed_mult = @pif_buildings_building_gaiaseeders_pc_gaia_triggered_planet_modifier_planet_building_build_speed_mult_9f9683fa61e49152
+	planet_decision_enact_speed_mult = @pif_buildings_building_gaiaseeders_pc_gaia_triggered_planet_modifier_planet_decision_enact_speed_mult_2180c8b8b6cd95eb
+}

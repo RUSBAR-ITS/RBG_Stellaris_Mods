@@ -1,22 +1,12 @@
-# PIF job category: POP_CONFIG
-# Vanilla job: reassigner
-# Vanilla class: specialist
-# Vanilla source: pop_jobs/02_specialist_jobs.txt
-
 tags = {
 	pop_assembly
 }
-
 weight = {
-	weight = @pif_reassigner_job_weight_weight_1
+	weight = @pif_jobs_reassigner_weight_weight
 }
-
-promotion = {
-	time = @pif_reassigner_promotion_time_1
-	effect = {
-		pop_amount_change_category = {
-			CATEGORY = specialist
-			AMOUNT = local_pop_amount
-		}
-	}
+leader_background_class_weight = {
+	official = @pif_jobs_reassigner_leader_background_class_weight_official
+}
+leader_background_ethic_weight = {
+	ethic_materialist = @pif_jobs_reassigner_leader_background_ethic_weight_ethic_materialist
 }

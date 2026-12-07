@@ -1,38 +1,32 @@
-# PIF job category: ECONOMY
-# Vanilla job: trader
-# Vanilla class: specialist
-# Vanilla source: pop_jobs/02_specialist_jobs.txt
-
 resources = {
 	category = planet_traders
 	produces = {
-		trade = @pif_trader_job_output_output_trade_1
+		trade = @pif_jobs_trader_resources_produces_trade_eef2cad382c5c057
 	}
 	produces = {
 		trigger = {
 			trader_is_subterranean = yes
 		}
-		trade = @pif_trader_job_output_output_trade_2
+		trade = @pif_jobs_trader_resources_produces_trade_eda112b7960a65f2
 	}
 	upkeep = {
-		consumer_goods = @pif_trader_job_upkeep_upkeep_consumer_goods_1
+		consumer_goods = @pif_jobs_trader_resources_upkeep_consumer_goods_d0964d7a743dd29e
 	}
 	upkeep = {
 		trigger = {
 			trader_is_subterranean = yes
 		}
-		consumer_goods = @pif_trader_job_upkeep_upkeep_consumer_goods_1
+		consumer_goods = @pif_jobs_trader_resources_upkeep_consumer_goods_bd23183312ef78fe
 	}
 }
-
 overlord_resources = {
 	category = planet_corporate_franchising_meddling
 	produces = {
 		trigger = {
-			planet = {
-				has_planet_flag = has_franchise_headquarters
+			colony = {
+				has_carrier_flag = has_franchise_headquarters
 			}
 		}
-		unity = @pif_trader_overlord_output_overlord_output_unity_1
+		unity = @pif_jobs_trader_overlord_resources_produces_unity_876b9331e513d6f3
 	}
 }

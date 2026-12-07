@@ -1,6 +1,38 @@
-# PIF job category: TPM
-# Vanilla job: entertainer
-# Vanilla class: specialist
-# Vanilla source: pop_jobs/02_specialist_jobs.txt
-
-# Empty PIF job category hook.
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			NOT = {
+				has_valid_civic = civic_dystopian_society
+			}
+		}
+	}
+	planet_amenities_add = @pif_jobs_entertainer_triggered_planet_modifier_planet_amenities_add_e26dcc418b652848
+	mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			has_modifier = exploitation_accord
+		}
+	}
+	planet_jobs_produces_mult = @pif_jobs_entertainer_triggered_planet_modifier_planet_jobs_produces_mult_8929f9da72fa1326
+}
+triggered_planet_modifier = {
+	potential = {
+		OR = {
+			has_modifier = celebration_of_ideals
+			has_modifier = premium_leisure_package
+		}
+	}
+	colony_ideological_reach_mult = @pif_jobs_entertainer_triggered_planet_modifier_colony_ideological_reach_mult_d77143c4d31ba6cb
+}
+triggered_planet_modifier = {
+	potential = {
+		OR = {
+			has_modifier = celebration_of_ideals
+			has_modifier = premium_leisure_package
+		}
+	}
+	pop_government_ethic_attraction = @pif_jobs_entertainer_triggered_planet_modifier_pop_government_ethic_attraction_179ef3f352f04268
+	mult = value:ethic_attraction_celebration_of_ideals
+}

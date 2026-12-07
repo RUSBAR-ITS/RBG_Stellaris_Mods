@@ -1,19 +1,13 @@
-# PIF job category: ECONOMY
-# Vanilla job: physicist
-# Vanilla class: specialist
-# Vanilla source: pop_jobs/02_specialist_jobs.txt
-
 resources = {
 	category = planet_physicists
 	produces = {
-		physics_research = @pif_physicist_job_output_output_physics_research_1
+		physics_research = @pif_jobs_physicist_resources_produces_physics_research_5f83317b3d0f5d3a
 	}
 	produces = {
 		trigger = {
-			exists = planet
-			planet = {
+			colony? = {
 				physicist_is_astrometeorologist_trigger = yes
-				solar_system = {
+				solar_system? = {
 					OR = {
 						has_environmental_effects = yes
 						has_star_flag = storm_system
@@ -21,42 +15,41 @@ resources = {
 				}
 			}
 		}
-		physics_research = @pif_physicist_job_output_output_physics_research_2
+		physics_research = @pif_jobs_physicist_resources_produces_physics_research_58368f7528eb7f30
 	}
 	upkeep = {
-		consumer_goods = @pif_physicist_job_upkeep_upkeep_consumer_goods_1
+		consumer_goods = @pif_jobs_physicist_resources_upkeep_consumer_goods_e115f4bc4f2debbe
 	}
 	produces = {
 		trigger = {
 			physicist_is_space_time_researcher_trigger = yes
 		}
-		physics_research = @pif_physicist_job_output_output_physics_research_3
-		sr_dark_matter = @pif_physicist_job_output_output_sr_dark_matter_4
+		physics_research = @pif_jobs_physicist_resources_produces_physics_research_add44dd717ba1d52
+		sr_dark_matter = @pif_jobs_physicist_resources_produces_sr_dark_matter_bd7c8ac2224d70f2
 	}
 	upkeep = {
 		trigger = {
 			physicist_is_space_time_researcher_trigger = yes
 		}
-		consumer_goods = @pif_physicist_job_upkeep_upkeep_consumer_goods_1
+		consumer_goods = @pif_jobs_physicist_resources_upkeep_consumer_goods_4aed70743f60478a
 	}
 }
-
 overlord_resources = {
 	category = planet_requisitioned_research
 	produces = {
 		trigger = {
-			planet = {
-				has_planet_flag = has_science_ministry
+			colony = {
+				has_carrier_flag = has_science_ministry
 			}
 		}
-		physics_research = @pif_physicist_overlord_output_overlord_output_physics_research_1
+		physics_research = @pif_jobs_physicist_overlord_resources_produces_physics_research_085c22964311bf4a
 	}
 	produces = {
 		trigger = {
-			planet = {
-				has_planet_flag = has_science_ministry
+			colony = {
+				has_carrier_flag = has_science_ministry
 				physicist_is_astrometeorologist_trigger = yes
-				solar_system = {
+				solar_system? = {
 					OR = {
 						has_environmental_effects = yes
 						has_star_flag = storm_system
@@ -64,6 +57,6 @@ overlord_resources = {
 				}
 			}
 		}
-		physics_research = @pif_physicist_overlord_output_overlord_output_physics_research_2
+		physics_research = @pif_jobs_physicist_overlord_resources_produces_physics_research_95d92bd6294484d8
 	}
 }

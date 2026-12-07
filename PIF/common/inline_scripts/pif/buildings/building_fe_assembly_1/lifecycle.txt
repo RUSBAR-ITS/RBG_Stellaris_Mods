@@ -1,13 +1,6 @@
-# PIF building category: LIFECYCLE
-# Vanilla building: building_fe_assembly_1
-# Vanilla class: regular
-# Vanilla source: buildings/13_fallen_empire_buildings.txt
-
 can_demolish = yes
-
 destroy_trigger = {
-	exists = owner
-	owner = {
+	owner? = {
 		is_fallen_empire = no
 		is_machine_empire = no
 		OR = {
@@ -16,7 +9,6 @@ destroy_trigger = {
 		}
 	}
 }
-
 on_queued = {
 	if = {
 		limit = {
@@ -41,28 +33,26 @@ on_queued = {
 		limit = {
 			is_variable_set = local_spent_biomass
 		}
-		owner = {
+		owner? = {
 			global_biomass_spender = yes
 		}
 	}
-	owner = {
+	owner? = {
 		subtract_variable = {
 			which = fe_assembly_1_build_count
 			value = 1
 		}
 	}
 }
-
 on_unqueued = {
 	unqueue_biomass_effect = yes
-	owner = {
+	owner? = {
 		change_variable = {
 			which = fe_assembly_1_build_count
 			value = 1
 		}
 	}
 }
-
 upgrades = {
 	building_fe_assembly_2
 }

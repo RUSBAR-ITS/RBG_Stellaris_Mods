@@ -1,11 +1,6 @@
-# PIF category: AI
-# Vanilla district: district_hab_housing
-# Vanilla source: districts/03_habitat_districts.txt
-
 exempt_from_ai_planet_specialization = yes
-
 ai_resource_production = {
-	alloys = @pif_district_hab_housing_ai_ai_resource_production_alloys
+	alloys = @pif_districts_district_hab_housing_ai_resource_production_alloys_45d3dd2ad85ef059
 	trigger = {
 		OR = {
 			has_any_foundry_zone = yes
@@ -13,9 +8,8 @@ ai_resource_production = {
 		}
 	}
 }
-
 ai_resource_production = {
-	consumer_goods = @pif_district_hab_housing_ai_ai_resource_production_consumer_goods
+	consumer_goods = @pif_districts_district_hab_housing_ai_resource_production_consumer_goods_ca539ed764cb8ea7
 	trigger = {
 		OR = {
 			has_any_factory_zone = yes
@@ -23,46 +17,40 @@ ai_resource_production = {
 		}
 	}
 }
-
 ai_resource_production = {
-	physics_research = @pif_district_hab_housing_ai_ai_resource_production_physics_research
-	society_research = @pif_district_hab_housing_ai_ai_resource_production_society_research
-	engineering_research = @pif_district_hab_housing_ai_ai_resource_production_engineering_research
+	physics_research = @pif_districts_district_hab_housing_ai_resource_production_physics_research_27a4f0cd56df2935
+	society_research = @pif_districts_district_hab_housing_ai_resource_production_society_research_b8c1af8f473dedf2
+	engineering_research = @pif_districts_district_hab_housing_ai_resource_production_engineering_research_0ed8a47ed23fe190
 	trigger = {
 		has_any_unspecialized_research_zone = yes
 	}
 }
-
 ai_resource_production = {
-	physics_research = @pif_district_hab_housing_ai_ai_resource_production_physics_research_2
+	physics_research = @pif_districts_district_hab_housing_ai_resource_production_physics_research_f2c3188a891a34a2
 	trigger = {
 		has_any_research_physics_zone = yes
 	}
 }
-
 ai_resource_production = {
-	society_research = @pif_district_hab_housing_ai_ai_resource_production_society_research_2
+	society_research = @pif_districts_district_hab_housing_ai_resource_production_society_research_63a418f8457bf0c8
 	trigger = {
 		has_any_research_society_zone = yes
 	}
 }
-
 ai_resource_production = {
-	engineering_research = @pif_district_hab_housing_ai_ai_resource_production_engineering_research_2
+	engineering_research = @pif_districts_district_hab_housing_ai_resource_production_engineering_research_2aa35c52fcfe85ac
 	trigger = {
 		has_any_research_engineering_zone = yes
 	}
 }
-
 ai_resource_production = {
-	unity = @pif_district_hab_housing_ai_ai_resource_production_unity
+	unity = @pif_districts_district_hab_housing_ai_resource_production_unity_f5152b0a4281ca0e
 	trigger = {
 		has_any_unity_zone = yes
 	}
 }
-
 ai_resource_production = {
-	unity = @pif_district_hab_housing_ai_ai_resource_production_unity_2
+	unity = @pif_districts_district_hab_housing_ai_resource_production_unity_7d912250a1fc74a9
 	trigger = {
 		OR = {
 			has_zone = {
@@ -77,9 +65,8 @@ ai_resource_production = {
 		}
 	}
 }
-
 ai_resource_production = {
-	trade = @pif_district_hab_housing_ai_ai_resource_production_trade
+	trade = @pif_districts_district_hab_housing_ai_resource_production_trade_806d7c3b497a739a
 	trigger = {
 		has_any_trade_zone = yes
 	}

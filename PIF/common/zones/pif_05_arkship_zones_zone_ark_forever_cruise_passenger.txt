@@ -1,0 +1,11 @@
+zone_ark_forever_cruise_passenger = {
+	icon = GFX_district_specialization_forever_cruise_passenger
+	base_buildtime = @pif_zones_zone_ark_forever_cruise_passenger_base_buildtime_e551a42be0672eab
+	max_buildings = @pif_zone_ark_forever_cruise_passenger_building_capacity_max_buildings_1
+	inline_script = "pif/zones/zone_ark_forever_cruise_passenger/availability"
+	inline_script = "pif/zones/zone_ark_forever_cruise_passenger/zone_config"
+	inline_script = "pif/zones/zone_ark_forever_cruise_passenger/economy"
+	inline_script = "pif/zones/zone_ark_forever_cruise_passenger/tpm"
+	inline_script = "pif/zones/zone_ark_forever_cruise_passenger/lifecycle"
+	inline_script = "pif/zones/zone_ark_forever_cruise_passenger/ai"
+}

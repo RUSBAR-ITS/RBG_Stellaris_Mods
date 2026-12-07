@@ -1,14 +1,8 @@
-# PIF job category: TPM
-# Vanilla job: augmentor_drone
-# Vanilla class: complex_drone
-# Vanilla source: pop_jobs/13_machine_age_jobs.txt
-
 triggered_planet_modifier = {
 	potential = {
-		exists = owner
-		owner = {
+		owner? = {
 			has_valid_civic = civic_machine_assimilator
 		}
 	}
-	fake_pop_growth_mod = @pif_augmentor_drone_tpm_fake_pop_growth_mod_1
+	fake_pop_growth_mod = @pif_jobs_augmentor_drone_triggered_planet_modifier_fake_pop_growth_mod_fdad26d45e4b311d
 }

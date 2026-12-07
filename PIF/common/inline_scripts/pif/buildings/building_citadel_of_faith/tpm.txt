@@ -1,6 +1,67 @@
-# PIF building category: TPM
-# Vanilla building: building_citadel_of_faith
-# Vanilla class: regular
-# Vanilla source: buildings/08_unity_buildings.txt
-
-# Empty PIF building category hook.
+triggered_planet_modifier = {
+	potential = {
+		has_ringworld_output_boost = yes
+	}
+	planet_bureaucrats_unity_produces_add = @pif_buildings_building_citadel_of_faith_triggered_planet_modifier_planet_bureaucrats_unity_produces_add_99c2641631c684e3
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_gestalt = no
+		}
+	}
+	planet_bureaucrats_consumer_goods_upkeep_add = @pif_buildings_building_citadel_of_faith_triggered_planet_modifier_planet_bureaucrats_consumer_goods_upke_6264122aa565ff82
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_machine_empire = yes
+		}
+	}
+	planet_bureaucrats_energy_upkeep_add = @pif_buildings_building_citadel_of_faith_triggered_planet_modifier_planet_bureaucrats_energy_upkeep_add_da9fbbeb0b750db8
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_hive_empire = yes
+			is_lithoid_empire = no
+			is_infernal_empire = no
+		}
+	}
+	planet_bureaucrats_food_upkeep_add = @pif_buildings_building_citadel_of_faith_triggered_planet_modifier_planet_bureaucrats_food_upkeep_add_e55e8e865634b543
+	planet_bureaucrats_energy_upkeep_add = @pif_buildings_building_citadel_of_faith_triggered_planet_modifier_planet_bureaucrats_energy_upkeep_add_8f69366bb2b42612
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_hive_empire = yes
+			is_lithoid_empire = yes
+		}
+	}
+	planet_bureaucrats_minerals_upkeep_add = @pif_buildings_building_citadel_of_faith_triggered_planet_modifier_planet_bureaucrats_minerals_upkeep_add_728680e159c29c67
+	planet_bureaucrats_energy_upkeep_add = @pif_buildings_building_citadel_of_faith_triggered_planet_modifier_planet_bureaucrats_energy_upkeep_add_4fc6d673c51ff533
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			has_valid_civic = civic_exalted_priesthood
+		}
+	}
+	job_politician_add = @pif_buildings_building_citadel_of_faith_triggered_planet_modifier_job_politician_add_3c20f0667481102e
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_hive_empire = yes
+			is_infernal_empire = yes
+		}
+	}
+	planet_bureaucrats_alloys_upkeep_add = @pif_buildings_building_citadel_of_faith_triggered_planet_modifier_planet_bureaucrats_alloys_upkeep_add_44bd487f468fab39
+	planet_bureaucrats_energy_upkeep_add = @pif_buildings_building_citadel_of_faith_triggered_planet_modifier_planet_bureaucrats_energy_upkeep_add_83a140cba9889b29
+}

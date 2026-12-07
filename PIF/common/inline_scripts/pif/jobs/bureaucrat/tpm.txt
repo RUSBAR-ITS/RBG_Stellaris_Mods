@@ -1,6 +1,309 @@
-# PIF job category: TPM
-# Vanilla job: bureaucrat
-# Vanilla class: specialist
-# Vanilla source: pop_jobs/02_specialist_jobs.txt
-
-# Empty PIF job category hook.
+triggered_planet_modifier = {
+	potential = {
+		leader? = {
+			has_trait = leader_trait_nomadic_caregiver
+		}
+		owner? = {
+			NOT = {
+				has_valid_civic = civic_dystopian_society
+			}
+		}
+	}
+	planet_amenities_add = @pif_jobs_bureaucrat_triggered_planet_modifier_planet_amenities_add_66ffbfc5d674ac20
+	mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+}
+triggered_planet_modifier = {
+	potential = {
+		bureaucrat_is_priest = yes
+		owner? = {
+			NOT = {
+				has_valid_civic = civic_dystopian_society
+			}
+		}
+	}
+	planet_amenities_add = @pif_jobs_bureaucrat_triggered_planet_modifier_planet_amenities_add_28f24834f613548f
+	mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+}
+triggered_planet_modifier = {
+	potential = {
+		bureaucrat_is_steward = yes
+		owner? = {
+			NOT = {
+				has_valid_civic = civic_dystopian_society
+			}
+		}
+	}
+	planet_amenities_add = @pif_jobs_bureaucrat_triggered_planet_modifier_planet_amenities_add_6e33c5eb0b1daaaf
+	mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+}
+triggered_planet_modifier = {
+	potential = {
+		bureaucrat_is_preacher = yes
+		owner? = {
+			NOT = {
+				has_valid_civic = civic_dystopian_society
+			}
+		}
+	}
+	planet_amenities_add = @pif_jobs_bureaucrat_triggered_planet_modifier_planet_amenities_add_532e368ff1760fce
+	mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+}
+triggered_planet_modifier = {
+	potential = {
+		bureaucrat_is_death_priest = yes
+		owner? = {
+			NOT = {
+				has_valid_civic = civic_dystopian_society
+			}
+		}
+	}
+	planet_amenities_add = @pif_jobs_bureaucrat_triggered_planet_modifier_planet_amenities_add_b5cbe454a1905b02
+	mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+}
+triggered_planet_modifier = {
+	potential = {
+		bureaucrat_is_fire_dancer = yes
+		owner? = {
+			NOT = {
+				has_valid_civic = civic_dystopian_society
+			}
+		}
+	}
+	planet_amenities_add = @pif_jobs_bureaucrat_triggered_planet_modifier_planet_amenities_add_7359c85a962158e1
+	mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+}
+triggered_planet_modifier = {
+	potential = {
+		OR = {
+			bureaucrat_is_pyromancer = yes
+			bureaucrat_is_fire_seer = yes
+			bureaucrat_is_cremator = yes
+		}
+		owner? = {
+			NOT = {
+				has_valid_civic = civic_dystopian_society
+			}
+		}
+	}
+	planet_amenities_add = @pif_jobs_bureaucrat_triggered_planet_modifier_planet_amenities_add_2e3a6fd66ca4afd4
+	mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+}
+triggered_planet_modifier = {
+	potential = {
+		bureaucrat_is_unifier = yes
+		owner? = {
+			NOT = {
+				has_valid_civic = civic_dystopian_society
+			}
+		}
+	}
+	planet_amenities_add = @pif_jobs_bureaucrat_triggered_planet_modifier_planet_amenities_add_4987aa3298c1e9d7
+	mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+}
+triggered_planet_modifier = {
+	potential = {
+		bureaucrat_is_low_tech_priest = yes
+		owner? = {
+			NOT = {
+				has_valid_civic = civic_dystopian_society
+			}
+		}
+	}
+	planet_amenities_add = @pif_jobs_bureaucrat_triggered_planet_modifier_planet_amenities_add_33dc0446d5c971fe
+	mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+}
+triggered_planet_modifier = {
+	potential = {
+		bureaucrat_is_numistic_priest = yes
+		owner? = {
+			NOT = {
+				has_valid_civic = civic_dystopian_society
+			}
+		}
+	}
+	planet_amenities_add = @pif_jobs_bureaucrat_triggered_planet_modifier_planet_amenities_add_5bd1467d6c1876d4
+	mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+}
+triggered_planet_modifier = {
+	potential = {
+		bureaucrat_is_haruspex = yes
+		owner? = {
+			NOT = {
+				has_valid_civic = civic_dystopian_society
+			}
+		}
+	}
+	planet_amenities_add = @pif_jobs_bureaucrat_triggered_planet_modifier_planet_amenities_add_7597156424b7d631
+	mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_pacifist = yes
+		}
+		colony? = {
+			bureaucrat_is_memorialist = yes
+		}
+	}
+	planet_amenities_add = @pif_jobs_bureaucrat_triggered_planet_modifier_planet_amenities_add_e053f1d032f1b2ae
+	mult = value:scripted_modifier_ethics_weight_mult|MODIFIER|pop_job_amenities_mult|ETHIC|pacifist|
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_xenophobe = yes
+		}
+		colony? = {
+			bureaucrat_is_memorialist = yes
+		}
+	}
+	pop_citizen_happiness = @pif_jobs_bureaucrat_triggered_planet_modifier_pop_citizen_happiness_ffba81d1e7a1c62c
+	mult = value:scripted_ethics_weight_mult|ETHIC|xenophobe|
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_xenophile = yes
+		}
+		colony? = {
+			bureaucrat_is_memorialist = yes
+		}
+	}
+	planet_pops_upkeep_mult = @pif_jobs_bureaucrat_triggered_planet_modifier_planet_pops_upkeep_mult_982717e80630cb2c
+	mult = value:scripted_ethics_weight_mult|ETHIC|xenophile|
+}
+triggered_planet_modifier = {
+	potential = {
+		bureaucrat_is_memorialist = yes
+	}
+	planet_stability_add = @pif_jobs_bureaucrat_triggered_planet_modifier_planet_stability_add_b540ddbd1dc9dfee
+}
+triggered_planet_modifier = {
+	potential = {
+		bureaucrat_is_fire_dancer = yes
+	}
+	planet_stability_add = @pif_jobs_bureaucrat_triggered_planet_modifier_planet_stability_add_4b39d1404699c022
+}
+triggered_planet_modifier = {
+	potential = {
+		colony? = {
+			check_modifier_value = {
+				modifier = planet_bureaucrats_stability_produces_add
+				value > 0
+			}
+		}
+	}
+	planet_stability_add = @pif_jobs_bureaucrat_triggered_planet_modifier_planet_stability_add_67ce262f900aee07
+	mult = colony.modifier:planet_bureaucrats_stability_produces_add
+}
+triggered_planet_modifier = {
+	potential = {
+		OR = {
+			bureaucrat_is_superstitious_beliefs_priest = yes
+			bureaucrat_is_superstitious_beliefs_priest_corporate = yes
+		}
+	}
+	planet_stability_add = @pif_jobs_bureaucrat_triggered_planet_modifier_planet_stability_add_2fbe296d24e162f5
+}
+triggered_planet_modifier = {
+	potential = {
+		OR = {
+			bureaucrat_is_pyromancer = yes
+			bureaucrat_is_fire_seer = yes
+			bureaucrat_is_cremator = yes
+		}
+	}
+	planet_stability_add = @pif_jobs_bureaucrat_triggered_planet_modifier_planet_stability_add_e05b81e6dd425878
+}
+triggered_planet_modifier = {
+	potential = {
+		OR = {
+			bureaucrat_is_corpse_reader = yes
+			bureaucrat_is_corpse_broker = yes
+		}
+		owner? = {
+			NOT = {
+				has_valid_civic = civic_dystopian_society
+			}
+		}
+	}
+	planet_amenities_add = @pif_jobs_bureaucrat_triggered_planet_modifier_planet_amenities_add_5780d84fbf089cdd
+	mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+}
+triggered_planet_modifier = {
+	potential = {
+		OR = {
+			bureaucrat_is_corpse_reader = yes
+			bureaucrat_is_corpse_broker = yes
+		}
+	}
+	planet_stability_add = @pif_jobs_bureaucrat_triggered_planet_modifier_planet_stability_add_75249821b55f01c8
+	mult = colony.modifier:planet_bureaucrats_stability_produces_add
+}
+triggered_planet_modifier = {
+	potential = {
+		colony? = {
+			has_active_building = building_league_offices
+		}
+		owner? = {
+			NOT = {
+				has_valid_civic = civic_dystopian_society
+			}
+		}
+	}
+	planet_amenities_add = @pif_jobs_bureaucrat_triggered_planet_modifier_planet_amenities_add_fea60b70f019952d
+	mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			has_tradition = tr_modularity_4
+		}
+	}
+	planet_jobs_worker_produces_mult = @pif_jobs_bureaucrat_triggered_planet_modifier_planet_jobs_worker_produces_mult_12a8bd40852bd7de
+}
+triggered_planet_modifier = {
+	potential = {
+		bureaucrat_is_sacred_path_specialist = yes
+		owner? = {
+			OR = {
+				has_modifier = deeply_devoted
+				has_modifier = spiritual_equality_devoted
+			}
+		}
+	}
+	ship_speed_mult = @pif_jobs_bureaucrat_triggered_planet_modifier_ship_speed_mult_583766f3d705a697
+}
+triggered_planet_modifier = {
+	potential = {
+		bureaucrat_is_sacred_path_specialist = yes
+		owner? = {
+			has_modifier = deeply_devoted_2
+		}
+	}
+	ship_speed_mult = @pif_jobs_bureaucrat_triggered_planet_modifier_ship_speed_mult_2947df770b08ff16
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			is_gestalt = no
+			is_individual_machine = no
+			has_active_tenet = tenet_sacred_union
+		}
+	}
+	logistic_growth_mult = @pif_jobs_bureaucrat_triggered_planet_modifier_logistic_growth_mult_b8da120655b9555d
+	mult = modifier:tenet_sacred_union_modifier
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			is_individual_machine = yes
+			has_active_tenet = tenet_sacred_union
+		}
+	}
+	planet_pop_assembly_mult = @pif_jobs_bureaucrat_triggered_planet_modifier_planet_pop_assembly_mult_790c72243d8ebb3a
+	mult = modifier:tenet_sacred_union_modifier
+}

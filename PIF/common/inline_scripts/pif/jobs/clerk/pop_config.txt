@@ -1,24 +1,17 @@
-# PIF job category: POP_CONFIG
-# Vanilla job: clerk
-# Vanilla class: worker
-# Vanilla source: pop_jobs/03_worker_jobs.txt
-
 tags = {
 	amenities
 	trade
 }
-
 weight = {
-	weight = @pif_clerk_job_weight_weight_1
-	mult = value:job_weights_modifier|JOB|clerk|RESOURCE|trade|
+	weight = @pif_jobs_clerk_weight_weight_afd88186864fd345
 	mult = value:scripted_modifier_job_weight_mult|MODIFIER|pop_job_amenities_mult|
 	modifier = {
-		factor = @pif_clerk_job_weight_factor_2
+		factor = @pif_jobs_clerk_weight_modifier_factor_18d069c620f33a86
 		is_enslaved = yes
 		can_take_servant_job = no
 	}
 	modifier = {
-		factor = @pif_clerk_job_weight_factor_3
+		factor = @pif_jobs_clerk_weight_modifier_factor_a7505751b20e6869
 		OR = {
 			is_non_sapient_robot = yes
 			is_shackled_robot = yes
@@ -26,7 +19,7 @@ weight = {
 		can_take_servant_job = no
 	}
 	modifier = {
-		factor = @pif_clerk_job_weight_factor_4
+		factor = @pif_jobs_clerk_weight_modifier_factor_e0ef13acb2db9348
 		OR = {
 			is_non_sapient_robot = yes
 			is_shackled_robot = yes
@@ -35,25 +28,22 @@ weight = {
 		can_fill_specialist_job_trigger = no
 	}
 	modifier = {
-		factor = @pif_clerk_job_weight_factor_5
+		factor = @pif_jobs_clerk_weight_modifier_factor_46f1809779bb986d
 		can_take_servant_job = yes
 	}
 	modifier = {
-		factor = @pif_clerk_job_weight_factor_6
-		exists = owner
-		owner = {
+		factor = @pif_jobs_clerk_weight_modifier_factor_7d472ab0a84ff913
+		owner? = {
 			is_megacorp = yes
 		}
 	}
 	modifier = {
-		factor = @pif_clerk_job_weight_factor_7
-		exists = owner
-		owner = {
+		factor = @pif_jobs_clerk_weight_modifier_factor_11182f7d89b84d63
+		owner? = {
 			is_fallen_empire = yes
 		}
 	}
 }
-
 auto_trait_prio = {
 	trait_thrifty
 	trait_commercial_genius
@@ -62,13 +52,6 @@ auto_trait_prio = {
 	trait_malleable_trade
 	trait_adaptive_trade
 }
-
-promotion = {
-	time = @pif_clerk_promotion_time_1
-	effect = {
-		pop_amount_change_category = {
-			CATEGORY = worker
-			AMOUNT = local_pop_amount
-		}
-	}
+leader_background_class_weight = {
+	official = @pif_jobs_clerk_leader_background_class_weight_official
 }

@@ -1,6 +1,24 @@
-# PIF job category: COUNTRY_MODIFIERS
-# Vanilla job: culture_worker
-# Vanilla class: specialist
-# Vanilla source: pop_jobs/02_specialist_jobs.txt
-
-# Empty PIF job category hook.
+triggered_country_modifier = {
+	potential = {
+		owner = {
+			has_ethic = ethic_militarist
+		}
+	}
+	country_naval_cap_add = @pif_jobs_culture_worker_triggered_country_modifier_country_naval_cap_add_084b9a3924f230cd
+}
+triggered_country_modifier = {
+	potential = {
+		owner = {
+			has_ethic = ethic_fanatic_militarist
+		}
+	}
+	country_naval_cap_add = @pif_jobs_culture_worker_triggered_country_modifier_country_naval_cap_add_66c0a7c06572b10c
+}
+triggered_country_modifier = {
+	potential = {
+		owner = {
+			has_ethic = ethic_absolute_militarist
+		}
+	}
+	country_naval_cap_add = @pif_jobs_culture_worker_triggered_country_modifier_country_naval_cap_add_69a3e8af63139899
+}

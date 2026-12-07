@@ -1,10 +1,4 @@
-# PIF job category: POP_CONFIG
-# Vanilla job: telepath
-# Vanilla class: specialist
-# Vanilla source: pop_jobs/02_specialist_jobs.txt
-
-can_be_automated = @pif_telepath_job_flags_can_be_automated_1
-
+can_be_automated = @pif_jobs_telepath_can_be_automated
 tags = {
 	crime
 	enforcer
@@ -12,7 +6,6 @@ tags = {
 	telepath
 	psionic_aura
 }
-
 auto_trait_prio = {
 	trait_traditional
 	trait_expressed_tradition
@@ -21,20 +14,38 @@ auto_trait_prio = {
 	trait_malleable_unity
 	trait_adaptive_unity
 }
-
 weight = {
-	weight = @pif_telepath_job_weight_weight_1
-	mult = @pif_telepath_job_weight_mult_2
-	mult = value:job_weights_modifier|JOB|telepath|RESOURCE|unity|
+	weight = @pif_jobs_telepath_weight_weight
+	mult = @pif_jobs_telepath_weight_mult
 	modifier = {
-		factor = @pif_telepath_job_weight_factor_3
+		factor = @pif_jobs_telepath_weight_modifier_factor_03f51059834584a6
 		has_citizenship_rights = no
 	}
 	modifier = {
-		factor = @pif_telepath_job_weight_factor_4
+		factor = @pif_jobs_telepath_weight_modifier_factor_49629368e796c4b2
 		is_enslaved = yes
 		has_slavery_type = {
 			type = slavery_indentured
+		}
+	}
+}
+leader_background_class_weight = {
+	scientist = @pif_jobs_telepath_leader_background_class_weight_scientist
+}
+leader_background_ethic_weight = {
+	ethic_spiritualist = @pif_jobs_telepath_leader_background_ethic_weight_ethic_spiritualist
+	ethic_egalitarian = {
+		base = @pif_jobs_telepath_leader_background_ethic_weight_ethic_egalitarian_base
+		modifier = {
+			add = @pif_jobs_telepath_leader_background_ethic_weight_ethic_egalitarian_modifier_add_b5776e34bceafbdf
+			enforcer_is_educator_trigger = yes
+		}
+	}
+	ethic_pacifist = {
+		base = @pif_jobs_telepath_leader_background_ethic_weight_ethic_pacifist_base
+		modifier = {
+			add = @pif_jobs_telepath_leader_background_ethic_weight_ethic_pacifist_modifier_add_44a092dad6fe4659
+			enforcer_is_educator_trigger = yes
 		}
 	}
 }

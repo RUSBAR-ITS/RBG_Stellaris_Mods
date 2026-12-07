@@ -1,10 +1,4 @@
-# PIF job category: AVAILABILITY
-# Vanilla job: civilian
-# Vanilla class: special_other
-# Vanilla source: pop_jobs/00_other_jobs.txt
-
-is_capped_by_modifier = @pif_civilian_job_flags_is_capped_by_modifier_1
-
+is_capped_by_modifier = @pif_jobs_civilian_is_capped_by_modifier
 possible_pre_triggers = {
 	has_owner = yes
 	is_enslaved = no
@@ -12,7 +6,6 @@ possible_pre_triggers = {
 	is_being_assimilated = no
 	is_sapient = yes
 }
-
 possible = {
 	hidden_trigger = {
 		exists = owner
@@ -20,6 +13,13 @@ possible = {
 	owner = {
 		is_gestalt = no
 	}
+	NOT = {
+		has_citizenship_type = {
+			type = citizenship_cruise_passenger
+			country = owner
+		}
+	}
+	has_disconnected_drone_citizenship_type = no
 	OR = {
 		NOT = {
 			owner = {
@@ -28,7 +28,7 @@ possible = {
 		}
 		has_virtual_species_trait = no
 	}
-	planet = {
+	colony? = {
 		NOT = {
 			is_planet_class = pc_cosmogenesis_world
 		}

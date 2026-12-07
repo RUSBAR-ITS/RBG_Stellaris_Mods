@@ -1,70 +1,619 @@
-# PIF building category: TPM
-# Vanilla building: building_resort_major_capital
-# Vanilla class: capital
-# Vanilla source: buildings/00_capital_buildings.txt
-
+planet_modifier = {
+	planet_housing_add = @pif_buildings_building_resort_major_capital_planet_modifier_planet_housing_add
+	planet_amenities_add = @pif_buildings_building_resort_major_capital_planet_modifier_planet_amenities_add
+	job_resort_worker_add = @pif_buildings_building_resort_major_capital_planet_modifier_job_resort_worker_add
+	branch_office_target_max_buildings_add = @pif_buildings_building_resort_major_capital_planet_modifier_branch_office_target_max_buildings_add
+}
 triggered_planet_modifier = {
 	potential = {
-		always = yes
+		exists = owner
+		exists = solar_system
+		owner = {
+			is_imperial_authority = yes
+			is_cyber_imperial = no
+			is_synth_imperial = no
+			is_purity_authority = no
+			is_cloning_authority = no
+			is_mutation_authority = no
+			is_transcendent_authority = no
+			is_corporeal_authority = no
+			capital_scope.solar_system? = {
+				is_same_value = ROOT.solar_system
+			}
+		}
+		OR = {
+			is_capital = yes
+			owner.capital_scope.solar_system = {
+				is_same_value = root.solar_system
+			}
+		}
 	}
-	planet_housing_add = @pif_building_resort_major_capital_planet_state_planet_housing_add_2
-	planet_amenities_add = @pif_building_resort_major_capital_planet_state_planet_amenities_add_3
-	job_resort_worker_add = @pif_building_resort_major_capital_jobs_job_resort_worker_add_11
-	planet_max_branch_office_buildings_add = @pif_building_resort_major_capital_planet_state_planet_max_branch_office_buildings_add_4
+	planet_jobs_produces_mult = @pif_buildings_building_resort_major_capital_triggered_planet_modifier_planet_jobs_produces_mult_da9bf967724b7b1b
 }
-
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_gestalt = no
+		}
+		NOT = {
+			has_modifier = slave_colony
+		}
+		NOT = {
+			has_knights_zone = yes
+		}
+	}
+	job_soldier_add = @pif_buildings_building_resort_major_capital_triggered_planet_modifier_job_soldier_add_c2d37d87b0ea3bbd
+	mult = modifier:job_soldier_or_warrior_add
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_gestalt = no
+		}
+		NOT = {
+			has_modifier = slave_colony
+		}
+		has_knights_zone = yes
+	}
+	job_knight_add = @pif_buildings_building_resort_major_capital_triggered_planet_modifier_job_knight_add_6471f8e3315a811e
+	mult = modifier:job_soldier_or_warrior_add
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_gestalt = no
+		}
+		has_modifier = slave_colony
+	}
+	job_battle_thrall_add = @pif_buildings_building_resort_major_capital_triggered_planet_modifier_job_battle_thrall_add_103117ea37c2d78d
+	mult = modifier:job_soldier_or_warrior_add
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_gestalt = yes
+			is_wilderness_empire = no
+		}
+	}
+	job_warrior_drone_add = @pif_buildings_building_resort_major_capital_triggered_planet_modifier_job_warrior_drone_add_63861a6a930ac165
+	mult = modifier:job_soldier_or_warrior_add
+}
+triggered_planet_modifier = {
+	potential = {
+		capital_tier >= 2
+		exists = owner
+		owner = {
+			has_technology = tech_capital_productivity_1
+			NAND = {
+				has_technology = tech_capital_productivity_2
+				prev = {
+					capital_tier >= 3
+				}
+			}
+		}
+	}
+	pop_bonus_workforce_mult = @pif_buildings_building_resort_major_capital_triggered_planet_modifier_pop_bonus_workforce_mult_f6f0252764f682bd
+}
+triggered_planet_modifier = {
+	potential = {
+		capital_tier >= 3
+		exists = owner
+		owner = {
+			has_technology = tech_capital_productivity_2
+			NAND = {
+				has_technology = tech_capital_productivity_3
+				prev = {
+					capital_tier >= 4
+				}
+			}
+		}
+	}
+	pop_bonus_workforce_mult = @pif_buildings_building_resort_major_capital_triggered_planet_modifier_pop_bonus_workforce_mult_c22ad896b48b9bd0
+}
+triggered_planet_modifier = {
+	potential = {
+		capital_tier >= 4
+		exists = owner
+		owner = {
+			has_technology = tech_capital_productivity_3
+		}
+	}
+	pop_bonus_workforce_mult = @pif_buildings_building_resort_major_capital_triggered_planet_modifier_pop_bonus_workforce_mult_c9d5700196fbf3a1
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			has_active_tradition = tr_cybernetics_organ_harvesting
+		}
+		carrier_is_type = planet
+		has_current_purge = yes
+	}
+	logistic_growth_mult = @pif_buildings_building_resort_major_capital_triggered_planet_modifier_logistic_growth_mult_b250ea146f045def
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			has_active_tradition = tr_cybernetics_organ_harvesting_nomads
+		}
+		carrier_is_type = ship
+		ship.orbit? = {
+			has_orbital_bombardment = yes
+			controller? = {
+				is_hostile = root.controller
+			}
+		}
+	}
+	logistic_growth_mult = @pif_buildings_building_resort_major_capital_triggered_planet_modifier_logistic_growth_mult_05476ac4047aba1c
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			has_modifier = cyber_implant_taxes
+		}
+		exists = growing_species
+		growing_species = {
+			species = {
+				has_trait = trait_cybernetic
+			}
+		}
+	}
+	planet_augmentors_upkeep_mult = @pif_buildings_building_resort_major_capital_triggered_planet_modifier_planet_augmentors_upkeep_mult_604aa2d412e74717
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_oligarchic_authority = yes
+			has_country_flag = cyber_individualist
+		}
+	}
+	key = auth_cyber_oligarchic_individualist
+	planet_jobs_ruler_produces_mult = @pif_buildings_building_resort_major_capital_triggered_planet_modifier_planet_jobs_ruler_produces_mult_9b77724558b42271_auth_cyber_oligarchic_individualist
+	mult = planet.value:count_specialists
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_cyber_imperial = yes
+		}
+	}
+	job_politician_add = @pif_buildings_building_resort_major_capital_triggered_planet_modifier_job_politician_add_0791b2e7c32413e6
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_cyber_imperial = yes
+			NOT = {
+				has_edict = neurocasted_spectacles
+			}
+		}
+		OR = {
+			NOT = {
+				exists = sector
+			}
+			AND = {
+				exists = sector
+				NOT = {
+					sector = {
+						has_sector_type = core_sector
+					}
+				}
+			}
+		}
+	}
+	pop_happiness = @pif_buildings_building_resort_major_capital_triggered_planet_modifier_pop_happiness_d2940eff48aaa69c
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_cyber_imperial = yes
+			has_edict = neurocasted_spectacles
+			capital_scope = {
+				NOT = {
+					is_same_value = ROOT
+				}
+			}
+		}
+	}
+	pop_happiness = @pif_buildings_building_resort_major_capital_triggered_planet_modifier_pop_happiness_36d38a6f5d58f937
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			has_policy_flag = identity_fusion
+		}
+	}
+	planet_pop_assemblers_upkeep_mult = @pif_buildings_building_resort_major_capital_triggered_planet_modifier_planet_pop_assemblers_upkeep_mult_e61e998115a9f0fe
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			has_policy_flag = identity_initialization
+		}
+	}
+	planet_pop_assemblers_upkeep_mult = @pif_buildings_building_resort_major_capital_triggered_planet_modifier_planet_pop_assemblers_upkeep_mult_e2e9f2f25d75d128
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_democratic_authority = yes
+			has_country_flag = synth_physical
+		}
+	}
+	key = auth_synth_democratic_physical
+	planet_districts_upkeep_mult = @pif_buildings_building_resort_major_capital_triggered_planet_modifier_planet_districts_upkeep_mult_f988d2ae3ebc8d14_auth_synth_democratic_physical
+	mult = value:count_any_districts
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_democratic_authority = yes
+			has_country_flag = synth_physical
+		}
+	}
+	key = auth_synth_democratic_physical
+	pop_cat_specialist_bonus_workforce_mult = @pif_buildings_building_resort_major_capital_triggered_planet_modifier_pop_cat_specialist_bonus_workforce_mul_79f594a2ba9b353e_auth_synth_democratic_physical
+	mult = value:count_any_districts
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			has_active_tradition = tr_virtuality_5
+		}
+		has_planetary_ascension_tier >= 1
+	}
+	planet_max_districts_add = @pif_buildings_building_resort_major_capital_triggered_planet_modifier_planet_max_districts_add_17d50ff00c38f2c2
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			has_active_tradition = tr_virtuality_5
+		}
+		has_planetary_ascension_tier >= 5
+	}
+	planet_max_districts_add = @pif_buildings_building_resort_major_capital_triggered_planet_modifier_planet_max_districts_add_10b8a8ac675e06d9
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			has_active_tradition = tr_virtuality_5
+		}
+		has_planetary_ascension_tier >= 10
+	}
+	planet_max_districts_add = @pif_buildings_building_resort_major_capital_triggered_planet_modifier_planet_max_districts_add_8a45c6320d6f5cc4
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_gestalt = yes
+			has_active_tradition = tr_synthetics_prefabricated_components_machine
+		}
+	}
+	job_replicator_add = @pif_buildings_building_resort_major_capital_triggered_planet_modifier_job_replicator_add_7fc86e7fe9404e5a
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			has_corporate_government = yes
+		}
+		is_capital = yes
+	}
+	job_trader_add = @pif_buildings_building_resort_major_capital_triggered_planet_modifier_job_trader_add_1320dfbc0e5329be
+	mult = owner.modifier:job_capital_trader_add
+}
 triggered_country_modifier = {
 	potential = {
 		exists = owner
 		is_capital = yes
 		owner = {
-			is_megacorp = yes
+			has_corporate_government = yes
 			has_origin = origin_evolutionary_predators
 			is_mutation_authority = yes
 		}
 	}
-	commercial_pact_mult = @pif_building_resort_major_capital_tpm_commercial_pact_mult_1
+	commercial_pact_mult = @pif_buildings_building_resort_major_capital_triggered_country_modifier_commercial_pact_mult_780e01fa87936a34
 	mult = owner.species.species_traits_evopred_count
 }
-
+triggered_country_modifier = {
+	potential = {
+		has_deposit = d_relic_arkship
+		has_ancrel = yes
+	}
+	category_archaeostudies_research_speed_mult = @pif_buildings_building_resort_major_capital_triggered_country_modifier_category_archaeostudies_research_spee_cee186c89a2c8c79
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			AND = {
+				has_origin = origin_storm_chasers
+				has_technology = tech_industrial_storm_protection
+			}
+		}
+		solar_system? = {
+			has_star_flag = storm_system
+		}
+	}
+	modifier = {
+		planet_miners_minerals_produces_add = @pif_buildings_building_resort_major_capital_triggered_planet_modifier_modifier_planet_miners_minerals_produc_dced4252fdabe0c2
+		planet_farmers_food_produces_add = @pif_buildings_building_resort_major_capital_triggered_planet_modifier_modifier_planet_farmers_food_produces__71f2129325c94bb0
+		planet_technician_energy_produces_add = @pif_buildings_building_resort_major_capital_triggered_planet_modifier_modifier_planet_technician_energy_prod_44cf5399572b8352
+	}
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			AND = {
+				has_origin = origin_storm_chasers
+				has_technology = tech_advanced_industrial_storm_protection
+			}
+		}
+		solar_system? = {
+			has_star_flag = storm_system
+		}
+	}
+	modifier = {
+		planet_miners_minerals_produces_add = @pif_buildings_building_resort_major_capital_triggered_planet_modifier_modifier_planet_miners_minerals_produc_79c768326ac4ba70
+		planet_farmers_food_produces_add = @pif_buildings_building_resort_major_capital_triggered_planet_modifier_modifier_planet_farmers_food_produces__0bc6411fb92288cd
+		planet_technician_energy_produces_add = @pif_buildings_building_resort_major_capital_triggered_planet_modifier_modifier_planet_technician_energy_prod_b9ff31a7227fb7cd
+	}
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_galactic_community_member = yes
+			AND = {
+				has_origin = origin_storm_chasers
+				has_technology = tech_industrial_storm_protection
+			}
+		}
+	}
+	modifier = {
+		planet_miners_produces_mult = @pif_buildings_building_resort_major_capital_triggered_planet_modifier_modifier_planet_miners_produces_mult_f996e9a07e880853
+		planet_farmers_produces_mult = @pif_buildings_building_resort_major_capital_triggered_planet_modifier_modifier_planet_farmers_produces_mult_ddf4d24adb408adb
+		planet_technician_produces_mult = @pif_buildings_building_resort_major_capital_triggered_planet_modifier_modifier_planet_technician_produces_mu_fa01e77cefa417ea
+	}
+	mult = value:storm_building_production_multiplier
+}
+triggered_planet_modifier = {
+	potential = {
+		has_cosmic_storms_dlc = yes
+		exists = owner
+		owner = {
+			has_origin = origin_storm_chasers
+		}
+	}
+	planet_jobs_unity_produces_mult = @pif_buildings_building_resort_major_capital_triggered_planet_modifier_planet_jobs_unity_produces_mult_812c09d603460fe7
+}
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
 		owner = {
 			is_gestalt = no
 			is_worker_coop_empire = no
-			has_active_tradition = tr_domination_imperious_architecture
+			has_tradition = tr_domination_imperious_architecture
 		}
 	}
-	planet_housing_add = @pif_building_resort_major_capital_planet_state_planet_housing_add_5
-	job_politician_add = @pif_building_resort_major_capital_jobs_job_politician_add_12
+	planet_housing_add = @pif_buildings_building_resort_major_capital_triggered_planet_modifier_planet_housing_add_c449368d6b083791
+	job_politician_add = @pif_buildings_building_resort_major_capital_triggered_planet_modifier_job_politician_add_5c3c862307684c4d
 	mult = value:imperious_architecture_scaling_value
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
 		owner = {
 			is_gestalt = no
 			is_worker_coop_empire = yes
-			has_active_tradition = tr_domination_imperious_architecture
+			has_tradition = tr_domination_imperious_architecture
 		}
 	}
-	planet_housing_add = @pif_building_resort_major_capital_planet_state_planet_housing_add_5
-	job_bureaucrat_add = @pif_building_resort_major_capital_jobs_job_bureaucrat_add_13
+	planet_housing_add = @pif_buildings_building_resort_major_capital_triggered_planet_modifier_planet_housing_add_c8c0f3ab332cd726
+	job_bureaucrat_add = @pif_buildings_building_resort_major_capital_triggered_planet_modifier_job_bureaucrat_add_92453f0099b2724e
 	mult = value:imperious_architecture_scaling_value
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
 		owner = {
 			is_hive_empire = yes
 			is_wilderness_empire = no
-			has_active_tradition = tr_domination_synaptic_extensions
+			has_tradition = tr_domination_imperious_architecture
 		}
 	}
-	planet_housing_add = @pif_building_resort_major_capital_planet_state_planet_housing_add_6
-	job_coordinator_add = @pif_building_resort_major_capital_jobs_job_coordinator_add_14
+	planet_housing_add = @pif_buildings_building_resort_major_capital_triggered_planet_modifier_planet_housing_add_9292f3c057514d04
+	job_coordinator_add = @pif_buildings_building_resort_major_capital_triggered_planet_modifier_job_coordinator_add_5cac7447017abce3
 	mult = value:imperious_architecture_scaling_value
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = leader
+		exists = owner
+		owner = {
+			is_gestalt = no
+			has_tradition = tr_aptitude_specialist_training
+		}
+	}
+	key = tr_aptitude_specialist_training
+	pop_cat_specialist_bonus_workforce_mult = @pif_buildings_building_resort_major_capital_triggered_planet_modifier_pop_cat_specialist_bonus_workforce_mul_dc4773f2f7a84b54_tr_aptitude_specialist_training
+	mult = leader.trigger:has_total_skill
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = leader
+		exists = owner
+		owner = {
+			is_hive_empire = yes
+			has_tradition = tr_aptitude_specialist_training
+		}
+	}
+	key = tr_aptitude_specialist_training_hive
+	pop_cat_complex_drone_bonus_workforce_mult = @pif_buildings_building_resort_major_capital_triggered_planet_modifier_pop_cat_complex_drone_bonus_workforce__0f0476c9a4b21b0f_tr_aptitude_specialist_training_hive
+	mult = leader.trigger:has_total_skill
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = leader
+		exists = owner
+		owner = {
+			is_machine_empire = yes
+			has_tradition = tr_aptitude_specialist_training
+		}
+	}
+	key = tr_aptitude_specialist_training_machine
+	pop_cat_complex_drone_bonus_workforce_mult = @pif_buildings_building_resort_major_capital_triggered_planet_modifier_pop_cat_complex_drone_bonus_workforce__ecc5befe8e21ca65_tr_aptitude_specialist_training_machine
+	mult = leader.trigger:has_total_skill
+}
+triggered_planet_modifier = {
+	potential = {
+		OR = {
+			has_carrier_flag = toxic_knights_arkship
+			has_planet_flag = toxic_knights_settled_world
+			has_planet_flag = toxic_knights_habitat
+		}
+		capital_tier >= 2
+		owner? = {
+			has_origin = origin_toxic_knights
+		}
+	}
+	job_knight_commander_add = @pif_buildings_building_resort_major_capital_triggered_planet_modifier_job_knight_commander_add_08699481acd5d86c
+	job_knight_add = @pif_buildings_building_resort_major_capital_triggered_planet_modifier_job_knight_add_098f7289e2d1f838
+}
+triggered_planet_modifier = {
+	potential = {
+		OR = {
+			has_carrier_flag = toxic_knights_arkship
+			has_planet_flag = toxic_knights_settled_world
+			has_planet_flag = toxic_knights_habitat
+		}
+		capital_tier >= 4
+		owner? = {
+			has_origin = origin_toxic_knights
+		}
+	}
+	job_knight_add = @pif_buildings_building_resort_major_capital_triggered_planet_modifier_job_knight_add_5d8bde56182100f5
+}
+triggered_planet_modifier = {
+	potential = {
+		planet_stability >= 0.9
+		exists = owner
+		owner = {
+			has_ethic = ethic_absolute_pacifist
+		}
+	}
+	planet_jobs_produces_mult = @pif_buildings_building_resort_major_capital_triggered_planet_modifier_planet_jobs_produces_mult_3b4b957719e92482
+}
+triggered_planet_modifier = {
+	potential = {
+		has_carrier_flag = used_decision_ideology_authority
+		owner? = {
+			is_hive_empire = no
+			is_machine_empire = no
+		}
+	}
+	job_politician_add = @pif_buildings_building_resort_major_capital_triggered_planet_modifier_job_politician_add_6b3389ae46e0d584
+}
+triggered_planet_modifier = {
+	potential = {
+		has_carrier_flag = used_decision_ideology_authority
+		owner? = {
+			is_hive_empire = yes
+		}
+	}
+	job_spawning_drone_add = @pif_buildings_building_resort_major_capital_triggered_planet_modifier_job_spawning_drone_add_08098db954a28d9c
+}
+triggered_planet_modifier = {
+	potential = {
+		has_carrier_flag = used_decision_ideology_authority
+		owner? = {
+			is_machine_empire = yes
+		}
+	}
+	job_replicator_add = @pif_buildings_building_resort_major_capital_triggered_planet_modifier_job_replicator_add_ee453a79bb709756
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			is_hive_empire = yes
+			has_active_tenet = tenet_homogeneity
+		}
+	}
+	job_spawning_drone_add = @pif_buildings_building_resort_major_capital_triggered_planet_modifier_job_spawning_drone_add_18d9fdb125bc8df2
+	mult = owner.modifier:capital_buildings_assembler_add
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			is_machine_empire = yes
+			has_active_tenet = tenet_homogeneity
+		}
+	}
+	job_replicator_add = @pif_buildings_building_resort_major_capital_triggered_planet_modifier_job_replicator_add_994345123f1fc195
+	mult = owner.modifier:capital_buildings_assembler_add
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			has_active_tradition = tr_synthetics_prefabricated_components
+		}
+	}
+	job_roboticist_add = @pif_buildings_building_resort_major_capital_triggered_planet_modifier_job_roboticist_add_a5d389ce590c0c53
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			has_valid_civic = civic_private_healthcare_corporate
+		}
+	}
+	job_healthcare_add = @pif_buildings_building_resort_major_capital_triggered_planet_modifier_job_healthcare_add_0a155065721821d3
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_worker_coop_empire = no
+			is_gestalt = no
+		}
+		OR = {
+			NOT = {
+				has_planet_flag = toxic_knights_habitat
+			}
+			NOT = {
+				owner = {
+					has_origin = origin_toxic_knights
+				}
+			}
+		}
+	}
+	job_politician_add = @pif_buildings_building_resort_major_capital_triggered_planet_modifier_job_politician_add_b455263ef9691e03
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_worker_coop_empire = yes
+		}
+	}
+	job_bureaucrat_add = @pif_buildings_building_resort_major_capital_triggered_planet_modifier_job_bureaucrat_add_209aa3e92c4c7014
+	mult = @pif_buildings_building_resort_major_capital_triggered_planet_modifier_mult_9c069c7961e212a3
 }

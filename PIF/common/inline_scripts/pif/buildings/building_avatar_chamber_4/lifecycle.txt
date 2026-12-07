@@ -1,10 +1,4 @@
-# PIF building category: LIFECYCLE
-# Vanilla building: building_avatar_chamber_4
-# Vanilla class: regular
-# Vanilla source: buildings/21_wilderness_buildings.txt
-
 can_demolish = yes
-
 destroy_trigger = {
 	exists = owner
 	OR = {
@@ -14,7 +8,6 @@ destroy_trigger = {
 		}
 	}
 }
-
 convert_to = {
 	building_corporate_forum
 	building_hypercomms_forum
@@ -22,7 +15,6 @@ convert_to = {
 	building_simulation_3
 	building_sensorium_3
 }
-
 on_queued = {
 	if = {
 		limit = {
@@ -52,7 +44,6 @@ on_queued = {
 		}
 	}
 }
-
 on_unqueued = {
 	unqueue_biomass_effect = yes
 }

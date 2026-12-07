@@ -1,18 +1,29 @@
-# PIF building category: ECONOMY
-# Vanilla building: building_league_offices
-# Vanilla class: regular
-# Vanilla source: buildings/08_unity_buildings.txt
-
 resources = {
 	category = planet_buildings
 	cost = {
-		minerals = @pif_building_league_offices_cost_cost_minerals_1
-		rare_crystals = @pif_building_league_offices_cost_cost_rare_crystals_2
-		minor_artifacts = @pif_building_league_offices_cost_cost_minor_artifacts_3
+		trigger = {
+			from? = {
+				is_nomadic = no
+			}
+		}
+		minerals = @pif_buildings_building_league_offices_resources_cost_minerals_5485ea415f208bd8
+	}
+	cost = {
+		trigger = {
+			from? = {
+				is_nomadic = yes
+			}
+		}
+		rare_crystals = @pif_buildings_building_league_offices_resources_cost_rare_crystals_49dab33747c91781
+		mult = @pif_buildings_building_league_offices_resources_cost_mult_fcb71f4454f04bff
+	}
+	cost = {
+		rare_crystals = @pif_buildings_building_league_offices_resources_cost_rare_crystals_5c0e70488d118b66
+		minor_artifacts = @pif_buildings_building_league_offices_resources_cost_minor_artifacts_185c15a0db5d64df
 	}
 	upkeep = {
-		energy = @pif_building_league_offices_upkeep_upkeep_energy_1
-		rare_crystals = @pif_building_league_offices_upkeep_upkeep_rare_crystals_2
+		energy = @pif_buildings_building_league_offices_resources_upkeep_energy_cd570cc3f84c7df5
+		rare_crystals = @pif_buildings_building_league_offices_resources_upkeep_rare_crystals_b518dba8e4eba8ef
 	}
 	cost = {
 		trigger = {
@@ -20,6 +31,6 @@ resources = {
 				is_wilderness_empire = yes
 			}
 		}
-		biomass = @pif_building_league_offices_cost_cost_biomass_4
+		biomass = @pif_buildings_building_league_offices_resources_cost_biomass_5489c192008b098e
 	}
 }

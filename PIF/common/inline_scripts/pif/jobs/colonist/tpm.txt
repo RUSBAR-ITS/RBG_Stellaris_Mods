@@ -1,14 +1,6 @@
-# PIF job category: TPM
-# Vanilla job: colonist
-# Vanilla class: worker
-# Vanilla source: pop_jobs/03_worker_jobs.txt
-
-triggered_planet_modifier = {
-	potential = {
-		always = yes
-	}
-	planet_building_build_speed_mult = @pif_colonist_tpm_planet_building_build_speed_mult_1
-	planet_stability_add = @pif_colonist_tpm_planet_stability_add_2
-	pop_happiness = @pif_colonist_tpm_pop_happiness_3
-	planet_resettlement_unemployed_destination_mult = @pif_colonist_tpm_planet_resettlement_unemployed_destination_mult_4
+planet_modifier = {
+	planet_building_build_speed_mult = @pif_jobs_colonist_planet_modifier_planet_building_build_speed_mult_f4e0c2f2cf2c4208
+	planet_stability_add = @pif_jobs_colonist_planet_modifier_planet_stability_add_5cdaa6a4e9e3e42f
+	pop_happiness = @pif_jobs_colonist_planet_modifier_pop_happiness_9ce1aa3e85a318cf
+	planet_resettlement_unemployed_destination_mult = @pif_jobs_colonist_planet_modifier_planet_resettlement_unemployed_destination_mult_979b78d73a962d31
 }

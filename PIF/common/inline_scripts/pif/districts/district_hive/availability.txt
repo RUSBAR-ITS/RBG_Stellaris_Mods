@@ -1,11 +1,10 @@
-# PIF category: AVAILABILITY
-# Vanilla district: district_hive
-# Vanilla source: districts/00_urban_districts.txt
-
 potential = {
 	exists = owner
 	owner = {
-		is_hive_empire = yes
+		OR = {
+			is_hive_empire = yes
+			is_country_type = swarm
+		}
 		is_wilderness_empire = no
 	}
 	OR = {
@@ -22,7 +21,6 @@ potential = {
 		}
 	}
 }
-
 allow = {
 	hidden_trigger = {
 		NOT = {
@@ -32,7 +30,7 @@ allow = {
 	custom_tooltip = {
 		fail_text = arcology_project_construction_fail_tt
 		NOT = {
-			has_planet_flag = arcology_project_construction
+			has_carrier_flag = arcology_project_construction
 		}
 	}
 }

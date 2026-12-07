@@ -1,18 +1,11 @@
-# PIF job category: TPM
-# Vanilla job: reassigner
-# Vanilla class: specialist
-# Vanilla source: pop_jobs/02_specialist_jobs.txt
-
 triggered_planet_modifier = {
-	fake_pop_growth_mod = @pif_reassigner_tpm_fake_pop_growth_mod_1
+	fake_pop_growth_mod = @pif_jobs_reassigner_triggered_planet_modifier_fake_pop_growth_mod
 }
-
 triggered_planet_modifier = {
 	potential = {
-		exists = owner
-		owner = {
+		owner? = {
 			has_edict = sacrifice_bounty_zombie
 		}
 	}
-	fake_pop_growth_mod = @pif_reassigner_tpm_fake_pop_growth_mod_1
+	fake_pop_growth_mod = @pif_jobs_reassigner_triggered_planet_modifier_fake_pop_growth_mod_21cb0e9aacb20487
 }

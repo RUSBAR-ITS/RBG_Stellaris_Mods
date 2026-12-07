@@ -1,6 +1,27 @@
-# PIF job category: COUNTRY_MODIFIERS
-# Vanilla job: coordinator
-# Vanilla class: complex_drone
-# Vanilla source: pop_jobs/04_gestalt_jobs.txt
-
-# Empty PIF job category hook.
+triggered_country_modifier = {
+	potential = {
+		owner = {
+			has_active_tenet = tenet_higher_law
+		}
+	}
+	country_edict_fund_add = @pif_jobs_coordinator_triggered_country_modifier_country_edict_fund_add_f58e88d077030818
+	mult = owner.modifier:tenet_higher_law_edict_modifier
+}
+triggered_country_modifier = {
+	potential = {
+		owner = {
+			has_active_tenet = tenet_higher_law
+		}
+	}
+	council_agenda_progress_speed = @pif_jobs_coordinator_triggered_country_modifier_council_agenda_progress_speed_8978026c32ff3a2b
+	mult = owner.modifier:tenet_higher_law_agenda_modifier
+}
+triggered_country_modifier = {
+	potential = {
+		owner? = {
+			has_active_tenet = tenet_spectacle_of_authority
+		}
+	}
+	country_edict_fund_add = @pif_jobs_coordinator_triggered_country_modifier_country_edict_fund_add_8ab5f183a5d00a0f
+	mult = owner.modifier:tenet_spectacle_of_authority_edict_modifier
+}

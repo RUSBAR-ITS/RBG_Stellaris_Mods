@@ -1,25 +1,20 @@
-# PIF building category: ECONOMY
-# Vanilla building: building_fe_lab_1
-# Vanilla class: regular
-# Vanilla source: buildings/13_fallen_empire_buildings.txt
-
 resources = {
 	category = planet_buildings
 	cost = {
-		alloys = @pif_building_fe_lab_1_cost_cost_alloys_1
-		exotic_gases = @pif_building_fe_lab_1_cost_cost_exotic_gases_2
+		alloys = @pif_buildings_building_fe_lab_1_resources_cost_alloys_d44b6758da0beaf9
+		exotic_gases = @pif_buildings_building_fe_lab_1_resources_cost_exotic_gases_660b798d6e08a6e8
 	}
 	upkeep = {
-		alloys = @pif_building_fe_lab_1_upkeep_upkeep_alloys_1
-		energy = @pif_building_fe_lab_1_upkeep_upkeep_energy_2
-		exotic_gases = @pif_building_fe_lab_1_upkeep_upkeep_exotic_gases_3
+		alloys = @pif_buildings_building_fe_lab_1_resources_upkeep_alloys_97ef3e04cb7dd70f
+		energy = @pif_buildings_building_fe_lab_1_resources_upkeep_energy_cd570cc3f84c7df5
+		exotic_gases = @pif_buildings_building_fe_lab_1_resources_upkeep_exotic_gases_9c26532979164b0e
 	}
 	cost = {
 		trigger = {
-			owner = {
+			owner? = {
 				is_wilderness_empire = yes
 			}
 		}
-		biomass = @pif_building_fe_lab_1_cost_cost_biomass_3
+		biomass = @pif_buildings_building_fe_lab_1_resources_cost_biomass_745683bd83e86c9b
 	}
 }

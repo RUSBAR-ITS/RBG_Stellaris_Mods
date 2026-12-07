@@ -1,8 +1,3 @@
-# PIF building category: JOBS
-# Vanilla building: building_commercial_megaplex
-# Vanilla class: regular
-# Vanilla source: buildings/06_trade_buildings.txt
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -10,9 +5,8 @@ triggered_planet_modifier = {
 			is_gestalt = no
 		}
 	}
-	job_trader_add = @pif_building_commercial_megaplex_jobs_job_trader_add_1
+	job_trader_add = @pif_buildings_building_commercial_megaplex_triggered_planet_modifier_job_trader_add_b340f13ddf0c410a
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -21,10 +15,9 @@ triggered_planet_modifier = {
 			has_active_tradition = tr_mercantile_commercial_enterprise
 		}
 	}
-	job_trader_add = @pif_building_commercial_megaplex_jobs_job_trader_add_1
-	mult = @pif_building_commercial_megaplex_jobs_job_trader_add_2
+	job_trader_add = @pif_buildings_building_commercial_megaplex_triggered_planet_modifier_job_trader_add_4504820ba3252949
+	mult = @pif_buildings_building_commercial_megaplex_triggered_planet_modifier_mult_7e4a2d6c0f65acb3
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -32,9 +25,8 @@ triggered_planet_modifier = {
 			is_gestalt = yes
 		}
 	}
-	job_logistics_drone_add = @pif_building_commercial_megaplex_jobs_job_logistics_drone_add_3
+	job_logistics_drone_add = @pif_buildings_building_commercial_megaplex_triggered_planet_modifier_job_logistics_drone_add_20fcbeef00d739e5
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -43,6 +35,6 @@ triggered_planet_modifier = {
 			has_active_tradition = tr_logistics_2
 		}
 	}
-	job_logistics_drone_add = @pif_building_commercial_megaplex_jobs_job_logistics_drone_add_3
-	mult = @pif_building_commercial_megaplex_jobs_job_logistics_drone_add_4
+	job_logistics_drone_add = @pif_buildings_building_commercial_megaplex_triggered_planet_modifier_job_logistics_drone_add_08c53f20c6ecedbd
+	mult = @pif_buildings_building_commercial_megaplex_triggered_planet_modifier_mult_80f3220dc8050c97
 }

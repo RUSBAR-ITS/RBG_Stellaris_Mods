@@ -1,8 +1,3 @@
-# PIF job category: ECONOMY
-# Vanilla job: overlord_offspring_drone_feeder
-# Vanilla class: specialist
-# Vanilla source: pop_jobs/08_overlord_jobs.txt
-
 resources = {
 	category = planet_overlord_offspring_drone_feeder
 	upkeep = {
@@ -12,7 +7,7 @@ resources = {
 				is_lithoid = yes
 			}
 		}
-		minerals = @pif_overlord_offspring_drone_feeder_job_upkeep_upkeep_minerals_1
+		minerals = @pif_jobs_overlord_offspring_drone_feeder_resources_upkeep_minerals_8cdd045810230473
 	}
 	upkeep = {
 		trigger = {
@@ -21,13 +16,12 @@ resources = {
 				country_uses_food = yes
 			}
 		}
-		food = @pif_overlord_offspring_drone_feeder_job_upkeep_upkeep_food_2
+		food = @pif_jobs_overlord_offspring_drone_feeder_resources_upkeep_food_503714b16b86f913
 	}
 }
-
 overlord_resources = {
 	category = planet_overlord_offspring_drone_feeder
 	produces = {
-		society_research = @pif_overlord_offspring_drone_feeder_overlord_output_overlord_output_society_research_1
+		society_research = @pif_jobs_overlord_offspring_drone_feeder_overlord_resources_produces_society_research_22d08420376872e7
 	}
 }

@@ -1,13 +1,7 @@
-# PIF job category: POP_CONFIG
-# Vanilla job: politician
-# Vanilla class: ruler
-# Vanilla source: pop_jobs/01_ruler_jobs.txt
-
 tags = {
 	unity
 	amenities
 }
-
 triggered_tags = {
 	trigger = {
 		OR = {
@@ -21,29 +15,26 @@ triggered_tags = {
 			politician_is_pyrocrat = yes
 			politician_is_ashbroker = yes
 			politician_is_blazing_harbinger = yes
+			politician_is_sacred_path_elite = yes
 		}
 	}
 	tags = {
 		psionic_aura
 	}
 }
-
 weight = {
-	weight = @pif_politician_job_weight_weight_1
-	mult = value:job_weights_modifier|JOB|politician|RESOURCE|unity|
+	weight = @pif_jobs_politician_weight_weight_afd88186864fd345
 	mult = value:scripted_modifier_job_weight_mult|MODIFIER|pop_job_amenities_mult|
 	modifier = {
-		factor = @pif_politician_job_weight_factor_2
+		factor = @pif_jobs_politician_weight_modifier_factor_f9fb34f722063290
 		has_citizenship_rights = no
 		NOT = {
 			has_trait = trait_mechanical
 		}
 	}
 	modifier = {
-		factor = @pif_politician_job_weight_factor_3
-		exists = planet
-		exists = planet.controller
-		planet.controller = {
+		factor = @pif_jobs_politician_weight_modifier_factor_f1e324ecc9f1c518
+		colony.controller? = {
 			OR = {
 				is_country_type = swarm
 				is_country_type = ai_empire
@@ -51,7 +42,6 @@ weight = {
 		}
 	}
 }
-
 auto_trait_prio = {
 	trait_charismatic
 	trait_crafted_smiles
@@ -60,13 +50,82 @@ auto_trait_prio = {
 	trait_malleable_ameneties
 	trait_adaptive_amenities
 }
-
-promotion = {
-	time = @pif_politician_promotion_time_1
-	effect = {
-		pop_amount_change_category = {
-			CATEGORY = ruler
-			AMOUNT = local_pop_amount
+leader_background_class_weight = {
+	official = @pif_jobs_politician_leader_background_class_weight_official
+	commander = {
+		base = @pif_jobs_politician_leader_background_class_weight_commander_base
+		modifier = {
+			add = @pif_jobs_politician_leader_background_class_weight_commander_modifier_add_d45ff5372163e11c
+			politician_is_noble = yes
+		}
+	}
+	scientist = {
+		base = @pif_jobs_politician_leader_background_class_weight_scientist_base
+		modifier = {
+			add = @pif_jobs_politician_leader_background_class_weight_scientist_modifier_add_0f5d5f470a404534
+			OR = {
+				politician_is_noble = yes
+				politician_is_science_director = yes
+			}
+		}
+	}
+}
+leader_background_ethic_weight = {
+	ethic_spiritualist = {
+		base = @pif_jobs_politician_leader_background_ethic_weight_ethic_spiritualist_base
+		modifier = {
+			add = @pif_jobs_politician_leader_background_ethic_weight_ethic_spiritualist_modifier_add_dbcf325b9ecb175f
+			OR = {
+				politician_is_high_priest = yes
+				politician_is_technophant = yes
+				politician_is_fire_oracle = yes
+				politician_is_blazewright = yes
+				politician_is_radiant_priest = yes
+				politician_is_pyrocrat = yes
+				politician_is_ashbroker = yes
+				politician_is_blazing_harbinger = yes
+				politician_is_superstitious_beliefs_high_priest = yes
+				politician_is_superstitious_beliefs_high_priest_corporate = yes
+				politician_is_sacred_path_elite = yes
+			}
+		}
+	}
+	ethic_authoritarian = {
+		base = @pif_jobs_politician_leader_background_ethic_weight_ethic_authoritarian_base
+		modifier = {
+			add = @pif_jobs_politician_leader_background_ethic_weight_ethic_authoritarian_modifier_add_457f1ef4fc6e91b4
+			OR = {
+				politician_is_noble = yes
+				politician_is_planetary_warden = yes
+			}
+		}
+	}
+	ethic_xenophile = {
+		base = @pif_jobs_politician_leader_background_ethic_weight_ethic_xenophile_base
+		modifier = {
+			add = @pif_jobs_politician_leader_background_ethic_weight_ethic_xenophile_modifier_add_b71179e039b984d2
+			OR = {
+				politician_is_merchant = yes
+				politician_is_executive = yes
+			}
+		}
+	}
+	ethic_materialist = {
+		base = @pif_jobs_politician_leader_background_ethic_weight_ethic_materialist_base
+		modifier = {
+			add = @pif_jobs_politician_leader_background_ethic_weight_ethic_materialist_modifier_add_2ea147d8cff1b146
+			OR = {
+				politician_is_science_director = yes
+				politician_is_augmentation_merchant = yes
+				politician_is_visionary = yes
+			}
+		}
+	}
+	ethic_xenophobe = {
+		base = @pif_jobs_politician_leader_background_ethic_weight_ethic_xenophobe_base
+		modifier = {
+			add = @pif_jobs_politician_leader_background_ethic_weight_ethic_xenophobe_modifier_add_19aeaf89cc3fd644
+			politician_is_planetary_warden = yes
 		}
 	}
 }

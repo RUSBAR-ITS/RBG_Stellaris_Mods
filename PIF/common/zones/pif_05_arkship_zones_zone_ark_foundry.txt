@@ -1,0 +1,17 @@
+zone_ark_foundry = {
+	icon = GFX_district_specialization_ark_research_alloys_support
+	base_buildtime = @pif_zones_zone_ark_foundry_base_buildtime
+	triggered_desc = {
+		trigger = {
+			always = yes
+		}
+		text = zone_research_unity_triggered_desc
+	}
+	max_buildings = @pif_zone_ark_foundry_building_capacity_max_buildings_1
+	inline_script = "pif/zones/zone_ark_foundry/availability"
+	inline_script = "pif/zones/zone_ark_foundry/zone_config"
+	inline_script = "pif/zones/zone_ark_foundry/economy"
+	inline_script = "pif/zones/zone_ark_foundry/tpm"
+	inline_script = "pif/zones/zone_ark_foundry/lifecycle"
+	inline_script = "pif/zones/zone_ark_foundry/ai"
+}

@@ -1,0 +1,19 @@
+included_building_sets = {
+	generator
+	fortress
+	generator_automation
+	fallen_empire_generator
+}
+triggered_buildings = {
+	trigger = {
+		owner? = {
+			has_active_tenet = tenet_autonomy
+		}
+	}
+	included_building_sets = {
+		research
+	}
+}
+zone_sets = {
+	ark_reactor
+}

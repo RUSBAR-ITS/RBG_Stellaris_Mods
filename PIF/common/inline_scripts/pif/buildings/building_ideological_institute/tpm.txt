@@ -1,0 +1,112 @@
+triggered_planet_modifier = {
+	colony_ideological_reach_mult = @pif_buildings_building_ideological_institute_triggered_planet_modifier_colony_ideological_reach_mult_302591a64d14eef7
+}
+triggered_country_modifier = {
+	hall_ideological_reach_mult = @pif_buildings_building_ideological_institute_triggered_country_modifier_hall_ideological_reach_mult_4f88379ae55b476f
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_gestalt = no
+		}
+	}
+	job_culture_worker_add = @pif_buildings_building_ideological_institute_triggered_planet_modifier_job_culture_worker_add_caca141849d5ab7c
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_gestalt = yes
+		}
+	}
+	job_culture_worker_gestalt_add = @pif_buildings_building_ideological_institute_triggered_planet_modifier_job_culture_worker_gestalt_add_d3bf7e493ecfd55c
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			exists = ideology
+		}
+		owner.ideology = {
+			is_militarist = yes
+		}
+	}
+	pop_ethic_militarist_attraction_mult = @pif_buildings_building_ideological_institute_triggered_planet_modifier_pop_ethic_militarist_attraction_mult_a54c893f6af43e43
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			exists = ideology
+		}
+		owner.ideology = {
+			is_pacifist = yes
+		}
+	}
+	pop_ethic_pacifist_attraction_mult = @pif_buildings_building_ideological_institute_triggered_planet_modifier_pop_ethic_pacifist_attraction_mult_07648812e226b120
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			exists = ideology
+		}
+		owner.ideology = {
+			is_materialist = yes
+		}
+	}
+	pop_ethic_materialist_attraction_mult = @pif_buildings_building_ideological_institute_triggered_planet_modifier_pop_ethic_materialist_attraction_mult_2f10fc5f2886d0c8
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			exists = ideology
+		}
+		owner.ideology = {
+			is_spiritualist = yes
+		}
+	}
+	pop_ethic_spiritualist_attraction_mult = @pif_buildings_building_ideological_institute_triggered_planet_modifier_pop_ethic_spiritualist_attraction_mult_803d939fde95bf8e
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			exists = ideology
+		}
+		owner.ideology = {
+			is_xenophile = yes
+		}
+	}
+	pop_ethic_xenophile_attraction_mult = @pif_buildings_building_ideological_institute_triggered_planet_modifier_pop_ethic_xenophile_attraction_mult_5af24801f5d3e850
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			exists = ideology
+		}
+		owner.ideology = {
+			is_xenophobe = yes
+		}
+	}
+	pop_ethic_xenophobe_attraction_mult = @pif_buildings_building_ideological_institute_triggered_planet_modifier_pop_ethic_xenophobe_attraction_mult_ac04fc2507cc1c0a
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			exists = ideology
+		}
+		owner.ideology = {
+			is_authoritarian = yes
+		}
+	}
+	pop_ethic_authoritarian_attraction_mult = @pif_buildings_building_ideological_institute_triggered_planet_modifier_pop_ethic_authoritarian_attraction_mul_26fc1d42afde5096
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			exists = ideology
+		}
+		owner.ideology = {
+			is_egalitarian = yes
+		}
+	}
+	pop_ethic_egalitarian_attraction_mult = @pif_buildings_building_ideological_institute_triggered_planet_modifier_pop_ethic_egalitarian_attraction_mult_c4e17747931732e2
+}

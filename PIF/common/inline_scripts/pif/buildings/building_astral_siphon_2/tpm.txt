@@ -1,6 +1,38 @@
-# PIF building category: TPM
-# Vanilla building: building_astral_siphon_2
-# Vanilla class: regular
-# Vanilla source: buildings/18_astral_planes_buildings.txt
-
-# Empty PIF building category hook.
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_wilderness_empire = yes
+			has_tradition = tr_purity_finish
+		}
+	}
+	planet_building_build_speed_mult = @pif_buildings_building_astral_siphon_2_triggered_planet_modifier_planet_building_build_speed_mult_9f9683fa61e49152
+	planet_decision_enact_speed_mult = @pif_buildings_building_astral_siphon_2_triggered_planet_modifier_planet_decision_enact_speed_mult_2180c8b8b6cd95eb
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_gestalt = no
+		}
+	}
+	planet_physicists_consumer_goods_upkeep_add = @pif_buildings_building_astral_siphon_2_triggered_planet_modifier_planet_physicists_consumer_goods_upkee_b60e05e61391503c
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_machine_empire = yes
+		}
+	}
+	planet_physicists_energy_upkeep_add = @pif_buildings_building_astral_siphon_2_triggered_planet_modifier_planet_physicists_energy_upkeep_add_98ecbe843ca20696
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_hive_empire = yes
+		}
+	}
+	planet_physicists_minerals_upkeep_add = @pif_buildings_building_astral_siphon_2_triggered_planet_modifier_planet_physicists_minerals_upkeep_add_be87102edf936669
+}

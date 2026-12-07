@@ -1,0 +1,17 @@
+zone_ark_industrial = {
+	icon = GFX_district_specialization_ark_research_alloys_support
+	base_buildtime = @pif_zones_zone_ark_industrial_base_buildtime
+	triggered_desc = {
+		trigger = {
+			always = yes
+		}
+		text = zone_research_unity_triggered_desc
+	}
+	max_buildings = @pif_zone_ark_industrial_building_capacity_max_buildings_1
+	inline_script = "pif/zones/zone_ark_industrial/availability"
+	inline_script = "pif/zones/zone_ark_industrial/zone_config"
+	inline_script = "pif/zones/zone_ark_industrial/economy"
+	inline_script = "pif/zones/zone_ark_industrial/tpm"
+	inline_script = "pif/zones/zone_ark_industrial/lifecycle"
+	inline_script = "pif/zones/zone_ark_industrial/ai"
+}

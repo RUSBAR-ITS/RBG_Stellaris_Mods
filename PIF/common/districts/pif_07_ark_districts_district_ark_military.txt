@@ -1,0 +1,118 @@
+@base_cost = 150
+@city_cost = 250
+district_ark_military = {
+	base_buildtime = @pif_districts_district_ark_military_base_buildtime
+	overlay_icon = GFX_district_fortress
+	gridbox = district_arcology_fortress
+	show_on_uncolonized = {
+		uses_district_set = nomad
+	}
+	triggered_name = {
+		trigger = {
+			has_zone = {
+				zone = zone_ark_military_eco
+			}
+		}
+		text = zone_ark_military_eco
+	}
+	triggered_flavor_desc = {
+		trigger = {
+			has_zone = {
+				zone = zone_ark_military_eco
+			}
+		}
+		text = zone_ark_military_eco_desc
+	}
+	triggered_name = {
+		trigger = {
+			has_zone = {
+				zone = zone_ark_shipwright
+			}
+		}
+		text = zone_ark_shipwright
+	}
+	triggered_flavor_desc = {
+		trigger = {
+			has_zone = {
+				zone = zone_ark_shipwright
+			}
+		}
+		text = zone_ark_shipwright_desc
+	}
+	triggered_name = {
+		trigger = {
+			has_zone = {
+				zone = zone_ark_missile_silos
+			}
+		}
+		text = zone_ark_missile_silos
+	}
+	triggered_flavor_desc = {
+		trigger = {
+			has_zone = {
+				zone = zone_ark_missile_silos
+			}
+		}
+		text = zone_ark_missile_silos_desc
+	}
+	triggered_name = {
+		trigger = {
+			has_zone = {
+				zone = zone_ark_ammunition_lines
+			}
+		}
+		text = zone_ark_ammunition_lines
+	}
+	triggered_flavor_desc = {
+		trigger = {
+			has_zone = {
+				zone = zone_ark_ammunition_lines
+			}
+		}
+		text = zone_ark_ammunition_lines_desc
+	}
+	triggered_name = {
+		trigger = {
+			has_zone = {
+				zone = zone_ark_laser_capacitors
+			}
+		}
+		text = zone_ark_laser_capacitors
+	}
+	triggered_flavor_desc = {
+		trigger = {
+			has_zone = {
+				zone = zone_ark_laser_capacitors
+			}
+		}
+		text = zone_ark_laser_capacitors_desc
+	}
+	triggered_name = {
+		trigger = {
+			has_zone = {
+				zone = zone_ark_flight_decks
+			}
+		}
+		text = zone_ark_flight_decks
+	}
+	triggered_flavor_desc = {
+		trigger = {
+			has_zone = {
+				zone = zone_ark_flight_decks
+			}
+		}
+		text = zone_ark_flight_decks_desc
+	}
+	triggered_name = {
+		text = district_ark_military_name
+	}
+	triggered_flavor_desc = {
+		text = district_ark_military_flavor_desc
+	}
+	inline_script = "pif/districts/district_ark_military/zone_slots"
+	inline_script = "pif/districts/district_ark_military/availability"
+	inline_script = "pif/districts/district_ark_military/economic"
+	inline_script = "pif/districts/district_ark_military/tpm"
+	inline_script = "pif/districts/district_ark_military/lifecycle"
+	inline_script = "pif/districts/district_ark_military/ai"
+}

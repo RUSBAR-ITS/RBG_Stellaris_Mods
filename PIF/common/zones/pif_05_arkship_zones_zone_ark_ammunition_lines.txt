@@ -1,0 +1,14 @@
+zone_ark_ammunition_lines = {
+	icon = GFX_district_specialization_gun
+	base_buildtime = @pif_zones_zone_ark_ammunition_lines_base_buildtime
+	triggered_desc = {
+		text = zone_ark_ammunition_lines_module_synergy_tt
+	}
+	max_buildings = @pif_zone_ark_ammunition_lines_building_capacity_max_buildings_1
+	inline_script = "pif/zones/zone_ark_ammunition_lines/availability"
+	inline_script = "pif/zones/zone_ark_ammunition_lines/zone_config"
+	inline_script = "pif/zones/zone_ark_ammunition_lines/economy"
+	inline_script = "pif/zones/zone_ark_ammunition_lines/tpm"
+	inline_script = "pif/zones/zone_ark_ammunition_lines/lifecycle"
+	inline_script = "pif/zones/zone_ark_ammunition_lines/ai"
+}

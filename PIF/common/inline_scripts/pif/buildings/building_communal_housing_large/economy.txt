@@ -1,16 +1,27 @@
-# PIF building category: ECONOMY
-# Vanilla building: building_communal_housing_large
-# Vanilla class: regular
-# Vanilla source: buildings/07_amenity_buildings.txt
-
 resources = {
 	category = planet_buildings
 	cost = {
-		minerals = @pif_building_communal_housing_large_cost_cost_minerals_1
-		rare_crystals = @pif_building_communal_housing_large_cost_cost_rare_crystals_2
+		trigger = {
+			from? = {
+				is_nomadic = no
+			}
+		}
+		minerals = @pif_buildings_building_communal_housing_large_resources_cost_minerals_5485ea415f208bd8
+	}
+	cost = {
+		trigger = {
+			from? = {
+				is_nomadic = yes
+			}
+		}
+		alloys = @pif_buildings_building_communal_housing_large_resources_cost_alloys_c458cfce19bb4533
+		mult = @pif_buildings_building_communal_housing_large_resources_cost_mult_fcb71f4454f04bff
+	}
+	cost = {
+		rare_crystals = @pif_buildings_building_communal_housing_large_resources_cost_rare_crystals_5c0e70488d118b66
 	}
 	upkeep = {
-		energy = @pif_building_communal_housing_large_upkeep_upkeep_energy_1
-		rare_crystals = @pif_building_communal_housing_large_upkeep_upkeep_rare_crystals_2
+		energy = @pif_buildings_building_communal_housing_large_resources_upkeep_energy_cd570cc3f84c7df5
+		rare_crystals = @pif_buildings_building_communal_housing_large_resources_upkeep_rare_crystals_b518dba8e4eba8ef
 	}
 }

@@ -1,19 +1,14 @@
-# PIF zone category: AVAILABILITY
-# Vanilla zone: zone_habitat_rare_crystals
-# Vanilla source: zones/01_habitat_zones.txt
-
 potential = {
 	has_rare_crystals_deposit = yes
 }
-
 unlock = {
 	hidden_trigger = {
 		has_rare_crystals_deposit = yes
-		exists = owner
 	}
-	owner = {
+	owner? = {
 		has_technology = tech_mine_rare_crystals
 	}
 }
-
-show_in_tech = tech_mine_rare_crystals
+planet_limit = {
+	base = @pif_zones_zone_habitat_rare_crystals_planet_limit_base_4a3136aa6a6b3245
+}

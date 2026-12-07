@@ -1,0 +1,12 @@
+potential = {
+	owner? = {
+		has_technology = tech_strike_craft_1
+	}
+}
+show_in_tech = tech_strike_craft_1
+show_tech_unlock_if = {
+	is_nomadic = yes
+	NOT = {
+		has_origin = origin_forever_cruise
+	}
+}

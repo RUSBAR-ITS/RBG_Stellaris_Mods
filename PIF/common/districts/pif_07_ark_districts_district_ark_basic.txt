@@ -1,0 +1,27 @@
+@base_cost = 150
+@city_cost = 250
+district_ark_basic = {
+	base_buildtime = @pif_districts_district_ark_basic_base_buildtime
+	gridbox = district_city
+	show_on_uncolonized = {
+		uses_district_set = nomad
+	}
+	triggered_name = {
+		trigger = {
+			uses_district_set = nomad
+		}
+		text = district_ark_basic_name
+	}
+	triggered_flavor_desc = {
+		trigger = {
+			uses_district_set = nomad
+		}
+		text = district_ark_basic_desc
+	}
+	inline_script = "pif/districts/district_ark_basic/zone_slots"
+	inline_script = "pif/districts/district_ark_basic/availability"
+	inline_script = "pif/districts/district_ark_basic/economic"
+	inline_script = "pif/districts/district_ark_basic/tpm"
+	inline_script = "pif/districts/district_ark_basic/lifecycle"
+	inline_script = "pif/districts/district_ark_basic/ai"
+}

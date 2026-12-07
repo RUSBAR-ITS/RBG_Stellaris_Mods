@@ -1,6 +1,58 @@
-# PIF building category: TPM
-# Vanilla building: building_experimentation_chambers_1
-# Vanilla class: regular
-# Vanilla source: buildings/23_shroud_buildings.txt
-
-# Empty PIF building category hook.
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_gestalt = no
+		}
+	}
+	pop_ethic_materialist_attraction_mult = @pif_buildings_building_experimentation_chambers_1_triggered_planet_modifier_pop_ethic_materialist_attraction_mult_a12a57d96b46fe92
+}
+triggered_planet_modifier = {
+	potential = {
+		OR = {
+			is_scope_valid = no
+			AND = {
+				exists = owner
+				owner = {
+					is_gestalt = no
+				}
+			}
+		}
+	}
+	job_test_subject_add = @pif_buildings_building_experimentation_chambers_1_triggered_planet_modifier_job_test_subject_add_220d5de107808dda
+	job_experiment_engineer_add = @pif_buildings_building_experimentation_chambers_1_triggered_planet_modifier_job_experiment_engineer_add_4d1373ad677df51e
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_gestalt = yes
+		}
+	}
+	job_test_subject_drone_add = @pif_buildings_building_experimentation_chambers_1_triggered_planet_modifier_job_test_subject_drone_add_3b9778204c028249
+	job_experiment_engineer_drone_add = @pif_buildings_building_experimentation_chambers_1_triggered_planet_modifier_job_experiment_engineer_drone_add_f9875200acd300cc
+}
+triggered_planet_modifier = {
+	potential = {
+		has_modifier = penal_colony
+		exists = owner
+		owner = {
+			is_gestalt = no
+		}
+	}
+	modifier = {
+		job_test_subject_add = @pif_buildings_building_experimentation_chambers_1_triggered_planet_modifier_modifier_job_test_subject_add_ca79bff8d471e667
+	}
+}
+triggered_planet_modifier = {
+	potential = {
+		has_modifier = penal_colony
+		exists = owner
+		owner = {
+			is_gestalt = yes
+		}
+	}
+	modifier = {
+		job_test_subject_drone_add = @pif_buildings_building_experimentation_chambers_1_triggered_planet_modifier_modifier_job_test_subject_drone_add_5a90bbde8b8d482a
+	}
+}

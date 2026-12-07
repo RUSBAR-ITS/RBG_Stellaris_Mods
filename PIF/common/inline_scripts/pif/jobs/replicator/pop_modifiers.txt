@@ -1,21 +1,11 @@
-# PIF job category: POP_MODIFIERS
-# Vanilla job: replicator
-# Vanilla class: complex_drone
-# Vanilla source: pop_jobs/04_gestalt_jobs.txt
-
-triggered_planet_modifier = {
-	potential = {
-		always = yes
-	}
-	planet_pop_assembly_add = @pif_replicator_pop_modifiers_planet_pop_assembly_add_1
+planet_modifier = {
+	planet_pop_assembly_add = @pif_jobs_replicator_planet_modifier_planet_pop_assembly_add
 }
-
 triggered_planet_modifier = {
 	potential = {
-		exists = owner
-		owner = {
+		owner? = {
 			has_tradition = tr_modularity_2
 		}
 	}
-	planet_pop_assembly_add = @pif_replicator_pop_modifiers_planet_pop_assembly_add_2
+	planet_pop_assembly_add = @pif_jobs_replicator_triggered_planet_modifier_planet_pop_assembly_add_5f5c28aeb9ac8356
 }

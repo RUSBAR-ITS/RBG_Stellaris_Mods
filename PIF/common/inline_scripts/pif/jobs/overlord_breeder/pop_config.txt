@@ -1,22 +1,5 @@
-# PIF job category: POP_CONFIG
-# Vanilla job: overlord_breeder
-# Vanilla class: specialist
-# Vanilla source: pop_jobs/08_overlord_jobs.txt
-
-can_set_priority = @pif_overlord_breeder_job_flags_can_set_priority_2
-
-tags = {}
-
+can_set_priority = @pif_jobs_overlord_breeder_can_set_priority
+tags = { }
 weight = {
-	weight = @pif_overlord_breeder_job_weight_weight_1
-}
-
-promotion = {
-	time = @pif_overlord_breeder_promotion_time_1
-	effect = {
-		pop_amount_change_category = {
-			CATEGORY = specialist
-			AMOUNT = local_pop_amount
-		}
-	}
+	weight = @pif_jobs_overlord_breeder_weight_weight
 }

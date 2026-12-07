@@ -1,15 +1,8 @@
-# PIF building category: LIFECYCLE
-# Vanilla building: building_ancient_ward_2
-# Vanilla class: regular
-# Vanilla source: buildings/23_shroud_buildings.txt
-
 can_demolish = no
-
 on_built = {
 	if = {
 		limit = {
-			exists = owner
-			owner = {
+			owner? = {
 				has_origin = origin_mindwardens
 			}
 		}
@@ -21,7 +14,7 @@ on_built = {
 				add_event_chain_counter = {
 					event_chain = ancient_ward_upgrade_chain
 					counter = ancient_ward_upgraded
-					amount = 1
+					amount = @pif_buildings_building_ancient_ward_2_on_built_if_owner_if_add_event_chain_counter_amount_b3069f91e38087b4
 				}
 				if = {
 					limit = {
@@ -39,11 +32,9 @@ on_built = {
 	}
 	add_eotc_aura_grand_ward = yes
 }
-
 on_destroy = {
 	remove_eotc_aura_grand_ward = yes
 }
-
 on_repaired = {
 	add_eotc_aura_grand_ward = yes
 }

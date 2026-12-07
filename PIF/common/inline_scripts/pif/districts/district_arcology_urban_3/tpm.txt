@@ -1,14 +1,6 @@
-# PIF category: TPM
-# Vanilla district: district_arcology_urban_3
-# Vanilla source: districts/01_arcology_districts.txt
-
-triggered_planet_modifier = {
-	potential = {
-		always = yes
-	}
-	planet_housing_add = @pif_district_arcology_urban_3_housing_planet_housing_add
+planet_modifier = {
+	planet_housing_add = @pif_districts_district_arcology_urban_3_planet_modifier_planet_housing_add
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -17,10 +9,9 @@ triggered_planet_modifier = {
 		}
 	}
 	modifier = {
-		planet_housing_add = @pif_district_arcology_urban_3_housing_planet_housing_add_2
+		planet_housing_add = @pif_districts_district_arcology_urban_3_triggered_planet_modifier_modifier_planet_housing_add_a1758f6cc4976c39
 	}
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -29,10 +20,9 @@ triggered_planet_modifier = {
 		}
 	}
 	modifier = {
-		planet_housing_add = @pif_district_arcology_urban_3_housing_planet_housing_add_2
+		planet_housing_add = @pif_districts_district_arcology_urban_3_triggered_planet_modifier_modifier_planet_housing_add_df0fa74ef1805287
 	}
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -44,10 +34,9 @@ triggered_planet_modifier = {
 		}
 	}
 	modifier = {
-		planet_housing_add = @pif_district_arcology_urban_3_housing_planet_housing_add_2
+		planet_housing_add = @pif_districts_district_arcology_urban_3_triggered_planet_modifier_modifier_planet_housing_add_4b1431f102ac33c9
 	}
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -56,6 +45,6 @@ triggered_planet_modifier = {
 		}
 	}
 	modifier = {
-		job_production_overseer_add = @pif_district_arcology_urban_3_jobs_job_production_overseer_add
+		job_production_overseer_add = @pif_districts_district_arcology_urban_3_triggered_planet_modifier_modifier_job_production_overseer_add_26295dad310bad07
 	}
 }

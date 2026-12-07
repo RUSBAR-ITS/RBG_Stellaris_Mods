@@ -60,4 +60,9 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    if any(arg == "--profile" or arg.startswith("--profile=") for arg in sys.argv[1:]):
+        main()
+    else:
+        from pif_build import main as build_all
+        raise SystemExit(build_all())

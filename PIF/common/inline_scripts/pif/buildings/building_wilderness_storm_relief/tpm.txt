@@ -1,6 +1,42 @@
-# PIF building category: TPM
-# Vanilla building: building_wilderness_storm_relief
-# Vanilla class: regular
-# Vanilla source: buildings/21_wilderness_buildings.txt
-
-# Empty PIF building category hook.
+triggered_planet_modifier = {
+	planet_amenities_no_happiness_add = @pif_buildings_building_wilderness_storm_relief_triggered_planet_modifier_planet_amenities_no_happiness_add_53cb7c07ea767116
+	mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = planet.orbital_defence
+		planet.orbital_defence = {
+			exists = starbase
+			starbase = {
+				has_starbase_building = ring_maintenance_hub
+			}
+		}
+	}
+	planet_amenities_no_happiness_add = @pif_buildings_building_wilderness_storm_relief_triggered_planet_modifier_planet_amenities_no_happiness_add_2638223dfc62f7a9
+	mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_galactic_community_member = yes
+		}
+	}
+	modifier = {
+		planet_miners_produces_mult = @pif_buildings_building_wilderness_storm_relief_triggered_planet_modifier_modifier_planet_miners_produces_mult_7b00090ec1d0b82f
+		planet_farmers_produces_mult = @pif_buildings_building_wilderness_storm_relief_triggered_planet_modifier_modifier_planet_farmers_produces_mult_017b67a3fb62a3c5
+		planet_technician_produces_mult = @pif_buildings_building_wilderness_storm_relief_triggered_planet_modifier_modifier_planet_technician_produces_mu_9c32f75257a50d68
+	}
+	mult = value:storm_building_production_multiplier
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_wilderness_empire = yes
+			has_tradition = tr_purity_finish
+		}
+	}
+	planet_building_build_speed_mult = @pif_buildings_building_wilderness_storm_relief_triggered_planet_modifier_planet_building_build_speed_mult_9f9683fa61e49152
+	planet_decision_enact_speed_mult = @pif_buildings_building_wilderness_storm_relief_triggered_planet_modifier_planet_decision_enact_speed_mult_2180c8b8b6cd95eb
+}

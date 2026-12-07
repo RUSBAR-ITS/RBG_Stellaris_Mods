@@ -1,10 +1,20 @@
-# PIF zone category: ECONOMY
-# Vanilla zone: zone_food
-# Vanilla source: zones/00_zones.txt
-
 resources = {
 	category = planet_zones
 	cost = {
-		minerals = @pif_zone_food_construction_zone_construction_cost_minerals_2
+		trigger = {
+			from? = {
+				is_nomadic = no
+			}
+		}
+		minerals = @pif_zones_zone_food_resources_cost_minerals_66ba9d468394afb9
+	}
+	cost = {
+		trigger = {
+			from? = {
+				is_nomadic = yes
+			}
+		}
+		alloys = @pif_zones_zone_food_resources_cost_alloys_445fe76ad05dc3e5
+		mult = @pif_zones_zone_food_resources_cost_mult_d827a33616433d19
 	}
 }

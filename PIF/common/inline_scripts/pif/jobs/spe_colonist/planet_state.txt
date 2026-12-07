@@ -1,12 +1,31 @@
-# PIF job category: PLANET_STATE
-# Vanilla job: spe_colonist
-# Vanilla class: specialist
-# Vanilla source: pop_jobs/16_shroud_jobs.txt
-
 triggered_planet_modifier = {
 	potential = {
 		always = yes
 	}
-	planet_amenities_add = @pif_spe_colonist_planet_state_planet_amenities_add_1
+	planet_amenities_add = @pif_jobs_spe_colonist_triggered_planet_modifier_planet_amenities_add_fda83f2f64f1133e
+	mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			is_gestalt = no
+		}
+		colony? = {
+			has_modifier = nomad_contract_colony_support_civilian
+		}
+	}
+	planet_amenities_add = @pif_jobs_spe_colonist_triggered_planet_modifier_planet_amenities_add_3e075b0f5624daad
+	mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			is_gestalt = yes
+		}
+		colony? = {
+			has_modifier = nomad_contract_colony_support_civilian
+		}
+	}
+	planet_amenities_no_happiness_add = @pif_jobs_spe_colonist_triggered_planet_modifier_planet_amenities_no_happiness_add_21b7f83bea6c6800
 	mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
 }

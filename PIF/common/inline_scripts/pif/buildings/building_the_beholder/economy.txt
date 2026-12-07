@@ -1,24 +1,19 @@
-# PIF building category: ECONOMY
-# Vanilla building: building_the_beholder
-# Vanilla class: regular
-# Vanilla source: buildings/17_paragon_buildings.txt
-
 resources = {
 	category = planet_buildings
 	upkeep = {
 		trigger = {
 			exists = event_target:beholder_leader
 		}
-		energy = @pif_building_the_beholder_upkeep_upkeep_energy_1
+		energy = @pif_buildings_building_the_beholder_resources_upkeep_energy_524440b1c3338db9
 	}
 	produces = {
 		trigger = {
 			exists = event_target:beholder_leader
 			NOT = {
-				has_planet_flag = psi_inoculating_pops
+				has_carrier_flag = psi_inoculating_pops
 			}
 		}
-		sr_zro = @pif_building_the_beholder_economic_modifiers_produces_sr_zro_1
+		sr_zro = @pif_buildings_building_the_beholder_resources_produces_sr_zro_3a749b4fd4c192b6
 	}
 	upkeep = {
 		trigger = {
@@ -26,7 +21,7 @@ resources = {
 				exists = event_target:beholder_leader
 			}
 		}
-		energy = @pif_building_the_beholder_upkeep_upkeep_energy_2
+		energy = @pif_buildings_building_the_beholder_resources_upkeep_energy_aaaffb442f842e59
 	}
 	produces = {
 		trigger = {
@@ -34,6 +29,6 @@ resources = {
 				exists = event_target:beholder_leader
 			}
 		}
-		sr_zro = @pif_building_the_beholder_economic_modifiers_produces_sr_zro_2
+		sr_zro = @pif_buildings_building_the_beholder_resources_produces_sr_zro_cbaaf474b0357b5e
 	}
 }

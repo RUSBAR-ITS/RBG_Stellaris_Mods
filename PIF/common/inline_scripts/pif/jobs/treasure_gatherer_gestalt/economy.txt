@@ -1,32 +1,25 @@
-# PIF job category: ECONOMY
-# Vanilla job: treasure_gatherer_gestalt
-# Vanilla class: complex_drone
-# Vanilla source: pop_jobs/14_grand_archive_jobs.txt
-
 resources = {
 	category = planet_treasure_gatherers
 	produces = {
-		energy = @pif_treasure_gatherer_gestalt_job_output_output_energy_1
-		minerals = @pif_treasure_gatherer_gestalt_job_output_output_minerals_2
-		unity = @pif_treasure_gatherer_gestalt_job_output_output_unity_3
-		society_research = @pif_treasure_gatherer_gestalt_job_output_output_society_research_4
+		energy = @pif_jobs_treasure_gatherer_gestalt_resources_produces_energy_dcfd5c3706a0000a
+		minerals = @pif_jobs_treasure_gatherer_gestalt_resources_produces_minerals_4fc89c7a153562ad
+		unity = @pif_jobs_treasure_gatherer_gestalt_resources_produces_unity_fa593150e7c96d27
+		society_research = @pif_jobs_treasure_gatherer_gestalt_resources_produces_society_research_68738399dc51e1e0
 	}
 	upkeep = {
 		trigger = {
-			exists = owner
-			owner = {
+			owner? = {
 				is_hive_empire = yes
 			}
 		}
-		minerals = @pif_treasure_gatherer_gestalt_job_upkeep_upkeep_minerals_1
+		minerals = @pif_jobs_treasure_gatherer_gestalt_resources_upkeep_minerals_098c62ea0ce84535
 	}
 	upkeep = {
 		trigger = {
-			exists = owner
-			owner = {
+			owner? = {
 				is_machine_empire = yes
 			}
 		}
-		energy = @pif_treasure_gatherer_gestalt_job_upkeep_upkeep_energy_2
+		energy = @pif_jobs_treasure_gatherer_gestalt_resources_upkeep_energy_af31721b62beee3a
 	}
 }

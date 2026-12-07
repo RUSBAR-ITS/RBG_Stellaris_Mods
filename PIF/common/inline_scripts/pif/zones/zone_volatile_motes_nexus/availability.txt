@@ -1,19 +1,15 @@
-# PIF zone category: AVAILABILITY
-# Vanilla zone: zone_volatile_motes_nexus
-# Vanilla source: zones/04_secondary_zones.txt
-
-planet_limit = @pif_zone_volatile_motes_nexus_zone_limits_planet_limit_planet_limit_1
-
+planet_limit = @pif_zones_zone_volatile_motes_nexus_planet_limit
 potential = {
 	has_volatile_motes_deposit = yes
 }
-
 unlock = {
 	hidden_trigger = {
 		has_volatile_motes_deposit = yes
-		exists = owner
 	}
-	owner = {
+	owner? = {
 		has_technology = tech_mine_volatile_motes
 	}
+}
+planet_limit = {
+	base = @pif_zones_zone_volatile_motes_nexus_planet_limit_base_9042d119095e4e37
 }

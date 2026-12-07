@@ -1,0 +1,27 @@
+zone_ark_shipwright = {
+	icon = GFX_district_specialization_forever_cruise_crew
+	base_buildtime = @pif_zones_zone_ark_shipwright_base_buildtime
+	triggered_desc = {
+		trigger = {
+			owner = {
+				is_gestalt = no
+			}
+		}
+		text = zone_ark_shipwright_module_synergy_tt
+	}
+	triggered_desc = {
+		trigger = {
+			owner = {
+				is_gestalt = yes
+			}
+		}
+		text = zone_ark_shipwright_module_synergy_gestalt_tt
+	}
+	max_buildings = @pif_zone_ark_shipwright_building_capacity_max_buildings_1
+	inline_script = "pif/zones/zone_ark_shipwright/availability"
+	inline_script = "pif/zones/zone_ark_shipwright/zone_config"
+	inline_script = "pif/zones/zone_ark_shipwright/economy"
+	inline_script = "pif/zones/zone_ark_shipwright/tpm"
+	inline_script = "pif/zones/zone_ark_shipwright/lifecycle"
+	inline_script = "pif/zones/zone_ark_shipwright/ai"
+}

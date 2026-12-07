@@ -1,51 +1,30 @@
-# PIF job category: ECONOMY
-# Vanilla job: experiment_engineer_drone
-# Vanilla class: complex_drone
-# Vanilla source: pop_jobs/16_shroud_jobs.txt
-
 resources = {
 	category = planet_experiment_engineer
 	produces = {
-		trigger = {
-			exists = planet
-		}
-		physics_research = @pif_experiment_engineer_drone_job_output_output_physics_research_1
-		engineering_research = @pif_experiment_engineer_drone_job_output_output_engineering_research_2
-		society_research = @pif_experiment_engineer_drone_job_output_output_society_research_3
-		multiplier = planet.value:experiment_engineer_crime_research_output
-	}
-	produces = {
-		physics_research = @pif_experiment_engineer_drone_job_output_output_physics_research_4
-		engineering_research = @pif_experiment_engineer_drone_job_output_output_engineering_research_5
-		society_research = @pif_experiment_engineer_drone_job_output_output_society_research_6
+		physics_research = @pif_jobs_experiment_engineer_drone_resources_produces_physics_research_b42a74d59f8890dd
+		engineering_research = @pif_jobs_experiment_engineer_drone_resources_produces_engineering_research_651ecb884bf5c643
+		society_research = @pif_jobs_experiment_engineer_drone_resources_produces_society_research_615982286fc00bbb
 	}
 	upkeep = {
-		minerals = @pif_experiment_engineer_drone_job_upkeep_upkeep_minerals_1
-	}
-	upkeep = {
-		minerals = @pif_experiment_engineer_drone_job_upkeep_upkeep_minerals_2
-		multiplier = planet.value:experiment_engineer_crime_research_output
+		minerals = @pif_jobs_experiment_engineer_drone_resources_upkeep_minerals_19d7e6ae8b02c497
 	}
 	upkeep = {
 		trigger = {
-			planet = {
-				has_planet_flag = has_science_ministry
-			}
+			has_carrier_flag = has_science_ministry
 		}
-		minerals = @pif_experiment_engineer_drone_job_upkeep_upkeep_minerals_3
+		minerals = @pif_jobs_experiment_engineer_drone_resources_upkeep_minerals_07b8ac61739f3a6f
 	}
 }
-
 overlord_resources = {
 	category = planet_requisitioned_research
 	produces = {
 		trigger = {
-			planet = {
-				has_planet_flag = has_science_ministry
+			colony? = {
+				has_carrier_flag = has_science_ministry
 			}
 		}
-		physics_research = @pif_experiment_engineer_drone_overlord_output_overlord_output_physics_research_1
-		engineering_research = @pif_experiment_engineer_drone_overlord_output_overlord_output_engineering_research_2
-		society_research = @pif_experiment_engineer_drone_overlord_output_overlord_output_society_research_3
+		physics_research = @pif_jobs_experiment_engineer_drone_overlord_resources_produces_physics_research_569f6dbfa3d2f7cb
+		engineering_research = @pif_jobs_experiment_engineer_drone_overlord_resources_produces_engineering_research_1489145ff9319be1
+		society_research = @pif_jobs_experiment_engineer_drone_overlord_resources_produces_society_research_93fc887412fd845c
 	}
 }

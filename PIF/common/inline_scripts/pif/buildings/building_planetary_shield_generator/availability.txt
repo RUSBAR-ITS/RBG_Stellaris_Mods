@@ -1,39 +1,22 @@
-# PIF building category: AVAILABILITY
-# Vanilla building: building_planetary_shield_generator
-# Vanilla class: regular
-# Vanilla source: buildings/09_army_buildings.txt
-
-planet_limit = @pif_building_planetary_shield_generator_limits_planet_limit_1
-
+planet_limit = @pif_buildings_building_planetary_shield_generator_planet_limit
 potential = {
 	exists = owner
 	owner = {
 		is_wilderness_empire = no
+		is_nomadic = no
 	}
 }
-
 allow = {
 	has_upgraded_capital = yes
-	if = {
-		limit = {
-			exists = orbital_defence
-		}
-		orbital_defence = {
-			exists = starbase
-			starbase = {
-				NOR = {
-					has_starbase_building = ring_orbital_shield_generator
-					is_starbase_building_building = ring_orbital_shield_generator
-				}
-			}
-		}
+	orbital_ring_and_arkship_equivalent_absent = {
+		RING = ring_orbital_shield_generator
+		ARKSHIP = arkship_shield_generator
 	}
 }
-
 prerequisites = {
 	"tech_planetary_shield_generator"
 }
-
 show_tech_unlock_if = {
 	is_wilderness_empire = no
+	is_nomadic = no
 }

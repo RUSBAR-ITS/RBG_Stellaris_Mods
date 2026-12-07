@@ -1,44 +1,36 @@
-# PIF job category: ECONOMY
-# Vanilla job: overlord_beholder
-# Vanilla class: specialist
-# Vanilla source: pop_jobs/08_overlord_jobs.txt
-
 resources = {
 	category = planet_overlord_beholders
 	upkeep = {
 		trigger = {
-			exists = owner
-			owner = {
+			owner? = {
 				is_specialist_subject_tier = {
 					TYPE = bulwark
-					TIER = @pif_overlord_beholder_job_upkeep_upkeep_tier_1
+					TIER = 1
 				}
 			}
 		}
-		alloys = @pif_overlord_beholder_job_upkeep_upkeep_alloys_2
+		alloys = @pif_jobs_overlord_beholder_resources_upkeep_alloys_69588b867130acc5
 	}
 	upkeep = {
 		trigger = {
-			exists = owner
-			owner = {
+			owner? = {
 				is_specialist_subject_tier = {
 					TYPE = bulwark
-					TIER = @pif_overlord_beholder_job_upkeep_upkeep_tier_3
+					TIER = 2
 				}
 			}
 		}
-		alloys = @pif_overlord_beholder_job_upkeep_upkeep_alloys_4
+		alloys = @pif_jobs_overlord_beholder_resources_upkeep_alloys_48ec9a3f226311ed
 	}
 	upkeep = {
 		trigger = {
-			exists = owner
-			owner = {
+			owner? = {
 				is_specialist_subject_tier = {
 					TYPE = bulwark
-					TIER = @pif_overlord_beholder_job_upkeep_upkeep_tier_5
+					TIER = 3
 				}
 			}
 		}
-		alloys = @pif_overlord_beholder_job_upkeep_upkeep_alloys_6
+		alloys = @pif_jobs_overlord_beholder_resources_upkeep_alloys_f35fb443410b8f95
 	}
 }

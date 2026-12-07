@@ -1,16 +1,8 @@
-# Planetary Infrastructure Framework (PIF)
-# Generated from vanilla buildings/08_unity_buildings.txt
-# Object type: building
-# Building class: regular
-
 building_heritage_site = {
-	base_buildtime = @pif_building_heritage_site_construction_base_buildtime_1
+	base_buildtime = @pif_buildings_building_heritage_site_base_buildtime
 	category = unity
 	triggered_desc = {
 		text = building_heritage_site_effect
-	}
-	triggered_desc = {
-		text = job_civilian_ethics_effect
 	}
 	inline_script = "pif/buildings/building_heritage_site/building_config"
 	inline_script = "pif/buildings/building_heritage_site/availability"

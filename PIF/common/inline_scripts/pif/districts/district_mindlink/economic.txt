@@ -1,11 +1,7 @@
-# PIF category: ECONOMIC
-# Vanilla district: district_mindlink
-# Vanilla source: districts/00_special_districts.txt
-
 resources = {
 	category = planet_districts_cities
 	cost = {
-		food = @pif_district_mindlink_construction_build_cost_food
+		food = @pif_districts_district_mindlink_resources_cost_food_3b5b81879ce33df8
 	}
 	cost = {
 		trigger = {
@@ -13,10 +9,10 @@ resources = {
 				is_wilderness_empire = yes
 			}
 		}
-		biomass = @pif_district_mindlink_construction_build_cost_biomass
+		biomass = @pif_districts_district_mindlink_resources_cost_biomass_8f00e38e9f4954bb
 	}
 	upkeep = {
-		food = @pif_district_mindlink_economy_district_upkeep_food
+		food = @pif_districts_district_mindlink_resources_upkeep_food_dcb4b763ac759dee
 	}
 	produces = {
 		trigger = {
@@ -27,10 +23,10 @@ resources = {
 				is_wilderness_empire = no
 			}
 		}
-		unity = @pif_district_mindlink_economy_district_produces_unity
-		physics_research = @pif_district_mindlink_economy_district_produces_physics_research
-		society_research = @pif_district_mindlink_economy_district_produces_society_research
-		engineering_research = @pif_district_mindlink_economy_district_produces_engineering_research
+		unity = @pif_districts_district_mindlink_resources_produces_unity_7c06fa0cc5fa5cc4
+		physics_research = @pif_districts_district_mindlink_resources_produces_physics_research_82fcbd19c03ebf2e
+		society_research = @pif_districts_district_mindlink_resources_produces_society_research_c36ceb5ba41fbeba
+		engineering_research = @pif_districts_district_mindlink_resources_produces_engineering_research_7ac5aeb61c019d79
 		mult = owner.value:transferred_pops_district_percent
 	}
 	produces = {
@@ -42,10 +38,10 @@ resources = {
 				is_wilderness_empire = yes
 			}
 		}
-		unity = @pif_district_mindlink_economy_district_produces_unity_2
-		physics_research = @pif_district_mindlink_economy_district_produces_physics_research_2
-		society_research = @pif_district_mindlink_economy_district_produces_society_research_2
-		engineering_research = @pif_district_mindlink_economy_district_produces_engineering_research_2
+		unity = @pif_districts_district_mindlink_resources_produces_unity_6d5e1349b53d174f
+		physics_research = @pif_districts_district_mindlink_resources_produces_physics_research_e79d2c4a074bc992
+		society_research = @pif_districts_district_mindlink_resources_produces_society_research_a544c2e1db93f336
+		engineering_research = @pif_districts_district_mindlink_resources_produces_engineering_research_8d8a6f47ed08329e
 		mult = owner.value:transferred_pops_district_percent
 	}
 }

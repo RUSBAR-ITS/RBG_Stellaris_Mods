@@ -1,6 +1,36 @@
-# PIF building category: TPM
-# Vanilla building: building_institute
-# Vanilla class: regular
-# Vanilla source: buildings/05_research_buildings.txt
-
-# Empty PIF building category hook.
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_gestalt = no
+		}
+	}
+	planet_researchers_consumer_goods_upkeep_add = @pif_buildings_building_institute_triggered_planet_modifier_planet_researchers_consumer_goods_upke_388f59ebfab5bd2b
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_machine_empire = yes
+		}
+	}
+	planet_researchers_energy_upkeep_add = @pif_buildings_building_institute_triggered_planet_modifier_planet_researchers_energy_upkeep_add_95b8147113554f29
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_hive_empire = yes
+		}
+	}
+	planet_researchers_minerals_upkeep_add = @pif_buildings_building_institute_triggered_planet_modifier_planet_researchers_minerals_upkeep_add_c940275561cc1534
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			has_valid_civic = civic_technocracy
+		}
+	}
+	job_politician_add = @pif_buildings_building_institute_triggered_planet_modifier_job_politician_add_aecc2acec7f02004
+}

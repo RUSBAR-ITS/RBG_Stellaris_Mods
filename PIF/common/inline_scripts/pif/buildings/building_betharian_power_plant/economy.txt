@@ -1,12 +1,21 @@
-# PIF building category: ECONOMY
-# Vanilla building: building_betharian_power_plant
-# Vanilla class: regular
-# Vanilla source: buildings/10_deposit_buildings.txt
-
 resources = {
 	category = planet_buildings
 	cost = {
-		minerals = @pif_building_betharian_power_plant_cost_cost_minerals_1
+		trigger = {
+			from? = {
+				is_nomadic = no
+			}
+		}
+		minerals = @pif_buildings_building_betharian_power_plant_resources_cost_minerals_5485ea415f208bd8
+	}
+	cost = {
+		trigger = {
+			from? = {
+				is_nomadic = yes
+			}
+		}
+		rare_crystals = @pif_buildings_building_betharian_power_plant_resources_cost_rare_crystals_49dab33747c91781
+		mult = @pif_buildings_building_betharian_power_plant_resources_cost_mult_fcb71f4454f04bff
 	}
 	cost = {
 		trigger = {
@@ -14,9 +23,9 @@ resources = {
 				is_wilderness_empire = yes
 			}
 		}
-		biomass = @pif_building_betharian_power_plant_cost_cost_biomass_2
+		biomass = @pif_buildings_building_betharian_power_plant_resources_cost_biomass_5489c192008b098e
 	}
 	produces = {
-		energy = @pif_building_betharian_power_plant_economic_modifiers_produces_energy_1
+		energy = @pif_buildings_building_betharian_power_plant_resources_produces_energy_9ddc2e5c37dc89d5
 	}
 }

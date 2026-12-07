@@ -1,28 +1,12 @@
-# PIF job category: POP_CONFIG
-# Vanilla job: primitive_warrior
-# Vanilla class: specialist
-# Vanilla source: pop_jobs/05_primitive_jobs.txt
-
-tags = {}
-
+tags = { }
 weight = {
-	weight = @pif_primitive_warrior_job_weight_weight_1
+	weight = @pif_jobs_primitive_warrior_weight_weight
 	modifier = {
-		factor = @pif_primitive_warrior_job_weight_factor_2
+		factor = @pif_jobs_primitive_warrior_weight_modifier_factor_f95c9e51d356678b
 		is_militarist = yes
 	}
 	modifier = {
-		factor = @pif_primitive_warrior_job_weight_factor_3
+		factor = @pif_jobs_primitive_warrior_weight_modifier_factor_c7cbafc90881dccd
 		is_pacifist = yes
-	}
-}
-
-promotion = {
-	time = @pif_primitive_warrior_promotion_time_1
-	effect = {
-		pop_amount_change_category = {
-			CATEGORY = specialist
-			AMOUNT = local_pop_amount
-		}
 	}
 }

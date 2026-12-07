@@ -1,8 +1,3 @@
-# PIF building category: JOBS
-# Vanilla building: building_xeno_zoo
-# Vanilla class: regular
-# Vanilla source: buildings/10_deposit_buildings.txt
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -14,10 +9,9 @@ triggered_planet_modifier = {
 		}
 	}
 	modifier = {
-		job_biologist_add = @pif_building_xeno_zoo_jobs_job_biologist_add_1
+		job_biologist_add = @pif_buildings_building_xeno_zoo_triggered_planet_modifier_modifier_job_biologist_add_15f39dd5068e6331
 	}
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -25,9 +19,8 @@ triggered_planet_modifier = {
 			is_gestalt = yes
 		}
 	}
-	job_calculator_biologist_add = @pif_building_xeno_zoo_jobs_job_calculator_biologist_add_2
+	job_calculator_biologist_add = @pif_buildings_building_xeno_zoo_triggered_planet_modifier_job_calculator_biologist_add_befe02d7b7ee0615
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -35,19 +28,17 @@ triggered_planet_modifier = {
 			has_country_flag = fallen_empire_1
 		}
 	}
-	job_fe_archivist_add = @pif_building_xeno_zoo_jobs_job_fe_archivist_add_3
+	job_fe_archivist_add = @pif_buildings_building_xeno_zoo_triggered_planet_modifier_job_fe_archivist_add_0143aa02b167d7d0
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
 		has_modifier = resort_colony
 	}
 	modifier = {
-		job_biologist_add = @pif_building_xeno_zoo_jobs_job_biologist_add_1
+		job_biologist_add = @pif_buildings_building_xeno_zoo_triggered_planet_modifier_modifier_job_biologist_add_b3ef942889d782f9
 	}
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -55,12 +46,15 @@ triggered_planet_modifier = {
 			any_owned_pop_group = {
 				is_livestock = yes
 				is_lithoid = no
+				is_infernal = no
 			}
 			any_owned_pop_group = {
 				has_citizenship_type = {
 					type = citizenship_protected_drone
 					country = owner
 				}
+				is_lithoid = no
+				is_infernal = no
 			}
 		}
 		owner = {
@@ -70,16 +64,24 @@ triggered_planet_modifier = {
 		}
 	}
 	modifier = {
-		job_livestock_zoo_animal_add = @pif_building_xeno_zoo_jobs_job_livestock_zoo_animal_add_4
+		job_livestock_zoo_animal_add = @pif_buildings_building_xeno_zoo_triggered_planet_modifier_modifier_job_livestock_zoo_animal_add_846100f5792a2ad2
 	}
 }
-
 triggered_planet_modifier = {
 	potential = {
 		planet = {
-			any_owned_pop_group = {
-				is_livestock = yes
-				is_lithoid = yes
+			OR = {
+				any_owned_pop_group = {
+					is_livestock = yes
+					is_lithoid = yes
+				}
+				any_owned_pop_group = {
+					has_citizenship_type = {
+						type = citizenship_protected_drone
+						country = owner
+					}
+					is_lithoid = yes
+				}
 			}
 		}
 		exists = owner
@@ -90,10 +92,9 @@ triggered_planet_modifier = {
 		}
 	}
 	modifier = {
-		job_livestock_zoo_animal_lithoid_add = @pif_building_xeno_zoo_jobs_job_livestock_zoo_animal_lithoid_add_5
+		job_livestock_zoo_animal_lithoid_add = @pif_buildings_building_xeno_zoo_triggered_planet_modifier_modifier_job_livestock_zoo_animal_lith_861b4e7fb74f354f
 	}
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -101,12 +102,15 @@ triggered_planet_modifier = {
 			any_owned_pop_group = {
 				is_livestock = yes
 				is_lithoid = no
+				is_infernal = no
 			}
 			any_owned_pop_group = {
 				has_citizenship_type = {
 					type = citizenship_protected_drone
 					country = owner
 				}
+				is_lithoid = no
+				is_infernal = no
 			}
 		}
 		owner = {
@@ -114,16 +118,24 @@ triggered_planet_modifier = {
 		}
 	}
 	modifier = {
-		job_livestock_zoo_beast_add = @pif_building_xeno_zoo_jobs_job_livestock_zoo_beast_add_6
+		job_livestock_zoo_beast_add = @pif_buildings_building_xeno_zoo_triggered_planet_modifier_modifier_job_livestock_zoo_beast_add_efd40b6a411494d0
 	}
 }
-
 triggered_planet_modifier = {
 	potential = {
 		planet = {
-			any_owned_pop_group = {
-				is_livestock = no
-				is_lithoid = yes
+			OR = {
+				any_owned_pop_group = {
+					is_livestock = yes
+					is_lithoid = yes
+				}
+				any_owned_pop_group = {
+					has_citizenship_type = {
+						type = citizenship_protected_drone
+						country = owner
+					}
+					is_lithoid = yes
+				}
 			}
 		}
 		exists = owner
@@ -132,6 +144,56 @@ triggered_planet_modifier = {
 		}
 	}
 	modifier = {
-		job_livestock_zoo_beast_lithoid_add = @pif_building_xeno_zoo_jobs_job_livestock_zoo_beast_lithoid_add_7
+		job_livestock_zoo_beast_lithoid_add = @pif_buildings_building_xeno_zoo_triggered_planet_modifier_modifier_job_livestock_zoo_beast_litho_b1a7f6284a15ea98
+	}
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		OR = {
+			any_owned_pop_group = {
+				is_livestock = yes
+				is_infernal = yes
+			}
+			any_owned_pop_group = {
+				has_citizenship_type = {
+					type = citizenship_protected_drone
+					country = owner
+				}
+				is_infernal = yes
+			}
+		}
+		owner = {
+			NOT = {
+				has_valid_civic = civic_warrior_culture
+			}
+		}
+	}
+	modifier = {
+		job_livestock_zoo_animal_infernal_add = @pif_buildings_building_xeno_zoo_triggered_planet_modifier_modifier_job_livestock_zoo_animal_infe_df1fdda28ed22a97
+	}
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		OR = {
+			any_owned_pop_group = {
+				is_livestock = yes
+				is_infernal = yes
+			}
+			any_owned_pop_group = {
+				has_citizenship_type = {
+					type = citizenship_protected_drone
+					country = owner
+				}
+				is_infernal = yes
+			}
+		}
+		owner = {
+			has_valid_civic = civic_warrior_culture
+		}
+	}
+	modifier = {
+		job_livestock_zoo_beast_infernal_add = @pif_buildings_building_xeno_zoo_triggered_planet_modifier_modifier_job_livestock_zoo_beast_infer_e70f1fa712bae177
 	}
 }

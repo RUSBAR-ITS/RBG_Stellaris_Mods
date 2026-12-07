@@ -1,17 +1,14 @@
-# PIF building category: AVAILABILITY
-# Vanilla building: building_mote_harvesters
-# Vanilla class: regular
-# Vanilla source: buildings/10_deposit_buildings.txt
-
-planet_limit = @pif_building_mote_harvesters_limits_planet_limit_1
-
+planet_limit = @pif_buildings_building_mote_harvesters_planet_limit
 potential = {
 	owner = {
 		is_wilderness_empire = no
+		is_nomadic = no
 	}
 	has_volatile_motes_deposit = yes
 }
-
 prerequisites = {
 	"tech_mine_volatile_motes"
+}
+show_tech_unlock_if = {
+	is_nomadic = no
 }

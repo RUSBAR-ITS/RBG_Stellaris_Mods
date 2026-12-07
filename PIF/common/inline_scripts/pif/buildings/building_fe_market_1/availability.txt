@@ -1,15 +1,7 @@
-# PIF building category: AVAILABILITY
-# Vanilla building: building_fe_market_1
-# Vanilla class: regular
-# Vanilla source: buildings/13_fallen_empire_buildings.txt
-
 can_build = yes
-
-planet_limit = @pif_building_fe_market_1_limits_planet_limit_1
-
+planet_limit = @pif_buildings_building_fe_market_1_planet_limit
 potential = {
-	exists = owner
-	owner = {
+	owner? = {
 		OR = {
 			is_fallen_empire = yes
 			has_technology = tech_fe_market_1
@@ -21,12 +13,10 @@ potential = {
 		has_modifier = penal_colony
 	}
 }
-
 allow = {
 	custom_tooltip = {
 		fail_text = ancrel.10004.failtext
-		exists = owner
-		owner = {
+		owner? = {
 			OR = {
 				check_variable = {
 					which = fe_market_1_build_count
@@ -38,5 +28,4 @@ allow = {
 		}
 	}
 }
-
 show_in_tech = tech_fe_market_1

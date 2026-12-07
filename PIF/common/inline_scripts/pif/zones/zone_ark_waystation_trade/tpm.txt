@@ -1,0 +1,93 @@
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_gestalt = no
+		}
+		planet_is_habitat_equivalent = no
+		planet_is_ecu_equivalent = no
+		planet_is_ring_world_equivalent = no
+	}
+	job_ark_waystation_trader_add = @pif_zones_zone_ark_waystation_trade_triggered_district_planet_modifier_job_ark_waystation_trader_add_bfcb92c9561bb7f8
+}
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_regular_empire = yes
+		}
+		planet_is_habitat_equivalent = yes
+	}
+	job_ark_waystation_trader_add = @pif_zones_zone_ark_waystation_trade_triggered_district_planet_modifier_job_ark_waystation_trader_add_be75ed13bc7145fc
+	mult = owner.value:hab_void_dweller_jobs
+}
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_regular_empire = yes
+		}
+		planet_is_ecu_equivalent = yes
+	}
+	job_ark_waystation_trader_add = @pif_zones_zone_ark_waystation_trade_triggered_district_planet_modifier_job_ark_waystation_trader_add_79274c2f4bad84da
+	mult = @pif_zones_zone_ark_waystation_trade_triggered_district_planet_modifier_mult_6a7d7153d7045c7b
+}
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_regular_empire = yes
+		}
+		planet_is_ring_world_equivalent = yes
+	}
+	job_ark_waystation_trader_add = @pif_zones_zone_ark_waystation_trade_triggered_district_planet_modifier_job_ark_waystation_trader_add_81120f962b251111
+	mult = @pif_zones_zone_ark_waystation_trade_triggered_district_planet_modifier_mult_ca7c90af39bbd9d8
+}
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_gestalt = yes
+		}
+		planet_is_habitat_equivalent = no
+		planet_is_ecu_equivalent = no
+		planet_is_ring_world_equivalent = no
+	}
+	job_ark_waystation_trader_gestalt_add = @pif_zones_zone_ark_waystation_trade_triggered_district_planet_modifier_job_ark_waystation_trader_ges_42409652b4cf1107
+}
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_gestalt = yes
+		}
+		planet_is_habitat_equivalent = yes
+	}
+	job_ark_waystation_trader_gestalt_add = @pif_zones_zone_ark_waystation_trade_triggered_district_planet_modifier_job_ark_waystation_trader_ges_08855574cb6f9ae9
+	mult = owner.value:hab_void_dweller_jobs
+}
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_gestalt = yes
+		}
+		planet_is_ecu_equivalent = yes
+	}
+	job_ark_waystation_trader_gestalt_add = @pif_zones_zone_ark_waystation_trade_triggered_district_planet_modifier_job_ark_waystation_trader_ges_4baf0d7881236a0c
+	mult = @pif_zones_zone_ark_waystation_trade_triggered_district_planet_modifier_mult_fcdb32e8fe2ea995
+}
+triggered_district_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_gestalt = yes
+		}
+		planet_is_ring_world_equivalent = yes
+	}
+	job_ark_waystation_trader_gestalt_add = @pif_zones_zone_ark_waystation_trade_triggered_district_planet_modifier_job_ark_waystation_trader_ges_d947bccdc8bce7c2
+	mult = @pif_zones_zone_ark_waystation_trade_triggered_district_planet_modifier_mult_658ed87c9ed1ffc3
+}
+planet_modifier = {
+	zone_building_slots_add = @pif_zone_ark_waystation_trade_building_capacity_max_buildings_1
+}

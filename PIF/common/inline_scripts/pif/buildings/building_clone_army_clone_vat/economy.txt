@@ -1,15 +1,24 @@
-# PIF building category: ECONOMY
-# Vanilla building: building_clone_army_clone_vat
-# Vanilla class: regular
-# Vanilla source: buildings/01_pop_assembly_buildings.txt
-
 resources = {
 	category = planet_buildings_clone_vats
 	cost = {
-		minerals = @pif_building_clone_army_clone_vat_cost_cost_minerals_1
+		trigger = {
+			from? = {
+				is_nomadic = no
+			}
+		}
+		minerals = @pif_buildings_building_clone_army_clone_vat_resources_cost_minerals_ae22eb5e15e681ee
+	}
+	cost = {
+		trigger = {
+			from? = {
+				is_nomadic = yes
+			}
+		}
+		rare_crystals = @pif_buildings_building_clone_army_clone_vat_resources_cost_rare_crystals_4bec9e47d7f324c3
+		mult = @pif_buildings_building_clone_army_clone_vat_resources_cost_mult_5ff5ec86be1a7544
 	}
 	upkeep = {
-		energy = @pif_building_clone_army_clone_vat_upkeep_upkeep_energy_1
+		energy = @pif_buildings_building_clone_army_clone_vat_resources_upkeep_energy_5431bdebb532ef0d
 	}
 	upkeep = {
 		trigger = {
@@ -18,7 +27,7 @@ resources = {
 				is_lithoid_or_infernal_empire = no
 			}
 		}
-		food = @pif_building_clone_army_clone_vat_upkeep_upkeep_food_2
+		food = @pif_buildings_building_clone_army_clone_vat_resources_upkeep_food_fcf1283c1a9d4f45
 	}
 	upkeep = {
 		trigger = {
@@ -27,7 +36,7 @@ resources = {
 				is_lithoid_empire = yes
 			}
 		}
-		minerals = @pif_building_clone_army_clone_vat_upkeep_upkeep_minerals_3
+		minerals = @pif_buildings_building_clone_army_clone_vat_resources_upkeep_minerals_3d091a4630153d92
 	}
 	upkeep = {
 		trigger = {
@@ -36,6 +45,6 @@ resources = {
 				is_infernal_empire = yes
 			}
 		}
-		alloys = @pif_building_clone_army_clone_vat_upkeep_upkeep_alloys_4
+		alloys = @pif_buildings_building_clone_army_clone_vat_resources_upkeep_alloys_5d9a31f1418afce0
 	}
 }

@@ -1,15 +1,7 @@
-# PIF building category: AVAILABILITY
-# Vanilla building: building_nourishment_center
-# Vanilla class: regular
-# Vanilla source: buildings/13_fallen_empire_buildings.txt
-
 can_build = no
-
-planet_limit = @pif_building_nourishment_center_limits_planet_limit_1
-
+planet_limit = @pif_buildings_building_nourishment_center_planet_limit
 potential = {
-	exists = owner
-	owner = {
+	owner? = {
 		OR = {
 			is_fallen_empire = yes
 			has_technology = tech_fe_nourishment_2
@@ -22,12 +14,10 @@ potential = {
 		has_modifier = penal_colony
 	}
 }
-
 allow = {
 	custom_tooltip = {
 		fail_text = ancrel.10004.failtext
-		exists = owner
-		owner = {
+		owner? = {
 			OR = {
 				check_variable = {
 					which = nourishment_complex_upgrade_count
@@ -39,5 +29,4 @@ allow = {
 		}
 	}
 }
-
 show_in_tech = tech_fe_nourishment_2

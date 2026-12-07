@@ -1,0 +1,9 @@
+can_build = yes
+planet_limit = {
+	base = @pif_buildings_building_memory_core_planet_limit_base
+}
+potential = {
+	owner? = {
+		has_valid_civic = civic_memory_optimization
+	}
+}

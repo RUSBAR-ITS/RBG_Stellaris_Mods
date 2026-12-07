@@ -1,6 +1,61 @@
-# PIF building category: TPM
-# Vanilla building: building_vultaum_reality_computer
-# Vanilla class: regular
-# Vanilla source: buildings/05_research_buildings.txt
-
-# Empty PIF building category hook.
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_wilderness_empire = yes
+			has_tradition = tr_purity_finish
+		}
+	}
+	planet_building_build_speed_mult = @pif_buildings_building_vultaum_reality_computer_triggered_planet_modifier_planet_building_build_speed_mult_9f9683fa61e49152
+	planet_decision_enact_speed_mult = @pif_buildings_building_vultaum_reality_computer_triggered_planet_modifier_planet_decision_enact_speed_mult_2180c8b8b6cd95eb
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			has_ascension_perk = ap_archaeoengineers
+		}
+	}
+	planet_physicists_physics_research_produces_add = @pif_buildings_building_vultaum_reality_computer_triggered_planet_modifier_planet_physicists_physics_research_pro_ed8280930ef64930
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			has_ascension_perk = ap_cosmogenesis
+		}
+	}
+	planet_physicists_advanced_logic_produces_add = @pif_buildings_building_vultaum_reality_computer_triggered_planet_modifier_planet_physicists_advanced_logic_produ_20adbc41aef5b633
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_regular_empire = yes
+			NOT = {
+				has_country_flag = fallen_empire_1
+			}
+		}
+	}
+	modifier = {
+		job_physicist_add = @pif_buildings_building_vultaum_reality_computer_triggered_planet_modifier_modifier_job_physicist_add_ead1e81595224943
+	}
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_gestalt = yes
+		}
+	}
+	job_calculator_physicist_add = @pif_buildings_building_vultaum_reality_computer_triggered_planet_modifier_job_calculator_physicist_add_0e92eef8be0fe29b
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			has_country_flag = fallen_empire_1
+		}
+	}
+	job_fe_archivist_add = @pif_buildings_building_vultaum_reality_computer_triggered_planet_modifier_job_fe_archivist_add_18938568726df4d7
+}

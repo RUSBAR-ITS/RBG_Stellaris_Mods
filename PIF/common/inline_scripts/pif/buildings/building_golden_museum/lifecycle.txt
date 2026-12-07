@@ -1,0 +1,8 @@
+destroy_trigger = {
+	exists = owner
+	NOT = {
+		owner = {
+			has_origin = origin_golden_generation
+		}
+	}
+}

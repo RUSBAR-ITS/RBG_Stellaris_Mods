@@ -1,19 +1,12 @@
-# PIF job category: ECONOMY
-# Vanilla job: gestation_drone
-# Vanilla class: complex_drone
-# Vanilla source: pop_jobs/04_gestalt_jobs.txt
-
 resources = {
 	category = planet_doctors
 	upkeep = {
-		alloys = @pif_gestation_drone_job_upkeep_upkeep_alloys_1
+		alloys = @pif_jobs_gestation_drone_resources_upkeep_alloys_359f74cc2ab998f1
 	}
 	upkeep = {
 		trigger = {
-			exists = planet
-			planet = {
-				exists = growing_species
-				growing_species = {
+			colony? = {
+				growing_species? = {
 					is_lithoid = no
 					NOT = {
 						has_trait = trait_infernal
@@ -21,34 +14,30 @@ resources = {
 				}
 			}
 		}
-		food = @pif_gestation_drone_job_upkeep_upkeep_food_2
+		food = @pif_jobs_gestation_drone_resources_upkeep_food_c844629a1a8d0765
 	}
 	upkeep = {
 		trigger = {
-			exists = planet
-			planet = {
-				exists = growing_species
-				growing_species = {
+			colony? = {
+				growing_species? = {
 					is_lithoid = yes
 				}
 			}
 		}
-		minerals = @pif_gestation_drone_job_upkeep_upkeep_minerals_3
+		minerals = @pif_jobs_gestation_drone_resources_upkeep_minerals_2bc3dee8b2b0234a
 	}
 	upkeep = {
 		trigger = {
-			exists = planet
-			planet = {
-				exists = growing_species
-				growing_species = {
+			colony? = {
+				growing_species? = {
 					has_trait = trait_infernal
 				}
 			}
 		}
-		alloys = @pif_gestation_drone_job_upkeep_upkeep_alloys_4
+		alloys = @pif_jobs_gestation_drone_resources_upkeep_alloys_d442684b09e7f7a5
 	}
 	produces = {
-		society_research = @pif_gestation_drone_job_output_output_society_research_1
-		engineering_research = @pif_gestation_drone_job_output_output_engineering_research_2
+		society_research = @pif_jobs_gestation_drone_resources_produces_society_research_1a806eefb4a2ccc5
+		engineering_research = @pif_jobs_gestation_drone_resources_produces_engineering_research_20ead91a87dd4d93
 	}
 }

@@ -1,28 +1,19 @@
-# PIF job category: POP_CONFIG
-# Vanilla job: transference_drone
-# Vanilla class: complex_drone
-# Vanilla source: pop_jobs/15_biogenesis_jobs.txt
-
-can_be_automated = @pif_transference_drone_job_flags_can_be_automated_1
-
+can_be_automated = @pif_jobs_transference_drone_can_be_automated
 tags = {
 	telepath
 	unity
 }
-
 weight = {
-	mult = @pif_transference_drone_job_weight_mult_1
-	mult = value:job_weights_modifier|JOB|transference_drone|RESOURCE|unity|
+	mult = @pif_jobs_transference_drone_weight_mult
 	modifier = {
-		factor = @pif_transference_drone_job_weight_factor_2
+		factor = @pif_jobs_transference_drone_weight_modifier_factor_03f51059834584a6
 		has_citizenship_rights = no
 	}
 	modifier = {
-		factor = @pif_transference_drone_job_weight_factor_3
+		factor = @pif_jobs_transference_drone_weight_modifier_factor_50720bf14b2e0106
 		has_trait = trait_resilient
 	}
 }
-
 auto_trait_prio = {
 	trait_traditional
 	trait_expressed_tradition
@@ -30,14 +21,4 @@ auto_trait_prio = {
 	trait_cyborg_propaganda_machines
 	trait_malleable_unity
 	trait_adaptive_unity
-}
-
-promotion = {
-	time = @pif_transference_drone_promotion_time_1
-	effect = {
-		pop_amount_change_category = {
-			CATEGORY = complex_drone
-			AMOUNT = local_pop_amount
-		}
-	}
 }

@@ -1,53 +1,30 @@
-# PIF job category: ECONOMY
-# Vanilla job: purge_processing_infernal
-# Vanilla class: special_other
-# Vanilla source: pop_jobs/00_other_jobs.txt
-
 resources = {
-	category = planet_jobs
+	category = planet_purge_jobs
 	produces = {
-		alloys = @pif_purge_processing_infernal_job_output_output_alloys_1
+		alloys = @pif_jobs_purge_processing_infernal_resources_produces_alloys_99afad19e58d7c93
 	}
 	produces = {
 		trigger = {
-			exists = owner
-			owner = {
-				has_valid_civic = civic_fanatic_purifiers
-			}
-		}
-		unity = @pif_purge_processing_infernal_job_output_output_unity_2
-	}
-	produces = {
-		trigger = {
-			exists = owner
-			owner = {
-				has_valid_civic = civic_hive_devouring_swarm
-			}
-		}
-		society_research = @pif_purge_processing_infernal_job_output_output_society_research_3
-	}
-	produces = {
-		trigger = {
-			planet = {
+			colony = {
 				has_active_building = building_foundry_1
 			}
 		}
-		alloys = @pif_purge_processing_infernal_job_output_output_alloys_4
+		alloys = @pif_jobs_purge_processing_infernal_resources_produces_alloys_dd77021fbaf968fe
 	}
 	produces = {
 		trigger = {
-			planet = {
+			colony = {
 				has_active_building = building_foundry_2
 			}
 		}
-		alloys = @pif_purge_processing_infernal_job_output_output_alloys_1
+		alloys = @pif_jobs_purge_processing_infernal_resources_produces_alloys_8efa1d1219031ceb
 	}
 	produces = {
 		trigger = {
-			planet = {
+			colony = {
 				has_active_building = building_foundry_3
 			}
 		}
-		alloys = @pif_purge_processing_infernal_job_output_output_alloys_5
+		alloys = @pif_jobs_purge_processing_infernal_resources_produces_alloys_c0874aefa474e5be
 	}
 }

@@ -1,10 +1,4 @@
-# PIF building category: AVAILABILITY
-# Vanilla building: building_volcanic_forge_1
-# Vanilla class: regular
-# Vanilla source: buildings/02_government_buildings.txt
-
-base_cap_amount = @pif_building_volcanic_forge_1_limits_base_cap_amount_1
-
+base_cap_amount = @pif_buildings_building_volcanic_forge_1_base_cap_amount
 potential = {
 	exists = owner
 	owner = {
@@ -21,11 +15,9 @@ potential = {
 		}
 	}
 }
-
 allow = {
-	num_uncleared_blockers = 0
+	num_uncleared_blockers = @pif_buildings_building_volcanic_forge_1_allow_num_uncleared_blockers
 }
-
 prerequisites = {
 	"tech_volcanic_forge"
 }

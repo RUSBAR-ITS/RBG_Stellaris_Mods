@@ -1,6 +1,5 @@
-# PIF building category: TPM
-# Vanilla building: building_toxic_bath_machine
-# Vanilla class: regular
-# Vanilla source: buildings/07_amenity_buildings.txt
-
-# Empty PIF building category hook.
+planet_modifier = {
+	habitability_floor_add = @pif_buildings_building_toxic_bath_machine_planet_modifier_habitability_floor_add
+	habitability_ceil_add = @pif_buildings_building_toxic_bath_machine_planet_modifier_habitability_ceil_add
+	pop_environment_tolerance = @pif_buildings_building_toxic_bath_machine_planet_modifier_pop_environment_tolerance
+}

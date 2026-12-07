@@ -1,17 +1,10 @@
-# PIF job category: POP_CONFIG
-# Vanilla job: technician
-# Vanilla class: worker
-# Vanilla source: pop_jobs/03_worker_jobs.txt
-
 tags = {
 	energy
 }
-
 weight = {
-	weight = @pif_technician_job_weight_weight_1
-	mult = value:job_weights_modifier|JOB|technician|RESOURCE|energy|
+	weight = @pif_jobs_technician_weight_weight
 	modifier = {
-		factor = @pif_technician_job_weight_factor_2
+		factor = @pif_jobs_technician_weight_modifier_factor_81a86e49ffe0b187
 		OR = {
 			is_non_sapient_robot = yes
 			is_shackled_robot = yes
@@ -20,7 +13,7 @@ weight = {
 		can_fill_specialist_job_trigger = no
 	}
 	modifier = {
-		factor = @pif_technician_job_weight_factor_3
+		factor = @pif_jobs_technician_weight_modifier_factor_90d1a16fe0fd7b21
 		is_enslaved = yes
 		can_take_servant_job = no
 		OR = {
@@ -30,7 +23,7 @@ weight = {
 		}
 	}
 	modifier = {
-		factor = @pif_technician_job_weight_factor_4
+		factor = @pif_jobs_technician_weight_modifier_factor_310af1e28736e6dd
 		OR = {
 			is_non_sapient_robot = yes
 			is_shackled_robot = yes
@@ -38,29 +31,14 @@ weight = {
 		can_take_servant_job = no
 	}
 	modifier = {
-		factor = @pif_technician_job_weight_factor_5
+		factor = @pif_jobs_technician_weight_modifier_factor_c436fdb807b1ff84
 		can_take_servant_job = yes
 	}
 	modifier = {
-		factor = @pif_technician_job_weight_factor_6
-		exists = planet
-		planet = {
-			has_available_jobs = technician
-		}
-		exists = owner
-		owner = {
-			has_monthly_income = {
-				resource = energy
-				value < 10
-			}
-		}
-	}
-	modifier = {
-		factor = @pif_technician_job_weight_factor_7
+		factor = @pif_jobs_technician_weight_modifier_factor_b2fe2497822b784d
 		has_trait = trait_cyborg_creed_of_labor
 	}
 }
-
 auto_trait_prio = {
 	trait_ingenious
 	trait_technical_skill
@@ -69,13 +47,6 @@ auto_trait_prio = {
 	trait_malleable_energy
 	trait_adaptive_energy
 }
-
-promotion = {
-	time = @pif_technician_promotion_time_1
-	effect = {
-		pop_amount_change_category = {
-			CATEGORY = worker
-			AMOUNT = local_pop_amount
-		}
-	}
+leader_background_class_weight = {
+	scientist = @pif_jobs_technician_leader_background_class_weight_scientist
 }

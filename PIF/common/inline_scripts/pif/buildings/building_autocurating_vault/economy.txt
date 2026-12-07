@@ -1,36 +1,67 @@
-# PIF building category: ECONOMY
-# Vanilla building: building_autocurating_vault
-# Vanilla class: regular
-# Vanilla source: buildings/08_unity_buildings.txt
-
 resources = {
 	category = planet_buildings
 	cost = {
 		trigger = {
+			owner? = {
+				is_nomadic = no
+			}
 			has_ringworld_output_boost = no
 		}
-		minerals = @pif_building_autocurating_vault_cost_cost_minerals_1
-		rare_crystals = @pif_building_autocurating_vault_cost_cost_rare_crystals_2
+		minerals = @pif_buildings_building_autocurating_vault_resources_cost_minerals_3652b5104498a09e
+	}
+	cost = {
+		trigger = {
+			owner? = {
+				is_nomadic = yes
+			}
+			has_ringworld_output_boost = no
+		}
+		rare_crystals = @pif_buildings_building_autocurating_vault_resources_cost_rare_crystals_366a7e58e789dbf2
+		mult = @pif_buildings_building_autocurating_vault_resources_cost_mult_488a06cb17720a83
+	}
+	cost = {
+		trigger = {
+			has_ringworld_output_boost = no
+		}
+		rare_crystals = @pif_buildings_building_autocurating_vault_resources_cost_rare_crystals_d89ffc4a83ce0200
+	}
+	cost = {
+		trigger = {
+			owner? = {
+				is_nomadic = no
+			}
+			has_ringworld_output_boost = yes
+		}
+		minerals = @pif_buildings_building_autocurating_vault_resources_cost_minerals_f94c9c11985bffab
+	}
+	cost = {
+		trigger = {
+			owner? = {
+				is_nomadic = yes
+			}
+			has_ringworld_output_boost = yes
+		}
+		rare_crystals = @pif_buildings_building_autocurating_vault_resources_cost_rare_crystals_9a2a9312ddedc5e6
+		mult = @pif_buildings_building_autocurating_vault_resources_cost_mult_b79e46ad047d930d
 	}
 	cost = {
 		trigger = {
 			has_ringworld_output_boost = yes
 		}
-		minerals = @pif_building_autocurating_vault_cost_cost_minerals_3
-		rare_crystals = @pif_building_autocurating_vault_cost_cost_rare_crystals_4
+		rare_crystals = @pif_buildings_building_autocurating_vault_resources_cost_rare_crystals_dc68f7db6be237de
 	}
 	upkeep = {
 		trigger = {
 			has_ringworld_output_boost = no
 		}
-		energy = @pif_building_autocurating_vault_upkeep_upkeep_energy_1
-		rare_crystals = @pif_building_autocurating_vault_upkeep_upkeep_rare_crystals_2
+		energy = @pif_buildings_building_autocurating_vault_resources_upkeep_energy_d33982ba94c718e7
+		rare_crystals = @pif_buildings_building_autocurating_vault_resources_upkeep_rare_crystals_43b97aa57982b6d8
 	}
 	upkeep = {
 		trigger = {
 			has_ringworld_output_boost = yes
 		}
-		energy = @pif_building_autocurating_vault_upkeep_upkeep_energy_3
-		rare_crystals = @pif_building_autocurating_vault_upkeep_upkeep_rare_crystals_4
+		energy = @pif_buildings_building_autocurating_vault_resources_upkeep_energy_df0753ac1354528a
+		rare_crystals = @pif_buildings_building_autocurating_vault_resources_upkeep_rare_crystals_3f01be000a9b1498
 	}
 }

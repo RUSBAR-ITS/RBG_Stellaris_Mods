@@ -1,19 +1,11 @@
-# PIF job category: POP_CONFIG
-# Vanilla job: fe_sky_cardinal
-# Vanilla class: special_other
-# Vanilla source: pop_jobs/07_fallen_empire_jobs.txt
-
 tags = {
 	amenities
 }
-
 weight = {
-	weight = @pif_fe_sky_cardinal_job_weight_weight_1
+	weight = @pif_jobs_fe_sky_cardinal_weight_weight
 	modifier = {
-		factor = @pif_fe_sky_cardinal_job_weight_factor_2
-		exists = planet
-		exists = planet.controller
-		planet.controller = {
+		factor = @pif_jobs_fe_sky_cardinal_weight_modifier_factor_3a5c479989ac3a29
+		colony.controller? = {
 			OR = {
 				is_country_type = swarm
 				is_country_type = ai_empire

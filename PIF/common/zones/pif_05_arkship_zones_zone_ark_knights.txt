@@ -1,0 +1,13 @@
+zone_ark_knights = {
+	icon = GFX_district_specialization_knight_commander
+	base_buildtime = @pif_zones_zone_ark_knights_base_buildtime
+	swap_type = district_orders_demesne
+	swap_type_weight = 5
+	max_buildings = @pif_zone_ark_knights_building_capacity_max_buildings_1
+	inline_script = "pif/zones/zone_ark_knights/availability"
+	inline_script = "pif/zones/zone_ark_knights/zone_config"
+	inline_script = "pif/zones/zone_ark_knights/economy"
+	inline_script = "pif/zones/zone_ark_knights/tpm"
+	inline_script = "pif/zones/zone_ark_knights/lifecycle"
+	inline_script = "pif/zones/zone_ark_knights/ai"
+}

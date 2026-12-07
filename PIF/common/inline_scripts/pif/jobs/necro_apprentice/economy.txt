@@ -1,29 +1,22 @@
-# PIF job category: ECONOMY
-# Vanilla job: necro_apprentice
-# Vanilla class: specialist
-# Vanilla source: pop_jobs/02_specialist_jobs.txt
-
 resources = {
 	category = planet_necro_apprentices
 	produces = {
-		unity = @pif_necro_apprentice_job_output_output_unity_1
+		unity = @pif_jobs_necro_apprentice_resources_produces_unity_b1950b2bdf51ca38
 	}
 	upkeep = {
 		trigger = {
-			exists = owner
-			owner = {
+			owner? = {
 				is_hive_empire = no
 			}
 		}
-		consumer_goods = @pif_necro_apprentice_job_upkeep_upkeep_consumer_goods_1
+		consumer_goods = @pif_jobs_necro_apprentice_resources_upkeep_consumer_goods_3e1f908cec76622d
 	}
 	upkeep = {
 		trigger = {
-			exists = owner
-			owner = {
+			owner? = {
 				is_hive_empire = yes
 			}
 		}
-		minerals = @pif_necro_apprentice_job_upkeep_upkeep_minerals_2
+		minerals = @pif_jobs_necro_apprentice_resources_upkeep_minerals_18294f9cc5f3ab6a
 	}
 }

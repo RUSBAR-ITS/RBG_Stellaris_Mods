@@ -1,0 +1,22 @@
+resources = {
+	category = planet_traders
+	produces = {
+		trade = @pif_jobs_ark_waystation_trader_gestalt_resources_produces_trade_eef2cad382c5c057
+	}
+	upkeep = {
+		trigger = {
+			owner? = {
+				is_machine_empire = yes
+			}
+		}
+		energy = @pif_jobs_ark_waystation_trader_gestalt_resources_upkeep_energy_6fe44fa8cb03d8bc
+	}
+	upkeep = {
+		trigger = {
+			owner? = {
+				is_hive_empire = yes
+			}
+		}
+		minerals = @pif_jobs_ark_waystation_trader_gestalt_resources_upkeep_minerals_80179effff88eee7
+	}
+}

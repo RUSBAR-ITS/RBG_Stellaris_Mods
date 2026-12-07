@@ -1,0 +1,21 @@
+potential = {
+	uses_district_set = nomad
+	exists = owner
+	owner = {
+		NAND = {
+			has_origin = origin_forever_cruise
+			NOT = {
+				has_country_flag = forever_cruise_over
+			}
+		}
+	}
+}
+prerequisites = {
+	tech_planetary_defenses
+}
+show_tech_unlock_if = {
+	is_nomadic = yes
+	NOT = {
+		has_origin = origin_forever_cruise
+	}
+}

@@ -1,12 +1,22 @@
-# PIF building category: TPM
-# Vanilla building: building_subversive_shrine
-# Vanilla class: branch
-# Vanilla source: buildings/14_branch_office_buildings.txt
-
 triggered_planet_modifier = {
 	potential = {
 		always = yes
 	}
-	job_bureaucrat_add = @pif_building_subversive_shrine_jobs_job_bureaucrat_add_1
-	pop_ethic_spiritualist_attraction_mult = @pif_building_subversive_shrine_pop_modifiers_pop_ethic_spiritualist_attraction_mult_2
+	job_bureaucrat_add = @pif_buildings_building_subversive_shrine_triggered_planet_modifier_job_bureaucrat_add_e21bbc679249d487
+	pop_ethic_spiritualist_attraction_mult = @pif_buildings_building_subversive_shrine_triggered_planet_modifier_pop_ethic_spiritualist_attraction_mult_d1b80c44fb5de1b9
+}
+triggered_planet_modifier = {
+	planet_crime_add = @pif_buildings_building_subversive_shrine_triggered_planet_modifier_planet_crime_add
+	mult = branch_office_owner.value:scripted_modifier_mult|MODIFIER|branch_office_holding_crime_mult|
+}
+triggered_planet_modifier = {
+	potential = {
+		branch_office_owner = {
+			has_councilor = {
+				COUNCILOR = "councilor_gospel_of_the_masses"
+			}
+		}
+	}
+	pop_ethics_shift_speed_mult = @pif_buildings_building_subversive_shrine_triggered_planet_modifier_pop_ethics_shift_speed_mult_ecccb92bbf2e602d
+	mult = value:councilor_level|TYPE|councilor_gospel_of_the_masses|
 }

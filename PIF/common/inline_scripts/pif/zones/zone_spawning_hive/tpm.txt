@@ -1,7 +1,3 @@
-# PIF zone category: TPM
-# Vanilla zone: zone_spawning_hive
-# Vanilla source: zones/04_secondary_zones.txt
-
 triggered_district_planet_modifier = {
 	potential = {
 		exists = owner
@@ -9,16 +5,11 @@ triggered_district_planet_modifier = {
 			is_hive_empire = yes
 		}
 	}
-	job_spawning_drone_add = @pif_zone_spawning_hive_jobs_services_job_amount_job_spawning_drone_add_1
+	job_spawning_drone_add = @pif_zones_zone_spawning_hive_triggered_district_planet_modifier_job_spawning_drone_add_09d51ba7c31e800b
 }
-
-triggered_planet_modifier = {
-	potential = {
-		always = yes
-	}
+planet_modifier = {
 	zone_building_slots_add = @pif_zone_spawning_hive_building_capacity_max_buildings_1
 }
-
 triggered_district_planet_modifier = {
-	planet_housing_add = @pif_zone_spawning_hive_housing_planet_housing_add_1
+	planet_housing_add = @pif_zones_zone_spawning_hive_triggered_district_planet_modifier_planet_housing_add_2239ecc86f2339a8
 }

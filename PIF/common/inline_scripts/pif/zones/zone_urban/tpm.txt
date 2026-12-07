@@ -1,14 +1,6 @@
-# PIF zone category: TPM
-# Vanilla zone: zone_urban
-# Vanilla source: zones/00_zones.txt
-
 triggered_district_planet_modifier = {
-	planet_housing_add = @pif_zone_urban_housing_planet_housing_add_1
+	planet_housing_add = @pif_zones_zone_urban_triggered_district_planet_modifier_planet_housing_add
 }
-
-triggered_planet_modifier = {
-	potential = {
-		always = yes
-	}
+planet_modifier = {
 	zone_building_slots_add = @pif_zone_urban_building_capacity_max_buildings_1
 }

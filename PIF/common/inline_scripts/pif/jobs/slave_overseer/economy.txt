@@ -1,8 +1,3 @@
-# PIF job category: ECONOMY
-# Vanilla job: slave_overseer
-# Vanilla class: worker
-# Vanilla source: pop_jobs/00_other_jobs.txt
-
 resources = {
 	category = planet_enforcers
 	produces = {
@@ -12,18 +7,18 @@ resources = {
 				has_country_flag = maverick_citizens_flag
 			}
 		}
-		unity = @pif_slave_overseer_job_output_output_unity_1
+		unity = @pif_jobs_slave_overseer_resources_produces_unity_fd60e86365dc2233
 	}
 	produces = {
 		trigger = {
 			enforcer_is_educator_trigger = yes
 		}
-		unity = @pif_slave_overseer_job_output_output_unity_2
+		unity = @pif_jobs_slave_overseer_resources_produces_unity_be8d57b96e17c0b4
 	}
 	upkeep = {
 		trigger = {
 			enforcer_is_educator_trigger = yes
 		}
-		consumer_goods = @pif_slave_overseer_job_upkeep_upkeep_consumer_goods_1
+		consumer_goods = @pif_jobs_slave_overseer_resources_upkeep_consumer_goods_9d5964cf593e89f9
 	}
 }

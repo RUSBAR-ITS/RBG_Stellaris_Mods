@@ -1,44 +1,35 @@
-# PIF job category: ECONOMY
-# Vanilla job: chemist_drone
-# Vanilla class: complex_drone
-# Vanilla source: pop_jobs/04_gestalt_jobs.txt
-
 resources = {
 	category = planet_chemists
 	produces = {
 		trigger = {
-			exists = owner
-			owner = {
+			owner? = {
 				is_catalytic_empire = no
 			}
 		}
-		volatile_motes = @pif_chemist_drone_job_output_output_volatile_motes_1
+		volatile_motes = @pif_jobs_chemist_drone_resources_produces_volatile_motes_5aa9f6d3c9f63a92
 	}
 	produces = {
 		trigger = {
-			exists = owner
-			owner = {
+			owner? = {
 				is_catalytic_empire = yes
 			}
 		}
-		volatile_motes = @pif_chemist_drone_job_output_output_volatile_motes_2
+		volatile_motes = @pif_jobs_chemist_drone_resources_produces_volatile_motes_df7250ff14f73f1a
 	}
 	upkeep = {
 		trigger = {
-			exists = owner
-			owner = {
+			owner? = {
 				is_catalytic_empire = no
 			}
 		}
-		minerals = @pif_chemist_drone_job_upkeep_upkeep_minerals_1
+		minerals = @pif_jobs_chemist_drone_resources_upkeep_minerals_5943f1ad755a2a09
 	}
 	upkeep = {
 		trigger = {
-			exists = owner
-			owner = {
+			owner? = {
 				is_catalytic_empire = yes
 			}
 		}
-		food = @pif_chemist_drone_job_upkeep_upkeep_food_2
+		food = @pif_jobs_chemist_drone_resources_upkeep_food_d37deeb71c50ede5
 	}
 }

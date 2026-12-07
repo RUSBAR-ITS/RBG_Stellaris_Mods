@@ -1,10 +1,8 @@
-# Planetary Infrastructure Framework (PIF)
-# Generated from vanilla districts/00_urban_districts.txt
-# Object class: real
-
+@base_cost = 300
+@city_cost = 500
 district_resort_2 = {
 	icon = district_resort_secondary
-	base_buildtime = @pif_district_resort_2_construction_build_time_days
+	base_buildtime = @pif_districts_district_resort_2_base_buildtime
 	overlay_icon = GFX_district_amenities
 	show_on_uncolonized = {
 		exists = from

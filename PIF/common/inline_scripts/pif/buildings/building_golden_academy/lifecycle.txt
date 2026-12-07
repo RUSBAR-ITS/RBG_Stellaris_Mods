@@ -1,0 +1,11 @@
+can_be_disabled = no
+can_demolish = no
+can_be_ruined = no
+destroy_trigger = {
+	exists = owner
+	NOT = {
+		owner = {
+			has_origin = origin_golden_generation
+		}
+	}
+}

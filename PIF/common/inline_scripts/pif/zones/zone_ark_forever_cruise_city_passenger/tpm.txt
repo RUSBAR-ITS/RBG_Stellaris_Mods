@@ -1,0 +1,170 @@
+triggered_district_planet_modifier = {
+	potential = {
+		owner? = {
+			is_gestalt = no
+		}
+		planet_is_habitat_equivalent = no
+		planet_is_ecu_equivalent = no
+		planet_is_ring_world_equivalent = no
+	}
+	job_entertainer_add = @pif_zones_zone_ark_forever_cruise_city_passenger_triggered_district_planet_modifier_job_entertainer_add_3e561314640ae48b
+}
+triggered_district_planet_modifier = {
+	potential = {
+		owner? = {
+			is_gestalt = no
+		}
+		planet_is_habitat_equivalent = yes
+	}
+	job_entertainer_add = @pif_zones_zone_ark_forever_cruise_city_passenger_triggered_district_planet_modifier_job_entertainer_add_b49abe8712ef68cd
+	mult = owner.value:hab_void_dweller_jobs
+}
+triggered_district_planet_modifier = {
+	potential = {
+		owner? = {
+			is_gestalt = no
+		}
+		planet_is_ecu_equivalent = yes
+	}
+	job_entertainer_add = @pif_zones_zone_ark_forever_cruise_city_passenger_triggered_district_planet_modifier_job_entertainer_add_92cbd076ba3490a5
+	mult = @pif_zones_zone_ark_forever_cruise_city_passenger_triggered_district_planet_modifier_mult_1ff8d45ba6ae5650
+}
+triggered_district_planet_modifier = {
+	potential = {
+		owner? = {
+			is_gestalt = no
+		}
+		planet_is_ring_world_equivalent = yes
+	}
+	job_entertainer_add = @pif_zones_zone_ark_forever_cruise_city_passenger_triggered_district_planet_modifier_job_entertainer_add_8d222b64babd6d03
+	mult = @pif_zones_zone_ark_forever_cruise_city_passenger_triggered_district_planet_modifier_mult_30322806225d7048
+}
+triggered_district_planet_modifier = {
+	potential = {
+		owner? = {
+			is_gestalt = no
+			is_nomadic = yes
+		}
+	}
+	job_entertainer_add = @pif_zones_zone_ark_forever_cruise_city_passenger_triggered_district_planet_modifier_job_entertainer_add_430d6b560d8750e9
+}
+triggered_district_planet_modifier = {
+	potential = {
+		owner? = {
+			is_gestalt = yes
+		}
+		planet_is_habitat_equivalent = no
+		planet_is_ecu_equivalent = no
+		planet_is_ring_world_equivalent = no
+	}
+	job_logistics_drone_add = @pif_zones_zone_ark_forever_cruise_city_passenger_triggered_district_planet_modifier_job_logistics_drone_add_6498d3fdf42ffd91
+}
+triggered_district_planet_modifier = {
+	potential = {
+		owner? = {
+			is_gestalt = yes
+		}
+		planet_is_habitat_equivalent = yes
+	}
+	job_logistics_drone_add = @pif_zones_zone_ark_forever_cruise_city_passenger_triggered_district_planet_modifier_job_logistics_drone_add_8e6d3da7d11dc521
+	mult = owner.value:hab_void_dweller_jobs
+}
+triggered_district_planet_modifier = {
+	potential = {
+		owner? = {
+			is_gestalt = yes
+		}
+		planet_is_ecu_equivalent = yes
+	}
+	job_logistics_drone_add = @pif_zones_zone_ark_forever_cruise_city_passenger_triggered_district_planet_modifier_job_logistics_drone_add_ef875b25968e00f5
+	mult = @pif_zones_zone_ark_forever_cruise_city_passenger_triggered_district_planet_modifier_mult_450cfc6b2fd78e21
+}
+triggered_district_planet_modifier = {
+	potential = {
+		owner? = {
+			is_gestalt = yes
+		}
+		planet_is_ring_world_equivalent = yes
+	}
+	job_logistics_drone_add = @pif_zones_zone_ark_forever_cruise_city_passenger_triggered_district_planet_modifier_job_logistics_drone_add_feab42d085007e04
+	mult = @pif_zones_zone_ark_forever_cruise_city_passenger_triggered_district_planet_modifier_mult_397434b5882ca8cf
+}
+triggered_district_planet_modifier = {
+	potential = {
+		owner? = {
+			is_gestalt = yes
+			is_nomadic = yes
+		}
+	}
+	job_logistics_drone_add = @pif_zones_zone_ark_forever_cruise_city_passenger_triggered_district_planet_modifier_job_logistics_drone_add_268aea8c4b0cc234
+}
+triggered_district_planet_modifier = {
+	potential = {
+		owner? = {
+			is_gestalt = yes
+			has_active_tradition = tr_logistics_2
+		}
+		planet_is_habitat_equivalent = no
+		planet_is_ecu_equivalent = no
+		planet_is_ring_world_equivalent = no
+	}
+	job_logistics_drone_add = @pif_zones_zone_ark_forever_cruise_city_passenger_triggered_district_planet_modifier_job_logistics_drone_add_29d1f778438828f1
+	mult = @pif_zones_zone_ark_forever_cruise_city_passenger_triggered_district_planet_modifier_mult_2c05aa50d3cc5e8b
+}
+triggered_district_planet_modifier = {
+	potential = {
+		owner? = {
+			is_gestalt = yes
+			has_active_tradition = tr_logistics_2
+		}
+		planet_is_habitat_equivalent = yes
+	}
+	job_logistics_drone_add = @pif_zones_zone_ark_forever_cruise_city_passenger_triggered_district_planet_modifier_job_logistics_drone_add_b10a90caa44686d4
+	mult = owner.value:hab_void_dweller_jobs_mult|MULT|0.5|
+}
+triggered_district_planet_modifier = {
+	potential = {
+		owner? = {
+			is_gestalt = yes
+			has_active_tradition = tr_logistics_2
+		}
+		planet_is_ecu_equivalent = yes
+	}
+	job_logistics_drone_add = @pif_zones_zone_ark_forever_cruise_city_passenger_triggered_district_planet_modifier_job_logistics_drone_add_25cc22019ab707a7
+	mult = @pif_zones_zone_ark_forever_cruise_city_passenger_triggered_district_planet_modifier_mult_f97c0240749f13f1
+}
+triggered_district_planet_modifier = {
+	potential = {
+		owner? = {
+			is_gestalt = yes
+			has_active_tradition = tr_logistics_2
+		}
+		planet_is_ring_world_equivalent = yes
+	}
+	job_logistics_drone_add = @pif_zones_zone_ark_forever_cruise_city_passenger_triggered_district_planet_modifier_job_logistics_drone_add_59867448b7852a9c
+	mult = @pif_zones_zone_ark_forever_cruise_city_passenger_triggered_district_planet_modifier_mult_dd0ff307d7240d95
+}
+triggered_district_planet_modifier = {
+	potential = {
+		owner? = {
+			is_gestalt = yes
+			is_nomadic = yes
+			has_active_tradition = tr_logistics_2
+		}
+	}
+	job_logistics_drone_add = @pif_zones_zone_ark_forever_cruise_city_passenger_triggered_district_planet_modifier_job_logistics_drone_add_511c1ba5c6f4747d
+	mult = @pif_zones_zone_ark_forever_cruise_city_passenger_triggered_district_planet_modifier_mult_4754979c0cf52ae7
+}
+triggered_district_planet_modifier = {
+	potential = {
+		owner? = {
+			NOT = {
+				has_country_flag = suspended_passenger_services
+			}
+		}
+	}
+	job_cruise_passenger_add = @pif_zones_zone_ark_forever_cruise_city_passenger_triggered_district_planet_modifier_job_cruise_passenger_add_8726531f11b8f546
+}
+planet_modifier = {
+	zone_building_slots_add = @pif_zone_ark_forever_cruise_city_passenger_building_capacity_max_buildings_1
+}

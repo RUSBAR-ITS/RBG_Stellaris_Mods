@@ -1,18 +1,11 @@
-# PIF building category: AVAILABILITY
-# Vanilla building: building_amphitheater_of_the_mind
-# Vanilla class: regular
-# Vanilla source: buildings/20_machine_age_buildings.txt
-
-planet_limit = @pif_building_amphitheater_of_the_mind_limits_planet_limit_1
-
+planet_limit = @pif_buildings_building_amphitheater_of_the_mind_planet_limit
 empire_limit = {
-	base = @pif_building_amphitheater_of_the_mind_limits_base_2
+	base = @pif_buildings_building_amphitheater_of_the_mind_empire_limit_base
 	modifier = {
-		mult = @pif_building_amphitheater_of_the_mind_limits_mult_3
+		mult = @pif_buildings_building_amphitheater_of_the_mind_empire_limit_modifier_mult_da776e40d8dd63c8
 		has_country_flag = cybernetic_creed_research
 	}
 }
-
 potential = {
 	NOR = {
 		has_modifier = resort_colony
@@ -29,7 +22,6 @@ potential = {
 		}
 	}
 }
-
 allow = {
 	exists = owner
 	has_upgraded_capital = yes

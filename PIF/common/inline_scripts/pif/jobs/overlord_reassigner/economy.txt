@@ -1,28 +1,21 @@
-# PIF job category: ECONOMY
-# Vanilla job: overlord_reassigner
-# Vanilla class: specialist
-# Vanilla source: pop_jobs/08_overlord_jobs.txt
-
 resources = {
 	category = planet_overlord_reassigners
 	upkeep = {
 		trigger = {
-			exists = owner
-			owner = {
+			owner? = {
 				is_lithoid = yes
 			}
 		}
-		minerals = @pif_overlord_reassigner_job_upkeep_upkeep_minerals_1
+		minerals = @pif_jobs_overlord_reassigner_resources_upkeep_minerals_87166d48f158ab33
 	}
 	upkeep = {
 		trigger = {
-			exists = owner
-			owner = {
+			owner? = {
 				is_lithoid = no
 				is_machine_empire = no
 				is_mechanical_empire = no
 			}
 		}
-		food = @pif_overlord_reassigner_job_upkeep_upkeep_food_2
+		food = @pif_jobs_overlord_reassigner_resources_upkeep_food_820f2553b2ae5db2
 	}
 }

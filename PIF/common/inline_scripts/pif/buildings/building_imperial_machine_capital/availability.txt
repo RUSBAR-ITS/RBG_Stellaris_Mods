@@ -1,10 +1,4 @@
-# PIF building category: AVAILABILITY
-# Vanilla building: building_imperial_machine_capital
-# Vanilla class: capital
-# Vanilla source: buildings/00_capital_buildings.txt
-
 can_build = no
-
 potential = {
 	exists = owner
 	owner = {
@@ -18,9 +12,7 @@ potential = {
 		is_capital = yes
 	}
 }
-
 allow = {
-	sapient_pop_amount >= @pif_building_imperial_machine_capital_availability_thresholds_sapient_pop_amount_1
+	sapient_pop_amount >= @pif_buildings_building_imperial_machine_capital_allow_sapient_pop_amount
 }
-
-prerequisites = {}
+prerequisites = { }

@@ -1,17 +1,10 @@
-# PIF job category: AVAILABILITY
-# Vanilla job: corrupt_drone
-# Vanilla class: special_other
-# Vanilla source: pop_jobs/00_other_jobs.txt
-
-is_capped_by_modifier = @pif_corrupt_drone_job_flags_is_capped_by_modifier_1
-
+is_capped_by_modifier = @pif_jobs_corrupt_drone_is_capped_by_modifier
 possible_pre_triggers = {
 	has_planet = yes
 	is_sapient = yes
 }
-
 possible = {
-	planet = {
+	colony = {
 		has_modifier = drone_corruption
 	}
 }

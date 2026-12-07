@@ -1,0 +1,23 @@
+resources = {
+	category = planet_buildings
+	cost = {
+		trigger = {
+			from? = {
+				is_nomadic = no
+			}
+		}
+		minerals = @pif_buildings_building_memory_core_resources_cost_minerals_5485ea415f208bd8
+	}
+	cost = {
+		trigger = {
+			from? = {
+				is_nomadic = yes
+			}
+		}
+		exotic_gases = @pif_buildings_building_memory_core_resources_cost_exotic_gases_4f22b1c772e3b81c
+		mult = @pif_buildings_building_memory_core_resources_cost_mult_fcb71f4454f04bff
+	}
+	upkeep = {
+		energy = @pif_buildings_building_memory_core_resources_upkeep_energy_cd570cc3f84c7df5
+	}
+}

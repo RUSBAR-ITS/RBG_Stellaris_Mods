@@ -1,83 +1,45 @@
-# PIF job category: POP_CONFIG
-# Vanilla job: dimensional_portal_researcher
-# Vanilla class: specialist
-# Vanilla source: pop_jobs/06_event_jobs.txt
-
 tags = {
 	research
 }
-
 weight = {
-	weight = @pif_dimensional_portal_researcher_job_weight_weight_1
-	modifier = {
-		mult = value:job_weights_multiple_resources_modifier|JOB|dimensional_portal_researcher|RESOURCE1|physics_research|WEIGHT1|0.6|RESOURCE2|energy|WEIGHT2|0.4|
-		planet = {
-			has_planet_flag = dportal_energy
-		}
-	}
-	modifier = {
-		mult = value:job_weights_multiple_resources_modifier|JOB|dimensional_portal_researcher|RESOURCE1|physics_research|WEIGHT1|0.6|RESOURCE2|trade|WEIGHT2|0.4|
-		planet = {
-			has_planet_flag = dportal_trader
-		}
-	}
+	weight = @pif_jobs_dimensional_portal_researcher_weight_weight
 	modifier = {
 		mult = value:scripted_modifier_job_weight_mult|MODIFIER|pop_job_amenities_mult|
-		planet = {
-			has_planet_flag = dportal_trader
+		colony? = {
+			has_carrier_flag = dportal_trader
 		}
 	}
 	modifier = {
-		mult = value:job_weights_multiple_resources_modifier|JOB|dimensional_portal_researcher|RESOURCE1|physics_research|WEIGHT1|0.75|RESOURCE2|sr_dark_matter|WEIGHT2|0.25|
-		planet = {
-			OR = {
-				has_planet_flag = dportal_void
-				has_planet_flag = dportal_void2
-			}
-		}
-	}
-	modifier = {
-		mult = value:job_weights_modifier|JOB|dimensional_portal_researcher|RESOURCE|physics_research|
-		planet = {
-			NOR = {
-				has_planet_flag = dportal_energy
-				has_planet_flag = dportal_void
-				has_planet_flag = dportal_void2
-			}
-		}
-	}
-	modifier = {
-		factor = @pif_dimensional_portal_researcher_job_weight_factor_2
+		factor = @pif_jobs_dimensional_portal_researcher_weight_modifier_factor_2f000044ede8dbae
 		has_citizenship_rights = no
 		NOT = {
 			has_trait = trait_mechanical
 		}
 	}
 	modifier = {
-		factor = @pif_dimensional_portal_researcher_job_weight_factor_3
+		factor = @pif_jobs_dimensional_portal_researcher_weight_modifier_factor_41b9e9d229a52f27
 		has_living_standard = {
 			type = living_standard_academic_privilege
 		}
 	}
 	modifier = {
-		factor = @pif_dimensional_portal_researcher_job_weight_factor_4
+		factor = @pif_jobs_dimensional_portal_researcher_weight_modifier_factor_c97bb3c88a5ead0e
 		AND = {
-			planet = {
-				has_planet_flag = dportal_hell
+			colony? = {
+				has_carrier_flag = dportal_hell
 			}
 			is_spiritualist = yes
 		}
 	}
 	modifier = {
-		factor = @pif_dimensional_portal_researcher_job_weight_factor_5
+		factor = @pif_jobs_dimensional_portal_researcher_weight_modifier_factor_c436fdb807b1ff84
 		can_take_servant_job = yes
 	}
 	modifier = {
-		factor = @pif_dimensional_portal_researcher_job_weight_factor_6
+		factor = @pif_jobs_dimensional_portal_researcher_weight_modifier_factor_8e1856dd67a684ca
 		has_trait = trait_cyborg_creed_of_research
 	}
 }
-
 auto_trait_prio = {
 	trait_intelligent
 	trait_artificial_intelligence
@@ -85,14 +47,4 @@ auto_trait_prio = {
 	trait_cyborg_logic_engines
 	trait_malleable_research
 	trait_adaptive_research
-}
-
-promotion = {
-	time = @pif_dimensional_portal_researcher_promotion_time_1
-	effect = {
-		pop_amount_change_category = {
-			CATEGORY = specialist
-			AMOUNT = local_pop_amount
-		}
-	}
 }

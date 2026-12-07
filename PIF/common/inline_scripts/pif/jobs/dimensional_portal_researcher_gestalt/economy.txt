@@ -1,125 +1,105 @@
-# PIF job category: ECONOMY
-# Vanilla job: dimensional_portal_researcher_gestalt
-# Vanilla class: complex_drone
-# Vanilla source: pop_jobs/06_event_jobs.txt
-
 resources = {
 	category = planet_researchers
 	produces = {
-		physics_research = @pif_dimensional_portal_researcher_gestalt_job_output_output_physics_research_1
+		physics_research = @pif_jobs_dimensional_portal_researcher_gestalt_resources_produces_physics_research_69db4e53f9b608d6
 	}
 	produces = {
 		trigger = {
-			planet = {
+			colony? = {
 				has_modifier = dportal_trade_normal
 			}
 		}
-		energy = @pif_dimensional_portal_researcher_gestalt_job_output_output_energy_2
+		energy = @pif_jobs_dimensional_portal_researcher_gestalt_resources_produces_energy_92a069fedf0f0175
 	}
 	produces = {
 		trigger = {
-			planet = {
+			colony? = {
 				has_modifier = dportal_trade_high
 			}
 		}
-		energy = @pif_dimensional_portal_researcher_gestalt_job_output_output_energy_3
+		energy = @pif_jobs_dimensional_portal_researcher_gestalt_resources_produces_energy_2c599cbb5e8db29a
 	}
 	produces = {
 		trigger = {
-			planet = {
+			colony? = {
 				has_modifier = dportal_trade_low
 			}
 		}
-		energy = @pif_dimensional_portal_researcher_gestalt_job_output_output_energy_4
+		energy = @pif_jobs_dimensional_portal_researcher_gestalt_resources_produces_energy_75e0ee7f647bf7b6
 	}
 	produces = {
 		trigger = {
-			planet = {
+			colony? = {
 				has_modifier = dportal_trade_crisis
 			}
 		}
-		energy = @pif_dimensional_portal_researcher_gestalt_job_output_output_energy_5
+		energy = @pif_jobs_dimensional_portal_researcher_gestalt_resources_produces_energy_a194f04dfd83f484
 	}
 	produces = {
 		trigger = {
-			planet = {
-				has_planet_flag = dportal_closed
-			}
+			has_carrier_flag = dportal_closed
 		}
-		physics_research = @pif_dimensional_portal_researcher_gestalt_job_output_output_physics_research_6
+		physics_research = @pif_jobs_dimensional_portal_researcher_gestalt_resources_produces_physics_research_de13dce7de867081
 	}
 	produces = {
 		trigger = {
-			planet = {
-				has_planet_flag = dportal_energy
-			}
+			has_carrier_flag = dportal_energy
 		}
-		energy = @pif_dimensional_portal_researcher_gestalt_job_output_output_energy_2
+		energy = @pif_jobs_dimensional_portal_researcher_gestalt_resources_produces_energy_eba3cbb79390018f
 	}
 	produces = {
 		trigger = {
-			planet = {
-				has_planet_flag = dportal_void
-			}
+			has_carrier_flag = dportal_void
 		}
-		sr_dark_matter = @pif_dimensional_portal_researcher_gestalt_job_output_output_sr_dark_matter_7
+		sr_dark_matter = @pif_jobs_dimensional_portal_researcher_gestalt_resources_produces_sr_dark_matter_ce99ef62e1d6a9cd
 	}
 	produces = {
 		trigger = {
-			planet = {
-				has_planet_flag = dportal_void2
-			}
+			has_carrier_flag = dportal_void2
 		}
-		sr_dark_matter = @pif_dimensional_portal_researcher_gestalt_job_output_output_sr_dark_matter_8
+		sr_dark_matter = @pif_jobs_dimensional_portal_researcher_gestalt_resources_produces_sr_dark_matter_4272555a7cf6bad7
 	}
 	upkeep = {
 		trigger = {
-			exists = owner
-			owner = {
+			owner? = {
 				is_machine_empire = yes
 			}
 		}
-		energy = @pif_dimensional_portal_researcher_gestalt_job_upkeep_upkeep_energy_1
+		energy = @pif_jobs_dimensional_portal_researcher_gestalt_resources_upkeep_energy_99587f6d3b4e7cf9
 	}
 	upkeep = {
 		trigger = {
-			exists = owner
-			owner = {
+			owner? = {
 				is_hive_empire = yes
 				is_lithoid_empire = no
 			}
 		}
-		food = @pif_dimensional_portal_researcher_gestalt_job_upkeep_upkeep_food_2
+		food = @pif_jobs_dimensional_portal_researcher_gestalt_resources_upkeep_food_1e96c76f79a89edf
 	}
 	upkeep = {
 		trigger = {
-			exists = owner
-			owner = {
+			owner? = {
 				is_hive_empire = yes
 				is_lithoid_empire = yes
 			}
 		}
-		minerals = @pif_dimensional_portal_researcher_gestalt_job_upkeep_upkeep_minerals_3
+		minerals = @pif_jobs_dimensional_portal_researcher_gestalt_resources_upkeep_minerals_23e2e06d7bbbda74
 	}
 	upkeep = {
 		trigger = {
-			exists = owner
-			owner = {
+			owner? = {
 				is_gestalt = no
 			}
 		}
-		consumer_goods = @pif_dimensional_portal_researcher_gestalt_job_upkeep_upkeep_consumer_goods_4
+		consumer_goods = @pif_jobs_dimensional_portal_researcher_gestalt_resources_upkeep_consumer_goods_62bfcbf116a25378
 	}
 	upkeep = {
 		trigger = {
-			exists = owner
-			owner = {
+			owner? = {
 				is_gestalt = no
 			}
-			planet = {
-				has_planet_flag = dportal_hell
-			}
+			has_carrier_flag = dportal_hell
 		}
-		consumer_goods = @pif_dimensional_portal_researcher_gestalt_job_upkeep_upkeep_consumer_goods_4
+		consumer_goods = @pif_jobs_dimensional_portal_researcher_gestalt_resources_upkeep_consumer_goods_3865c5984b2fddde
 	}
 }

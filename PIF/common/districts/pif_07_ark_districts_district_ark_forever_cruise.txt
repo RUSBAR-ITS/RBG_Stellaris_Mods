@@ -1,0 +1,54 @@
+@base_cost = 150
+@city_cost = 250
+district_ark_forever_cruise = {
+	base_buildtime = @pif_districts_district_ark_forever_cruise_base_buildtime
+	overlay_icon = GFX_district_amenities
+	gridbox = district_resort
+	show_on_uncolonized = {
+		uses_district_set = nomad
+	}
+	triggered_name = {
+		trigger = {
+			has_zone = {
+				zone = zone_ark_forever_cruise_passenger
+			}
+		}
+		text = zone_ark_forever_cruise_passenger
+	}
+	triggered_flavor_desc = {
+		trigger = {
+			has_zone = {
+				zone = zone_ark_forever_cruise_passenger
+			}
+		}
+		text = zone_ark_forever_cruise_passenger_desc
+	}
+	triggered_name = {
+		trigger = {
+			has_zone = {
+				zone = zone_ark_forever_cruise_crew
+			}
+		}
+		text = zone_ark_forever_cruise_crew
+	}
+	triggered_flavor_desc = {
+		trigger = {
+			has_zone = {
+				zone = zone_ark_forever_cruise_crew
+			}
+		}
+		text = zone_ark_forever_cruise_crew_desc
+	}
+	triggered_name = {
+		text = district_ark_forever_cruise_name
+	}
+	triggered_flavor_desc = {
+		text = district_ark_forever_cruise_flavor_desc
+	}
+	inline_script = "pif/districts/district_ark_forever_cruise/zone_slots"
+	inline_script = "pif/districts/district_ark_forever_cruise/availability"
+	inline_script = "pif/districts/district_ark_forever_cruise/economic"
+	inline_script = "pif/districts/district_ark_forever_cruise/tpm"
+	inline_script = "pif/districts/district_ark_forever_cruise/lifecycle"
+	inline_script = "pif/districts/district_ark_forever_cruise/ai"
+}

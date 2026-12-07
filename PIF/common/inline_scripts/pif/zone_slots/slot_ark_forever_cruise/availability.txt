@@ -1,0 +1,18 @@
+unlock = {
+	OR = {
+		custom_tooltip = {
+			fail_text = zone_unavailable_tech_hyper_entertainment_forum
+			OR = {
+				is_capital = yes
+				owner? = {
+					has_tech_or_functional_civic = {
+						TECH = tech_hyper_entertainment_forum
+					}
+				}
+			}
+		}
+		owner? = {
+			is_gestalt = yes
+		}
+	}
+}

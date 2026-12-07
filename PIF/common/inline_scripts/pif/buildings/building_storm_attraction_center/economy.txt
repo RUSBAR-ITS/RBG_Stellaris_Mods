@@ -1,30 +1,35 @@
-# PIF building category: ECONOMY
-# Vanilla building: building_storm_attraction_center
-# Vanilla class: regular
-# Vanilla source: buildings/19_cosmic_storm_buildings.txt
-
 resources = {
 	category = planet_buildings_storm_tech
 	cost = {
 		trigger = {
-			exists = owner
-			NOT = {
-				owner = {
-					has_origin = origin_storm_chasers
-				}
+			from? = {
+				is_nomadic = no
 			}
 		}
-		minerals = @pif_building_storm_attraction_center_cost_cost_minerals_1
-		rare_crystals = @pif_building_storm_attraction_center_cost_cost_rare_crystals_2
+		minerals = @pif_buildings_building_storm_attraction_center_resources_cost_minerals_59a0f0de51fde781
+	}
+	cost = {
+		trigger = {
+			from? = {
+				is_nomadic = yes
+			}
+		}
+		rare_crystals = @pif_buildings_building_storm_attraction_center_resources_cost_rare_crystals_0c1e69c75aef1169
+		mult = @pif_buildings_building_storm_attraction_center_resources_cost_mult_ba276e84245abaa6
 	}
 	cost = {
 		trigger = {
 			exists = owner
-			owner = {
-				has_origin = origin_storm_chasers
+			NOT = {
+				owner = {
+					has_origin = origin_storm_chasers
+				}
 			}
 		}
-		minerals = @pif_building_storm_attraction_center_cost_cost_minerals_1
+		rare_crystals = @pif_buildings_building_storm_attraction_center_resources_cost_rare_crystals_0ae9114fb2c776d0
+	}
+	upkeep = {
+		energy = @pif_buildings_building_storm_attraction_center_resources_upkeep_energy_e7674f5ab3c4c358
 	}
 	upkeep = {
 		trigger = {
@@ -35,16 +40,6 @@ resources = {
 				}
 			}
 		}
-		energy = @pif_building_storm_attraction_center_upkeep_upkeep_energy_1
-		rare_crystals = @pif_building_storm_attraction_center_upkeep_upkeep_rare_crystals_2
-	}
-	upkeep = {
-		trigger = {
-			exists = owner
-			owner = {
-				has_origin = origin_storm_chasers
-			}
-		}
-		energy = @pif_building_storm_attraction_center_upkeep_upkeep_energy_1
+		rare_crystals = @pif_buildings_building_storm_attraction_center_resources_upkeep_rare_crystals_aafde57c8c72c45a
 	}
 }

@@ -1,10 +1,5 @@
-# PIF building category: LIFECYCLE
-# Vanilla building: building_psionic_offices
-# Vanilla class: branch
-# Vanilla source: buildings/14_branch_office_buildings.txt
-
 on_built = {
-	solar_system = {
+	solar_system? = {
 		set_star_flag = building_psionic_offices_emitting@root.branch_office_owner
 		if = {
 			limit = {
@@ -16,9 +11,8 @@ on_built = {
 		}
 	}
 }
-
 on_destroy = {
-	solar_system = {
+	solar_system? = {
 		remove_star_flag = building_psionic_offices_emitting@root.branch_office_owner
 	}
 }

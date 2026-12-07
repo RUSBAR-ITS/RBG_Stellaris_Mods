@@ -1,59 +1,50 @@
-# PIF job category: POP_CONFIG
-# Vanilla job: patrol_drone
-# Vanilla class: complex_drone
-# Vanilla source: pop_jobs/04_gestalt_jobs.txt
-
 tags = {
 	crime
 	enforcer
 }
-
 weight = {
-	weight = @pif_patrol_drone_job_weight_weight_1
-	mult = value:job_weights_modifier|JOB|patrol_drone|RESOURCE|unity|FACTOR|0.25|
+	weight = @pif_jobs_patrol_drone_weight_weight_d1ff3d4ed54c632e
 	mult = value:scripted_job_weight_shroud_forged_mult
 	modifier = {
-		factor = @pif_patrol_drone_job_weight_factor_2
+		factor = @pif_jobs_patrol_drone_weight_modifier_factor_fdc046bf411c580e
 	}
 	modifier = {
-		weight = @pif_patrol_drone_job_weight_weight_3
-		exists = owner
-		owner = {
+		weight = @pif_jobs_patrol_drone_weight_modifier_weight_3fce5307ec6c632a
+		owner? = {
 			is_at_war = yes
 		}
 	}
 	modifier = {
-		factor = @pif_patrol_drone_job_weight_factor_4
+		factor = @pif_jobs_patrol_drone_weight_modifier_factor_47985faf09061b33
 		has_trait = trait_resilient
 	}
 	modifier = {
-		factor = @pif_patrol_drone_job_weight_factor_4
-		planet = {
+		factor = @pif_jobs_patrol_drone_weight_modifier_factor_ef12c50448dcc3d6
+		colony = {
 			planet_crime > 0
 		}
 		has_trait = trait_very_strong
 	}
 	modifier = {
-		factor = @pif_patrol_drone_job_weight_factor_5
-		planet = {
+		factor = @pif_jobs_patrol_drone_weight_modifier_factor_3a59654df03ddf18
+		colony = {
 			planet_crime > 0
 		}
 		has_trait = trait_strong
 	}
 	modifier = {
-		factor = @pif_patrol_drone_job_weight_factor_6
+		factor = @pif_jobs_patrol_drone_weight_modifier_factor_66cfdf79602305a8
 		has_trait = trait_weak
 	}
 	modifier = {
-		factor = @pif_patrol_drone_job_weight_factor_5
+		factor = @pif_jobs_patrol_drone_weight_modifier_factor_a8f4b224a939d818
 		has_trait = trait_lithoid
 	}
 	modifier = {
-		factor = @pif_patrol_drone_job_weight_factor_7
+		factor = @pif_jobs_patrol_drone_weight_modifier_factor_08ae7435e3ee5e88
 		has_trait = trait_cybernetic
 	}
 }
-
 auto_trait_prio = {
 	trait_traditional
 	trait_expressed_tradition
@@ -61,14 +52,4 @@ auto_trait_prio = {
 	trait_cyborg_propaganda_machines
 	trait_malleable_unity
 	trait_adaptive_unity
-}
-
-promotion = {
-	time = @pif_patrol_drone_promotion_time_1
-	effect = {
-		pop_amount_change_category = {
-			CATEGORY = complex_drone
-			AMOUNT = local_pop_amount
-		}
-	}
 }

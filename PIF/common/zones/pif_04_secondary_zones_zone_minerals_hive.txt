@@ -1,13 +1,9 @@
-# Planetary Infrastructure Framework (PIF)
-# Generated from vanilla zones/04_secondary_zones.txt
-# Object type: zone
-
 zone_minerals_hive = {
 	icon = GFX_district_specialization_minerals
-	base_buildtime = @pif_zone_minerals_hive_construction_zone_build_time_1
-	max_buildings = @pif_zone_minerals_hive_building_capacity_max_buildings_1
+	base_buildtime = @pif_zones_zone_minerals_hive_base_buildtime_2a975f3ac2cc1048
 	swap_type = district_hive_mining
 	swap_type_weight = 5
+	max_buildings = @pif_zone_minerals_hive_building_capacity_max_buildings_1
 	inline_script = "pif/zones/zone_minerals_hive/availability"
 	inline_script = "pif/zones/zone_minerals_hive/zone_config"
 	inline_script = "pif/zones/zone_minerals_hive/economy"

@@ -1,11 +1,12 @@
-# PIF building category: TPM
-# Vanilla building: building_ancient_cryo_chamber
-# Vanilla class: regular
-# Vanilla source: buildings/13_fallen_empire_buildings.txt
-
+country_modifier = {
+	category_biology_research_speed_mult = @pif_buildings_building_ancient_cryo_chamber_country_modifier_category_biology_research_speed_mult
+}
 triggered_country_modifier = {
 	potential = {
-		always = yes
+		owner? = {
+			is_fallen_empire = no
+		}
 	}
-	category_biology_research_speed_mult = 0.1
+	BIOLOGICAL_species_trait_picks_add = @pif_buildings_building_ancient_cryo_chamber_triggered_country_modifier_biological_species_trait_picks_add_be7fa21211fa8df7
+	BIOLOGICAL_species_trait_points_add = @pif_buildings_building_ancient_cryo_chamber_triggered_country_modifier_biological_species_trait_points_add_36f12e17465a5110
 }

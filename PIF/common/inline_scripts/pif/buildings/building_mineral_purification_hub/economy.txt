@@ -1,36 +1,67 @@
-# PIF building category: ECONOMY
-# Vanilla building: building_mineral_purification_hub
-# Vanilla class: regular
-# Vanilla source: buildings/03_resource_buildings.txt
-
 resources = {
 	category = planet_buildings
 	cost = {
 		trigger = {
+			owner? = {
+				is_nomadic = no
+			}
 			has_ringworld_output_boost = no
 		}
-		minerals = @pif_building_mineral_purification_hub_cost_cost_minerals_1
-		volatile_motes = @pif_building_mineral_purification_hub_cost_cost_volatile_motes_2
+		minerals = @pif_buildings_building_mineral_purification_hub_resources_cost_minerals_3652b5104498a09e
+	}
+	cost = {
+		trigger = {
+			owner? = {
+				is_nomadic = yes
+			}
+			has_ringworld_output_boost = no
+		}
+		volatile_motes = @pif_buildings_building_mineral_purification_hub_resources_cost_volatile_motes_671502986d2678b8
+		mult = @pif_buildings_building_mineral_purification_hub_resources_cost_mult_488a06cb17720a83
+	}
+	cost = {
+		trigger = {
+			has_ringworld_output_boost = no
+		}
+		volatile_motes = @pif_buildings_building_mineral_purification_hub_resources_cost_volatile_motes_9755b37ca2dbf4bb
+	}
+	cost = {
+		trigger = {
+			owner? = {
+				is_nomadic = no
+			}
+			has_ringworld_output_boost = yes
+		}
+		minerals = @pif_buildings_building_mineral_purification_hub_resources_cost_minerals_f94c9c11985bffab
+	}
+	cost = {
+		trigger = {
+			owner? = {
+				is_nomadic = yes
+			}
+			has_ringworld_output_boost = yes
+		}
+		volatile_motes = @pif_buildings_building_mineral_purification_hub_resources_cost_volatile_motes_f1108237f07bd81f
+		mult = @pif_buildings_building_mineral_purification_hub_resources_cost_mult_b79e46ad047d930d
 	}
 	cost = {
 		trigger = {
 			has_ringworld_output_boost = yes
 		}
-		minerals = @pif_building_mineral_purification_hub_cost_cost_minerals_3
-		volatile_motes = @pif_building_mineral_purification_hub_cost_cost_volatile_motes_4
+		volatile_motes = @pif_buildings_building_mineral_purification_hub_resources_cost_volatile_motes_99615511f90e6e8e
 	}
 	upkeep = {
 		trigger = {
 			has_ringworld_output_boost = no
 		}
-		energy = @pif_building_mineral_purification_hub_upkeep_upkeep_energy_1
-		volatile_motes = @pif_building_mineral_purification_hub_upkeep_upkeep_volatile_motes_2
+		energy = @pif_buildings_building_mineral_purification_hub_resources_upkeep_energy_d33982ba94c718e7
+		volatile_motes = @pif_buildings_building_mineral_purification_hub_resources_upkeep_volatile_motes_77261157c52924a2
 	}
 	upkeep = {
 		trigger = {
 			has_ringworld_output_boost = yes
 		}
-		energy = @pif_building_mineral_purification_hub_upkeep_upkeep_energy_3
-		volatile_motes = @pif_building_mineral_purification_hub_upkeep_upkeep_volatile_motes_4
+		energy = @pif_buildings_building_mineral_purification_hub_resources_upkeep_energy_df0753ac1354528a
+		volatile_motes = @pif_buildings_building_mineral_purification_hub_resources_upkeep_volatile_motes_b6467249bf8b0388
 	}
 }

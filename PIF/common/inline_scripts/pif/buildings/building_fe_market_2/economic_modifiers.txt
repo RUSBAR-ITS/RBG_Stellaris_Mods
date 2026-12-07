@@ -1,18 +1,6 @@
-# PIF building category: ECONOMIC_MODIFIERS
-# Vanilla building: building_fe_market_2
-# Vanilla class: regular
-# Vanilla source: buildings/13_fallen_empire_buildings.txt
-
-triggered_country_modifier = {
-	potential = {
-		always = yes
-	}
-	country_trade_produces_mult = @pif_building_fe_market_2_economic_modifiers_country_trade_produces_mult_1
+country_modifier = {
+	country_trade_produces_mult = @pif_buildings_building_fe_market_2_country_modifier_country_trade_produces_mult
 }
-
-triggered_planet_modifier = {
-	potential = {
-		always = yes
-	}
-	planet_traders_trade_produces_add = @pif_building_fe_market_2_economic_modifiers_planet_traders_trade_produces_add_2
+planet_modifier = {
+	planet_traders_trade_produces_add = @pif_buildings_building_fe_market_2_planet_modifier_planet_traders_trade_produces_add
 }

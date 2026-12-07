@@ -1,20 +1,18 @@
-# PIF building category: AVAILABILITY
-# Vanilla building: building_order_keep
-# Vanilla class: regular
-# Vanilla source: buildings/02_government_buildings.txt
-
 empire_limit = {
-	base = @pif_building_order_keep_limits_base_1
+	base = @pif_buildings_building_order_keep_empire_limit_base
 }
-
 potential = {
 	owner = {
 		has_origin = origin_toxic_knights
-	}
-	has_planet_flag = toxic_knights_habitat
-	owner = {
 		NOT = {
 			has_country_flag = quest_abandoned
+		}
+	}
+	planet = {
+		OR = {
+			has_planet_flag = toxic_knights_habitat
+			has_planet_flag = toxic_knights_settled_world
+			has_carrier_flag = toxic_knights_arkship
 		}
 	}
 }

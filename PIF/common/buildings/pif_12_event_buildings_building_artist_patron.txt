@@ -1,29 +1,6 @@
-# Planetary Infrastructure Framework (PIF)
-# Generated from vanilla buildings/12_event_buildings.txt
-# Object type: building
-# Building class: regular
-
 building_artist_patron = {
-	base_buildtime = @pif_building_artist_patron_construction_base_buildtime_1
+	base_buildtime = @pif_buildings_building_artist_patron_base_buildtime
 	category = unity
-	triggered_desc = {
-		trigger = {
-			exists = owner
-			owner = {
-				is_gestalt = no
-			}
-		}
-		text = bureaucrat_is_culture_worker_tt
-	}
-	triggered_desc = {
-		trigger = {
-			exists = owner
-			owner = {
-				is_gestalt = no
-			}
-		}
-		text = job_civilian_ethics_effect
-	}
 	desc = {
 		trigger = {
 			exists = owner

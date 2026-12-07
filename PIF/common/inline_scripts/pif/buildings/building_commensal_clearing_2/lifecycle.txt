@@ -1,28 +1,19 @@
-# PIF building category: LIFECYCLE
-# Vanilla building: building_commensal_clearing_2
-# Vanilla class: regular
-# Vanilla source: buildings/21_wilderness_buildings.txt
-
 can_demolish = yes
-
 destroy_trigger = {
 	exists = owner
 	owner = {
 		is_wilderness_empire = no
 	}
 }
-
 convert_to = {
 	building_bureaucratic_1
 	building_temple
 	building_hive_node
 	building_uplink_node
 }
-
 upgrades = {
 	building_commensal_clearing_3
 }
-
 on_queued = {
 	if = {
 		limit = {
@@ -52,7 +43,6 @@ on_queued = {
 		}
 	}
 }
-
 on_unqueued = {
 	unqueue_biomass_effect = yes
 }

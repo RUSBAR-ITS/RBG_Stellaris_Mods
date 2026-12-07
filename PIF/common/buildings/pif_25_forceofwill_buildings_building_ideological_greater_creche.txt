@@ -1,0 +1,24 @@
+building_ideological_greater_creche = {
+	base_buildtime = @pif_buildings_building_ideological_greater_creche_base_buildtime_a55053a718d7348d
+	category = government
+	triggered_desc = {
+		trigger = {
+			exists = owner
+			owner = {
+				exists = ideology
+			}
+		}
+		text = building_ideological_strength_tt
+	}
+	inline_script = "pif/buildings/building_ideological_greater_creche/building_config"
+	inline_script = "pif/buildings/building_ideological_greater_creche/availability"
+	inline_script = "pif/buildings/building_ideological_greater_creche/economy"
+	inline_script = "pif/buildings/building_ideological_greater_creche/lifecycle"
+	inline_script = "pif/buildings/building_ideological_greater_creche/jobs"
+	inline_script = "pif/buildings/building_ideological_greater_creche/country_jobs"
+	inline_script = "pif/buildings/building_ideological_greater_creche/economic_modifiers"
+	inline_script = "pif/buildings/building_ideological_greater_creche/pop_modifiers"
+	inline_script = "pif/buildings/building_ideological_greater_creche/planet_state"
+	inline_script = "pif/buildings/building_ideological_greater_creche/tpm"
+	inline_script = "pif/buildings/building_ideological_greater_creche/ai"
+}

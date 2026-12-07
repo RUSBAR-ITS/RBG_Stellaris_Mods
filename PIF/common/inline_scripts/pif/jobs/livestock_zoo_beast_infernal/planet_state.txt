@@ -1,0 +1,11 @@
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			NOT = {
+				has_valid_civic = civic_dystopian_society
+			}
+		}
+	}
+	planet_amenities_add = @pif_jobs_livestock_zoo_beast_infernal_triggered_planet_modifier_planet_amenities_add_e26dcc418b652848
+	mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+}

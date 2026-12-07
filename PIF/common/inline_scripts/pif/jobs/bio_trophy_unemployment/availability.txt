@@ -1,8 +1,3 @@
-# PIF job category: AVAILABILITY
-# Vanilla job: bio_trophy_unemployment
-# Vanilla class: special_other
-# Vanilla source: pop_jobs/15_unemployment.txt
-
 possible_pre_triggers = {
 	has_owner = yes
 	is_enslaved = no
@@ -10,17 +5,18 @@ possible_pre_triggers = {
 	is_being_assimilated = no
 	is_sapient = yes
 }
-
 possible = {
 	has_citizenship_type = {
 		type = citizenship_organic_trophy
 		country = owner
 	}
-	planet = {
+	colony? = {
 		NOT = {
 			is_planet_class = pc_cosmogenesis_world
 		}
 	}
+	owner? = {
+		is_hospitality_servitor_empire = no
+	}
 }
-
-is_capped_by_modifier = @pif_bio_trophy_unemployment_job_flags_is_capped_by_modifier_1
+is_capped_by_modifier = @pif_jobs_bio_trophy_unemployment_is_capped_by_modifier

@@ -1,0 +1,62 @@
+{
+  "block_name_fields": ["id", "name", "key"],
+  "number_indistinguishable_blocks": true,
+  "repeated_fields": {
+    "sum": "(?:buildings|districts|jobs|zones)/(?:(?:triggered_)?(?:planet|district_planet|country|district_country|army|system)_modifier|triggered_planet_pop_group_modifier_for_(?:all|species))/(?:modifier/)?[a-zA-Z0-9_]+_add",
+    "last_number": "(?:buildings|districts|jobs|zones)/triggered_(?:(?:planet|district_planet|country|district_country)_modifier|planet_pop_group_modifier_for_(?:all|species))/mult",
+    "last_boolean": "jobs/auto_generate_description"
+  },
+  "selectors": [
+    "potential",
+    "trigger",
+    "limit",
+    "key",
+    "type",
+    "job",
+    "name",
+    "modifier",
+    "category",
+    "id",
+    "who",
+    "which",
+    "entry",
+    "mult"
+  ],
+  "settings": [
+    "base_buildtime|base_cap_amount|conversion_ratio|max_buildings|districts_per_building|(?:min|max)_for_deposits_on_planet",
+    "ai_priority|ai_weight_coefficient|additional_ai_weight",
+    "(?:overlord_)?resources/(?:cost|upkeep|produces)/[a-zA-Z0-9_]+",
+    "ai_resource_production/[a-zA-Z0-9_]+",
+    "(?:triggered_)?(?:planet|district_planet|country|district_country|army|system|planet_pop_group_for_all|planet_pop_group_for_species)_modifier/(?:modifier/)?[a-zA-Z0-9_]+",
+    "triggered_planet_pop_group_modifier_for_(?:all|species)/(?:modifier/)?[a-zA-Z0-9_]+",
+    "(?:planet_limit|empire_limit|district_limit)(?:/base|/modifier/(?:add|mult|factor))?",
+    "(?:ai_weight|custom_storm_ai_weight|weight)/(?:base|factor|weight|modifier/(?:add|set|factor|mult|weight))",
+    "(?:promotion|demotion)/time",
+    "leader_background_(?:(?:ethic|class)_)?weight(?:/[a-z_]+)?(?:/base|/modifier/add)?",
+    "(?:allow|potential|can_build)(?:/[^/]+)*/(?:sapient_pop_amount|pop_amount|free_amenities|planet_stability)",
+    "on_(?:built|destroy|enabled|queued|unqueued|repaired)(?:/[^/]+)*/(?:days|days_from_present|expires|amount)",
+    "weight/(?:add|mult)",
+    "allow/num_uncleared_blockers"
+  ],
+  "literals": [
+    "(?:triggered_name|triggered_flavor_desc|triggered_desc|custom_tooltip)/.*",
+    "capital_tier|position_priority|swap_type_weight",
+    "swappable_data/.*",
+    "(?:allow|potential|can_build)(?:/[^/]+)*/(?:value|count|amount|days_passed|free_building_slots|free_district_slots|free_housing|free_jobs|capital_tier)",
+    "(?!triggered_(?:name|flavor_desc|desc)/|custom_tooltip/).+/(?:potential|trigger|limit)/.+",
+    "destroy_trigger/.*",
+    "on_(?:built|destroy|enabled|queued|unqueued|repaired)(?:/[^/]+)*/(?:value|factor|num_research_agreements)",
+    "(?:custom_storm_ai_weight|ai_weight|weight|empire_limit)/modifier/(?:[^/]+/)*(?:value|amount|num_[a-z_]+|cosmic_storm_influence_value)",
+    "weight/modifier/(?:[^/]+/)*(?:years_passed|free_amenities|planet_crime|pop_amount)"
+  ],
+  "predicate_blocks": {
+    "(?:ai_weight|custom_storm_ai_weight|weight|planet_limit|empire_limit|leader_background_(?:(?:ethic|class)_)?weight(?:/[^/]+)?)/modifier": [
+      "add",
+      "weight",
+      "factor",
+      "mult",
+      "set",
+      "base"
+    ]
+  }
+}

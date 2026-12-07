@@ -1,32 +1,27 @@
-# PIF building category: ECONOMY
-# Vanilla building: building_dimensional_fabricator
-# Vanilla class: regular
-# Vanilla source: buildings/13_fallen_empire_buildings.txt
-
 resources = {
 	category = planet_buildings
 	produces = {
-		rare_crystals = @pif_building_dimensional_fabricator_economic_modifiers_produces_rare_crystals_1
-		exotic_gases = @pif_building_dimensional_fabricator_economic_modifiers_produces_exotic_gases_2
-		volatile_motes = @pif_building_dimensional_fabricator_economic_modifiers_produces_volatile_motes_3
-		sr_zro = @pif_building_dimensional_fabricator_economic_modifiers_produces_sr_zro_4
-		sr_dark_matter = @pif_building_dimensional_fabricator_economic_modifiers_produces_sr_dark_matter_5
-		sr_living_metal = @pif_building_dimensional_fabricator_economic_modifiers_produces_sr_living_metal_6
-		nanites = @pif_building_dimensional_fabricator_economic_modifiers_produces_nanites_7
+		rare_crystals = @pif_buildings_building_dimensional_fabricator_resources_produces_rare_crystals_fe99fc1ebc3c6b6f
+		exotic_gases = @pif_buildings_building_dimensional_fabricator_resources_produces_exotic_gases_eafa2a6b90aafbe6
+		volatile_motes = @pif_buildings_building_dimensional_fabricator_resources_produces_volatile_motes_2de5b1869b37e958
+		sr_zro = @pif_buildings_building_dimensional_fabricator_resources_produces_sr_zro_e51163bdfdd77387
+		sr_dark_matter = @pif_buildings_building_dimensional_fabricator_resources_produces_sr_dark_matter_387e54650ccdcee4
+		sr_living_metal = @pif_buildings_building_dimensional_fabricator_resources_produces_sr_living_metal_d762e1951e9ec396
+		nanites = @pif_buildings_building_dimensional_fabricator_resources_produces_nanites_ec4b7b70eec59671
 	}
 	cost = {
-		alloys = @pif_building_dimensional_fabricator_cost_cost_alloys_1
+		alloys = @pif_buildings_building_dimensional_fabricator_resources_cost_alloys_d44b6758da0beaf9
 	}
 	upkeep = {
-		alloys = @pif_building_dimensional_fabricator_upkeep_upkeep_alloys_1
-		energy = @pif_building_dimensional_fabricator_upkeep_upkeep_energy_2
+		alloys = @pif_buildings_building_dimensional_fabricator_resources_upkeep_alloys_97ef3e04cb7dd70f
+		energy = @pif_buildings_building_dimensional_fabricator_resources_upkeep_energy_cd570cc3f84c7df5
 	}
 	cost = {
 		trigger = {
-			owner = {
+			owner? = {
 				is_wilderness_empire = yes
 			}
 		}
-		biomass = @pif_building_dimensional_fabricator_cost_cost_biomass_2
+		biomass = @pif_buildings_building_dimensional_fabricator_resources_cost_biomass_745683bd83e86c9b
 	}
 }

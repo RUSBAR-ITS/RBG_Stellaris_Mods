@@ -1,7 +1,3 @@
-# PIF category: TPM
-# Vanilla district: district_generator
-# Vanilla source: districts/02_rural_districts.txt
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -11,10 +7,9 @@ triggered_planet_modifier = {
 		}
 	}
 	modifier = {
-		job_technician_add = @pif_district_generator_jobs_job_technician_add
+		job_technician_add = @pif_districts_district_generator_triggered_planet_modifier_modifier_job_technician_add_e13c463f60d5e115
 	}
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -23,10 +18,9 @@ triggered_planet_modifier = {
 		}
 	}
 	modifier = {
-		job_fe_acolyte_generator_add = @pif_district_generator_jobs_job_fe_acolyte_generator_add
+		job_fe_acolyte_generator_add = @pif_districts_district_generator_triggered_planet_modifier_modifier_job_fe_acolyte_generator_add_e35871c1e1d66067
 	}
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -35,17 +29,12 @@ triggered_planet_modifier = {
 		}
 	}
 	modifier = {
-		job_technician_drone_add = @pif_district_generator_jobs_job_technician_drone_add
+		job_technician_drone_add = @pif_districts_district_generator_triggered_planet_modifier_modifier_job_technician_drone_add_40be606b2677e39d
 	}
 }
-
-triggered_planet_modifier = {
-	potential = {
-		always = yes
-	}
-	planet_housing_add = @pif_district_generator_housing_planet_housing_add
+planet_modifier = {
+	planet_housing_add = @pif_districts_district_generator_planet_modifier_planet_housing_add
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -54,10 +43,9 @@ triggered_planet_modifier = {
 		}
 	}
 	modifier = {
-		planet_housing_add = @pif_district_generator_housing_planet_housing_add_2
+		planet_housing_add = @pif_districts_district_generator_triggered_planet_modifier_modifier_planet_housing_add_a84b4faac190a718
 	}
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -66,6 +54,6 @@ triggered_planet_modifier = {
 		}
 	}
 	modifier = {
-		planet_housing_add = @pif_district_generator_housing_planet_housing_add_3
+		planet_housing_add = @pif_districts_district_generator_triggered_planet_modifier_modifier_planet_housing_add_61b08514cb3fb302
 	}
 }

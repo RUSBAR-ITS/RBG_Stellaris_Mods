@@ -1,0 +1,14 @@
+potential = {
+	exists = owner
+	owner = {
+		is_wilderness_empire = no
+		has_technology = tech_basic_industry
+	}
+}
+show_in_tech = tech_basic_industry
+show_tech_unlock_if = {
+	is_nomadic = yes
+	NOT = {
+		has_origin = origin_forever_cruise
+	}
+}

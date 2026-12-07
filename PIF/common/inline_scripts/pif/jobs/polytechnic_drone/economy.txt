@@ -1,33 +1,28 @@
-# PIF job category: ECONOMY
-# Vanilla job: polytechnic_drone
-# Vanilla class: complex_drone
-# Vanilla source: pop_jobs/04_gestalt_jobs.txt
-
 resources = {
 	category = planet_mentors
 	upkeep = {
-		minerals = @pif_polytechnic_drone_job_upkeep_upkeep_minerals_1
+		minerals = @pif_jobs_polytechnic_drone_resources_upkeep_minerals_57302fa75bbd40c6
 	}
 	produces = {
-		unity = @pif_polytechnic_drone_job_output_output_unity_1
-		physics_research = @pif_polytechnic_drone_job_output_output_physics_research_2
-		society_research = @pif_polytechnic_drone_job_output_output_society_research_3
-		engineering_research = @pif_polytechnic_drone_job_output_output_engineering_research_4
+		unity = @pif_jobs_polytechnic_drone_resources_produces_unity_bb465f61b60d2efa
+		physics_research = @pif_jobs_polytechnic_drone_resources_produces_physics_research_ca18b38274e8f8b8
+		society_research = @pif_jobs_polytechnic_drone_resources_produces_society_research_8e462d566c7fab16
+		engineering_research = @pif_jobs_polytechnic_drone_resources_produces_engineering_research_fde21cd171a589ca
 	}
 	produces = {
-		unity = @pif_polytechnic_drone_job_output_output_unity_5
+		unity = @pif_jobs_polytechnic_drone_resources_produces_unity_35b45c4143d3f937
 		mult = value:mentor_scale_value|TAG|minerals|
 	}
 	produces = {
-		physics_research = @pif_polytechnic_drone_job_output_output_physics_research_6
+		physics_research = @pif_jobs_polytechnic_drone_resources_produces_physics_research_437690067f048263
 		mult = value:mentor_scale_value|TAG|energy|
 	}
 	produces = {
-		society_research = @pif_polytechnic_drone_job_output_output_society_research_7
+		society_research = @pif_jobs_polytechnic_drone_resources_produces_society_research_20137b40e4a79d9d
 		mult = value:mentor_scale_value|TAG|consumer_goods|
 	}
 	produces = {
-		engineering_research = @pif_polytechnic_drone_job_output_output_engineering_research_8
+		engineering_research = @pif_jobs_polytechnic_drone_resources_produces_engineering_research_7bce0455f3c1fb2a
 		mult = value:mentor_scale_value|TAG|alloys|
 	}
 }

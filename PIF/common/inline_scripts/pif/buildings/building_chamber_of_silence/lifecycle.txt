@@ -1,10 +1,4 @@
-# PIF building category: LIFECYCLE
-# Vanilla building: building_chamber_of_silence
-# Vanilla class: regular
-# Vanilla source: buildings/23_shroud_buildings.txt
-
 can_be_disabled = no
-
 destroy_trigger = {
 	exists = owner
 	owner = {
@@ -14,7 +8,6 @@ destroy_trigger = {
 		}
 	}
 }
-
 on_built = {
 	owner = {
 		set_variable = {
@@ -25,7 +18,6 @@ on_built = {
 		refresh_endbringers_madness_modifier = yes
 	}
 }
-
 on_destroy = {
 	owner = {
 		set_variable = {
@@ -36,7 +28,6 @@ on_destroy = {
 		refresh_endbringers_madness_modifier = yes
 	}
 }
-
 on_repaired = {
 	owner = {
 		set_variable = {

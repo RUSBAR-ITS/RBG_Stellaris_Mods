@@ -1,10 +1,13 @@
-# Planetary Infrastructure Framework (PIF)
-# Generated from vanilla buildings/22_biogenesis_buildings.txt
-# Object type: building
-# Building class: regular
-
+@buildings_t1 = 1
+@buildings_t2 = 2
+@buildings_t3 = 3
+@buildings_t4 = 4
+@tier_1_capital_defense_armies = 2
+@tier_2_capital_defense_armies = 4
+@tier_3_capital_defense_armies = 8
+@tier_4_capital_defense_armies = 16
 building_citadel_uplink = {
-	base_buildtime = @pif_building_citadel_uplink_construction_base_buildtime_1
+	base_buildtime = @pif_buildings_building_citadel_uplink_base_buildtime
 	position_priority = 100
 	category = army
 	category = planet_buildings

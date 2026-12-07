@@ -1,26 +1,20 @@
-# PIF job category: ECONOMY
-# Vanilla job: overlord_knight
-# Vanilla class: specialist
-# Vanilla source: pop_jobs/08_overlord_jobs.txt
-
 overlord_resources = {
 	category = planet_knights
 	produces = {
-		unity = @pif_overlord_knight_overlord_output_overlord_output_unity_1
+		unity = @pif_jobs_overlord_knight_overlord_resources_produces_unity_2935ab5023b8a54d
 		mult = value:knights_unity_output_modifier
 	}
 	produces = {
-		physics_research = @pif_overlord_knight_overlord_output_overlord_output_physics_research_2
-		engineering_research = @pif_overlord_knight_overlord_output_overlord_output_engineering_research_3
-		society_research = @pif_overlord_knight_overlord_output_overlord_output_society_research_4
+		physics_research = @pif_jobs_overlord_knight_overlord_resources_produces_physics_research_395025f6a3cb3522
+		engineering_research = @pif_jobs_overlord_knight_overlord_resources_produces_engineering_research_01b850373fb3eb1c
+		society_research = @pif_jobs_overlord_knight_overlord_resources_produces_society_research_905b8e28c2306aeb
 		mult = value:knights_research_output_modifier
 	}
 }
-
 resources = {
 	category = planet_knights
 	upkeep = {
-		alloys = @pif_overlord_knight_job_upkeep_upkeep_alloys_1
+		alloys = @pif_jobs_overlord_knight_resources_upkeep_alloys_03863b224b4fe54d
 		trigger = {
 			exists = owner.overlord
 			owner.overlord = {

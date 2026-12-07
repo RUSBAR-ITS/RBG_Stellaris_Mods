@@ -1,21 +1,12 @@
-# PIF building category: LIFECYCLE
-# Vanilla building: building_paragon_memory_vaults
-# Vanilla class: regular
-# Vanilla source: buildings/17_paragon_buildings.txt
-
 can_demolish = yes
-
 can_be_ruined = yes
-
 can_be_disabled = yes
-
 destroy_trigger = {
 	exists = owner
 	owner = {
 		is_memory_vault_empire = no
 	}
 }
-
 on_queued = {
 	if = {
 		limit = {
@@ -45,7 +36,6 @@ on_queued = {
 		}
 	}
 }
-
 on_unqueued = {
 	unqueue_biomass_effect = yes
 }

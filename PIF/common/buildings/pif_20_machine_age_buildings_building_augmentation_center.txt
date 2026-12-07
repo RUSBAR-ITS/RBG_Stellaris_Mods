@@ -1,14 +1,8 @@
-# Planetary Infrastructure Framework (PIF)
-# Generated from vanilla buildings/20_machine_age_buildings.txt
-# Object type: building
-# Building class: regular
-
 building_augmentation_center = {
-	base_buildtime = @pif_building_augmentation_center_construction_base_buildtime_1
+	base_buildtime = @pif_buildings_building_augmentation_center_base_buildtime
 	desc = {
 		trigger = {
-			exists = owner
-			owner = {
+			owner? = {
 				is_regular_empire = yes
 				NOT = {
 					has_origin = origin_cybernetic_creed
@@ -24,8 +18,7 @@ building_augmentation_center = {
 	}
 	desc = {
 		trigger = {
-			exists = owner
-			owner = {
+			owner? = {
 				is_regular_empire = yes
 				NOT = {
 					has_origin = origin_cybernetic_creed
@@ -37,8 +30,7 @@ building_augmentation_center = {
 	}
 	desc = {
 		trigger = {
-			exists = owner
-			owner = {
+			owner? = {
 				is_regular_empire = yes
 				NOT = {
 					has_origin = origin_cybernetic_creed
@@ -50,8 +42,7 @@ building_augmentation_center = {
 	}
 	desc = {
 		trigger = {
-			exists = owner
-			owner = {
+			owner? = {
 				is_regular_empire = yes
 				NOT = {
 					has_origin = origin_cybernetic_creed
@@ -63,8 +54,7 @@ building_augmentation_center = {
 	}
 	desc = {
 		trigger = {
-			exists = owner
-			owner = {
+			owner? = {
 				has_origin = origin_cybernetic_creed
 			}
 		}
@@ -72,8 +62,7 @@ building_augmentation_center = {
 	}
 	desc = {
 		trigger = {
-			exists = owner
-			owner = {
+			owner? = {
 				is_gestalt = yes
 			}
 		}

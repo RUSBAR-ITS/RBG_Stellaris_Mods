@@ -1,42 +1,44 @@
-# PIF job category: COUNTRY_MODIFIERS
-# Vanilla job: civilian
-# Vanilla class: special_other
-# Vanilla source: pop_jobs/00_other_jobs.txt
-
 triggered_country_modifier = {
 	potential = {
-		exists = owner
-		owner = {
+		owner? = {
 			has_modifier = paragon_origin_strengthened_government_iii
 		}
 	}
-	country_edict_fund_add = @pif_civilian_country_modifiers_country_edict_fund_add_1
+	country_edict_fund_add = @pif_jobs_civilian_triggered_country_modifier_country_edict_fund_add_e5620845262a7596
 }
-
 triggered_country_modifier = {
 	potential = {
 		exists = owner
 		owner = {
 			is_militarist = yes
 		}
-		planet = {
+		colony? = {
 			has_ethics_output = yes
 		}
 	}
-	country_naval_cap_add = @pif_civilian_country_modifiers_country_naval_cap_add_2
+	country_naval_cap_add = @pif_jobs_civilian_triggered_country_modifier_country_naval_cap_add_fe04aa03f98bc50c
 	mult = value:scripted_ethics_weight_mult|ETHIC|militarist|
 }
-
 triggered_country_modifier = {
 	potential = {
 		exists = owner
 		owner = {
 			is_authoritarian = yes
 		}
-		planet = {
+		colony? = {
 			has_ethics_output = yes
 		}
 	}
-	country_edict_fund_add = @pif_civilian_country_modifiers_country_edict_fund_add_1
+	country_edict_fund_add = @pif_jobs_civilian_triggered_country_modifier_country_edict_fund_add_ac1df9769e0f4239
 	mult = value:scripted_ethics_weight_mult|ETHIC|authoritarian|
+}
+triggered_country_modifier = {
+	potential = {
+		owner? = {
+			has_active_tenet = tenet_militia_conscription
+			is_nomadic = yes
+		}
+	}
+	shipclass_starbase_hull_mult = @pif_jobs_civilian_triggered_country_modifier_shipclass_starbase_hull_mult_c82f50962f775869
+	mult = owner.modifier:tenet_militia_conscription_arkship_hull_modifier
 }

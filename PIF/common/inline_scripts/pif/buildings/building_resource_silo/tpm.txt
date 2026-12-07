@@ -1,6 +1,35 @@
-# PIF building category: TPM
-# Vanilla building: building_resource_silo
-# Vanilla class: regular
-# Vanilla source: buildings/03_resource_buildings.txt
-
-# Empty PIF building category hook.
+triggered_country_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			has_technology = tech_construction_templates
+		}
+	}
+	country_resource_max_add = @pif_buildings_building_resource_silo_triggered_country_modifier_country_resource_max_add_4fcda090dbd1286a
+}
+triggered_country_modifier = {
+	potential = {
+		owner? = {
+			is_nomadic = yes
+		}
+	}
+	situation_nomad_economy_max_progress_add = @pif_buildings_building_resource_silo_triggered_country_modifier_situation_nomad_economy_max_progress__51a6c497c7c1f547
+}
+triggered_country_modifier = {
+	potential = {
+		owner? = {
+			is_nomadic = yes
+			has_technology = tech_construction_templates
+		}
+	}
+	situation_nomad_economy_max_progress_add = @pif_buildings_building_resource_silo_triggered_country_modifier_situation_nomad_economy_max_progress__2fb550a4c6df7d77
+}
+triggered_country_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			has_valid_civic = civic_machine_obsessional_directive
+		}
+	}
+	country_resource_max_consumer_goods_add = @pif_buildings_building_resource_silo_triggered_country_modifier_country_resource_max_consumer_goods_a_ecbbce7e95ba6b85
+}

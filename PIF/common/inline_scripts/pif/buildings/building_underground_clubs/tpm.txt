@@ -1,6 +1,33 @@
-# PIF building category: TPM
-# Vanilla building: building_underground_clubs
-# Vanilla class: branch
-# Vanilla source: buildings/14_branch_office_buildings.txt
-
-# Empty PIF building category hook.
+triggered_planet_modifier = {
+	potential = {
+		always = yes
+	}
+	job_entertainer_add = @pif_buildings_building_underground_clubs_triggered_planet_modifier_job_entertainer_add_08cea0e0cf794d37
+	job_criminal_add = @pif_buildings_building_underground_clubs_triggered_planet_modifier_job_criminal_add_1a6737c0f87bcc9d
+}
+triggered_planet_modifier = {
+	planet_crime_add = @pif_buildings_building_underground_clubs_triggered_planet_modifier_planet_crime_add
+	mult = branch_office_owner.value:scripted_modifier_mult|MODIFIER|branch_office_holding_crime_mult|
+}
+triggered_planet_modifier = {
+	potential = {
+		always = yes
+	}
+	planet_entertainers_trade_produces_add = @pif_buildings_building_underground_clubs_triggered_planet_modifier_planet_entertainers_trade_produces_add_8897c84fd3affba9
+}
+triggered_planet_modifier = {
+	potential = {
+		branch_office_owner = {
+			has_valid_civic = civic_corporate_hedonism
+		}
+	}
+	planet_entertainers_trade_produces_add = @pif_buildings_building_underground_clubs_triggered_planet_modifier_planet_entertainers_trade_produces_add_6056c8a59832fa28
+}
+triggered_planet_modifier = {
+	potential = {
+		branch_office_owner = {
+			has_valid_civic = civic_corporate_hyperspace_specialty
+		}
+	}
+	planet_entertainers_trade_produces_add = @pif_buildings_building_underground_clubs_triggered_planet_modifier_planet_entertainers_trade_produces_add_20e9c327fdc894ab
+}

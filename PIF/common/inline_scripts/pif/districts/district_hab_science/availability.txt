@@ -1,15 +1,13 @@
-# PIF category: AVAILABILITY
-# Vanilla district: district_hab_science
-# Vanilla source: districts/03_habitat_districts.txt
-
 potential = {
 	uses_district_set = habitat
 }
-
 prerequisites = {
 	tech_basic_science_lab_1
 }
-
+show_tech_unlock_if = {
+	is_nomadic = no
+	is_wilderness_empire = no
+}
 allow = {
 	hidden_trigger = {
 		OR = {

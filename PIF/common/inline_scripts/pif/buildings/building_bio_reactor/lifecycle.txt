@@ -1,8 +1,3 @@
-# PIF building category: LIFECYCLE
-# Vanilla building: building_bio_reactor
-# Vanilla class: regular
-# Vanilla source: buildings/03_resource_buildings.txt
-
 destroy_trigger = {
 	exists = owner
 	OR = {
@@ -20,7 +15,6 @@ destroy_trigger = {
 		}
 	}
 }
-
 upgrades = {
 	building_bio_reactor_2
 }

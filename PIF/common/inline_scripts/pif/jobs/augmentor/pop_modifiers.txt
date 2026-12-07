@@ -1,20 +1,14 @@
-# PIF job category: POP_MODIFIERS
-# Vanilla job: augmentor
-# Vanilla class: specialist
-# Vanilla source: pop_jobs/13_machine_age_jobs.txt
-
 triggered_planet_modifier = {
 	potential = {
 		is_cyborg_empire = yes
 	}
-	logistic_growth_mult = @pif_augmentor_pop_modifiers_logistic_growth_mult_1
+	logistic_growth_mult = @pif_jobs_augmentor_triggered_planet_modifier_logistic_growth_mult_e78729d98a38a36d
 }
-
 triggered_planet_modifier = {
 	potential = {
 		owner = {
 			has_active_tradition = tr_cybernetics_metabolic_reprocessing
 		}
 	}
-	planet_pop_assembly_add = @pif_augmentor_pop_modifiers_planet_pop_assembly_add_2
+	planet_pop_assembly_add = @pif_jobs_augmentor_triggered_planet_modifier_planet_pop_assembly_add_509cd7fd5a518d76
 }

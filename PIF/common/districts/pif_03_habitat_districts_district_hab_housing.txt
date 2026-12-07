@@ -1,9 +1,9 @@
-# Planetary Infrastructure Framework (PIF)
-# Generated from vanilla districts/03_habitat_districts.txt
-# Object class: real
-
+@hab_cost = 150
+@hab_maintenance = 2
+@low_hab_maintenance = 0.25
+@hab_time = 360
 district_hab_housing = {
-	base_buildtime = @pif_district_hab_housing_construction_build_time_days
+	base_buildtime = @pif_districts_district_hab_housing_base_buildtime
 	overlay_icon = GFX_district_government
 	show_on_uncolonized = {
 		uses_district_set = habitat

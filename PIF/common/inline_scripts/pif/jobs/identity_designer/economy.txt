@@ -1,25 +1,19 @@
-# PIF job category: ECONOMY
-# Vanilla job: identity_designer
-# Vanilla class: specialist
-# Vanilla source: pop_jobs/13_machine_age_jobs.txt
-
 resources = {
 	category = planet_pop_assemblers
 	produces = {
-		engineering_research = @pif_identity_designer_job_output_output_engineering_research_1
+		engineering_research = @pif_jobs_identity_designer_resources_produces_engineering_research_081728fe8a027145
 	}
 	produces = {
 		trigger = {
-			exists = owner
-			owner = {
+			owner? = {
 				NOT = {
 					has_country_flag = identity_designer_converter
 				}
 			}
 		}
-		engineering_research = @pif_identity_designer_job_output_output_engineering_research_2
+		engineering_research = @pif_jobs_identity_designer_resources_produces_engineering_research_df4948a917fcabee
 	}
 	upkeep = {
-		alloys = @pif_identity_designer_job_upkeep_upkeep_alloys_1
+		alloys = @pif_jobs_identity_designer_resources_upkeep_alloys_058ad23baec3e389
 	}
 }

@@ -1,38 +1,32 @@
-# PIF job category: ECONOMY
-# Vanilla job: biologist
-# Vanilla class: specialist
-# Vanilla source: pop_jobs/02_specialist_jobs.txt
-
 resources = {
 	category = planet_biologists
 	produces = {
-		society_research = @pif_biologist_job_output_output_society_research_1
+		society_research = @pif_jobs_biologist_resources_produces_society_research_c28133aeb2c543a6
 	}
 	produces = {
 		trigger = {
 			biologist_is_zookeeper_trigger = yes
 		}
-		society_research = @pif_biologist_job_output_output_society_research_2
+		society_research = @pif_jobs_biologist_resources_produces_society_research_716d3100b48e42d4
 	}
 	upkeep = {
 		trigger = {
 			biologist_is_zookeeper_trigger = yes
 		}
-		consumer_goods = @pif_biologist_job_upkeep_upkeep_consumer_goods_1
+		consumer_goods = @pif_jobs_biologist_resources_upkeep_consumer_goods_251445dc9ff77bf6
 	}
 	upkeep = {
-		consumer_goods = @pif_biologist_job_upkeep_upkeep_consumer_goods_2
+		consumer_goods = @pif_jobs_biologist_resources_upkeep_consumer_goods_1019b4a6addf4d26
 	}
 }
-
 overlord_resources = {
 	category = planet_requisitioned_research
 	produces = {
 		trigger = {
-			planet = {
-				has_planet_flag = has_science_ministry
+			colony = {
+				has_carrier_flag = has_science_ministry
 			}
 		}
-		society_research = @pif_biologist_overlord_output_overlord_output_society_research_1
+		society_research = @pif_jobs_biologist_overlord_resources_produces_society_research_415f8463589375ff
 	}
 }

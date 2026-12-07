@@ -1,10 +1,4 @@
-# PIF job category: AVAILABILITY
-# Vanilla job: overlord_mortal_initiate
-# Vanilla class: worker
-# Vanilla source: pop_jobs/08_overlord_jobs.txt
-
-is_capped_by_modifier = @pif_overlord_mortal_initiate_job_flags_is_capped_by_modifier_1
-
+is_capped_by_modifier = @pif_jobs_overlord_mortal_initiate_is_capped_by_modifier
 possible_pre_triggers = {
 	has_owner = yes
 	is_enslaved = no
@@ -12,9 +6,7 @@ possible_pre_triggers = {
 	is_being_assimilated = no
 	is_sapient = yes
 }
-
 possible_precalc = can_fill_worker_job
-
 possible = {
 	is_robotic_species = no
 	NOT = {

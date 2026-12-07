@@ -1,0 +1,42 @@
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+	}
+	modifier = {
+		planet_housing_add = @pif_districts_district_ark_basic_triggered_planet_modifier_modifier_planet_housing_add_1a7b6489580ad1f9
+	}
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			has_valid_civic = civic_agrarian_idyll
+		}
+	}
+	modifier = {
+		planet_housing_add = @pif_districts_district_ark_basic_triggered_planet_modifier_modifier_planet_housing_add_a84b4faac190a718
+	}
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			has_technology = tech_housing_agrarian_idyll
+			has_valid_civic = civic_agrarian_idyll
+		}
+	}
+	modifier = {
+		planet_housing_add = @pif_districts_district_ark_basic_triggered_planet_modifier_modifier_planet_housing_add_280913d6e19f5120
+	}
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_gestalt = yes
+		}
+	}
+	modifier = {
+		planet_housing_add = @pif_districts_district_ark_basic_triggered_planet_modifier_modifier_planet_housing_add_61b08514cb3fb302
+	}
+}

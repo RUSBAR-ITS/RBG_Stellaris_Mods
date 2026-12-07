@@ -1,8 +1,55 @@
-# PIF job category: TPM
-# Vanilla job: spawning_drone
-# Vanilla class: complex_drone
-# Vanilla source: pop_jobs/04_gestalt_jobs.txt
-
 triggered_planet_modifier = {
-	fake_pop_growth_mod = @pif_spawning_drone_tpm_fake_pop_growth_mod_1
+	fake_pop_growth_mod = @pif_jobs_spawning_drone_triggered_planet_modifier_fake_pop_growth_mod
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			has_origin = origin_necrophage
+		}
+		colony.growing_species? = {
+			NOT = {
+				has_trait = trait_hive_mind
+			}
+		}
+	}
+	modifier = {
+		logistic_growth_mult = @pif_jobs_spawning_drone_triggered_planet_modifier_modifier_logistic_growth_mult_72345dc6f9da397b
+	}
+}
+triggered_planet_modifier = {
+	potential = {
+		spawning_drone_is_offspring_drone_trigger = yes
+	}
+	modifier = {
+		planet_jobs_simple_drone_produces_mult = @pif_jobs_spawning_drone_triggered_planet_modifier_modifier_planet_jobs_simple_drone_prod_f55a383dd8bf2f61
+	}
+}
+triggered_planet_modifier = {
+	potential = {
+		always = yes
+	}
+	planet_amenities_no_happiness_add = @pif_jobs_spawning_drone_triggered_planet_modifier_planet_amenities_no_happiness_add_4169ba7e9064bbe4
+	mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+}
+triggered_planet_modifier = {
+	potential = {
+		healthcare_is_genomic_researcher_trigger = yes
+		exists = owner
+		owner = {
+			has_cloning_artificial_population_tradition = yes
+			is_gestalt = no
+		}
+	}
+	planet_crime_add = @pif_jobs_spawning_drone_triggered_planet_modifier_planet_crime_add_49025b11fdebcc44
+}
+triggered_planet_modifier = {
+	potential = {
+		healthcare_is_genomic_researcher_trigger = yes
+		exists = owner
+		owner = {
+			has_cloning_artificial_population_tradition = yes
+			is_gestalt = yes
+		}
+	}
+	planet_crime_no_happiness_add = @pif_jobs_spawning_drone_triggered_planet_modifier_planet_crime_no_happiness_add_daa5ca4c581df312
 }

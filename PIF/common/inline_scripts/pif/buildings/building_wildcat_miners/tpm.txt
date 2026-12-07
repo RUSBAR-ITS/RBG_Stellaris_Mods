@@ -1,6 +1,41 @@
-# PIF building category: TPM
-# Vanilla building: building_wildcat_miners
-# Vanilla class: branch
-# Vanilla source: buildings/14_branch_office_buildings.txt
-
-# Empty PIF building category hook.
+triggered_planet_modifier = {
+	potential = {
+		always = yes
+	}
+	job_miner_add = @pif_buildings_building_wildcat_miners_triggered_planet_modifier_job_miner_add_66aa1b5ce83c2c74
+	job_criminal_add = @pif_buildings_building_wildcat_miners_triggered_planet_modifier_job_criminal_add_1a6737c0f87bcc9d
+}
+triggered_planet_modifier = {
+	planet_crime_add = @pif_buildings_building_wildcat_miners_triggered_planet_modifier_planet_crime_add
+	mult = branch_office_owner.value:scripted_modifier_mult|MODIFIER|branch_office_holding_crime_mult|
+}
+triggered_planet_modifier = {
+	potential = {
+		always = yes
+	}
+	planet_miners_trade_produces_add = @pif_buildings_building_wildcat_miners_triggered_planet_modifier_planet_miners_trade_produces_add_bad8ca13967f247f
+}
+triggered_planet_modifier = {
+	potential = {
+		branch_office_owner = {
+			has_valid_civic = civic_privatized_exploration
+		}
+	}
+	planet_miners_trade_produces_add = @pif_buildings_building_wildcat_miners_triggered_planet_modifier_planet_miners_trade_produces_add_d4193d12516ccd61
+}
+triggered_planet_modifier = {
+	potential = {
+		branch_office_owner = {
+			has_valid_civic = civic_private_prospectors
+		}
+	}
+	planet_miners_trade_produces_add = @pif_buildings_building_wildcat_miners_triggered_planet_modifier_planet_miners_trade_produces_add_11df21c38812b5db
+}
+triggered_planet_modifier = {
+	potential = {
+		branch_office_owner = {
+			has_valid_civic = civic_megacity_architects_corporate
+		}
+	}
+	planet_miners_trade_produces_add = @pif_buildings_building_wildcat_miners_triggered_planet_modifier_planet_miners_trade_produces_add_1239570ba22ccbd1
+}

@@ -1,10 +1,4 @@
-# PIF building category: AVAILABILITY
-# Vanilla building: building_autochthon_monument
-# Vanilla class: regular
-# Vanilla source: buildings/08_unity_buildings.txt
-
-planet_limit = @pif_building_autochthon_monument_limits_planet_limit_1
-
+planet_limit = @pif_buildings_building_autochthon_monument_planet_limit
 potential = {
 	exists = owner
 	NOR = {
@@ -12,25 +6,19 @@ potential = {
 		has_modifier = penal_colony
 	}
 	owner = {
-		NOR = {
-			is_gestalt = yes
-			is_megacorp = yes
-			is_memorialist_empire = yes
-			is_entropy_drinkers_empire = yes
-		}
+		is_gestalt = no
+		is_megacorp = no
+		can_have_default_memorial = yes
 	}
 	owner = {
 		is_ai = no
 	}
 }
-
 prerequisites = {
 	"tech_cultural_heritage"
 }
-
 show_tech_unlock_if = {
 	is_gestalt = no
 	is_megacorp = no
-	is_memorialist_empire = no
-	is_entropy_drinkers_empire = no
+	can_have_default_memorial = yes
 }

@@ -1,23 +1,18 @@
-# PIF job category: POP_CONFIG
-# Vanilla job: calculator_engineer
-# Vanilla class: complex_drone
-# Vanilla source: pop_jobs/04_gestalt_jobs.txt
-
+tags = {
+	research
+}
 weight = {
-	weight = @pif_calculator_engineer_job_weight_weight_1
-	mult = value:job_weights_modifier|JOB|calculator_engineer|RESOURCE|engineering_research|
+	weight = @pif_jobs_calculator_engineer_weight_weight_d1ff3d4ed54c632e
 	mult = value:scripted_job_weight_shroud_forged_mult
 	modifier = {
-		factor = @pif_calculator_engineer_job_weight_factor_2
-		exists = owner
+		factor = @pif_jobs_calculator_engineer_weight_modifier_factor_0bc1facb78d50268
 		years_passed < 1
-		owner = {
+		owner? = {
 			has_valid_civic = civic_machine_assimilator
 		}
 		has_trait = trait_cybernetic
 	}
 }
-
 auto_trait_prio = {
 	trait_intelligent
 	trait_artificial_intelligence
@@ -25,14 +20,4 @@ auto_trait_prio = {
 	trait_cyborg_logic_engines
 	trait_malleable_research
 	trait_adaptive_research
-}
-
-promotion = {
-	time = @pif_calculator_engineer_promotion_time_1
-	effect = {
-		pop_amount_change_category = {
-			CATEGORY = complex_drone
-			AMOUNT = local_pop_amount
-		}
-	}
 }

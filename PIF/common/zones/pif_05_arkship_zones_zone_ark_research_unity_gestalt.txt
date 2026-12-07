@@ -1,0 +1,17 @@
+zone_ark_research_unity_gestalt = {
+	icon = GFX_district_specialization_ark_research_unity_consumer_goods
+	base_buildtime = @pif_zones_zone_ark_research_unity_gestalt_base_buildtime
+	triggered_desc = {
+		trigger = {
+			always = yes
+		}
+		text = zone_research_unity_triggered_desc
+	}
+	max_buildings = @pif_zone_ark_research_unity_gestalt_building_capacity_max_buildings_1
+	inline_script = "pif/zones/zone_ark_research_unity_gestalt/availability"
+	inline_script = "pif/zones/zone_ark_research_unity_gestalt/zone_config"
+	inline_script = "pif/zones/zone_ark_research_unity_gestalt/economy"
+	inline_script = "pif/zones/zone_ark_research_unity_gestalt/tpm"
+	inline_script = "pif/zones/zone_ark_research_unity_gestalt/lifecycle"
+	inline_script = "pif/zones/zone_ark_research_unity_gestalt/ai"
+}

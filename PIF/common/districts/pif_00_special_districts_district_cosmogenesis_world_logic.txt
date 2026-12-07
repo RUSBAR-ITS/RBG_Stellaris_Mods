@@ -1,10 +1,13 @@
-# Planetary Infrastructure Framework (PIF)
-# Generated from vanilla districts/00_special_districts.txt
-# Object class: real
-
+@lathe_alloy_cost = 1000
+@lathe_logic_cost = 500
+@lathe_upkeep = 50
+@biomass_cost = 50
+@hab_cost = 500
+@hab_maintenance = 2
+@low_hab_maintenance = 0.2
 district_cosmogenesis_world_logic = {
 	overlay_icon = GFX_district_advanced_logic
-	base_buildtime = @pif_district_cosmogenesis_world_logic_construction_build_time_days
+	base_buildtime = @pif_districts_district_cosmogenesis_world_logic_base_buildtime
 	show_on_uncolonized = {
 		uses_district_set = cosmogenesis_world
 	}

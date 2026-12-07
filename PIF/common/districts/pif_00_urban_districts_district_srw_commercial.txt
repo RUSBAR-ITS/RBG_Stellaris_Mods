@@ -1,12 +1,10 @@
-# Planetary Infrastructure Framework (PIF)
-# Generated from vanilla districts/00_urban_districts.txt
-# Object class: real
-
+@base_cost = 300
+@city_cost = 500
 district_srw_commercial = {
-	base_buildtime = @pif_district_srw_commercial_construction_build_time_days
+	base_buildtime = @pif_districts_district_srw_commercial_base_buildtime
 	overlay_icon = GFX_district_trade
-	min_for_deposits_on_planet = @pif_district_srw_commercial_limits_min_for_deposits_on_planet
-	max_for_deposits_on_planet = @pif_district_srw_commercial_limits_max_for_deposits_on_planet
+	min_for_deposits_on_planet = @pif_districts_district_srw_commercial_min_for_deposits_on_planet
+	max_for_deposits_on_planet = @pif_districts_district_srw_commercial_max_for_deposits_on_planet
 	show_on_uncolonized = {
 		always = no
 		exists = from

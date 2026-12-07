@@ -1,0 +1,20 @@
+resources = {
+	category = planet_zones
+	cost = {
+		trigger = {
+			from? = {
+				is_nomadic = no
+			}
+		}
+		minerals = @pif_zones_zone_rural_fortress_resources_cost_minerals_7491c97dc3acdb84
+	}
+	cost = {
+		trigger = {
+			from? = {
+				is_nomadic = yes
+			}
+		}
+		alloys = @pif_zones_zone_rural_fortress_resources_cost_alloys_2f8a3b012487e5df
+		mult = @pif_zones_zone_rural_fortress_resources_cost_mult_d827a33616433d19
+	}
+}

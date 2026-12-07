@@ -1,12 +1,7 @@
-# PIF category: TPM
-# Vanilla district: district_rw_commercial
-# Vanilla source: districts/04_ringworld_districts.txt
-
 triggered_planet_modifier = {
-	planet_housing_add = @pif_district_rw_commercial_housing_planet_housing_add
-	job_trader_add = @pif_district_rw_commercial_jobs_job_trader_add
+	planet_housing_add = @pif_districts_district_rw_commercial_triggered_planet_modifier_planet_housing_add
+	job_trader_add = @pif_districts_district_rw_commercial_triggered_planet_modifier_job_trader_add
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -15,10 +10,9 @@ triggered_planet_modifier = {
 		}
 	}
 	modifier = {
-		job_clerk_add = @pif_district_rw_commercial_jobs_job_clerk_add
+		job_clerk_add = @pif_districts_district_rw_commercial_triggered_planet_modifier_modifier_job_clerk_add_af56f5dfe514d8a1
 	}
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -27,10 +21,9 @@ triggered_planet_modifier = {
 		}
 	}
 	modifier = {
-		job_production_overseer_add = @pif_district_rw_commercial_jobs_job_production_overseer_add
+		job_production_overseer_add = @pif_districts_district_rw_commercial_triggered_planet_modifier_modifier_job_production_overseer_add_26295dad310bad07
 	}
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -39,10 +32,9 @@ triggered_planet_modifier = {
 		}
 	}
 	modifier = {
-		job_trader_add = @pif_district_rw_commercial_jobs_job_trader_add
+		job_trader_add = @pif_districts_district_rw_commercial_triggered_planet_modifier_modifier_job_trader_add_e432f31681308905
 	}
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -52,10 +44,9 @@ triggered_planet_modifier = {
 		}
 	}
 	modifier = {
-		job_clerk_add = @pif_district_rw_commercial_jobs_job_clerk_add
+		job_clerk_add = @pif_districts_district_rw_commercial_triggered_planet_modifier_modifier_job_clerk_add_cae6c2a9350db9ef
 	}
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -65,6 +56,6 @@ triggered_planet_modifier = {
 		}
 	}
 	modifier = {
-		job_production_overseer_add = @pif_district_rw_commercial_jobs_job_production_overseer_add
+		job_production_overseer_add = @pif_districts_district_rw_commercial_triggered_planet_modifier_modifier_job_production_overseer_add_e588df5e21c79829
 	}
 }

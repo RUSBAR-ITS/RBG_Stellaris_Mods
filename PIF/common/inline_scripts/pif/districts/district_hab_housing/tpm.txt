@@ -1,14 +1,6 @@
-# PIF category: TPM
-# Vanilla district: district_hab_housing
-# Vanilla source: districts/03_habitat_districts.txt
-
-triggered_planet_modifier = {
-	potential = {
-		always = yes
-	}
-	planet_housing_add = @pif_district_hab_housing_housing_planet_housing_add
+planet_modifier = {
+	planet_housing_add = @pif_districts_district_hab_housing_planet_modifier_planet_housing_add
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -17,10 +9,9 @@ triggered_planet_modifier = {
 		}
 	}
 	modifier = {
-		planet_housing_add = @pif_district_hab_housing_housing_planet_housing_add_2
+		planet_housing_add = @pif_districts_district_hab_housing_triggered_planet_modifier_modifier_planet_housing_add_66759483dcac3d37
 	}
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -29,6 +20,7 @@ triggered_planet_modifier = {
 		}
 	}
 	modifier = {
-		job_production_overseer_add = @pif_district_hab_housing_jobs_job_production_overseer_add
+		job_production_overseer_add = @pif_districts_district_hab_housing_triggered_planet_modifier_modifier_job_production_overseer_add_26295dad310bad07
 	}
+	mult = owner.value:hab_void_dweller_jobs
 }

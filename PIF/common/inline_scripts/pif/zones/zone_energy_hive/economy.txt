@@ -1,10 +1,20 @@
-# PIF zone category: ECONOMY
-# Vanilla zone: zone_energy_hive
-# Vanilla source: zones/04_secondary_zones.txt
-
 resources = {
 	category = planet_zones
 	cost = {
-		minerals = @pif_zone_energy_hive_construction_zone_construction_cost_minerals_2
+		trigger = {
+			from? = {
+				is_nomadic = no
+			}
+		}
+		minerals = @pif_zones_zone_energy_hive_resources_cost_minerals_0d032d1e86d5b7b7
+	}
+	cost = {
+		trigger = {
+			from? = {
+				is_nomadic = yes
+			}
+		}
+		alloys = @pif_zones_zone_energy_hive_resources_cost_alloys_816d91412500c309
+		mult = @pif_zones_zone_energy_hive_resources_cost_mult_d827a33616433d19
 	}
 }

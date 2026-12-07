@@ -1,15 +1,24 @@
-# PIF building category: ECONOMY
-# Vanilla building: building_identity_repository
-# Vanilla class: regular
-# Vanilla source: buildings/20_machine_age_buildings.txt
-
 resources = {
 	category = planet_buildings
 	cost = {
-		minerals = @pif_building_identity_repository_cost_cost_minerals_1
+		trigger = {
+			from? = {
+				is_nomadic = no
+			}
+		}
+		minerals = @pif_buildings_building_identity_repository_resources_cost_minerals_5485ea415f208bd8
+	}
+	cost = {
+		trigger = {
+			from? = {
+				is_nomadic = yes
+			}
+		}
+		exotic_gases = @pif_buildings_building_identity_repository_resources_cost_exotic_gases_4f22b1c772e3b81c
+		mult = @pif_buildings_building_identity_repository_resources_cost_mult_fcb71f4454f04bff
 	}
 	upkeep = {
-		energy = @pif_building_identity_repository_upkeep_upkeep_energy_1
+		energy = @pif_buildings_building_identity_repository_resources_upkeep_energy_cd570cc3f84c7df5
 		mult = owner.value:identity_repository_scaling_mult
 	}
 	produces = {
@@ -19,11 +28,11 @@ resources = {
 				has_origin = origin_synthetic_fertility
 			}
 		}
-		physics_research = @pif_building_identity_repository_economic_modifiers_produces_physics_research_1
-		society_research = @pif_building_identity_repository_economic_modifiers_produces_society_research_2
-		engineering_research = @pif_building_identity_repository_economic_modifiers_produces_engineering_research_3
-		unity = @pif_building_identity_repository_economic_modifiers_produces_unity_4
-		trade = @pif_building_identity_repository_economic_modifiers_produces_trade_5
+		physics_research = @pif_buildings_building_identity_repository_resources_produces_physics_research_e629db181440704b
+		society_research = @pif_buildings_building_identity_repository_resources_produces_society_research_7e620bfb7bd75235
+		engineering_research = @pif_buildings_building_identity_repository_resources_produces_engineering_research_34cbbbffbf770dd7
+		unity = @pif_buildings_building_identity_repository_resources_produces_unity_54670aabc70bbb7d
+		trade = @pif_buildings_building_identity_repository_resources_produces_trade_c17a479957e95e0c
 		mult = owner.value:identity_repository_scaling_mult
 	}
 	produces = {
@@ -34,11 +43,11 @@ resources = {
 				has_technology = tech_administrative_ai
 			}
 		}
-		physics_research = @pif_building_identity_repository_economic_modifiers_produces_physics_research_6
-		society_research = @pif_building_identity_repository_economic_modifiers_produces_society_research_7
-		engineering_research = @pif_building_identity_repository_economic_modifiers_produces_engineering_research_8
-		unity = @pif_building_identity_repository_economic_modifiers_produces_unity_9
-		trade = @pif_building_identity_repository_economic_modifiers_produces_trade_10
+		physics_research = @pif_buildings_building_identity_repository_resources_produces_physics_research_3fb33a56e13a9ba8
+		society_research = @pif_buildings_building_identity_repository_resources_produces_society_research_1dbd738ce12e2c44
+		engineering_research = @pif_buildings_building_identity_repository_resources_produces_engineering_research_e32ffb029f33ccfe
+		unity = @pif_buildings_building_identity_repository_resources_produces_unity_a2bdbe7c0b364826
+		trade = @pif_buildings_building_identity_repository_resources_produces_trade_f6dcea71a1332421
 		mult = owner.value:identity_repository_scaling_mult
 	}
 	produces = {
@@ -49,11 +58,11 @@ resources = {
 				has_technology = tech_self_aware_logic
 			}
 		}
-		physics_research = @pif_building_identity_repository_economic_modifiers_produces_physics_research_6
-		society_research = @pif_building_identity_repository_economic_modifiers_produces_society_research_7
-		engineering_research = @pif_building_identity_repository_economic_modifiers_produces_engineering_research_8
-		unity = @pif_building_identity_repository_economic_modifiers_produces_unity_9
-		trade = @pif_building_identity_repository_economic_modifiers_produces_trade_10
+		physics_research = @pif_buildings_building_identity_repository_resources_produces_physics_research_b7759501c08e118e
+		society_research = @pif_buildings_building_identity_repository_resources_produces_society_research_a8afaba15bfabec0
+		engineering_research = @pif_buildings_building_identity_repository_resources_produces_engineering_research_d80288276a18e320
+		unity = @pif_buildings_building_identity_repository_resources_produces_unity_80fa7bb5f37966f9
+		trade = @pif_buildings_building_identity_repository_resources_produces_trade_7532444157d1b195
 		mult = owner.value:identity_repository_scaling_mult
 	}
 	produces = {
@@ -64,11 +73,11 @@ resources = {
 				has_technology = tech_sapient_ai
 			}
 		}
-		physics_research = @pif_building_identity_repository_economic_modifiers_produces_physics_research_6
-		society_research = @pif_building_identity_repository_economic_modifiers_produces_society_research_7
-		engineering_research = @pif_building_identity_repository_economic_modifiers_produces_engineering_research_8
-		unity = @pif_building_identity_repository_economic_modifiers_produces_unity_9
-		trade = @pif_building_identity_repository_economic_modifiers_produces_trade_10
+		physics_research = @pif_buildings_building_identity_repository_resources_produces_physics_research_1ace1f06dae45817
+		society_research = @pif_buildings_building_identity_repository_resources_produces_society_research_a538ef42d3e2ba6d
+		engineering_research = @pif_buildings_building_identity_repository_resources_produces_engineering_research_ac6a1aa57360195f
+		unity = @pif_buildings_building_identity_repository_resources_produces_unity_c0cfde7598e806f5
+		trade = @pif_buildings_building_identity_repository_resources_produces_trade_d5d3218e0ea82361
 		mult = owner.value:identity_repository_scaling_mult
 	}
 }

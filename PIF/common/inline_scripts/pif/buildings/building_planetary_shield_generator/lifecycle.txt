@@ -1,10 +1,4 @@
-# PIF building category: LIFECYCLE
-# Vanilla building: building_planetary_shield_generator
-# Vanilla class: regular
-# Vanilla source: buildings/09_army_buildings.txt
-
 can_be_ruined = no
-
 on_built = {
 	if = {
 		limit = {
@@ -16,7 +10,6 @@ on_built = {
 		}
 	}
 }
-
 on_destroy = {
 	if = {
 		limit = {

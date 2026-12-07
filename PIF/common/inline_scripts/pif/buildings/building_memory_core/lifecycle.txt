@@ -1,0 +1,8 @@
+can_demolish = yes
+destroy_trigger = {
+	owner? = {
+		NOT = {
+			has_valid_civic = civic_memory_optimization
+		}
+	}
+}

@@ -1,27 +1,20 @@
-# PIF job category: POP_CONFIG
-# Vanilla job: wrangler
-# Vanilla class: specialist
-# Vanilla source: pop_jobs/14_grand_archive_jobs.txt
-
 tags = {
 	research
 	unity
 	amenities
 }
-
 weight = {
-	weight = @pif_wrangler_job_weight_weight_1
-	mult = value:job_weights_modifier|JOB|wrangler|RESOURCE|unity|FACTOR|0.25|
+	weight = @pif_jobs_wrangler_weight_weight_afd88186864fd345
 	mult = value:scripted_modifier_job_weight_mult|MODIFIER|pop_job_amenities_mult|
 	modifier = {
-		factor = @pif_wrangler_job_weight_factor_2
+		factor = @pif_jobs_wrangler_weight_modifier_factor_f9fb34f722063290
 		has_citizenship_rights = no
 		NOT = {
 			has_trait = trait_mechanical
 		}
 	}
 	modifier = {
-		factor = @pif_wrangler_job_weight_factor_3
+		factor = @pif_jobs_wrangler_weight_modifier_factor_38ce6c661db99e06
 		has_trait = trait_robot_domestic_protocols
 		OR = {
 			is_non_sapient_robot = yes
@@ -29,26 +22,23 @@ weight = {
 		}
 	}
 	modifier = {
-		factor = @pif_wrangler_job_weight_factor_4
+		factor = @pif_jobs_wrangler_weight_modifier_factor_c572b70741f5918d
 		is_domestic_servant = yes
 	}
 	modifier = {
-		factor = @pif_wrangler_job_weight_factor_4
-		exists = planet
-		planet = {
+		factor = @pif_jobs_wrangler_weight_modifier_factor_1108aadf82bc584e
+		colony? = {
 			free_amenities > 500
 		}
 	}
 	modifier = {
-		factor = @pif_wrangler_job_weight_factor_5
-		exists = planet
-		planet = {
+		factor = @pif_jobs_wrangler_weight_modifier_factor_cf97e864d12525be
+		colony? = {
 			free_amenities < 200
 			has_available_jobs = wrangler
 		}
 	}
 }
-
 auto_trait_prio = {
 	trait_intelligent
 	trait_artificial_intelligence
@@ -56,4 +46,30 @@ auto_trait_prio = {
 	trait_cyborg_logic_engines
 	trait_malleable_research
 	trait_adaptive_research
+}
+leader_background_class_weight = {
+	commander = {
+		base = @pif_jobs_wrangler_leader_background_class_weight_commander_base
+		modifier = {
+			add = @pif_jobs_wrangler_leader_background_class_weight_commander_modifier_add_3decdfe4839720dd
+			OR = {
+				wrangler_is_beastfighter_trigger = yes
+				wrangler_is_trophy_hunter_trigger = yes
+			}
+		}
+	}
+	scientist = @pif_jobs_wrangler_leader_background_class_weight_scientist
+}
+leader_background_ethic_weight = {
+	ethic_militarist = {
+		base = @pif_jobs_wrangler_leader_background_ethic_weight_ethic_militarist_base
+		modifier = {
+			add = @pif_jobs_wrangler_leader_background_ethic_weight_ethic_militarist_modifier_add_09e018e0dec0053f
+			OR = {
+				wrangler_is_beastfighter_trigger = yes
+				wrangler_is_trophy_hunter_trigger = yes
+			}
+		}
+	}
+	ethic_pacifist = @pif_jobs_wrangler_leader_background_ethic_weight_ethic_pacifist
 }

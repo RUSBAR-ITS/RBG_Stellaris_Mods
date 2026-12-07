@@ -1,44 +1,35 @@
-# PIF job category: ECONOMY
-# Vanilla job: translucer
-# Vanilla class: specialist
-# Vanilla source: pop_jobs/02_specialist_jobs.txt
-
 resources = {
 	category = planet_translucers
 	produces = {
 		trigger = {
-			exists = owner
-			owner = {
+			owner? = {
 				is_catalytic_empire = no
 			}
 		}
-		rare_crystals = @pif_translucer_job_output_output_rare_crystals_1
+		rare_crystals = @pif_jobs_translucer_resources_produces_rare_crystals_08b1141860174ea8
 	}
 	produces = {
 		trigger = {
-			exists = owner
-			owner = {
+			owner? = {
 				is_catalytic_empire = yes
 			}
 		}
-		rare_crystals = @pif_translucer_job_output_output_rare_crystals_2
+		rare_crystals = @pif_jobs_translucer_resources_produces_rare_crystals_968783b010959653
 	}
 	upkeep = {
 		trigger = {
-			exists = owner
-			owner = {
+			owner? = {
 				is_catalytic_empire = no
 			}
 		}
-		minerals = @pif_translucer_job_upkeep_upkeep_minerals_1
+		minerals = @pif_jobs_translucer_resources_upkeep_minerals_cc290e32f6c96345
 	}
 	upkeep = {
 		trigger = {
-			exists = owner
-			owner = {
+			owner? = {
 				is_catalytic_empire = yes
 			}
 		}
-		food = @pif_translucer_job_upkeep_upkeep_food_2
+		food = @pif_jobs_translucer_resources_upkeep_food_479ee5b3295d9103
 	}
 }

@@ -1,0 +1,14 @@
+destroy_trigger = {
+	owner? = {
+		OR = {
+			NOT = {
+				has_origin = origin_forever_cruise
+			}
+			has_country_flag = forever_cruise_over
+		}
+	}
+}
+convert_to = {
+	building_paradise_dome
+	building_communal_housing_large
+}

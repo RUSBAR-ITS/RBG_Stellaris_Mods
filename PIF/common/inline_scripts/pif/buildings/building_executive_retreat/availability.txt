@@ -1,21 +1,13 @@
-# PIF building category: AVAILABILITY
-# Vanilla building: building_executive_retreat
-# Vanilla class: branch
-# Vanilla source: buildings/14_branch_office_buildings.txt
-
-planet_limit = @pif_building_executive_retreat_limits_planet_limit_1
-
+planet_limit = @pif_buildings_building_executive_retreat_planet_limit
 prerequisites = {
 	"tech_executive_retreat"
 }
-
 potential = {
 	has_branch_office = yes
 	branch_office_owner = {
 		is_legit_or_legal_criminal = yes
 	}
 }
-
 allow = {
-	pop_amount >= @pif_building_executive_retreat_availability_thresholds_pop_amount_1
+	pop_amount >= @pif_buildings_building_executive_retreat_allow_pop_amount
 }

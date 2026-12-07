@@ -1,15 +1,9 @@
-# PIF building category: AI
-# Vanilla building: building_ranger_lodge
-# Vanilla class: regular
-# Vanilla source: buildings/05_research_buildings.txt
-
 ai_resource_production = {
-	unity = @pif_building_ranger_lodge_ai_unity_1
+	unity = @pif_buildings_building_ranger_lodge_ai_resource_production_unity_5a9cfc150b38add6
 	mult = value:natural_blocker_count
 }
-
 ai_resource_production = {
-	unity = @pif_building_ranger_lodge_ai_unity_2
+	unity = @pif_buildings_building_ranger_lodge_ai_resource_production_unity_c4bb3a3733ade031
 	trigger = {
 		owner_has_resolution = {
 			RES = resolution_ecology_integrated_gardens
@@ -17,9 +11,8 @@ ai_resource_production = {
 	}
 	mult = value:natural_blocker_count
 }
-
 ai_resource_production = {
-	unity = @pif_building_ranger_lodge_ai_unity_2
+	unity = @pif_buildings_building_ranger_lodge_ai_resource_production_unity_77143e2aea271e3a
 	trigger = {
 		owner_has_resolution = {
 			RES = resolution_ecology_environmental_control_board
@@ -27,9 +20,8 @@ ai_resource_production = {
 	}
 	mult = value:natural_blocker_count
 }
-
 ai_resource_production = {
-	unity = @pif_building_ranger_lodge_ai_unity_2
+	unity = @pif_buildings_building_ranger_lodge_ai_resource_production_unity_991ef288ce640c4a
 	trigger = {
 		owner_has_resolution = {
 			RES = resolution_ecology_paradise_initiative

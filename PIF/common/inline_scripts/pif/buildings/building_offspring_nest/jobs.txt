@@ -1,8 +1,3 @@
-# PIF building category: JOBS
-# Vanilla building: building_offspring_nest
-# Vanilla class: regular
-# Vanilla source: buildings/01_pop_assembly_buildings.txt
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -11,10 +6,9 @@ triggered_planet_modifier = {
 		}
 	}
 	modifier = {
-		job_spawning_drone_add = @pif_building_offspring_nest_jobs_job_spawning_drone_add_1
+		job_spawning_drone_add = @pif_buildings_building_offspring_nest_triggered_planet_modifier_modifier_job_spawning_drone_add_475dd49284d5ab9e
 	}
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -23,6 +17,6 @@ triggered_planet_modifier = {
 		}
 	}
 	modifier = {
-		job_augmentor_drone_add = @pif_building_offspring_nest_jobs_job_augmentor_drone_add_2
+		job_augmentor_drone_add = @pif_buildings_building_offspring_nest_triggered_planet_modifier_modifier_job_augmentor_drone_add_6fe3d3e175f77052
 	}
 }

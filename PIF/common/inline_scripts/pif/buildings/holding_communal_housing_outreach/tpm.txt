@@ -1,8 +1,21 @@
-# PIF building category: TPM
-# Vanilla building: holding_communal_housing_outreach
-# Vanilla class: holding
-# Vanilla source: buildings/15_overlord_holdings.txt
-
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_wilderness_empire = no
+		}
+	}
+	planet_housing_add = @pif_buildings_holding_communal_housing_outreach_triggered_planet_modifier_planet_housing_add_e2a4861deb0926c9
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_wilderness_empire = yes
+		}
+	}
+	planet_building_build_speed_mult = @pif_buildings_holding_communal_housing_outreach_triggered_planet_modifier_planet_building_build_speed_mult_8c7bf2e9854d1762
+}
 triggered_planet_modifier = {
 	potential = {
 		exists = planet.owner
@@ -10,9 +23,8 @@ triggered_planet_modifier = {
 			is_authoritarian = yes
 		}
 	}
-	monthly_loyalty = @pif_holding_communal_housing_outreach_tpm_monthly_loyalty_1
+	monthly_loyalty = @pif_buildings_holding_communal_housing_outreach_triggered_planet_modifier_monthly_loyalty_783b5c29a240668e
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = planet.owner
@@ -20,5 +32,15 @@ triggered_planet_modifier = {
 			is_egalitarian = yes
 		}
 	}
-	monthly_loyalty = @pif_holding_communal_housing_outreach_tpm_monthly_loyalty_2
+	monthly_loyalty = @pif_buildings_holding_communal_housing_outreach_triggered_planet_modifier_monthly_loyalty_af8d7e6aebfcc1e9
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = planet.owner
+		planet.owner = {
+			is_egalitarian = no
+			is_gestalt = no
+		}
+	}
+	pop_ethic_egalitarian_attraction_mult = @pif_buildings_holding_communal_housing_outreach_triggered_planet_modifier_pop_ethic_egalitarian_attraction_mult_6d6056021b5e88c5
 }

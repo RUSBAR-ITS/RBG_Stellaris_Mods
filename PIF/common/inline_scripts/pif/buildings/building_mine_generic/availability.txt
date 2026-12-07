@@ -1,8 +1,3 @@
-# PIF building category: AVAILABILITY
-# Vanilla building: building_mine_generic
-# Vanilla class: regular
-# Vanilla source: buildings/03_resource_buildings.txt
-
 potential = {
 	exists = owner
 	owner = {
@@ -15,8 +10,17 @@ potential = {
 		planet_is_habitat_equivalent = no
 		planet_is_ring_world_equivalent = no
 	}
+	OR = {
+		has_carrier_flag = ignore_ai_building_limitations
+		owner = {
+			is_ai = no
+		}
+		num_buildings = {
+			type = building_mine_generic
+			value < 2
+		}
+	}
 }
-
 prerequisites = {
 	"tech_mechanized_mining"
 }

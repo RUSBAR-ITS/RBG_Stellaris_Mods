@@ -1,6 +1,146 @@
-# PIF job category: TPM
-# Vanilla job: culture_worker
-# Vanilla class: specialist
-# Vanilla source: pop_jobs/02_specialist_jobs.txt
-
-# Empty PIF job category hook.
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			NOT = {
+				has_valid_civic = civic_dystopian_society
+			}
+		}
+	}
+	planet_amenities_add = @pif_jobs_culture_worker_triggered_planet_modifier_planet_amenities_add_e26dcc418b652848
+	mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+	}
+	pop_government_ethic_attraction = @pif_jobs_culture_worker_triggered_planet_modifier_pop_government_ethic_attraction_c105ad05cf27ac75
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			has_ethic = ethic_pacifist
+			NOT = {
+				has_valid_civic = civic_dystopian_society
+			}
+		}
+	}
+	planet_amenities_add = @pif_jobs_culture_worker_triggered_planet_modifier_planet_amenities_add_b5f74061d862c27e
+	mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			has_ethic = ethic_fanatic_pacifist
+			NOT = {
+				has_valid_civic = civic_dystopian_society
+			}
+		}
+	}
+	planet_amenities_add = @pif_jobs_culture_worker_triggered_planet_modifier_planet_amenities_add_50240a1e039befe5
+	mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			has_ethic = ethic_absolute_pacifist
+			NOT = {
+				has_valid_civic = civic_dystopian_society
+			}
+		}
+	}
+	planet_amenities_add = @pif_jobs_culture_worker_triggered_planet_modifier_planet_amenities_add_7a6847bb09c4cd19
+	mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			has_ethic = ethic_authoritarian
+		}
+	}
+	pop_cat_ruler_political_power = @pif_jobs_culture_worker_triggered_planet_modifier_pop_cat_ruler_political_power_97f065c4bcd88a05
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			has_ethic = ethic_fanatic_authoritarian
+		}
+	}
+	pop_cat_ruler_political_power = @pif_jobs_culture_worker_triggered_planet_modifier_pop_cat_ruler_political_power_986753500dc8958b
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			has_ethic = ethic_absolute_authoritarian
+		}
+	}
+	pop_cat_ruler_political_power = @pif_jobs_culture_worker_triggered_planet_modifier_pop_cat_ruler_political_power_5dd3d53581d08516
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			has_ethic = ethic_xenophobe
+		}
+	}
+	pop_citizen_happiness = @pif_jobs_culture_worker_triggered_planet_modifier_pop_citizen_happiness_a12ae527a0af72f7
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			has_ethic = ethic_fanatic_xenophobe
+		}
+	}
+	pop_citizen_happiness = @pif_jobs_culture_worker_triggered_planet_modifier_pop_citizen_happiness_04d6a5d9f511a295
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			has_ethic = ethic_absolute_xenophobe
+		}
+	}
+	pop_citizen_happiness = @pif_jobs_culture_worker_triggered_planet_modifier_pop_citizen_happiness_4a7650eb6829d95e
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			has_ethic = ethic_xenophile
+		}
+	}
+	planet_pops_upkeep_mult = @pif_jobs_culture_worker_triggered_planet_modifier_planet_pops_upkeep_mult_1d234e0c4036f303
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			has_ethic = ethic_fanatic_xenophile
+		}
+	}
+	planet_pops_upkeep_mult = @pif_jobs_culture_worker_triggered_planet_modifier_planet_pops_upkeep_mult_cc857cce9f6ba435
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			has_ethic = ethic_absolute_xenophile
+		}
+	}
+	planet_pops_upkeep_mult = @pif_jobs_culture_worker_triggered_planet_modifier_planet_pops_upkeep_mult_92187bb51636002f
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			is_gestalt = no
+			is_individual_machine = no
+			has_active_tenet = tenet_homogeneity
+		}
+	}
+	logistic_growth_mult = @pif_jobs_culture_worker_triggered_planet_modifier_logistic_growth_mult_1f856460aaa28515
+	mult = modifier:tenet_homogeneity_modifier
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			is_individual_machine = yes
+			has_active_tenet = tenet_homogeneity
+		}
+	}
+	planet_pop_assembly_mult = @pif_jobs_culture_worker_triggered_planet_modifier_planet_pop_assembly_mult_426e819e010dc114
+	mult = modifier:tenet_homogeneity_modifier
+}

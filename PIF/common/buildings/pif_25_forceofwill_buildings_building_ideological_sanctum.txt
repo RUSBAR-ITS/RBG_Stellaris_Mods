@@ -1,0 +1,24 @@
+building_ideological_sanctum = {
+	base_buildtime = @pif_buildings_building_ideological_sanctum_base_buildtime_5869ea1f1352b54a
+	category = government
+	triggered_desc = {
+		trigger = {
+			exists = owner
+			owner = {
+				exists = ideology
+			}
+		}
+		text = building_ideological_strength_tt
+	}
+	inline_script = "pif/buildings/building_ideological_sanctum/building_config"
+	inline_script = "pif/buildings/building_ideological_sanctum/availability"
+	inline_script = "pif/buildings/building_ideological_sanctum/economy"
+	inline_script = "pif/buildings/building_ideological_sanctum/lifecycle"
+	inline_script = "pif/buildings/building_ideological_sanctum/jobs"
+	inline_script = "pif/buildings/building_ideological_sanctum/country_jobs"
+	inline_script = "pif/buildings/building_ideological_sanctum/economic_modifiers"
+	inline_script = "pif/buildings/building_ideological_sanctum/pop_modifiers"
+	inline_script = "pif/buildings/building_ideological_sanctum/planet_state"
+	inline_script = "pif/buildings/building_ideological_sanctum/tpm"
+	inline_script = "pif/buildings/building_ideological_sanctum/ai"
+}

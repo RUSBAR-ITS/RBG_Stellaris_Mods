@@ -1,10 +1,4 @@
-# PIF building category: AVAILABILITY
-# Vanilla building: building_capital
-# Vanilla class: capital
-# Vanilla source: buildings/00_capital_buildings.txt
-
 can_build = no
-
 potential = {
 	exists = owner
 	owner = {
@@ -18,15 +12,12 @@ potential = {
 		is_planet_class = pc_cosmogenesis_world
 	}
 }
-
 allow = {
-	sapient_pop_amount >= @pif_building_capital_availability_thresholds_sapient_pop_amount_1
+	sapient_pop_amount >= @pif_buildings_building_capital_allow_sapient_pop_amount
 }
-
 prerequisites = {
 	"tech_planetary_government"
 }
-
 show_tech_unlock_if = {
 	is_regular_empire = yes
 }

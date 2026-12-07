@@ -1,10 +1,12 @@
-# Planetary Infrastructure Framework (PIF)
-# Generated from vanilla buildings/14_branch_office_buildings.txt
-# Object type: building
-# Building class: branch
-
+@traders_from_civic = 200
+@crime_floor_from_legal_crime = 5
+@trade_value_from_jobs = 0.01
+@very_high_trade_from_jobs = 0.2
+@high_trade_from_jobs = 0.15
+@med_trade_from_jobs = 0.10
+@low_trade_from_jobs = 0.05
 building_military_contractors = {
-	base_buildtime = @pif_building_military_contractors_construction_base_buildtime_1
+	base_buildtime = @pif_buildings_building_military_contractors_base_buildtime
 	owner_type = corporate
 	category = army
 	custom_tooltip = branch_office_building_trade_bonus

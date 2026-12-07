@@ -1,20 +1,20 @@
-# PIF building category: AVAILABILITY
-# Vanilla building: building_galactic_stock_exchange
-# Vanilla class: regular
-# Vanilla source: buildings/06_trade_buildings.txt
-
-planet_limit = @pif_building_galactic_stock_exchange_limits_planet_limit_1
-
+planet_limit = @pif_buildings_building_galactic_stock_exchange_planet_limit
 potential = {
+	owner? = {
+		is_regular_empire = yes
+	}
 	NOR = {
 		has_modifier = resort_colony
 		has_modifier = slave_colony
 		has_modifier = penal_colony
 	}
 }
-
-allow = {}
-
+allow = {
+	orbital_ring_and_arkship_equivalent_absent = {
+		RING = ring_galactic_stock_exchange
+		ARKSHIP = arkship_galactic_stock_exchange
+	}
+}
 prerequisites = {
 	"tech_galactic_markets"
 }

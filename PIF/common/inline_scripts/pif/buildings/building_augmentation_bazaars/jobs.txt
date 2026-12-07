@@ -1,15 +1,6 @@
-# PIF building category: JOBS
-# Vanilla building: building_augmentation_bazaars
-# Vanilla class: regular
-# Vanilla source: buildings/20_machine_age_buildings.txt
-
-triggered_planet_modifier = {
-	potential = {
-		always = yes
-	}
-	job_augmentor_add = @pif_building_augmentation_bazaars_jobs_job_augmentor_add_1
+planet_modifier = {
+	job_augmentor_add = @pif_buildings_building_augmentation_bazaars_planet_modifier_job_augmentor_add
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -28,9 +19,8 @@ triggered_planet_modifier = {
 			}
 		}
 	}
-	job_politician_add = @pif_building_augmentation_bazaars_jobs_job_politician_add_2
+	job_politician_add = @pif_buildings_building_augmentation_bazaars_triggered_planet_modifier_job_politician_add_b455263ef9691e03
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -38,6 +28,6 @@ triggered_planet_modifier = {
 			is_worker_coop_empire = yes
 		}
 	}
-	job_bureaucrat_add = @pif_building_augmentation_bazaars_jobs_job_bureaucrat_add_3
-	mult = @pif_building_augmentation_bazaars_jobs_job_bureaucrat_add_4
+	job_bureaucrat_add = @pif_buildings_building_augmentation_bazaars_triggered_planet_modifier_job_bureaucrat_add_209aa3e92c4c7014
+	mult = @pif_buildings_building_augmentation_bazaars_triggered_planet_modifier_mult_9c069c7961e212a3
 }

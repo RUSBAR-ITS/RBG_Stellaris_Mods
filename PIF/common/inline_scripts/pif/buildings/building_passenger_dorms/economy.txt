@@ -1,0 +1,23 @@
+resources = {
+	category = planet_buildings
+	cost = {
+		trigger = {
+			from? = {
+				is_nomadic = no
+			}
+		}
+		minerals = @pif_buildings_building_passenger_dorms_resources_cost_minerals_5485ea415f208bd8
+	}
+	cost = {
+		trigger = {
+			from? = {
+				is_nomadic = yes
+			}
+		}
+		rare_crystals = @pif_buildings_building_passenger_dorms_resources_cost_rare_crystals_49dab33747c91781
+		mult = @pif_buildings_building_passenger_dorms_resources_cost_mult_fcb71f4454f04bff
+	}
+	upkeep = {
+		energy = @pif_buildings_building_passenger_dorms_resources_upkeep_energy_cd570cc3f84c7df5
+	}
+}

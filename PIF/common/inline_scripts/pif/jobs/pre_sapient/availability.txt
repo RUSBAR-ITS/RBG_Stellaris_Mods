@@ -1,14 +1,7 @@
-# PIF job category: AVAILABILITY
-# Vanilla job: pre_sapient
-# Vanilla class: special_other
-# Vanilla source: pop_jobs/05_primitive_jobs.txt
-
-is_capped_by_modifier = @pif_pre_sapient_job_flags_is_capped_by_modifier_1
-
+is_capped_by_modifier = @pif_jobs_pre_sapient_is_capped_by_modifier
 possible_pre_triggers = {
 	is_sapient = no
 }
-
 possible = {
 	NOT = {
 		has_trait = trait_nascent_stage
@@ -18,13 +11,19 @@ possible = {
 			exists = owner
 		}
 		AND = {
-			exists = owner
-			owner = {
+			owner? = {
 				is_guided_sapience_empire = no
 			}
-			planet = {
-				NOT = {
-					has_active_building = building_xeno_zoo
+			OR = {
+				owner? = {
+					NOT = {
+						has_policy_flag = pre_sapients_protect
+					}
+				}
+				colony? = {
+					NOT = {
+						has_active_building = building_xeno_zoo
+					}
 				}
 			}
 		}

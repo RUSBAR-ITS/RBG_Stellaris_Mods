@@ -1,10 +1,20 @@
-# PIF zone category: ECONOMY
-# Vanilla zone: zone_spawning
-# Vanilla source: zones/00_zones.txt
-
 resources = {
 	category = planet_zones
 	cost = {
-		minerals = @pif_zone_spawning_construction_zone_construction_cost_minerals_2
+		trigger = {
+			from? = {
+				is_nomadic = no
+			}
+		}
+		minerals = @pif_zones_zone_spawning_resources_cost_minerals_359412cc81fc6b08
+	}
+	cost = {
+		trigger = {
+			from? = {
+				is_nomadic = yes
+			}
+		}
+		alloys = @pif_zones_zone_spawning_resources_cost_alloys_4319f00498978880
+		mult = @pif_zones_zone_spawning_resources_cost_mult_d827a33616433d19
 	}
 }

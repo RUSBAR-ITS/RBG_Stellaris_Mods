@@ -1,27 +1,22 @@
-# PIF job category: ECONOMY
-# Vanilla job: bureaucrat
-# Vanilla class: specialist
-# Vanilla source: pop_jobs/02_specialist_jobs.txt
-
 resources = {
 	category = planet_bureaucrats
 	produces = {
-		unity = @pif_bureaucrat_job_output_output_unity_1
+		unity = @pif_jobs_bureaucrat_resources_produces_unity_a326bcec2df2506d
 	}
 	upkeep = {
-		consumer_goods = @pif_bureaucrat_job_upkeep_upkeep_consumer_goods_1
+		consumer_goods = @pif_jobs_bureaucrat_resources_upkeep_consumer_goods_5b6aafe7888d8d7e
 	}
 	produces = {
 		trigger = {
 			bureaucrat_is_manager = yes
 		}
-		trade = @pif_bureaucrat_job_output_output_trade_2
+		trade = @pif_jobs_bureaucrat_resources_produces_trade_b6a77e85c0827be0
 	}
 	produces = {
 		trigger = {
 			bureaucrat_is_steward = yes
 		}
-		trade = @pif_bureaucrat_job_output_output_trade_3
+		trade = @pif_jobs_bureaucrat_resources_produces_trade_86ab22b281106ba0
 	}
 	produces = {
 		trigger = {
@@ -30,96 +25,98 @@ resources = {
 				bureaucrat_is_cremator = yes
 			}
 		}
-		unity = @pif_bureaucrat_job_output_output_unity_4
-		society_research = @pif_bureaucrat_job_output_output_society_research_5
+		unity = @pif_jobs_bureaucrat_resources_produces_unity_ac0370f8f67d3edf
+		society_research = @pif_jobs_bureaucrat_resources_produces_society_research_2b3652184fbc85a6
 	}
 	produces = {
 		trigger = {
 			bureaucrat_is_haruspex = yes
 		}
-		unity = @pif_bureaucrat_job_output_output_unity_4
-		engineering_research = @pif_bureaucrat_job_output_output_engineering_research_6
+		unity = @pif_jobs_bureaucrat_resources_produces_unity_8436f1bfbe2a8eed
+		engineering_research = @pif_jobs_bureaucrat_resources_produces_engineering_research_1a93d81b76ee3e8f
 	}
 	produces = {
 		trigger = {
-			exists = planet
-			planet = {
+			colony? = {
 				bureaucrat_is_low_tech = yes
 			}
 		}
-		unity = @pif_bureaucrat_job_output_output_unity_4
+		unity = @pif_jobs_bureaucrat_resources_produces_unity_09d11b6019dfd278
+	}
+	produces = {
+		trigger = {
+			colony? = {
+				bureaucrat_is_sacred_path_specialist = yes
+			}
+		}
+		unity = @pif_jobs_bureaucrat_resources_produces_unity_d9ad057454bb6b2b
+		trade = @pif_jobs_bureaucrat_resources_produces_trade_0daef314321f8a20
+		society_research = @pif_jobs_bureaucrat_resources_produces_society_research_4df11525654c1f2f
 	}
 	upkeep = {
 		trigger = {
-			exists = planet
-			planet = {
+			colony? = {
 				bureaucrat_is_low_tech = yes
 			}
 		}
-		consumer_goods = @pif_bureaucrat_job_upkeep_upkeep_consumer_goods_2
+		consumer_goods = @pif_jobs_bureaucrat_resources_upkeep_consumer_goods_90873bbca776e723
 	}
 	produces = {
 		trigger = {
-			exists = planet
-			planet = {
+			colony? = {
 				bureaucrat_is_low_tech_manager = yes
 			}
 		}
-		unity = @pif_bureaucrat_job_output_output_unity_4
-		trade = @pif_bureaucrat_job_output_output_trade_2
+		unity = @pif_jobs_bureaucrat_resources_produces_unity_10386b1dd74b8072
+		trade = @pif_jobs_bureaucrat_resources_produces_trade_6cf9d86cd2f8e6a6
 	}
 	upkeep = {
 		trigger = {
-			exists = planet
-			planet = {
+			colony? = {
 				bureaucrat_is_low_tech_manager = yes
 			}
 		}
-		consumer_goods = @pif_bureaucrat_job_upkeep_upkeep_consumer_goods_2
+		consumer_goods = @pif_jobs_bureaucrat_resources_upkeep_consumer_goods_9e5811ce757be08c
 	}
 	produces = {
 		trigger = {
-			exists = planet
-			planet = {
+			colony? = {
 				bureaucrat_is_low_tech_priest = yes
 			}
 		}
-		unity = @pif_bureaucrat_job_output_output_unity_4
+		unity = @pif_jobs_bureaucrat_resources_produces_unity_387486ca23b8584a
 	}
 	upkeep = {
 		trigger = {
-			exists = planet
-			planet = {
+			colony? = {
 				bureaucrat_is_low_tech_priest = yes
 			}
 		}
-		consumer_goods = @pif_bureaucrat_job_upkeep_upkeep_consumer_goods_2
+		consumer_goods = @pif_jobs_bureaucrat_resources_upkeep_consumer_goods_ac7cfd448b1bec53
 	}
 	upkeep = {
 		trigger = {
 			bureaucrat_is_unifier = yes
 		}
-		consumer_goods = @pif_bureaucrat_job_upkeep_upkeep_consumer_goods_2
+		consumer_goods = @pif_jobs_bureaucrat_resources_upkeep_consumer_goods_06c5220136eee3ad
 	}
 	produces = {
 		trigger = {
-			exists = planet
-			planet = {
+			colony? = {
 				bureaucrat_is_numistic_priest = yes
 			}
 		}
-		unity = @pif_bureaucrat_job_output_output_unity_4
-		trade = @pif_bureaucrat_job_output_output_trade_7
+		unity = @pif_jobs_bureaucrat_resources_produces_unity_634109f4ade085b9
+		trade = @pif_jobs_bureaucrat_resources_produces_trade_6efc2e53cf4d8866
 	}
 	upkeep = {
 		trigger = {
-			exists = planet
-			planet = {
+			colony? = {
 				bureaucrat_is_numistic_priest = yes
 			}
 		}
-		consumer_goods = @pif_bureaucrat_job_upkeep_upkeep_consumer_goods_2
-		trade = @pif_bureaucrat_job_upkeep_upkeep_trade_3
+		consumer_goods = @pif_jobs_bureaucrat_resources_upkeep_consumer_goods_797cc596342a01a0
+		trade = @pif_jobs_bureaucrat_resources_upkeep_trade_5a2eb36f82c67c6a
 	}
 	produces = {
 		trigger = {
@@ -128,7 +125,7 @@ resources = {
 				bureaucrat_is_corpse_broker = yes
 			}
 		}
-		society_research = @pif_bureaucrat_job_output_output_society_research_5
+		society_research = @pif_jobs_bureaucrat_resources_produces_society_research_17111ae5041ab842
 	}
 	produces = {
 		trigger = {
@@ -136,13 +133,13 @@ resources = {
 			owner = {
 				is_materialist = yes
 			}
-			planet = {
+			colony? = {
 				bureaucrat_is_memorialist = yes
 			}
 		}
-		physics_research = @pif_bureaucrat_job_output_output_physics_research_8
-		society_research = @pif_bureaucrat_job_output_output_society_research_9
-		engineering_research = @pif_bureaucrat_job_output_output_engineering_research_10
+		physics_research = @pif_jobs_bureaucrat_resources_produces_physics_research_5e969547cd1d59cb
+		society_research = @pif_jobs_bureaucrat_resources_produces_society_research_116a629ceec2a6b9
+		engineering_research = @pif_jobs_bureaucrat_resources_produces_engineering_research_95e620d84aa98bb7
 		mult = value:scripted_ethics_weight_mult|ETHIC|materialist|
 	}
 	produces = {
@@ -151,11 +148,11 @@ resources = {
 			owner = {
 				is_spiritualist = yes
 			}
-			planet = {
+			colony? = {
 				bureaucrat_is_memorialist = yes
 			}
 		}
-		unity = @pif_bureaucrat_job_output_output_unity_11
+		unity = @pif_jobs_bureaucrat_resources_produces_unity_caadd0700932ff57
 		mult = value:scripted_ethics_weight_mult|ETHIC|spiritualist|
 	}
 	produces = {
@@ -164,11 +161,11 @@ resources = {
 			owner = {
 				is_egalitarian = yes
 			}
-			planet = {
+			colony? = {
 				bureaucrat_is_memorialist = yes
 			}
 		}
-		trade = @pif_bureaucrat_job_output_output_trade_12
+		trade = @pif_jobs_bureaucrat_resources_produces_trade_c8c5f7471207a441
 		mult = value:scripted_ethics_weight_mult|ETHIC|egalitarian|
 	}
 }

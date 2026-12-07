@@ -1,14 +1,23 @@
-# PIF building category: ECONOMY
-# Vanilla building: holding_noble_vacation_homes
-# Vanilla class: holding
-# Vanilla source: buildings/15_overlord_holdings.txt
-
 resources = {
 	category = planet_holdings
 	cost = {
-		minerals = @pif_holding_noble_vacation_homes_cost_cost_minerals_1
+		trigger = {
+			from? = {
+				is_nomadic = no
+			}
+		}
+		minerals = @pif_buildings_holding_noble_vacation_homes_resources_cost_minerals_ca001159a15ae375
+	}
+	cost = {
+		trigger = {
+			from? = {
+				is_nomadic = yes
+			}
+		}
+		alloys = @pif_buildings_holding_noble_vacation_homes_resources_cost_alloys_157467dba838e0cf
+		mult = @pif_buildings_holding_noble_vacation_homes_resources_cost_mult_cf0db2859300050b
 	}
 	upkeep = {
-		energy = @pif_holding_noble_vacation_homes_upkeep_upkeep_energy_1
+		energy = @pif_buildings_holding_noble_vacation_homes_resources_upkeep_energy_8107552c25028c16
 	}
 }

@@ -1,38 +1,38 @@
-# PIF building category: ECONOMIC_MODIFIERS
-# Vanilla building: building_commercial_forum
-# Vanilla class: branch
-# Vanilla source: buildings/14_branch_office_buildings.txt
-
 triggered_planet_modifier = {
 	potential = {
 		always = yes
 	}
-	planet_traders_trade_produces_add = @pif_building_commercial_forum_economic_modifiers_planet_traders_trade_produces_add_1
+	planet_traders_trade_produces_add = @pif_buildings_building_commercial_forum_triggered_planet_modifier_planet_traders_trade_produces_add_25ae1a6dc28b2f98
 }
-
 triggered_planet_modifier = {
 	potential = {
 		branch_office_owner = {
 			has_valid_civic = civic_trading_posts
 		}
 	}
-	planet_traders_trade_produces_add = @pif_building_commercial_forum_economic_modifiers_planet_traders_trade_produces_add_1
+	planet_traders_trade_produces_add = @pif_buildings_building_commercial_forum_triggered_planet_modifier_planet_traders_trade_produces_add_80d6dd01b67a7c01
 }
-
 triggered_planet_modifier = {
 	potential = {
 		branch_office_owner = {
 			has_valid_civic = civic_franchising
 		}
 	}
-	planet_traders_trade_produces_add = @pif_building_commercial_forum_economic_modifiers_planet_traders_trade_produces_add_1
+	planet_traders_trade_produces_add = @pif_buildings_building_commercial_forum_triggered_planet_modifier_planet_traders_trade_produces_add_02e4036f14ce74e2
 }
-
 triggered_planet_modifier = {
 	potential = {
 		branch_office_owner = {
 			has_valid_civic = civic_memory_vault_corporate
 		}
 	}
-	planet_traders_trade_produces_add = @pif_building_commercial_forum_economic_modifiers_planet_traders_trade_produces_add_1
+	planet_traders_trade_produces_add = @pif_buildings_building_commercial_forum_triggered_planet_modifier_planet_traders_trade_produces_add_1b98584eaf380620
+}
+triggered_planet_modifier = {
+	potential = {
+		branch_office_owner = {
+			has_valid_civic = civic_caravan_masters_corporate
+		}
+	}
+	planet_traders_trade_produces_add = @pif_buildings_building_commercial_forum_triggered_planet_modifier_planet_traders_trade_produces_add_a00106495426c7e2
 }

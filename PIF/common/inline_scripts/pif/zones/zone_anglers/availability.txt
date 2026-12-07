@@ -1,23 +1,26 @@
-# PIF zone category: AVAILABILITY
-# Vanilla zone: zone_anglers
-# Vanilla source: zones/00_zones.txt
-
 potential = {
 	hidden_trigger = {
-		exists = owner
-		owner = {
+		owner? = {
 			is_anglers_empire = yes
 		}
 	}
-	is_wet = yes
+	OR = {
+		is_wet = yes
+		owner = {
+			is_nomadic = yes
+		}
+	}
 }
-
 unlock = {
 	hidden_trigger = {
-		exists = owner
-		owner = {
+		owner? = {
 			is_anglers_empire = yes
 		}
 	}
-	is_wet = yes
+	OR = {
+		is_wet = yes
+		owner = {
+			is_nomadic = yes
+		}
+	}
 }

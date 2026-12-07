@@ -1,16 +1,7 @@
-# PIF building category: ECONOMIC_MODIFIERS
-# Vanilla building: building_coordinated_fulfillment_center_1
-# Vanilla class: regular
-# Vanilla source: buildings/04_manufacturing_buildings.txt
-
-triggered_planet_modifier = {
-	potential = {
-		always = yes
-	}
-	planet_metallurgists_alloys_produces_add = @pif_building_coordinated_fulfillment_center_1_economic_modifiers_planet_metallurgists_alloys_produces_add_1
-	planet_artisans_consumer_goods_produces_add = @pif_building_coordinated_fulfillment_center_1_economic_modifiers_planet_artisans_consumer_goods_produces_add_2
+planet_modifier = {
+	planet_metallurgists_alloys_produces_add = @pif_buildings_building_coordinated_fulfillment_center_1_planet_modifier_planet_metallurgists_alloys_produces_add
+	planet_artisans_consumer_goods_produces_add = @pif_buildings_building_coordinated_fulfillment_center_1_planet_modifier_planet_artisans_consumer_goods_produces_add
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -19,7 +10,7 @@ triggered_planet_modifier = {
 		}
 	}
 	modifier = {
-		planet_metallurgists_alloys_produces_add = @pif_building_coordinated_fulfillment_center_1_economic_modifiers_planet_metallurgists_alloys_produces_add_3
-		planet_artisans_consumer_goods_produces_add = @pif_building_coordinated_fulfillment_center_1_economic_modifiers_planet_artisans_consumer_goods_produces_add_4
+		planet_metallurgists_alloys_produces_add = @pif_buildings_building_coordinated_fulfillment_center_1_triggered_planet_modifier_modifier_planet_metallurgists_alloys_p_f6cd1af893528ba7
+		planet_artisans_consumer_goods_produces_add = @pif_buildings_building_coordinated_fulfillment_center_1_triggered_planet_modifier_modifier_planet_artisans_consumer_good_5b70e0a816946948
 	}
 }

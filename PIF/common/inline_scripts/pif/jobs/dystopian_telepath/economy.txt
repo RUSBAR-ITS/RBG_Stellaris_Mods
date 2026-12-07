@@ -1,8 +1,3 @@
-# PIF job category: ECONOMY
-# Vanilla job: dystopian_telepath
-# Vanilla class: ruler
-# Vanilla source: pop_jobs/01_ruler_jobs.txt
-
 resources = {
 	category = planet_telepaths
 	produces = {
@@ -12,64 +7,65 @@ resources = {
 				has_country_flag = maverick_citizens_flag
 			}
 		}
-		unity = @pif_dystopian_telepath_job_output_output_unity_1
+		unity = @pif_jobs_dystopian_telepath_resources_produces_unity_f3771e90a01db990
 	}
 	produces = {
 		trigger = {
 			enforcer_is_educator_trigger = yes
 		}
-		unity = @pif_dystopian_telepath_job_output_output_unity_2
+		unity = @pif_jobs_dystopian_telepath_resources_produces_unity_ada4535657b645d2
 	}
 	upkeep = {
 		trigger = {
 			enforcer_is_educator_trigger = yes
 		}
-		consumer_goods = @pif_dystopian_telepath_job_upkeep_upkeep_consumer_goods_1
+		consumer_goods = @pif_jobs_dystopian_telepath_resources_upkeep_consumer_goods_e7fc734be669ef49
 	}
 	produces = {
-		unity = @pif_dystopian_telepath_job_output_output_unity_3
-	}
-	produces = {
-		trigger = {
-			exists = owner
-			owner = {
-				has_active_tradition = tr_domination_judgment_corps
-			}
-		}
-		unity = @pif_dystopian_telepath_job_output_output_unity_4
+		unity = @pif_jobs_dystopian_telepath_resources_produces_unity_575cce8a138d664a
 	}
 	produces = {
 		trigger = {
-			exists = owner
-			owner = {
+			has_shroud_dlc = no
+			owner? = {
 				has_country_flag = whisperers_covenant_confirmed
 			}
 		}
-		physics_research = @pif_dystopian_telepath_job_output_output_physics_research_5
-		engineering_research = @pif_dystopian_telepath_job_output_output_engineering_research_6
-		society_research = @pif_dystopian_telepath_job_output_output_society_research_7
+		physics_research = @pif_jobs_dystopian_telepath_resources_produces_physics_research_bd49433350096fbb
+		engineering_research = @pif_jobs_dystopian_telepath_resources_produces_engineering_research_2046e71997bf2f2f
+		society_research = @pif_jobs_dystopian_telepath_resources_produces_society_research_30a03f6d13280a38
 	}
 	produces = {
 		trigger = {
-			exists = owner
-			owner = {
+			has_shroud_dlc = no
+			owner? = {
 				has_country_flag = whisperers_covenant_rank_1
 			}
 		}
-		physics_research = @pif_dystopian_telepath_job_output_output_physics_research_5
-		engineering_research = @pif_dystopian_telepath_job_output_output_engineering_research_6
-		society_research = @pif_dystopian_telepath_job_output_output_society_research_7
+		physics_research = @pif_jobs_dystopian_telepath_resources_produces_physics_research_d72540dddd84b614
+		engineering_research = @pif_jobs_dystopian_telepath_resources_produces_engineering_research_ffc307a474d6c3f7
+		society_research = @pif_jobs_dystopian_telepath_resources_produces_society_research_4b3cf8c8318600a6
+	}
+	produces = {
+		trigger = {
+			has_shroud_dlc = yes
+			owner? = {
+				has_covenant_with_whisperers_in_the_void = yes
+			}
+		}
+		physics_research = @pif_jobs_dystopian_telepath_resources_produces_physics_research_bfd0abf19a355fd4
+		engineering_research = @pif_jobs_dystopian_telepath_resources_produces_engineering_research_a524a3030ee3e543
+		society_research = @pif_jobs_dystopian_telepath_resources_produces_society_research_efe3e240de535827
 	}
 	upkeep = {
-		energy = @pif_dystopian_telepath_job_upkeep_upkeep_energy_2
+		energy = @pif_jobs_dystopian_telepath_resources_upkeep_energy_bdf64b7512e1b7e6
 	}
 	upkeep = {
 		trigger = {
-			exists = planet
-			planet = {
+			colony? = {
 				has_modifier = anticrime_campaign
 			}
 		}
-		energy = @pif_dystopian_telepath_job_upkeep_upkeep_energy_3
+		energy = @pif_jobs_dystopian_telepath_resources_upkeep_energy_985506f09708cbc4
 	}
 }

@@ -1,0 +1,32 @@
+resources = {
+	category = planet_buildings
+	cost = {
+		trigger = {
+			from? = {
+				is_nomadic = no
+			}
+		}
+		minerals = @pif_buildings_building_ideological_institute_resources_cost_minerals_697856da245186e7
+	}
+	cost = {
+		trigger = {
+			from? = {
+				is_nomadic = yes
+			}
+		}
+		rare_crystals = @pif_buildings_building_ideological_institute_resources_cost_rare_crystals_8eb58410eae6d48f
+		mult = @pif_buildings_building_ideological_institute_resources_cost_mult_fcb71f4454f04bff
+	}
+	upkeep = {
+		energy = @pif_buildings_building_ideological_institute_resources_upkeep_energy_89302079a1f63aeb
+	}
+	upkeep = {
+		trigger = {
+			owner = {
+				has_country_flag = force_of_will_utopian_unlock
+			}
+		}
+		energy = @pif_buildings_building_ideological_institute_resources_upkeep_energy_af51413df9f01bfd
+		mult = @pif_buildings_building_ideological_institute_resources_upkeep_mult_b485ac65edf933bc
+	}
+}

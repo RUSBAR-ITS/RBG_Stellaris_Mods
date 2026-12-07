@@ -1,120 +1,105 @@
-# PIF job category: ECONOMY
-# Vanilla job: artisan
-# Vanilla class: specialist
-# Vanilla source: pop_jobs/02_specialist_jobs.txt
-
 resources = {
 	category = planet_artisans
 	produces = {
-		consumer_goods = @pif_artisan_job_output_output_consumer_goods_1
+		consumer_goods = @pif_jobs_artisan_resources_produces_consumer_goods_2b51dc419116191b
 	}
 	produces = {
 		trigger = {
 			artisan_is_artificer_trigger = yes
 		}
-		consumer_goods = @pif_artisan_job_output_output_consumer_goods_2
-		trade = @pif_artisan_job_output_output_trade_3
+		consumer_goods = @pif_jobs_artisan_resources_produces_consumer_goods_155eba0d6140dcf3
+		trade = @pif_jobs_artisan_resources_produces_trade_242a38425a3f1089
 	}
 	produces = {
 		trigger = {
-			exists = planet
-			planet = {
+			colony? = {
 				artisan_is_pearl_diver_trigger = yes
 			}
 		}
-		trade = @pif_artisan_job_output_output_trade_3
+		trade = @pif_jobs_artisan_resources_produces_trade_f670ee7b1e0b07bc
 	}
 	produces = {
 		trigger = {
 			industrial_jobs_are_catalytic_trigger = yes
 		}
-		consumer_goods = @pif_artisan_job_output_output_consumer_goods_4
+		consumer_goods = @pif_jobs_artisan_resources_produces_consumer_goods_de8f0c259db9b26f
 	}
 	upkeep = {
 		trigger = {
 			industrial_jobs_are_catalytic_trigger = no
 		}
-		minerals = @pif_artisan_job_upkeep_upkeep_minerals_1
+		minerals = @pif_jobs_artisan_resources_upkeep_minerals_cb048f8eb43b370a
 	}
 	upkeep = {
 		trigger = {
 			industrial_jobs_are_catalytic_trigger = no
-			exists = planet
-			planet = {
+			colony? = {
 				artisan_is_pearl_diver_trigger = yes
 			}
 		}
-		minerals = @pif_artisan_job_upkeep_upkeep_minerals_2
-		food = @pif_artisan_job_upkeep_upkeep_food_3
+		minerals = @pif_jobs_artisan_resources_upkeep_minerals_d35b30560e1e48c7
+		food = @pif_jobs_artisan_resources_upkeep_food_fad7d689e76ff49a
 	}
 	upkeep = {
 		trigger = {
 			industrial_jobs_are_catalytic_trigger = yes
 		}
-		food = @pif_artisan_job_upkeep_upkeep_food_4
+		food = @pif_jobs_artisan_resources_upkeep_food_2d64945ef9ced975
 	}
 	upkeep = {
 		trigger = {
 			industrial_jobs_are_catalytic_trigger = yes
-			exists = planet
-			planet = {
+			colony? = {
 				artisan_is_pearl_diver_trigger = yes
 			}
 		}
-		minerals = @pif_artisan_job_upkeep_upkeep_minerals_5
-		food = @pif_artisan_job_upkeep_upkeep_food_6
+		minerals = @pif_jobs_artisan_resources_upkeep_minerals_ab2b5a45df727981
+		food = @pif_jobs_artisan_resources_upkeep_food_e44151a60fb5d6eb
 	}
 	produces = {
 		trigger = {
-			planet = {
-				has_planet_flag = has_produce_requisitorium
-				exists = owner.overlord
-				owner.overlord = {
-					country_uses_consumer_goods = yes
-				}
+			has_carrier_flag = has_produce_requisitorium
+			exists = owner.overlord
+			owner.overlord = {
+				country_uses_consumer_goods = yes
 			}
 		}
-		consumer_goods = @pif_artisan_job_output_output_consumer_goods_5
+		consumer_goods = @pif_jobs_artisan_resources_produces_consumer_goods_16866846f9424a7c
 	}
 	upkeep = {
 		trigger = {
-			planet = {
-				has_planet_flag = has_produce_requisitorium
-				exists = owner.overlord
-				owner.overlord = {
-					country_uses_consumer_goods = yes
-				}
+			has_carrier_flag = has_produce_requisitorium
+			exists = owner.overlord
+			owner.overlord = {
+				country_uses_consumer_goods = yes
 			}
 		}
-		minerals = @pif_artisan_job_upkeep_upkeep_minerals_7
+		minerals = @pif_jobs_artisan_resources_upkeep_minerals_e654b89494f8dc62
 	}
 	upkeep = {
 		trigger = {
 			industrial_jobs_are_catalytic_trigger = yes
-			planet = {
-				has_planet_flag = has_produce_requisitorium
-				exists = owner.overlord
-				owner.overlord = {
-					country_uses_consumer_goods = yes
-				}
+			has_carrier_flag = has_produce_requisitorium
+			exists = owner.overlord
+			owner.overlord = {
+				country_uses_consumer_goods = yes
 			}
 		}
-		food = @pif_artisan_job_upkeep_upkeep_food_8
+		food = @pif_jobs_artisan_resources_upkeep_food_98490748131df0ea
 	}
 }
-
 overlord_resources = {
 	category = planet_requisitioned_consumer_goods
 	produces = {
 		trigger = {
-			planet = {
-				has_planet_flag = has_produce_requisitorium
+			colony = {
+				has_carrier_flag = has_produce_requisitorium
 				exists = owner.overlord
 				owner.overlord = {
 					country_uses_consumer_goods = yes
 				}
 			}
 		}
-		consumer_goods = @pif_artisan_overlord_output_overlord_output_consumer_goods_1
+		consumer_goods = @pif_jobs_artisan_overlord_resources_produces_consumer_goods_5673c803a5fcdfdc
 	}
 }

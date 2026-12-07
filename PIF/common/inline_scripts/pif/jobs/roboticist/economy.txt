@@ -1,21 +1,15 @@
-# PIF job category: ECONOMY
-# Vanilla job: roboticist
-# Vanilla class: specialist
-# Vanilla source: pop_jobs/02_specialist_jobs.txt
-
 resources = {
 	category = planet_pop_assemblers
 	upkeep = {
-		alloys = @pif_roboticist_job_upkeep_upkeep_alloys_1
+		alloys = @pif_jobs_roboticist_resources_upkeep_alloys_058ad23baec3e389
 	}
 	upkeep = {
 		trigger = {
-			exists = owner
-			owner = {
+			owner? = {
 				has_country_flag = synth_unscheduled_updates
 			}
 		}
-		alloys = @pif_roboticist_job_upkeep_upkeep_alloys_2
+		alloys = @pif_jobs_roboticist_resources_upkeep_alloys_13c3f0771062327e
 	}
 	upkeep = {
 		trigger = {
@@ -23,6 +17,6 @@ resources = {
 				has_active_tradition = tr_cybernetics_metabolic_reprocessing
 			}
 		}
-		alloys = @pif_roboticist_job_upkeep_upkeep_alloys_3
+		alloys = @pif_jobs_roboticist_resources_upkeep_alloys_0507b217cbdd9a8c
 	}
 }

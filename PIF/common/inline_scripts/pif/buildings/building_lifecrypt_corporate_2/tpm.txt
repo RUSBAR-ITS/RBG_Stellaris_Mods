@@ -1,14 +1,13 @@
-# PIF building category: TPM
-# Vanilla building: building_lifecrypt_corporate_2
-# Vanilla class: regular
-# Vanilla source: buildings/23_shroud_buildings.txt
-
+planet_modifier = {
+	planet_jobs_unity_produces_mult = @pif_buildings_building_lifecrypt_corporate_2_planet_modifier_planet_jobs_unity_produces_mult_a0c0ba395547450e
+	job_energy_thrall_add = @pif_buildings_building_lifecrypt_corporate_2_planet_modifier_job_energy_thrall_add_aa0019529a6b27a4
+}
 triggered_planet_modifier = {
 	potential = {
-		always = yes
+		owner = {
+			has_active_tenet = tenet_homogeneity
+		}
 	}
-	planet_jobs_unity_produces_mult = @pif_building_lifecrypt_corporate_2_economic_modifiers_planet_jobs_unity_produces_mult_2
-	planet_civilians_unity_produces_add = @pif_building_lifecrypt_corporate_2_economic_modifiers_planet_civilians_unity_produces_add_3
-	planet_civilians_consumer_goods_upkeep_add = @pif_building_lifecrypt_corporate_2_economic_modifiers_planet_civilians_consumer_goods_upkeep_add_4
-	job_energy_thrall_add = @pif_building_lifecrypt_corporate_2_jobs_job_energy_thrall_add_1
+	founder_species_growth_mult = @pif_buildings_building_lifecrypt_corporate_2_triggered_planet_modifier_founder_species_growth_mult_853b776295464d9c
+	mult = owner.modifier:non_gestalt_memorials_species_growth_mult
 }

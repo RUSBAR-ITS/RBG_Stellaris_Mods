@@ -1,0 +1,81 @@
+{
+  "source": "zones",
+  "hooks": [
+    "availability",
+    "zone_config",
+    "economy",
+    "tpm",
+    "lifecycle",
+    "ai"
+  ],
+  "fields": {
+    "root": [
+      "base_buildtime",
+      "districts_per_building",
+      "icon",
+      "max_buildings",
+      "max_buildings_planet_class",
+      "swap_type",
+      "swap_type_weight",
+      "triggered_desc"
+    ],
+    "availability": [
+      "empire_limit",
+      "planet_limit",
+      "potential",
+      "show_in_tech",
+      "show_tech_unlock_if",
+      "unlock"
+    ],
+    "zone_config": [
+      "exclude",
+      "excluded_building_sets",
+      "include",
+      "included_building_sets",
+      "included_buildings",
+      "triggered_buildings",
+      "zone_sets"
+    ],
+    "economy": [
+      "resources"
+    ],
+    "lifecycle": [
+      "convert_to",
+      "on_built",
+      "on_queued",
+      "on_unqueued"
+    ],
+    "ai": [
+      "ai_priority",
+      "ai_resource_production",
+      "ai_weight_coefficient"
+    ],
+    "tpm": [
+      "country_modifier",
+      "district_country_modifier",
+      "district_planet_modifier",
+      "planet_modifier",
+      "triggered_country_modifier",
+      "triggered_district_country_modifier",
+      "triggered_district_planet_modifier",
+      "triggered_planet_modifier",
+      "triggered_planet_pop_group_modifier_for_all",
+      "triggered_planet_pop_group_modifier_for_species"
+    ]
+  },
+  "bindings": [
+    {
+      "name": "building_capacity_max_buildings_1",
+      "paths": [
+        "max_buildings",
+        "planet_modifier/zone_building_slots_add"
+      ],
+      "materialize": {
+        "field": "max_buildings",
+        "when": "planet_modifier/zone_building_slots_add",
+        "define": "DEFAULT_MAX_PLANET_BUILDINGS_PER_ZONE",
+        "file": "defines/00_defines.txt"
+      }
+    }
+  ]
+}

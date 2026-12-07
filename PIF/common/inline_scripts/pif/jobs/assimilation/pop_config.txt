@@ -1,18 +1,11 @@
-# PIF job category: POP_CONFIG
-# Vanilla job: assimilation
-# Vanilla class: special_other
-# Vanilla source: pop_jobs/00_other_jobs.txt
-
 tags = {
 	assimilation
 }
-
-ignores_sapience = @pif_assimilation_job_flags_ignores_sapience_2
-
+ignores_sapience = @pif_jobs_assimilation_ignores_sapience
 weight = {
-	weight = @pif_assimilation_job_weight_weight_1
+	weight = @pif_jobs_assimilation_weight_weight
 	modifier = {
-		factor = @pif_assimilation_job_weight_factor_2
+		factor = @pif_jobs_assimilation_weight_modifier_factor_93a7677daedc53c8
 		is_being_assimilated = yes
 	}
 }

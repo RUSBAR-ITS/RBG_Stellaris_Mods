@@ -1,10 +1,4 @@
-# PIF building category: AVAILABILITY
-# Vanilla building: building_necrophage_elevation_chamber
-# Vanilla class: regular
-# Vanilla source: buildings/01_pop_assembly_buildings.txt
-
-planet_limit = @pif_building_necrophage_elevation_chamber_limits_planet_limit_1
-
+planet_limit = @pif_buildings_building_necrophage_elevation_chamber_planet_limit
 potential = {
 	exists = owner
 	owner = {
@@ -16,7 +10,6 @@ potential = {
 		}
 	}
 }
-
 allow = {
 	custom_tooltip = {
 		fail_text = NO_CULTURE_SHOCK
@@ -47,9 +40,8 @@ allow = {
 			any_owned_species = {
 				species_can_be_necrophaged = yes
 			}
-			pop_amount > @pif_building_necrophage_elevation_chamber_availability_thresholds_pop_amount_1
+			pop_amount > @pif_buildings_building_necrophage_elevation_chamber_allow_hidden_trigger_if_pop_amount_af86022a52732625
 		}
 	}
 }
-
-prerequisites = {}
+prerequisites = { }

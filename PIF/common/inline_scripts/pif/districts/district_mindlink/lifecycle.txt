@@ -1,10 +1,6 @@
-# PIF category: LIFECYCLE
-# Vanilla district: district_mindlink
-# Vanilla source: districts/00_special_districts.txt
-
-conversion_ratio = @pif_district_mindlink_conversion_conversion_ratio
-
+conversion_ratio = @pif_districts_district_mindlink_conversion_ratio
 convert_to = {
+	district_ark_city
 	district_arcology_housing
 	district_rw_city
 	district_rw_hive
@@ -16,7 +12,6 @@ convert_to = {
 	district_crashed_slaver_ship
 	district_craglands
 }
-
 on_queued = {
 	if = {
 		limit = {
@@ -46,7 +41,6 @@ on_queued = {
 		}
 	}
 }
-
 on_unqueued = {
 	unqueue_biomass_effect = yes
 }

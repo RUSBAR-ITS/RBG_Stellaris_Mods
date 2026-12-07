@@ -1,0 +1,14 @@
+zone_ark_laser_capacitors = {
+	icon = GFX_district_specialization_laser
+	base_buildtime = @pif_zones_zone_ark_laser_capacitors_base_buildtime
+	triggered_desc = {
+		text = zone_ark_laser_capacitors_module_synergy_tt
+	}
+	max_buildings = @pif_zone_ark_laser_capacitors_building_capacity_max_buildings_1
+	inline_script = "pif/zones/zone_ark_laser_capacitors/availability"
+	inline_script = "pif/zones/zone_ark_laser_capacitors/zone_config"
+	inline_script = "pif/zones/zone_ark_laser_capacitors/economy"
+	inline_script = "pif/zones/zone_ark_laser_capacitors/tpm"
+	inline_script = "pif/zones/zone_ark_laser_capacitors/lifecycle"
+	inline_script = "pif/zones/zone_ark_laser_capacitors/ai"
+}

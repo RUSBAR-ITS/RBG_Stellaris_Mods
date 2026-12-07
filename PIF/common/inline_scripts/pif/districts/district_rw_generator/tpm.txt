@@ -1,11 +1,6 @@
-# PIF category: TPM
-# Vanilla district: district_rw_generator
-# Vanilla source: districts/04_ringworld_districts.txt
-
 triggered_planet_modifier = {
-	planet_housing_add = @pif_district_rw_generator_housing_planet_housing_add
+	planet_housing_add = @pif_districts_district_rw_generator_triggered_planet_modifier_planet_housing_add
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -13,9 +8,8 @@ triggered_planet_modifier = {
 			is_machine_empire = yes
 		}
 	}
-	job_technician_drone_add = @pif_district_rw_generator_jobs_job_technician_drone_add
+	job_technician_drone_add = @pif_districts_district_rw_generator_triggered_planet_modifier_job_technician_drone_add_d84d4745c1a24173
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -23,10 +17,9 @@ triggered_planet_modifier = {
 			is_hive_empire = yes
 		}
 	}
-	planet_housing_add = @pif_district_rw_generator_housing_planet_housing_add_2
-	job_technician_drone_add = @pif_district_rw_generator_jobs_job_technician_drone_add_2
+	planet_housing_add = @pif_districts_district_rw_generator_triggered_planet_modifier_planet_housing_add_3f220d67b9c901de
+	job_technician_drone_add = @pif_districts_district_rw_generator_triggered_planet_modifier_job_technician_drone_add_58fb692bdcbd3f81
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -36,10 +29,9 @@ triggered_planet_modifier = {
 		}
 	}
 	modifier = {
-		job_technician_add = @pif_district_rw_generator_jobs_job_technician_add
+		job_technician_add = @pif_districts_district_rw_generator_triggered_planet_modifier_modifier_job_technician_add_57f5556021eca5f5
 	}
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -48,6 +40,6 @@ triggered_planet_modifier = {
 		}
 	}
 	modifier = {
-		job_fe_acolyte_generator_add = @pif_district_rw_generator_jobs_job_fe_acolyte_generator_add
+		job_fe_acolyte_generator_add = @pif_districts_district_rw_generator_triggered_planet_modifier_modifier_job_fe_acolyte_generator_add_bef3810c37dec048
 	}
 }

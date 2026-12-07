@@ -1,0 +1,25 @@
+[b]Planetary Infrastructure Framework (PIF) 2.0.0 for Stellaris v4.6.1[/b]
+
+PIF is a shared foundation for mods that change how colonies work. If a mod lists PIF as a dependency, enable both in the launcher and place PIF first. On its own, PIF is designed to preserve vanilla gameplay.
+
+[h3]Why I made PIF[/h3]
+
+Suppose one mod changes how long it takes to build a research lab and another changes the jobs the lab provides. If both replace the entire building definition, the game selects one definition and one of the changes can be lost. With PIF, the first mod can set one variable and the second can replace the lab’s jobs script. Both changes can then apply to the same building.
+
+PIF covers [b]districts, zones, zone slots, buildings and jobs[/b]. Each extension point has a separate inline script belonging to its object. Some scripts are deliberately empty so an add-on can supply new logic at that exact point. Settings such as build time, cost and upkeep are exposed through named @pif_ variables.
+
+[h3]What changed in 2.0.0[/h3]
+
+The new builder uses the Stellaris Parser to read all five categories from the vanilla v4.6.1 files. Configuration files define how each object is split and which values become variables. The builder flags unknown fields for review. A separate check expands the generated scripts and compares the objects with vanilla. This release covers [b]1,214 objects from 66 vanilla files[/b].
+
+[h3]Compatibility and load order[/h3]
+
+[b]PIF 2.0.0 is not backward compatible with PIF 1.0.0.[/b] The builder now uses different rules to split objects into inline scripts and name their variables. When porting an add-on from 1.0.0 to 2.0.0, check the script paths and variable names it overrides.
+
+Load [b]PIF before its add-ons[/b]. A mod that directly replaces a vanilla object covered by PIF can displace its PIF definition, including the scripts that add-ons rely on. Two PIF add-ons can also conflict if they replace the same inline script or assign different values to the same variable.
+
+[url=https://github.com/RUSBAR-ITS/RBG_Stellaris_Mods/blob/main/docs/PIF/README_EN.md]Modder’s guide and build documentation[/url] · [url=https://github.com/RUSBAR-ITS/RBG_Stellaris_Mods/blob/main/docs/PIF/AFFECTED_VANILLA_FILES_EN.md]Full list of affected vanilla files and objects[/url]
+
+[h3]Feedback[/h3]
+
+I would appreciate reports about bugs, compatibility problems, and any case where PIF unexpectedly changes vanilla behavior.

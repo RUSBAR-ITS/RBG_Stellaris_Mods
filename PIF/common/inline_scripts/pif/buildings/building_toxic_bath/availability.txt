@@ -1,10 +1,4 @@
-# PIF building category: AVAILABILITY
-# Vanilla building: building_toxic_bath
-# Vanilla class: regular
-# Vanilla source: buildings/07_amenity_buildings.txt
-
-planet_limit = @pif_building_toxic_bath_limits_planet_limit_1
-
+planet_limit = @pif_buildings_building_toxic_bath_planet_limit
 potential = {
 	exists = owner
 	NOT = {
@@ -15,7 +9,7 @@ potential = {
 		OR = {
 			AND = {
 				is_regular_empire = yes
-				is_individual_machine = no
+				is_synthetic_empire = no
 			}
 			has_valid_civic = civic_machine_servitor
 		}

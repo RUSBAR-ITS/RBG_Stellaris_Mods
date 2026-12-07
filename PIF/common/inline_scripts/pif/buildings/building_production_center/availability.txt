@@ -1,26 +1,24 @@
-# PIF building category: AVAILABILITY
-# Vanilla building: building_production_center
-# Vanilla class: regular
-# Vanilla source: buildings/04_manufacturing_buildings.txt
-
-planet_limit = @pif_building_production_center_limits_planet_limit_1
-
+planet_limit = @pif_buildings_building_production_center_planet_limit
 potential = {
 	exists = owner
 	owner = {
 		is_gestalt = yes
 		is_wilderness_empire = no
 	}
+	OR = {
+		has_carrier_flag = ignore_ai_building_limitations
+		owner = {
+			is_ai = no
+		}
+		has_any_industrial_zone = yes
+	}
 }
-
 allow = {
 	has_major_upgraded_capital = yes
 }
-
 prerequisites = {
 	"tech_global_production_strategy"
 }
-
 show_tech_unlock_if = {
 	is_gestalt = yes
 	is_wilderness_empire = no

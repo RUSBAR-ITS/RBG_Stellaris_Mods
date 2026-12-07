@@ -1,0 +1,23 @@
+building_ideological_creche = {
+	base_buildtime = @pif_buildings_building_ideological_creche_base_buildtime_baf4477daec1ce2d
+	category = government
+	triggered_desc = {
+		trigger = {
+			owner? = {
+				exists = ideology
+			}
+		}
+		text = building_ideological_strength_tt
+	}
+	inline_script = "pif/buildings/building_ideological_creche/building_config"
+	inline_script = "pif/buildings/building_ideological_creche/availability"
+	inline_script = "pif/buildings/building_ideological_creche/economy"
+	inline_script = "pif/buildings/building_ideological_creche/lifecycle"
+	inline_script = "pif/buildings/building_ideological_creche/jobs"
+	inline_script = "pif/buildings/building_ideological_creche/country_jobs"
+	inline_script = "pif/buildings/building_ideological_creche/economic_modifiers"
+	inline_script = "pif/buildings/building_ideological_creche/pop_modifiers"
+	inline_script = "pif/buildings/building_ideological_creche/planet_state"
+	inline_script = "pif/buildings/building_ideological_creche/tpm"
+	inline_script = "pif/buildings/building_ideological_creche/ai"
+}

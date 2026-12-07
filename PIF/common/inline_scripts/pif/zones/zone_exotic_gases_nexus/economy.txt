@@ -1,10 +1,20 @@
-# PIF zone category: ECONOMY
-# Vanilla zone: zone_exotic_gases_nexus
-# Vanilla source: zones/04_secondary_zones.txt
-
 resources = {
 	category = planet_zones
 	cost = {
-		minerals = @pif_zone_exotic_gases_nexus_construction_zone_construction_cost_minerals_2
+		trigger = {
+			from? = {
+				is_nomadic = no
+			}
+		}
+		minerals = @pif_zones_zone_exotic_gases_nexus_resources_cost_minerals_a91d0499465eff71
+	}
+	cost = {
+		trigger = {
+			from? = {
+				is_nomadic = yes
+			}
+		}
+		alloys = @pif_zones_zone_exotic_gases_nexus_resources_cost_alloys_2fa6e4a5eff64567
+		mult = @pif_zones_zone_exotic_gases_nexus_resources_cost_mult_d827a33616433d19
 	}
 }

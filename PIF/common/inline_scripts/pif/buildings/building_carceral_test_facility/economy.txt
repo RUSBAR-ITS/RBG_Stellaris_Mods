@@ -1,20 +1,29 @@
-# PIF building category: ECONOMY
-# Vanilla building: building_carceral_test_facility
-# Vanilla class: branch
-# Vanilla source: buildings/14_branch_office_buildings.txt
-
 resources = {
 	category = planet_branch_office_buildings
 	cost = {
-		minerals = @pif_building_carceral_test_facility_cost_cost_minerals_1
+		trigger = {
+			from? = {
+				is_nomadic = no
+			}
+		}
+		minerals = @pif_buildings_building_carceral_test_facility_resources_cost_minerals_74b8766ebff26e4c
+	}
+	cost = {
+		trigger = {
+			from? = {
+				is_nomadic = yes
+			}
+		}
+		exotic_gases = @pif_buildings_building_carceral_test_facility_resources_cost_exotic_gases_e08202e8ba41d580
+		mult = @pif_buildings_building_carceral_test_facility_resources_cost_mult_d97ce6e4a9826a6d
 	}
 	produces = {
-		physics_research = @pif_building_carceral_test_facility_economic_modifiers_produces_physics_research_1
-		engineering_research = @pif_building_carceral_test_facility_economic_modifiers_produces_engineering_research_2
-		society_research = @pif_building_carceral_test_facility_economic_modifiers_produces_society_research_3
+		physics_research = @pif_buildings_building_carceral_test_facility_resources_produces_physics_research_ef6e7d7b1267357e
+		engineering_research = @pif_buildings_building_carceral_test_facility_resources_produces_engineering_research_8cbdeefdb5951a68
+		society_research = @pif_buildings_building_carceral_test_facility_resources_produces_society_research_ca5756252f8cd842
 		multiplier = planet.value:carceral_test_facility_research_output
 	}
 	upkeep = {
-		energy = @pif_building_carceral_test_facility_upkeep_upkeep_energy_1
+		energy = @pif_buildings_building_carceral_test_facility_resources_upkeep_energy_b05ad8aa74d49ea2
 	}
 }

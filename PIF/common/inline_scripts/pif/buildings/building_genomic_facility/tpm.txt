@@ -1,8 +1,23 @@
-# PIF building category: TPM
-# Vanilla building: building_genomic_facility
-# Vanilla class: regular
-# Vanilla source: buildings/22_biogenesis_buildings.txt
-
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_regular_empire = yes
+		}
+	}
+	job_healthcare_add = @pif_buildings_building_genomic_facility_triggered_planet_modifier_job_healthcare_add_69c67e74cdbdfea4
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_hive_empire = yes
+		}
+	}
+	modifier = {
+		job_spawning_drone_add = @pif_buildings_building_genomic_facility_triggered_planet_modifier_modifier_job_spawning_drone_add_475dd49284d5ab9e
+	}
+}
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -13,9 +28,8 @@ triggered_planet_modifier = {
 			has_auto_modding_trait = yes
 		}
 	}
-	auto_mod_monthly_add = @pif_building_genomic_facility_tpm_auto_mod_monthly_add_1
+	auto_mod_monthly_add = @pif_buildings_building_genomic_facility_triggered_planet_modifier_auto_mod_monthly_add_0b4d1fff49a27380
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -26,9 +40,54 @@ triggered_planet_modifier = {
 			has_auto_modding_trait = yes
 		}
 	}
-	auto_mod_monthly_add = @pif_building_genomic_facility_tpm_auto_mod_monthly_add_1
+	auto_mod_monthly_add = @pif_buildings_building_genomic_facility_triggered_planet_modifier_auto_mod_monthly_add_1c03dbc012365856
 }
-
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			has_country_flag = purity_unlock_level_1
+		}
+	}
+	logistic_growth_mult = @pif_buildings_building_genomic_facility_triggered_planet_modifier_logistic_growth_mult_8babb10e298c96c0
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			has_country_flag = mutation_unlock_level_1
+		}
+	}
+	pop_environment_tolerance = @pif_buildings_building_genomic_facility_triggered_planet_modifier_pop_environment_tolerance_66278b9f3bcf0e9d
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			has_country_flag = cloning_unlock_level_1
+		}
+	}
+	fake_pop_growth_mod = @pif_buildings_building_genomic_facility_triggered_planet_modifier_fake_pop_growth_mod_0da4fc9d847b044a
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			has_country_flag = cloning_unlock_level_2
+			is_gestalt = no
+		}
+	}
+	planet_amenities_add = @pif_buildings_building_genomic_facility_triggered_planet_modifier_planet_amenities_add_0b333468ef7f819f
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			has_country_flag = cloning_unlock_level_2
+			is_gestalt = yes
+		}
+	}
+	planet_amenities_no_happiness_add = @pif_buildings_building_genomic_facility_triggered_planet_modifier_planet_amenities_no_happiness_add_506b8a40766ed974
+}
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -36,9 +95,16 @@ triggered_planet_modifier = {
 			has_country_flag = mutation_unlock_level_2
 		}
 	}
-	auto_mod_monthly_add = @pif_building_genomic_facility_tpm_auto_mod_monthly_add_2
+	auto_mod_monthly_add = @pif_buildings_building_genomic_facility_triggered_planet_modifier_auto_mod_monthly_add_2503e12a6e532686
 }
-
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			has_cloning_genomic_growth_tradition = yes
+		}
+	}
+	fake_pop_growth_mod = @pif_buildings_building_genomic_facility_triggered_planet_modifier_fake_pop_growth_mod_5fcb28ff95fe0600
+}
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -47,5 +113,14 @@ triggered_planet_modifier = {
 			has_genetic_stage_1_tradition = yes
 		}
 	}
-	clone_soldiers_sustained = 1000
+	clone_soldiers_sustained = @pif_buildings_building_genomic_facility_triggered_planet_modifier_clone_soldiers_sustained_d2085a207dc81306
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			has_purity_heightened_attributes_tradition = yes
+		}
+	}
+	organic_pop_bonus_workforce_mult = @pif_buildings_building_genomic_facility_triggered_planet_modifier_organic_pop_bonus_workforce_mult_e23b84792952426c
 }

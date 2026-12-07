@@ -1,9 +1,28 @@
-# PIF job category: TPM
-# Vanilla job: skywatcher_drone
-# Vanilla class: complex_drone
-# Vanilla source: pop_jobs/15_biogenesis_jobs.txt
-
+triggered_planet_modifier = {
+	potential = {
+		soldier_is_missile_crew_trigger = yes
+	}
+	weapon_type_explosive_weapon_damage_mult = @pif_jobs_skywatcher_drone_triggered_planet_modifier_weapon_type_explosive_weapon_damage_mu_223f52fcc5060f0f
+}
+triggered_planet_modifier = {
+	potential = {
+		soldier_is_ammunition_loader_trigger = yes
+	}
+	weapon_type_kinetic_weapon_damage_mult = @pif_jobs_skywatcher_drone_triggered_planet_modifier_weapon_type_kinetic_weapon_damage_mult_0b0f7c886ed25d89
+}
+triggered_planet_modifier = {
+	potential = {
+		soldier_is_laser_gunner_trigger = yes
+	}
+	weapon_type_energy_weapon_damage_mult = @pif_jobs_skywatcher_drone_triggered_planet_modifier_weapon_type_energy_weapon_damage_mult_5177e29685a2b5d3
+}
+triggered_planet_modifier = {
+	potential = {
+		soldier_is_flight_deck_crew_trigger = yes
+	}
+	weapon_type_strike_craft_weapon_damage_mult = @pif_jobs_skywatcher_drone_triggered_planet_modifier_weapon_type_strike_craft_weapon_damage_8a615727439ef310
+}
 system_modifier = {
-	defensive_stations_tracking_add = @pif_skywatcher_drone_tpm_defensive_stations_tracking_add_1
-	defensive_stations_weapon_range_mult = @pif_skywatcher_drone_tpm_defensive_stations_weapon_range_mult_2
+	defensive_stations_tracking_add = @pif_jobs_skywatcher_drone_system_modifier_defensive_stations_tracking_add
+	defensive_stations_weapon_range_mult = @pif_jobs_skywatcher_drone_system_modifier_defensive_stations_weapon_range_mult
 }

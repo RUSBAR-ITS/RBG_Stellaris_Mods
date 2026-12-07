@@ -1,16 +1,9 @@
-# PIF building category: LIFECYCLE
-# Vanilla building: building_robot_assembly_plant
-# Vanilla class: regular
-# Vanilla source: buildings/01_pop_assembly_buildings.txt
-
 convert_to = {
 	building_machine_assembly_plant
 }
-
 upgrades = {
 	building_robot_assembly_complex
 }
-
 destroy_trigger = {
 	exists = owner
 	OR = {
@@ -24,9 +17,9 @@ destroy_trigger = {
 			owner = {
 				is_ai = yes
 			}
-			free_district_slots = @pif_building_robot_assembly_plant_planet_state_free_district_slots_1
-			free_building_slots = @pif_building_robot_assembly_plant_planet_state_free_building_slots_4
-			free_housing <= @pif_building_robot_assembly_plant_planet_state_free_housing_3
+			free_district_slots = 0
+			free_building_slots = 0
+			free_housing <= 0
 			free_jobs <= 0
 		}
 		owner = {

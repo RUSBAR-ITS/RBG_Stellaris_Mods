@@ -1,18 +1,11 @@
-# PIF job category: POP_CONFIG
-# Vanilla job: soldier
-# Vanilla class: specialist
-# Vanilla source: pop_jobs/02_specialist_jobs.txt
-
 tags = {
 	soldier
 }
-
 weight = {
-	weight = @pif_soldier_job_weight_weight_1
+	weight = @pif_jobs_soldier_weight_weight
 	modifier = {
-		factor = @pif_soldier_job_weight_factor_2
-		exists = planet
-		planet = {
+		factor = @pif_jobs_soldier_weight_modifier_factor_f94962f2ebb9d833
+		colony? = {
 			exists = leader
 			leader = {
 				leader_class = commander
@@ -20,62 +13,58 @@ weight = {
 		}
 	}
 	modifier = {
-		factor = @pif_soldier_job_weight_factor_3
+		factor = @pif_jobs_soldier_weight_modifier_factor_50720bf14b2e0106
 		has_trait = trait_resilient
 	}
 	modifier = {
-		factor = @pif_soldier_job_weight_factor_3
+		factor = @pif_jobs_soldier_weight_modifier_factor_d26d0e8001cb0bea
 		has_trait = trait_very_strong
 	}
 	modifier = {
-		factor = @pif_soldier_job_weight_factor_4
+		factor = @pif_jobs_soldier_weight_modifier_factor_d134258ffc85caf1
 		has_trait = trait_strong
 	}
 	modifier = {
-		factor = @pif_soldier_job_weight_factor_5
+		factor = @pif_jobs_soldier_weight_modifier_factor_2efedf0dfddea4cb
 		has_trait = trait_weak
 	}
 	modifier = {
-		factor = @pif_soldier_job_weight_factor_2
+		factor = @pif_jobs_soldier_weight_modifier_factor_c8ff4a9e6636e101
 		is_enslaved = yes
 		has_slavery_type = {
 			type = slavery_military
 		}
 	}
 	modifier = {
-		factor = @pif_soldier_job_weight_factor_6
+		factor = @pif_jobs_soldier_weight_modifier_factor_8cb210038c77c195
 		has_trait = trait_cybernetic
 	}
 	modifier = {
-		factor = @pif_soldier_job_weight_factor_3
+		factor = @pif_jobs_soldier_weight_modifier_factor_41c43637c7a5574f
 		has_trait = trait_presapient_earthbound
 	}
 	modifier = {
-		factor = @pif_soldier_job_weight_factor_6
+		factor = @pif_jobs_soldier_weight_modifier_factor_90e549c1dff153fe
 		has_trait = trait_limited_regeneration
 	}
 	modifier = {
-		factor = @pif_soldier_job_weight_factor_7
+		factor = @pif_jobs_soldier_weight_modifier_factor_5f18176c3f62d182
 		species = {
 			can_be_soldier = no
 		}
 	}
 	modifier = {
-		factor = @pif_soldier_job_weight_factor_3
+		factor = @pif_jobs_soldier_weight_modifier_factor_d84b07f24703e826
 		has_trait = trait_lithoid
 	}
 	modifier = {
-		factor = @pif_soldier_job_weight_factor_8
+		factor = @pif_jobs_soldier_weight_modifier_factor_5e024459eeb7a216
 		has_trait = trait_cyborg_creed_of_war
 	}
 }
-
-promotion = {
-	time = @pif_soldier_promotion_time_1
-	effect = {
-		pop_amount_change_category = {
-			CATEGORY = specialist
-			AMOUNT = local_pop_amount
-		}
-	}
+leader_background_class_weight = {
+	commander = @pif_jobs_soldier_leader_background_class_weight_commander
+}
+leader_background_ethic_weight = {
+	ethic_militarist = @pif_jobs_soldier_leader_background_ethic_weight_ethic_militarist
 }

@@ -1,26 +1,21 @@
-# PIF job category: ECONOMY
-# Vanilla job: augmentor
-# Vanilla class: specialist
-# Vanilla source: pop_jobs/13_machine_age_jobs.txt
-
 resources = {
 	category = planet_augmentors
 	produces = {
 		trigger = {
 			is_cyborg_empire = no
 		}
-		society_research = @pif_augmentor_job_output_output_society_research_1
-		engineering_research = @pif_augmentor_job_output_output_engineering_research_2
+		society_research = @pif_jobs_augmentor_resources_produces_society_research_bf649aa08100418a
+		engineering_research = @pif_jobs_augmentor_resources_produces_engineering_research_c56304b9832aa8f4
 	}
 	produces = {
 		trigger = {
 			is_cyborg_empire = yes
 		}
-		society_research = @pif_augmentor_job_output_output_society_research_3
-		engineering_research = @pif_augmentor_job_output_output_engineering_research_4
+		society_research = @pif_jobs_augmentor_resources_produces_society_research_5d4e902094143453
+		engineering_research = @pif_jobs_augmentor_resources_produces_engineering_research_e48c9376928f40df
 	}
 	upkeep = {
-		alloys = @pif_augmentor_job_upkeep_upkeep_alloys_1
+		alloys = @pif_jobs_augmentor_resources_upkeep_alloys_ed479b2055d8ea0a
 	}
 	upkeep = {
 		trigger = {
@@ -28,6 +23,6 @@ resources = {
 				has_active_tradition = tr_cybernetics_metabolic_reprocessing
 			}
 		}
-		alloys = @pif_augmentor_job_upkeep_upkeep_alloys_2
+		alloys = @pif_jobs_augmentor_resources_upkeep_alloys_31b618e0ff0e8b09
 	}
 }

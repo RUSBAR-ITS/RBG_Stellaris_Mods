@@ -1,19 +1,84 @@
-# PIF building category: TPM
-# Vanilla building: building_archaeostudies_faculty
-# Vanilla class: regular
-# Vanilla source: buildings/05_research_buildings.txt
-
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_gestalt = no
+		}
+	}
+	planet_biologists_consumer_goods_upkeep_add = @pif_buildings_building_archaeostudies_faculty_triggered_planet_modifier_planet_biologists_consumer_goods_upkee_5d6039271645d3c7
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_machine_empire = yes
+		}
+	}
+	planet_biologists_energy_upkeep_add = @pif_buildings_building_archaeostudies_faculty_triggered_planet_modifier_planet_biologists_energy_upkeep_add_4b37a120153ae2a6
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_hive_empire = yes
+		}
+	}
+	planet_biologists_minerals_upkeep_add = @pif_buildings_building_archaeostudies_faculty_triggered_planet_modifier_planet_biologists_minerals_upkeep_add_e3a36427a9c0b8e7
+}
+triggered_planet_modifier = {
+	potential = {
+		is_planet_class = pc_relic
+	}
+	planet_biologists_minor_artifacts_produces_add = @pif_buildings_building_archaeostudies_faculty_triggered_planet_modifier_planet_biologists_minor_artifacts_prod_18a5ee9afdcacabd
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			has_ascension_perk = ap_archaeoengineers
+		}
+	}
+	planet_biologists_minor_artifacts_produces_add = @pif_buildings_building_archaeostudies_faculty_triggered_planet_modifier_planet_biologists_minor_artifacts_prod_c45f961733143ec6
+}
 triggered_country_modifier = {
 	potential = {
 		is_planet_class = pc_relic
 	}
-	category_archaeostudies_research_speed_mult = 0.25
+	category_archaeostudies_research_speed_mult = @pif_buildings_building_archaeostudies_faculty_triggered_country_modifier_category_archaeostudies_research_spee_4a05a4d779bcb78a
 }
-
-triggered_country_modifier = {
+triggered_planet_modifier = {
 	potential = {
-		always = yes
+		exists = owner
+		owner = {
+			is_regular_empire = yes
+			NOT = {
+				has_country_flag = fallen_empire_1
+			}
+		}
 	}
-	category_archaeostudies_research_speed_mult = 0.25
-	country_resource_max_minor_artifacts_add = @pif_building_archaeostudies_faculty_economic_modifiers_country_resource_max_minor_artifacts_add_8
+	modifier = {
+		job_biologist_add = @pif_buildings_building_archaeostudies_faculty_triggered_planet_modifier_modifier_job_biologist_add_15f39dd5068e6331
+	}
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_gestalt = yes
+		}
+	}
+	job_calculator_biologist_add = @pif_buildings_building_archaeostudies_faculty_triggered_planet_modifier_job_calculator_biologist_add_befe02d7b7ee0615
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			has_country_flag = fallen_empire_1
+		}
+	}
+	job_fe_archivist_add = @pif_buildings_building_archaeostudies_faculty_triggered_planet_modifier_job_fe_archivist_add_0143aa02b167d7d0
+}
+country_modifier = {
+	category_archaeostudies_research_speed_mult = @pif_buildings_building_archaeostudies_faculty_country_modifier_category_archaeostudies_research_speed_mult
+	country_resource_max_minor_artifacts_add = @pif_buildings_building_archaeostudies_faculty_country_modifier_country_resource_max_minor_artifacts_add
 }

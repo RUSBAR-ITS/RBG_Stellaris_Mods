@@ -1,6 +1,87 @@
-# PIF job category: ECONOMY
-# Vanilla job: culture_worker
-# Vanilla class: specialist
-# Vanilla source: pop_jobs/02_specialist_jobs.txt
-
-# Empty PIF job category hook.
+resources = {
+	category = planet_culture_workers
+	produces = {
+		unity = @pif_jobs_culture_worker_resources_produces_unity_5a59243506f7f92c
+	}
+	upkeep = {
+		consumer_goods = @pif_jobs_culture_worker_resources_upkeep_consumer_goods_b5c36c86fce975bf
+	}
+	produces = {
+		trigger = {
+			owner? = {
+				has_ethic = ethic_materialist
+			}
+		}
+		physics_research = @pif_jobs_culture_worker_resources_produces_physics_research_7cb6bd3d6da1aa72
+		society_research = @pif_jobs_culture_worker_resources_produces_society_research_cb8bdcdfb4c59056
+		engineering_research = @pif_jobs_culture_worker_resources_produces_engineering_research_19e366954c039266
+	}
+	produces = {
+		trigger = {
+			owner? = {
+				has_ethic = ethic_fanatic_materialist
+			}
+		}
+		physics_research = @pif_jobs_culture_worker_resources_produces_physics_research_7baebb3fd6d42717
+		society_research = @pif_jobs_culture_worker_resources_produces_society_research_9900acf6e9e363c0
+		engineering_research = @pif_jobs_culture_worker_resources_produces_engineering_research_17c7e8bb23e6f513
+	}
+	produces = {
+		trigger = {
+			owner? = {
+				has_ethic = ethic_absolute_materialist
+			}
+		}
+		physics_research = @pif_jobs_culture_worker_resources_produces_physics_research_8bd73be115350e67
+		society_research = @pif_jobs_culture_worker_resources_produces_society_research_c3151b291514e8e1
+		engineering_research = @pif_jobs_culture_worker_resources_produces_engineering_research_c3c3c4fed3e5f8f3
+	}
+	produces = {
+		trigger = {
+			owner? = {
+				has_ethic = ethic_spiritualist
+			}
+		}
+		unity = @pif_jobs_culture_worker_resources_produces_unity_bbb95de6c1674586
+	}
+	produces = {
+		trigger = {
+			owner? = {
+				has_ethic = ethic_fanatic_spiritualist
+			}
+		}
+		unity = @pif_jobs_culture_worker_resources_produces_unity_9822f1fad48eb2ff
+	}
+	produces = {
+		trigger = {
+			owner? = {
+				has_ethic = ethic_absolute_spiritualist
+			}
+		}
+		unity = @pif_jobs_culture_worker_resources_produces_unity_3051280b3d356ba7
+	}
+	produces = {
+		trigger = {
+			owner? = {
+				has_ethic = ethic_egalitarian
+			}
+		}
+		trade = @pif_jobs_culture_worker_resources_produces_trade_e5da5d970921173d
+	}
+	produces = {
+		trigger = {
+			owner? = {
+				has_ethic = ethic_fanatic_egalitarian
+			}
+		}
+		trade = @pif_jobs_culture_worker_resources_produces_trade_414e3090bf77c4e7
+	}
+	produces = {
+		trigger = {
+			owner? = {
+				has_ethic = ethic_absolute_egalitarian
+			}
+		}
+		trade = @pif_jobs_culture_worker_resources_produces_trade_7f1a82854317ccb2
+	}
+}

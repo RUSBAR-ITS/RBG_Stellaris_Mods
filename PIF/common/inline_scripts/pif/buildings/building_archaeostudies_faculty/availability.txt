@@ -1,14 +1,7 @@
-# PIF building category: AVAILABILITY
-# Vanilla building: building_archaeostudies_faculty
-# Vanilla class: regular
-# Vanilla source: buildings/05_research_buildings.txt
-
-planet_limit = @pif_building_archaeostudies_faculty_limits_planet_limit_1
-
+planet_limit = @pif_buildings_building_archaeostudies_faculty_planet_limit
 empire_limit = {
-	base = @pif_building_archaeostudies_faculty_limits_base_2
+	base = @pif_buildings_building_archaeostudies_faculty_empire_limit_base
 }
-
 potential = {
 	NOR = {
 		has_modifier = resort_colony
@@ -20,13 +13,10 @@ potential = {
 		is_wilderness_empire = no
 	}
 }
-
-allow = {}
-
+allow = { }
 prerequisites = {
 	"tech_archaeostudies"
 }
-
 show_tech_unlock_if = {
 	is_wilderness_empire = no
 }

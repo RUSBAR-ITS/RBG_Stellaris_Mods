@@ -1,0 +1,13 @@
+zone_ark_farm_society = {
+	icon = GFX_district_specialization_society
+	base_buildtime = @pif_zones_zone_ark_farm_society_base_buildtime_3f3135192b426838
+	swap_type = district_ark_basic_society
+	swap_type_weight = 5
+	max_buildings = @pif_zone_ark_farm_society_building_capacity_max_buildings_1
+	inline_script = "pif/zones/zone_ark_farm_society/availability"
+	inline_script = "pif/zones/zone_ark_farm_society/zone_config"
+	inline_script = "pif/zones/zone_ark_farm_society/economy"
+	inline_script = "pif/zones/zone_ark_farm_society/tpm"
+	inline_script = "pif/zones/zone_ark_farm_society/lifecycle"
+	inline_script = "pif/zones/zone_ark_farm_society/ai"
+}

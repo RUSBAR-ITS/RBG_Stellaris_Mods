@@ -1,22 +1,13 @@
-# PIF zone category: TPM
-# Vanilla zone: zone_habitat_knights
-# Vanilla source: zones/01_habitat_zones.txt
-
 triggered_district_planet_modifier = {
 	potential = {
 		always = yes
 	}
-	job_knight_add = @pif_zone_habitat_knights_jobs_defense_job_amount_job_knight_add_1
+	job_knight_add = @pif_zones_zone_habitat_knights_triggered_district_planet_modifier_job_knight_add_b2ee4bba69acb608
 	mult = owner.value:hab_void_dweller_jobs
 }
-
-triggered_planet_modifier = {
-	potential = {
-		always = yes
-	}
+planet_modifier = {
 	zone_building_slots_add = @pif_zone_habitat_knights_building_capacity_max_buildings_1
 }
-
 triggered_district_planet_modifier = {
-	planet_housing_add = @pif_zone_habitat_knights_housing_planet_housing_add_1
+	planet_housing_add = @pif_zones_zone_habitat_knights_triggered_district_planet_modifier_planet_housing_add_a8b68f8b403566e0
 }

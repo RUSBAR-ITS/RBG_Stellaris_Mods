@@ -1,21 +1,9 @@
-# PIF category: TPM
-# Vanilla district: district_hab_energy
-# Vanilla source: districts/03_habitat_districts.txt
-
-triggered_planet_modifier = {
-	potential = {
-		always = yes
-	}
-	planet_housing_add = @pif_district_hab_energy_housing_planet_housing_add
+planet_modifier = {
+	planet_housing_add = @pif_districts_district_hab_energy_planet_modifier_planet_housing_add_1
 }
-
-triggered_planet_modifier = {
-	potential = {
-		always = yes
-	}
-	planet_housing_add = @pif_district_hab_energy_housing_planet_housing_add
+planet_modifier = {
+	planet_housing_add = @pif_districts_district_hab_energy_planet_modifier_planet_housing_add_2
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -24,10 +12,9 @@ triggered_planet_modifier = {
 			is_fallen_empire_spiritualist = no
 		}
 	}
-	job_technician_add = @pif_district_hab_energy_jobs_job_technician_add
+	job_technician_add = @pif_districts_district_hab_energy_triggered_planet_modifier_job_technician_add_74d08fbf8b3b37fa
 	mult = owner.value:hab_void_dweller_jobs
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -35,10 +22,9 @@ triggered_planet_modifier = {
 			is_fallen_empire_spiritualist = yes
 		}
 	}
-	job_fe_acolyte_generator_add = @pif_district_hab_energy_jobs_job_fe_acolyte_generator_add
+	job_fe_acolyte_generator_add = @pif_districts_district_hab_energy_triggered_planet_modifier_job_fe_acolyte_generator_add_65dc2945dfdd2076
 	mult = owner.value:hab_void_dweller_jobs
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -46,10 +32,9 @@ triggered_planet_modifier = {
 			is_gestalt = yes
 		}
 	}
-	job_technician_drone_add = @pif_district_hab_energy_jobs_job_technician_drone_add
+	job_technician_drone_add = @pif_districts_district_hab_energy_triggered_planet_modifier_job_technician_drone_add_63d282cea065bc42
 	mult = owner.value:hab_void_dweller_jobs
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -57,5 +42,5 @@ triggered_planet_modifier = {
 			is_hive_empire = yes
 		}
 	}
-	job_technician_drone_add = @pif_district_hab_energy_jobs_job_technician_drone_add
+	job_technician_drone_add = @pif_districts_district_hab_energy_triggered_planet_modifier_job_technician_drone_add_4b6892ccf2cc3eb7
 }

@@ -1,52 +1,94 @@
-# PIF building category: TPM
-# Vanilla building: building_fe_clinic_1
-# Vanilla class: regular
-# Vanilla source: buildings/13_fallen_empire_buildings.txt
-
-triggered_country_modifier = {
+triggered_planet_modifier = {
 	potential = {
-		always = yes
+		owner? = {
+			is_wilderness_empire = yes
+			has_tradition = tr_purity_finish
+		}
 	}
-	leader_lifespan_add = @pif_building_fe_clinic_1_tpm_leader_lifespan_add_1
+	planet_building_build_speed_mult = @pif_buildings_building_fe_clinic_1_triggered_planet_modifier_planet_building_build_speed_mult_36de3a493200833a
+	planet_decision_enact_speed_mult = @pif_buildings_building_fe_clinic_1_triggered_planet_modifier_planet_decision_enact_speed_mult_fa5411a1281b0b16
 }
-
+country_modifier = {
+	leader_lifespan_add = @pif_buildings_building_fe_clinic_1_country_modifier_leader_lifespan_add
+}
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
 		owner = {
+			is_hive_empire = yes
+		}
+	}
+	modifier = {
+		job_spawning_drone_add = @pif_buildings_building_fe_clinic_1_triggered_planet_modifier_modifier_job_spawning_drone_add_475dd49284d5ab9e
+	}
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			is_regular_empire = yes
+		}
+	}
+	job_healthcare_add = @pif_buildings_building_fe_clinic_1_triggered_planet_modifier_job_healthcare_add_5c29d69ace06056d
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			is_gestalt = no
+			NOT = {
+				has_country_flag = virtuality_traditions_unlocked
+			}
+		}
+	}
+	job_healthcare_automated_workforce_mult = @pif_buildings_building_fe_clinic_1_triggered_planet_modifier_job_healthcare_automated_workforce_mul_7ac585ca1a1462c1
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			is_gestalt = yes
+			is_wilderness_empire = no
+			NOT = {
+				has_country_flag = virtuality_traditions_unlocked
+			}
+		}
+	}
+	job_spawning_drone_automated_workforce_mult = @pif_buildings_building_fe_clinic_1_triggered_planet_modifier_job_spawning_drone_automated_workforce_9f741ed634c1bd67
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
 			has_technology = tech_gene_tailoring
 		}
 		any_owned_pop_group = {
 			has_auto_modding_trait = yes
 		}
 	}
-	modifier = {
-		auto_mod_monthly_add = @pif_building_fe_clinic_1_tpm_auto_mod_monthly_add_2
-	}
+	auto_mod_monthly_add = @pif_buildings_building_fe_clinic_1_triggered_planet_modifier_auto_mod_monthly_add_5881b2acbcb590f5
 }
-
 triggered_planet_modifier = {
 	potential = {
-		exists = owner
-		owner = {
+		owner? = {
 			game_start_auto_mod_empire = yes
 		}
 		any_owned_pop_group = {
 			has_auto_modding_trait = yes
 		}
 	}
-	modifier = {
-		auto_mod_monthly_add = @pif_building_fe_clinic_1_tpm_auto_mod_monthly_add_2
-	}
+	auto_mod_monthly_add = @pif_buildings_building_fe_clinic_1_triggered_planet_modifier_auto_mod_monthly_add_2d0d2df85d46b0ed
 }
-
 triggered_planet_modifier = {
 	potential = {
-		exists = owner
-		owner = {
+		owner? = {
 			has_country_flag = clone_army_full_potential
 			has_active_tradition = tr_cloning_artificial_population_clone_army
 		}
 	}
-	clone_soldiers_sustained = 500
+	clone_soldiers_sustained = @pif_buildings_building_fe_clinic_1_triggered_planet_modifier_clone_soldiers_sustained_703e8cf3dfbc008d
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			has_purity_heightened_attributes_tradition = yes
+		}
+	}
+	organic_pop_bonus_workforce_mult = @pif_buildings_building_fe_clinic_1_triggered_planet_modifier_organic_pop_bonus_workforce_mult_128e5fb4a461faa0
 }

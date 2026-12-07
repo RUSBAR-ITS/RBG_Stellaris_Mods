@@ -1,21 +1,16 @@
-# PIF building category: ECONOMY
-# Vanilla building: building_brain_node_2
-# Vanilla class: regular
-# Vanilla source: buildings/21_wilderness_buildings.txt
-
 resources = {
 	category = planet_research_buildings
 	cost = {
-		minerals = @pif_building_brain_node_2_cost_cost_minerals_1
-		biomass = @pif_building_brain_node_2_cost_cost_biomass_2
+		minerals = @pif_buildings_building_brain_node_2_resources_cost_minerals_dccae585425cc8ab
+		biomass = @pif_buildings_building_brain_node_2_resources_cost_biomass_7c6f3ae7c6943e1a
 	}
 	upkeep = {
-		energy = @pif_building_brain_node_2_upkeep_upkeep_energy_1
+		energy = @pif_buildings_building_brain_node_2_resources_upkeep_energy_02cab08513251987
 	}
 	upkeep = {
 		trigger = {
-			has_planet_flag = has_science_ministry
+			has_carrier_flag = has_science_ministry
 		}
-		energy = @pif_building_brain_node_2_upkeep_upkeep_energy_2
+		energy = @pif_buildings_building_brain_node_2_resources_upkeep_energy_5cf9c8bbec923901
 	}
 }

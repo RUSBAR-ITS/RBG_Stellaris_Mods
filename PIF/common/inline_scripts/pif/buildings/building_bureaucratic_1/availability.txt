@@ -1,10 +1,4 @@
-# PIF building category: AVAILABILITY
-# Vanilla building: building_bureaucratic_1
-# Vanilla class: regular
-# Vanilla source: buildings/08_unity_buildings.txt
-
 can_build = yes
-
 potential = {
 	exists = owner
 	owner = {
@@ -17,14 +11,21 @@ potential = {
 		has_modifier = slave_colony
 		has_modifier = resort_colony
 	}
+	OR = {
+		has_carrier_flag = ignore_ai_building_limitations
+		owner = {
+			is_ai = no
+		}
+		num_buildings = {
+			type = building_bureaucratic_1
+			value < 2
+		}
+	}
 }
-
-allow = {}
-
+allow = { }
 prerequisites = {
 	"tech_planetary_government"
 }
-
 show_tech_unlock_if = {
 	is_regular_empire = yes
 	is_spiritualist = no

@@ -1,17 +1,8 @@
-# PIF building category: TPM
-# Vanilla building: building_cyberdome
-# Vanilla class: regular
-# Vanilla source: buildings/20_machine_age_buildings.txt
-
-triggered_planet_modifier = {
-	potential = {
-		always = yes
-	}
-	job_cyberdome_spectator_add = @pif_building_cyberdome_jobs_job_cyberdome_spectator_add_1
-	planet_entertainers_unity_produces_add = @pif_building_cyberdome_economic_modifiers_planet_entertainers_unity_produces_add_1
-	planet_entertainers_alloys_upkeep_add = @pif_building_cyberdome_economic_modifiers_planet_entertainers_alloys_upkeep_add_2
+planet_modifier = {
+	job_cyberdome_spectator_add = @pif_buildings_building_cyberdome_planet_modifier_job_cyberdome_spectator_add
+	planet_entertainers_unity_produces_add = @pif_buildings_building_cyberdome_planet_modifier_planet_entertainers_unity_produces_add
+	planet_entertainers_alloys_upkeep_add = @pif_buildings_building_cyberdome_planet_modifier_planet_entertainers_alloys_upkeep_add
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -19,9 +10,9 @@ triggered_planet_modifier = {
 			has_edict = neurocasted_spectacles
 		}
 	}
-	planet_housing_add = @pif_building_cyberdome_planet_state_planet_housing_add_1
-	planet_resettlement_unemployed_destination_mult = @pif_building_cyberdome_pop_modifiers_planet_resettlement_unemployed_destination_mult_1
-	planet_pops_upkeep_mult = @pif_building_cyberdome_economic_modifiers_planet_pops_upkeep_mult_3
-	job_cyberdome_duelist_add = @pif_building_cyberdome_jobs_job_cyberdome_duelist_add_2
-	job_cyberdome_spectator_add = @pif_building_cyberdome_jobs_job_cyberdome_spectator_add_3
+	planet_housing_add = @pif_buildings_building_cyberdome_triggered_planet_modifier_planet_housing_add_8e2003b0bdd9d20e
+	planet_resettlement_unemployed_destination_mult = @pif_buildings_building_cyberdome_triggered_planet_modifier_planet_resettlement_unemployed_destina_c077d3e193f4b208
+	planet_pops_upkeep_mult = @pif_buildings_building_cyberdome_triggered_planet_modifier_planet_pops_upkeep_mult_8cc29d31b80bc7d7
+	job_cyberdome_duelist_add = @pif_buildings_building_cyberdome_triggered_planet_modifier_job_cyberdome_duelist_add_328ddf2fb9551966
+	job_cyberdome_spectator_add = @pif_buildings_building_cyberdome_triggered_planet_modifier_job_cyberdome_spectator_add_254b38b03bf4d3e3
 }

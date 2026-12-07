@@ -1,16 +1,16 @@
-# Planetary Infrastructure Framework (PIF)
-# Generated from vanilla districts/02_rural_districts.txt
-# Object class: real
-
+@base_cost = 300
+@city_cost = 500
+@rural_district_ai_coefficient = 0.75
 district_generator = {
+	shared_capacity_modifier = district_generator
 	expansion_planner = yes
-	base_buildtime = @pif_district_generator_construction_build_time_days
+	base_buildtime = @pif_districts_district_generator_base_buildtime
 	overlay_icon = GFX_district_energy
 	is_uncapped = {
 		is_generator_district_uncapped = yes
 	}
-	min_for_deposits_on_planet = @pif_district_generator_limits_min_for_deposits_on_planet
-	max_for_deposits_on_planet = @pif_district_generator_limits_max_for_deposits_on_planet
+	min_for_deposits_on_planet = @pif_districts_district_generator_min_for_deposits_on_planet
+	max_for_deposits_on_planet = @pif_districts_district_generator_max_for_deposits_on_planet
 	show_on_uncolonized = {
 		OR = {
 			uses_district_set = standard

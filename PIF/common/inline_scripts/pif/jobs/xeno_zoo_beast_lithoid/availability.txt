@@ -1,18 +1,10 @@
-# PIF job category: AVAILABILITY
-# Vanilla job: xeno_zoo_beast_lithoid
-# Vanilla class: special_other
-# Vanilla source: pop_jobs/05_primitive_jobs.txt
-
-is_capped_by_modifier = @pif_xeno_zoo_beast_lithoid_job_flags_is_capped_by_modifier_1
-
+is_capped_by_modifier = @pif_jobs_xeno_zoo_beast_lithoid_is_capped_by_modifier
 possible_pre_triggers = {
 	is_sapient = no
 }
-
 possible = {
-	planet = {
-		exists = owner
-		owner = {
+	colony? = {
+		owner? = {
 			has_policy_flag = pre_sapients_protect
 			has_valid_civic = civic_warrior_culture
 		}

@@ -1,0 +1,61 @@
+planet_modifier = {
+	planet_housing_add = @pif_districts_district_ark_city_planet_modifier_planet_housing_add
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			has_valid_civic = civic_agrarian_idyll
+		}
+	}
+	modifier = {
+		planet_housing_add = @pif_districts_district_ark_city_triggered_planet_modifier_modifier_planet_housing_add_a84b4faac190a718
+	}
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			has_active_tradition = tr_prosperity_public_works_nomads
+		}
+	}
+	modifier = {
+		planet_housing_add = @pif_districts_district_ark_city_triggered_planet_modifier_modifier_planet_housing_add_1bd1aea66868a9da
+	}
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			has_technology = tech_housing_1
+		}
+	}
+	modifier = {
+		planet_housing_add = @pif_districts_district_ark_city_triggered_planet_modifier_modifier_planet_housing_add_df0fa74ef1805287
+	}
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			has_technology = tech_housing_2
+			NOT = {
+				has_valid_civic = civic_agrarian_idyll
+			}
+		}
+	}
+	modifier = {
+		planet_housing_add = @pif_districts_district_ark_city_triggered_planet_modifier_modifier_planet_housing_add_4b1431f102ac33c9
+	}
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_tankbound_empire = yes
+		}
+	}
+	modifier = {
+		job_production_overseer_add = @pif_districts_district_ark_city_triggered_planet_modifier_modifier_job_production_overseer_add_26295dad310bad07
+	}
+}

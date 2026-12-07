@@ -1,0 +1,22 @@
+resources = {
+	category = planet_cruise_passengers
+	produces = {
+		unity = @pif_jobs_cruise_passenger_resources_produces_unity_20d7a78683b8ea17
+	}
+	upkeep = {
+		trigger = {
+			owner? = {
+				is_hospitality_servitor_empire = no
+			}
+		}
+		consumer_goods = @pif_jobs_cruise_passenger_resources_upkeep_consumer_goods_5b0a6c078cf3419d
+	}
+	upkeep = {
+		trigger = {
+			owner? = {
+				is_hospitality_servitor_empire = yes
+			}
+		}
+		consumer_goods = @pif_jobs_cruise_passenger_resources_upkeep_consumer_goods_068c84198190dfd8
+	}
+}

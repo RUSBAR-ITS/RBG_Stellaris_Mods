@@ -1,8 +1,3 @@
-# Planetary Infrastructure Framework (PIF)
-# Generated from vanilla buildings/17_paragon_buildings.txt
-# Object type: building
-# Building class: regular
-
 building_the_beholder = {
 	icon = building_temple_of_whispers
 	category = manufacturing
@@ -23,7 +18,8 @@ building_the_beholder = {
 	triggered_desc = {
 		text = beholder_psi_pops_timer_tooltip
 		trigger = {
-			has_planet_flag = beholder_psi_pops_timer
+			exists = carrier
+			has_carrier_flag = beholder_psi_pops_timer
 		}
 	}
 	inline_script = "pif/buildings/building_the_beholder/building_config"

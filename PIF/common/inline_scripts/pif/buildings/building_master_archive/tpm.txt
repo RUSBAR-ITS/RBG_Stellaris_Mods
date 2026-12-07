@@ -1,11 +1,3 @@
-# PIF building category: TPM
-# Vanilla building: building_master_archive
-# Vanilla class: regular
-# Vanilla source: buildings/13_fallen_empire_buildings.txt
-
-triggered_country_modifier = {
-	potential = {
-		always = yes
-	}
-	num_tech_alternatives_add = 2
+country_modifier = {
+	num_tech_alternatives_add = @pif_buildings_building_master_archive_country_modifier_num_tech_alternatives_add
 }

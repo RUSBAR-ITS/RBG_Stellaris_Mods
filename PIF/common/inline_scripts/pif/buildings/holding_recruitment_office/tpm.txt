@@ -1,12 +1,6 @@
-# PIF building category: TPM
-# Vanilla building: holding_recruitment_office
-# Vanilla class: holding
-# Vanilla source: buildings/15_overlord_holdings.txt
-
 triggered_country_modifier = {
-	country_naval_cap_add = @pif_holding_recruitment_office_tpm_country_naval_cap_add_1
+	country_naval_cap_add = @pif_buildings_holding_recruitment_office_triggered_country_modifier_country_naval_cap_add
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = planet.owner
@@ -14,5 +8,5 @@ triggered_planet_modifier = {
 			is_pacifist = yes
 		}
 	}
-	monthly_loyalty = @pif_holding_recruitment_office_tpm_monthly_loyalty_2
+	monthly_loyalty = @pif_buildings_holding_recruitment_office_triggered_planet_modifier_monthly_loyalty_f8fed4a3c15a40b9
 }

@@ -1,10 +1,20 @@
-# PIF zone category: ECONOMY
-# Vanilla zone: zone_foundry_ring_world
-# Vanilla source: zones/04_secondary_zones.txt
-
 resources = {
 	category = planet_zones
 	cost = {
-		minerals = @pif_zone_foundry_ring_world_construction_zone_construction_cost_minerals_2
+		trigger = {
+			from? = {
+				is_nomadic = no
+			}
+		}
+		minerals = @pif_zones_zone_foundry_ring_world_resources_cost_minerals_51d836e47f55c247
+	}
+	cost = {
+		trigger = {
+			from? = {
+				is_nomadic = yes
+			}
+		}
+		alloys = @pif_zones_zone_foundry_ring_world_resources_cost_alloys_a04e3fb832aac477
+		mult = @pif_zones_zone_foundry_ring_world_resources_cost_mult_d827a33616433d19
 	}
 }

@@ -1,0 +1,18 @@
+possible_pre_triggers = {
+	is_sapient = yes
+}
+possible = {
+	owner = {
+		has_origin = origin_forever_cruise
+	}
+	OR = {
+		has_living_standard = {
+			type = living_standard_cruise_passenger
+			country = owner
+		}
+		has_living_standard = {
+			type = living_standard_organic_trophy
+			country = owner
+		}
+	}
+}

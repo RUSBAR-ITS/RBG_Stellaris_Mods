@@ -1,32 +1,25 @@
-# PIF job category: ECONOMY
-# Vanilla job: shroud_trader
-# Vanilla class: specialist
-# Vanilla source: pop_jobs/16_shroud_jobs.txt
-
 resources = {
 	category = planet_traders
 	produces = {
-		trade = @pif_shroud_trader_job_output_output_trade_1
+		trade = @pif_jobs_shroud_trader_resources_produces_trade_eef2cad382c5c057
 	}
 	produces = {
 		trigger = {
-			exists = owner
-			owner = {
+			owner? = {
 				has_breached_shroud = yes
 			}
 		}
-		unity = @pif_shroud_trader_job_output_output_unity_2
+		unity = @pif_jobs_shroud_trader_resources_produces_unity_9911135dd0f91cc1
 	}
 	upkeep = {
-		consumer_goods = @pif_shroud_trader_job_upkeep_upkeep_consumer_goods_1
+		consumer_goods = @pif_jobs_shroud_trader_resources_upkeep_consumer_goods_d0964d7a743dd29e
 	}
 	upkeep = {
 		trigger = {
-			exists = owner
-			owner = {
+			owner? = {
 				has_breached_shroud = yes
 			}
 		}
-		consumer_goods = @pif_shroud_trader_job_upkeep_upkeep_consumer_goods_1
+		consumer_goods = @pif_jobs_shroud_trader_resources_upkeep_consumer_goods_b9d53110fa430aab
 	}
 }

@@ -1,8 +1,3 @@
-# PIF building category: AVAILABILITY
-# Vanilla building: building_uplink_node
-# Vanilla class: regular
-# Vanilla source: buildings/08_unity_buildings.txt
-
 potential = {
 	exists = owner
 	owner = {
@@ -11,12 +6,20 @@ potential = {
 			has_valid_civic = civic_machine_servitor
 		}
 	}
+	OR = {
+		has_carrier_flag = ignore_ai_building_limitations
+		owner = {
+			is_ai = no
+		}
+		num_buildings = {
+			type = building_uplink_node
+			value < 2
+		}
+	}
 }
-
 prerequisites = {
 	"tech_planetary_government"
 }
-
 show_tech_unlock_if = {
 	is_machine_empire = yes
 	NOT = {

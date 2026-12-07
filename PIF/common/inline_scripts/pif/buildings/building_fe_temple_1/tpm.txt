@@ -1,6 +1,97 @@
-# PIF building category: TPM
-# Vanilla building: building_fe_temple_1
-# Vanilla class: regular
-# Vanilla source: buildings/13_fallen_empire_buildings.txt
-
-# Empty PIF building category hook.
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			is_wilderness_empire = yes
+			has_tradition = tr_purity_finish
+		}
+	}
+	planet_building_build_speed_mult = @pif_buildings_building_fe_temple_1_triggered_planet_modifier_planet_building_build_speed_mult_36de3a493200833a
+	planet_decision_enact_speed_mult = @pif_buildings_building_fe_temple_1_triggered_planet_modifier_planet_decision_enact_speed_mult_fa5411a1281b0b16
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_megacorp = no
+			OR = {
+				is_spiritualist = yes
+				has_make_spiritualist_perk = yes
+			}
+			is_superstitious_beliefs_empire = no
+			NOT = {
+				has_origin = origin_cybernetic_creed
+			}
+		}
+	}
+	modifier = {
+		job_bureaucrat_add = @pif_buildings_building_fe_temple_1_triggered_planet_modifier_modifier_job_bureaucrat_add_285c22c57eddf3e6
+	}
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_megacorp = yes
+			OR = {
+				is_spiritualist = yes
+				has_make_spiritualist_perk = yes
+			}
+			is_superstitious_beliefs_empire = no
+			NOT = {
+				has_origin = origin_cybernetic_creed
+			}
+		}
+	}
+	modifier = {
+		job_bureaucrat_add = @pif_buildings_building_fe_temple_1_triggered_planet_modifier_modifier_job_bureaucrat_add_1e5d0aa168e6b1c2
+	}
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_superstitious_beliefs_empire = yes
+		}
+	}
+	modifier = {
+		job_bureaucrat_add = @pif_buildings_building_fe_temple_1_triggered_planet_modifier_modifier_job_bureaucrat_add_3e6b8a00dbd82060
+	}
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			has_origin = origin_cybernetic_creed
+			OR = {
+				is_spiritualist = yes
+				has_make_spiritualist_perk = yes
+			}
+		}
+	}
+	modifier = {
+		job_bureaucrat_add = @pif_buildings_building_fe_temple_1_triggered_planet_modifier_modifier_job_bureaucrat_add_dd406b0e691be6f3
+	}
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			is_gestalt = no
+			NOT = {
+				has_country_flag = virtuality_traditions_unlocked
+			}
+		}
+	}
+	job_bureaucrat_automated_workforce_mult = @pif_buildings_building_fe_temple_1_triggered_planet_modifier_job_bureaucrat_automated_workforce_mul_07479296c4d826db
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			is_gestalt = yes
+			is_wilderness_empire = no
+			NOT = {
+				has_country_flag = virtuality_traditions_unlocked
+			}
+		}
+	}
+	job_coordinator_automated_workforce_mult = @pif_buildings_building_fe_temple_1_triggered_planet_modifier_job_coordinator_automated_workforce_mu_ee0cbd57b569221c
+}

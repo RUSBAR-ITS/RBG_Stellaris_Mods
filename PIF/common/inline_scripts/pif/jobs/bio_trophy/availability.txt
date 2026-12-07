@@ -1,13 +1,7 @@
-# PIF job category: AVAILABILITY
-# Vanilla job: bio_trophy
-# Vanilla class: special_other
-# Vanilla source: pop_jobs/00_other_jobs.txt
-
 possible_pre_triggers = {
 	is_sapient = yes
 	is_robotic = no
 }
-
 possible = {
 	has_citizenship_type = {
 		type = citizenship_organic_trophy
@@ -17,9 +11,12 @@ possible = {
 		is_pop_category = bio_trophy
 		is_pop_category = bio_trophy_unemployment
 	}
-	planet = {
+	colony? = {
 		NOT = {
 			is_planet_class = pc_cosmogenesis_world
 		}
+	}
+	owner? = {
+		is_hospitality_servitor_empire = no
 	}
 }

@@ -1,10 +1,4 @@
-# PIF building category: AVAILABILITY
-# Vanilla building: building_factory_upkeep_1
-# Vanilla class: regular
-# Vanilla source: buildings/04_manufacturing_buildings.txt
-
-planet_limit = @pif_building_factory_upkeep_1_limits_planet_limit_1
-
+planet_limit = @pif_buildings_building_factory_upkeep_1_planet_limit
 potential = {
 	exists = owner
 	owner = {
@@ -15,7 +9,6 @@ potential = {
 		has_modifier = slave_colony
 	}
 }
-
 prerequisites = {
 	tech_luxuries_1
 }

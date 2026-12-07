@@ -1,40 +1,48 @@
-# PIF building category: COUNTRY_JOBS
-# Vanilla building: building_corporate_embassy
-# Vanilla class: branch
-# Vanilla source: buildings/14_branch_office_buildings.txt
-
 triggered_country_modifier = {
 	potential = {
 		branch_office_owner = {
 			has_valid_civic = civic_worker_coop
 		}
 	}
-	job_capital_trader_add = @pif_building_corporate_embassy_country_jobs_job_capital_trader_add_1
+	job_capital_trader_add = @pif_buildings_building_corporate_embassy_triggered_country_modifier_job_capital_trader_add_c658be55dfb6cfc7
 }
-
 triggered_country_modifier = {
 	potential = {
 		branch_office_owner = {
 			has_valid_civic = civic_brand_loyalty
 		}
 	}
-	job_capital_trader_add = @pif_building_corporate_embassy_country_jobs_job_capital_trader_add_1
+	job_capital_trader_add = @pif_buildings_building_corporate_embassy_triggered_country_modifier_job_capital_trader_add_f5af2e8486e4794e
 }
-
 triggered_country_modifier = {
 	potential = {
 		branch_office_owner = {
 			has_valid_civic = civic_corporate_guided_sapience
 		}
 	}
-	job_capital_trader_add = @pif_building_corporate_embassy_country_jobs_job_capital_trader_add_1
+	job_capital_trader_add = @pif_buildings_building_corporate_embassy_triggered_country_modifier_job_capital_trader_add_9eb6fee894e3cc9d
 }
-
 triggered_country_modifier = {
 	potential = {
 		branch_office_owner = {
 			has_valid_civic = civic_secret_societies_corporate
 		}
 	}
-	job_capital_trader_add = @pif_building_corporate_embassy_country_jobs_job_capital_trader_add_1
+	job_capital_trader_add = @pif_buildings_building_corporate_embassy_triggered_country_modifier_job_capital_trader_add_03d331fb9fc5899f
+}
+triggered_country_modifier = {
+	potential = {
+		branch_office_owner = {
+			has_valid_civic = civic_corporate_open_stars_sovereignty
+		}
+	}
+	job_capital_trader_add = @pif_buildings_building_corporate_embassy_triggered_country_modifier_job_capital_trader_add_36b1be4b15f45219
+}
+triggered_country_modifier = {
+	potential = {
+		branch_office_owner = {
+			has_valid_civic = civic_social_concord_corporate
+		}
+	}
+	job_capital_trader_add = @pif_buildings_building_corporate_embassy_triggered_country_modifier_job_capital_trader_add_668fb9d4bf14bf9a
 }

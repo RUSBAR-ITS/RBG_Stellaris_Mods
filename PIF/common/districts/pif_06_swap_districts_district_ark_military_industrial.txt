@@ -1,0 +1,30 @@
+district_ark_military_industrial = {
+	icon = district_ark_military
+	overlay_icon = GFX_district_alloys
+	gridbox = district_industrial
+	zone_slots = {
+		slot_empty
+	}
+	show_on_uncolonized = {
+		always = no
+	}
+	potential = {
+		always = no
+	}
+	triggered_name = {
+		trigger = {
+			has_zone = {
+				zone = zone_ark_military_eco
+			}
+		}
+		text = zone_ark_military_eco
+	}
+	triggered_flavor_desc = {
+		trigger = {
+			has_zone = {
+				zone = zone_ark_military_eco
+			}
+		}
+		text = zone_ark_military_eco_desc
+	}
+}

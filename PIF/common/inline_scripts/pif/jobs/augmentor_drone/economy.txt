@@ -1,8 +1,3 @@
-# PIF job category: ECONOMY
-# Vanilla job: augmentor_drone
-# Vanilla class: complex_drone
-# Vanilla source: pop_jobs/13_machine_age_jobs.txt
-
 resources = {
 	category = planet_augmentors
 	produces = {
@@ -14,22 +9,37 @@ resources = {
 				}
 			}
 		}
-		society_research = @pif_augmentor_drone_job_output_output_society_research_1
-		engineering_research = @pif_augmentor_drone_job_output_output_engineering_research_2
+		society_research = @pif_jobs_augmentor_drone_resources_produces_society_research_99506a5c740c64e8
+		engineering_research = @pif_jobs_augmentor_drone_resources_produces_engineering_research_fccbadd5f7b2d82e
 	}
-	upkeep = {
+	produces = {
 		trigger = {
-			is_cyborg_empire = yes
+			is_cyborg_empire = no
+			owner? = {
+				NOT = {
+					has_valid_civic = civic_machine_assimilator
+				}
+			}
 		}
-		alloys = @pif_augmentor_drone_job_upkeep_upkeep_alloys_1
+		society_research = @pif_jobs_augmentor_drone_resources_produces_society_research_a0b8e6441b1dc217
+		engineering_research = @pif_jobs_augmentor_drone_resources_produces_engineering_research_8425f92747bc242a
 	}
 	upkeep = {
 		trigger = {
-			exists = owner
-			owner = {
+			owner? = {
+				NOT = {
+					has_valid_civic = civic_machine_assimilator
+				}
+			}
+		}
+		alloys = @pif_jobs_augmentor_drone_resources_upkeep_alloys_51710d5b5bb31bf8
+	}
+	upkeep = {
+		trigger = {
+			owner? = {
 				has_valid_civic = civic_machine_assimilator
 			}
 		}
-		alloys = @pif_augmentor_drone_job_upkeep_upkeep_alloys_2
+		alloys = @pif_jobs_augmentor_drone_resources_upkeep_alloys_e59bf9a8b6fb840f
 	}
 }

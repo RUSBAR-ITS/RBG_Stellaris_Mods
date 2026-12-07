@@ -1,8 +1,3 @@
-# PIF job category: COUNTRY_MODIFIERS
-# Vanilla job: skywatcher
-# Vanilla class: specialist
-# Vanilla source: pop_jobs/15_biogenesis_jobs.txt
-
 triggered_country_modifier = {
 	potential = {
 		exists = owner
@@ -10,9 +5,8 @@ triggered_country_modifier = {
 			has_technology = "tech_ground_defense_planning"
 		}
 	}
-	country_naval_cap_add = @pif_skywatcher_country_modifiers_country_naval_cap_add_1
+	country_naval_cap_add = @pif_jobs_skywatcher_triggered_country_modifier_country_naval_cap_add_cde44e023feaa86a
 }
-
 triggered_country_modifier = {
 	potential = {
 		exists = owner
@@ -23,22 +17,39 @@ triggered_country_modifier = {
 			}
 		}
 	}
-	country_naval_cap_add = @pif_skywatcher_country_modifiers_country_naval_cap_add_2
+	country_naval_cap_add = @pif_jobs_skywatcher_triggered_country_modifier_country_naval_cap_add_e0328f6010623d3d
 	mult = value:bellicose_naval_cap
 }
-
 triggered_country_modifier = {
 	potential = {
-		planet = {
+		owner? = {
+			is_nomadic = yes
+		}
+	}
+	country_naval_cap_add = @pif_jobs_skywatcher_triggered_country_modifier_country_naval_cap_add_60d3da3fae621da1
+}
+triggered_country_modifier = {
+	potential = {
+		colony? = {
 			has_deposit = d_abandoned_black_needle_base
 		}
 	}
-	country_naval_cap_add = @pif_skywatcher_country_modifiers_country_naval_cap_add_1
+	country_naval_cap_add = @pif_jobs_skywatcher_triggered_country_modifier_country_naval_cap_add_685ce6d59d0d1df5
 }
-
 triggered_country_modifier = {
 	potential = {
-		always = yes
+		soldier_is_shipwright_trigger = yes
 	}
-	country_naval_cap_add = @pif_skywatcher_country_modifiers_country_naval_cap_add_3
+	country_naval_cap_add = @pif_jobs_skywatcher_triggered_country_modifier_country_naval_cap_add_235b739268a4a6d0
+	starbase_shipyard_build_speed_mult = @pif_jobs_skywatcher_triggered_country_modifier_starbase_shipyard_build_speed_mult_432c8e39232019a2
+}
+triggered_country_modifier = {
+	potential = {
+		exists = owner
+	}
+	country_naval_cap_add = @pif_jobs_skywatcher_triggered_country_modifier_country_naval_cap_add_fb85d536d311ce31
+	mult = colony.modifier:job_soldier_naval_cap_add
+}
+country_modifier = {
+	country_naval_cap_add = @pif_jobs_skywatcher_country_modifier_country_naval_cap_add
 }

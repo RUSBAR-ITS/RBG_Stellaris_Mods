@@ -1,19 +1,11 @@
-# PIF building category: LIFECYCLE
-# Vanilla building: building_cradle_of_rebirth
-# Vanilla class: regular
-# Vanilla source: buildings/21_wilderness_buildings.txt
-
 can_demolish = yes
-
 can_be_ruined = yes
-
 destroy_trigger = {
 	exists = owner
 	owner = {
 		is_wilderness_empire = no
 	}
 }
-
 on_queued = {
 	if = {
 		limit = {
@@ -43,7 +35,6 @@ on_queued = {
 		}
 	}
 }
-
 on_unqueued = {
 	unqueue_biomass_effect = yes
 }

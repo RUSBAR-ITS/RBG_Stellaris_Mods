@@ -1,0 +1,14 @@
+zone_ark_flight_decks = {
+	icon = GFX_district_specialization_fighter
+	base_buildtime = @pif_zones_zone_ark_flight_decks_base_buildtime
+	triggered_desc = {
+		text = zone_ark_flight_decks_module_synergy_tt
+	}
+	max_buildings = @pif_zone_ark_flight_decks_building_capacity_max_buildings_1
+	inline_script = "pif/zones/zone_ark_flight_decks/availability"
+	inline_script = "pif/zones/zone_ark_flight_decks/zone_config"
+	inline_script = "pif/zones/zone_ark_flight_decks/economy"
+	inline_script = "pif/zones/zone_ark_flight_decks/tpm"
+	inline_script = "pif/zones/zone_ark_flight_decks/lifecycle"
+	inline_script = "pif/zones/zone_ark_flight_decks/ai"
+}

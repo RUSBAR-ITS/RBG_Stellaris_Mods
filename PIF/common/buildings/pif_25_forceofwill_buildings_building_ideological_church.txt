@@ -1,0 +1,23 @@
+building_ideological_church = {
+	base_buildtime = @pif_buildings_building_ideological_church_base_buildtime_baf4477daec1ce2d
+	category = government
+	triggered_desc = {
+		trigger = {
+			owner? = {
+				exists = ideology
+			}
+		}
+		text = building_ideological_strength_tt
+	}
+	inline_script = "pif/buildings/building_ideological_church/building_config"
+	inline_script = "pif/buildings/building_ideological_church/availability"
+	inline_script = "pif/buildings/building_ideological_church/economy"
+	inline_script = "pif/buildings/building_ideological_church/lifecycle"
+	inline_script = "pif/buildings/building_ideological_church/jobs"
+	inline_script = "pif/buildings/building_ideological_church/country_jobs"
+	inline_script = "pif/buildings/building_ideological_church/economic_modifiers"
+	inline_script = "pif/buildings/building_ideological_church/pop_modifiers"
+	inline_script = "pif/buildings/building_ideological_church/planet_state"
+	inline_script = "pif/buildings/building_ideological_church/tpm"
+	inline_script = "pif/buildings/building_ideological_church/ai"
+}

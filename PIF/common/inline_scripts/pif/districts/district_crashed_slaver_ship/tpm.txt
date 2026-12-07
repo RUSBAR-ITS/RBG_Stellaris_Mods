@@ -1,14 +1,6 @@
-# PIF category: TPM
-# Vanilla district: district_crashed_slaver_ship
-# Vanilla source: districts/00_urban_districts.txt
-
-triggered_planet_modifier = {
-	potential = {
-		always = yes
-	}
-	planet_housing_add = @pif_district_crashed_slaver_ship_housing_planet_housing_add
+planet_modifier = {
+	planet_housing_add = @pif_districts_district_crashed_slaver_ship_planet_modifier_planet_housing_add
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -18,9 +10,8 @@ triggered_planet_modifier = {
 			}
 		}
 	}
-	job_broken_shackles_scavenger_add = @pif_district_crashed_slaver_ship_jobs_job_broken_shackles_scavenger_add
+	job_broken_shackles_scavenger_add = @pif_districts_district_crashed_slaver_ship_triggered_planet_modifier_job_broken_shackles_scavenger_add_a7a884d2a2097fbe
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -29,10 +20,9 @@ triggered_planet_modifier = {
 		}
 	}
 	modifier = {
-		planet_housing_add = @pif_district_crashed_slaver_ship_housing_planet_housing_add_2
+		planet_housing_add = @pif_districts_district_crashed_slaver_ship_triggered_planet_modifier_modifier_planet_housing_add_a84b4faac190a718
 	}
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -41,10 +31,9 @@ triggered_planet_modifier = {
 		}
 	}
 	modifier = {
-		planet_housing_add = @pif_district_crashed_slaver_ship_housing_planet_housing_add_3
+		planet_housing_add = @pif_districts_district_crashed_slaver_ship_triggered_planet_modifier_modifier_planet_housing_add_a1758f6cc4976c39
 	}
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -53,10 +42,9 @@ triggered_planet_modifier = {
 		}
 	}
 	modifier = {
-		planet_housing_add = @pif_district_crashed_slaver_ship_housing_planet_housing_add_3
+		planet_housing_add = @pif_districts_district_crashed_slaver_ship_triggered_planet_modifier_modifier_planet_housing_add_df0fa74ef1805287
 	}
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -68,10 +56,9 @@ triggered_planet_modifier = {
 		}
 	}
 	modifier = {
-		planet_housing_add = @pif_district_crashed_slaver_ship_housing_planet_housing_add_4
+		planet_housing_add = @pif_districts_district_crashed_slaver_ship_triggered_planet_modifier_modifier_planet_housing_add_4b1431f102ac33c9
 	}
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -81,10 +68,9 @@ triggered_planet_modifier = {
 		}
 	}
 	modifier = {
-		job_clerk_add = @pif_district_crashed_slaver_ship_jobs_job_clerk_add
+		job_clerk_add = @pif_districts_district_crashed_slaver_ship_triggered_planet_modifier_modifier_job_clerk_add_fb7e2892061d53d9
 	}
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -93,10 +79,9 @@ triggered_planet_modifier = {
 		}
 	}
 	modifier = {
-		job_production_overseer_add = @pif_district_crashed_slaver_ship_jobs_job_production_overseer_add
+		job_production_overseer_add = @pif_districts_district_crashed_slaver_ship_triggered_planet_modifier_modifier_job_production_overseer_add_26295dad310bad07
 	}
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -106,6 +91,6 @@ triggered_planet_modifier = {
 		}
 	}
 	modifier = {
-		job_production_overseer_add = @pif_district_crashed_slaver_ship_jobs_job_production_overseer_add
+		job_production_overseer_add = @pif_districts_district_crashed_slaver_ship_triggered_planet_modifier_modifier_job_production_overseer_add_0394405525d09220
 	}
 }

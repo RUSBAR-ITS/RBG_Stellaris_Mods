@@ -1,31 +1,14 @@
-# PIF building category: AVAILABILITY
-# Vanilla building: building_posthumous_employment_center
-# Vanilla class: regular
-# Vanilla source: buildings/01_pop_assembly_buildings.txt
-
-planet_limit = @pif_building_posthumous_employment_center_limits_planet_limit_1
-
+planet_limit = @pif_buildings_building_posthumous_employment_center_planet_limit
 potential = {
 	exists = owner
 	OR = {
 		owner = {
 			is_ai = no
 		}
-		NOT = {
-			exists = assembling_species
-		}
-		assembling_species = {
-			is_organic_species = yes
-		}
-	}
-	OR = {
-		owner = {
-			is_ai = no
-		}
 		NAND = {
-			free_district_slots = @pif_building_posthumous_employment_center_planet_state_free_district_slots_1
-			free_building_slots <= @pif_building_posthumous_employment_center_planet_state_free_building_slots_2
-			free_housing <= @pif_building_posthumous_employment_center_planet_state_free_housing_3
+			free_district_slots = 0
+			free_building_slots <= 1
+			free_housing <= 0
 			free_jobs <= 0
 		}
 	}
@@ -34,7 +17,6 @@ potential = {
 		has_valid_civic = civic_permanent_employment
 	}
 }
-
 allow = {
 	has_upgraded_capital = yes
 }

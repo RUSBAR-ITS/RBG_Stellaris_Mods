@@ -1,10 +1,4 @@
-# PIF building category: AVAILABILITY
-# Vanilla building: building_gaiaseeders_pc_gaia
-# Vanilla class: regular
-# Vanilla source: buildings/02_government_buildings.txt
-
-planet_limit = @pif_building_gaiaseeders_pc_gaia_limits_planet_limit_1
-
+planet_limit = @pif_buildings_building_gaiaseeders_pc_gaia_planet_limit
 potential = {
 	hidden_trigger = {
 		exists = owner
@@ -21,8 +15,10 @@ potential = {
 		}
 	}
 }
-
 allow = {
 	has_upgraded_capital = yes
-	can_build_gaiaseeder = yes
+	exists = planet
+	planet = {
+		can_build_gaiaseeder = yes
+	}
 }

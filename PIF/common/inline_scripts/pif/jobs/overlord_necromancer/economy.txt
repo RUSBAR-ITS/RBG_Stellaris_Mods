@@ -1,36 +1,28 @@
-# PIF job category: ECONOMY
-# Vanilla job: overlord_necromancer
-# Vanilla class: specialist
-# Vanilla source: pop_jobs/08_overlord_jobs.txt
-
 resources = {
 	category = planet_overlord_necromancers
 	upkeep = {
 		trigger = {
-			exists = owner
-			owner = {
+			owner? = {
 				is_lithoid = yes
 			}
 		}
-		minerals = @pif_overlord_necromancer_job_upkeep_upkeep_minerals_1
+		minerals = @pif_jobs_overlord_necromancer_resources_upkeep_minerals_f181189eccba1774
 	}
 	upkeep = {
 		trigger = {
-			exists = owner
-			owner = {
+			owner? = {
 				is_lithoid = no
 				is_machine_empire = no
 				is_mechanical_empire = no
 			}
 		}
-		food = @pif_overlord_necromancer_job_upkeep_upkeep_food_2
+		food = @pif_jobs_overlord_necromancer_resources_upkeep_food_48e422f31f58822f
 	}
 }
-
 overlord_resources = {
 	category = planet_overlord_necromancers
 	produces = {
-		physics_research = @pif_overlord_necromancer_overlord_output_overlord_output_physics_research_1
-		society_research = @pif_overlord_necromancer_overlord_output_overlord_output_society_research_2
+		physics_research = @pif_jobs_overlord_necromancer_overlord_resources_produces_physics_research_0e99d76d6f7d8d38
+		society_research = @pif_jobs_overlord_necromancer_overlord_resources_produces_society_research_3b406fc31432c6a8
 	}
 }

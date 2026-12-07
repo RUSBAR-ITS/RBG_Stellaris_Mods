@@ -1,14 +1,6 @@
-# PIF category: TPM
-# Vanilla district: district_resort_1
-# Vanilla source: districts/00_urban_districts.txt
-
-triggered_planet_modifier = {
-	potential = {
-		always = yes
-	}
-	planet_housing_add = @pif_district_resort_1_housing_planet_housing_add
+planet_modifier = {
+	planet_housing_add = @pif_districts_district_resort_1_planet_modifier_planet_housing_add
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -17,10 +9,9 @@ triggered_planet_modifier = {
 		}
 	}
 	modifier = {
-		planet_housing_add = @pif_district_resort_1_housing_planet_housing_add_2
+		planet_housing_add = @pif_districts_district_resort_1_triggered_planet_modifier_modifier_planet_housing_add_df0fa74ef1805287
 	}
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -29,10 +20,9 @@ triggered_planet_modifier = {
 		}
 	}
 	modifier = {
-		planet_housing_add = @pif_district_resort_1_housing_planet_housing_add_2
+		planet_housing_add = @pif_districts_district_resort_1_triggered_planet_modifier_modifier_planet_housing_add_1cfdee3e439de7f2
 	}
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -41,6 +31,6 @@ triggered_planet_modifier = {
 		}
 	}
 	modifier = {
-		planet_housing_add = @pif_district_resort_1_housing_planet_housing_add_2
+		planet_housing_add = @pif_districts_district_resort_1_triggered_planet_modifier_modifier_planet_housing_add_11897c68fb509bd5
 	}
 }

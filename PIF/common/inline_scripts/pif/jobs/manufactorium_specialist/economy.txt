@@ -1,167 +1,124 @@
-# PIF job category: ECONOMY
-# Vanilla job: manufactorium_specialist
-# Vanilla class: specialist
-# Vanilla source: pop_jobs/06_event_jobs.txt
-
 resources = {
 	category = planet_metallurgists
 	produces = {
-		alloys = @pif_manufactorium_specialist_job_output_output_alloys_1
+		alloys = @pif_jobs_manufactorium_specialist_resources_produces_alloys_29a04117fda1458b
 	}
 	upkeep = {
-		minerals = @pif_manufactorium_specialist_job_upkeep_upkeep_minerals_1
+		minerals = @pif_jobs_manufactorium_specialist_resources_upkeep_minerals_7e77c21b96f2967e
 	}
 	produces = {
 		trigger = {
-			planet = {
-				has_planet_flag = manufactorium_crafters
-			}
+			has_carrier_flag = manufactorium_crafters
 		}
-		unity = @pif_manufactorium_specialist_job_output_output_unity_2
+		unity = @pif_jobs_manufactorium_specialist_resources_produces_unity_fdd457d5e3544468
 	}
 	produces = {
 		trigger = {
-			planet = {
-				has_planet_flag = manufactorium_subterranean
-			}
+			has_carrier_flag = manufactorium_subterranean
 		}
-		unity = @pif_manufactorium_specialist_job_output_output_unity_2
+		unity = @pif_jobs_manufactorium_specialist_resources_produces_unity_f7b56d9ac7c16d01
 	}
 	produces = {
 		trigger = {
-			planet = {
-				has_planet_flag = manufactorium_dwarven_craft
-			}
+			has_carrier_flag = manufactorium_dwarven_craft
 		}
-		unity = @pif_manufactorium_specialist_job_output_output_unity_3
+		unity = @pif_jobs_manufactorium_specialist_resources_produces_unity_267c2cdcccf45152
 	}
 	upkeep = {
 		trigger = {
-			planet = {
-				has_planet_flag = manufactorium_earthquake_upkeep
-			}
+			has_carrier_flag = manufactorium_earthquake_upkeep
 		}
-		minerals = @pif_manufactorium_specialist_job_upkeep_upkeep_minerals_2
+		minerals = @pif_jobs_manufactorium_specialist_resources_upkeep_minerals_4f7e039eb7c3b355
 	}
 	produces = {
 		trigger = {
-			planet = {
-				has_planet_flag = manufactorium_earthquake_production
-			}
+			has_carrier_flag = manufactorium_earthquake_production
 		}
-		alloys = @pif_manufactorium_specialist_job_output_output_alloys_4
+		alloys = @pif_jobs_manufactorium_specialist_resources_produces_alloys_2718866fa8e603aa
 	}
 	produces = {
 		trigger = {
-			planet = {
-				has_planet_flag = manufactorium_guardians_produce
-			}
+			has_carrier_flag = manufactorium_guardians_produce
 		}
-		alloys = @pif_manufactorium_specialist_job_output_output_alloys_4
+		alloys = @pif_jobs_manufactorium_specialist_resources_produces_alloys_e1f21c9949e76697
 	}
 	produces = {
 		trigger = {
-			planet = {
-				has_planet_flag = manufactorium_engineering
-			}
+			has_carrier_flag = manufactorium_engineering
 		}
-		engineering_research = @pif_manufactorium_specialist_job_output_output_engineering_research_5
+		engineering_research = @pif_jobs_manufactorium_specialist_resources_produces_engineering_research_94c71de081327c2d
 	}
 	produces = {
 		trigger = {
-			planet = {
-				has_planet_flag = manufactorium_society
-			}
+			has_carrier_flag = manufactorium_society
 		}
-		society_research = @pif_manufactorium_specialist_job_output_output_society_research_6
+		society_research = @pif_jobs_manufactorium_specialist_resources_produces_society_research_29d0a8b7a89cfca3
 	}
 	produces = {
 		trigger = {
-			planet = {
-				has_planet_flag = manufactorium_work_production
-			}
+			has_carrier_flag = manufactorium_work_production
 		}
-		alloys = @pif_manufactorium_specialist_job_output_output_alloys_4
+		alloys = @pif_jobs_manufactorium_specialist_resources_produces_alloys_296c396ed6b93aad
 	}
 	upkeep = {
 		trigger = {
-			planet = {
-				has_planet_flag = manufactorium_work_production
-			}
+			has_carrier_flag = manufactorium_work_production
 		}
-		minerals = @pif_manufactorium_specialist_job_upkeep_upkeep_minerals_3
+		minerals = @pif_jobs_manufactorium_specialist_resources_upkeep_minerals_bc711085dc858c6b
 	}
 	upkeep = {
 		trigger = {
-			planet = {
-				has_planet_flag = manufactorium_random_good
-			}
+			has_carrier_flag = manufactorium_random_good
 		}
-		minerals = @pif_manufactorium_specialist_job_upkeep_upkeep_minerals_3
+		minerals = @pif_jobs_manufactorium_specialist_resources_upkeep_minerals_eb7a5984d84bbb3e
 	}
 	upkeep = {
 		trigger = {
-			planet = {
-				has_planet_flag = manufactorium_environmentalists
-			}
+			has_carrier_flag = manufactorium_environmentalists
 		}
-		minerals = @pif_manufactorium_specialist_job_upkeep_upkeep_minerals_4
+		minerals = @pif_jobs_manufactorium_specialist_resources_upkeep_minerals_e8d49bfc53704475
 	}
 	produces = {
 		trigger = {
-			planet = {
-				has_planet_flag = manufactorium_despoilers
-			}
+			has_carrier_flag = manufactorium_despoilers
 		}
-		alloys = @pif_manufactorium_specialist_job_output_output_alloys_7
+		alloys = @pif_jobs_manufactorium_specialist_resources_produces_alloys_966694dc566c29c1
 	}
 	produces = {
 		trigger = {
-			planet = {
-				has_planet_flag = manufactorium_took_opportunity
-			}
+			has_carrier_flag = manufactorium_took_opportunity
 		}
-		alloys = @pif_manufactorium_specialist_job_output_output_alloys_7
+		alloys = @pif_jobs_manufactorium_specialist_resources_produces_alloys_bc4b16bd767ff405
 	}
 	upkeep = {
 		trigger = {
-			planet = {
-				has_planet_flag = manufactorium_took_opportunity
-			}
+			has_carrier_flag = manufactorium_took_opportunity
 		}
-		minerals = @pif_manufactorium_specialist_job_upkeep_upkeep_minerals_2
+		minerals = @pif_jobs_manufactorium_specialist_resources_upkeep_minerals_f499301117b3eafa
 	}
 	upkeep = {
 		trigger = {
-			planet = {
-				has_planet_flag = manufactorium_took_opportunity_bad
-			}
+			has_carrier_flag = manufactorium_took_opportunity_bad
 		}
-		minerals = @pif_manufactorium_specialist_job_upkeep_upkeep_minerals_5
+		minerals = @pif_jobs_manufactorium_specialist_resources_upkeep_minerals_17920d78298ab59c
 	}
 	upkeep = {
 		trigger = {
-			planet = {
-				has_planet_flag = manufactorium_catalytic
-			}
+			has_carrier_flag = manufactorium_catalytic
 		}
-		minerals = @pif_manufactorium_specialist_job_upkeep_upkeep_minerals_4
-		food = @pif_manufactorium_specialist_job_upkeep_upkeep_food_6
+		minerals = @pif_jobs_manufactorium_specialist_resources_upkeep_minerals_37a3a03f99bd2ddb
+		food = @pif_jobs_manufactorium_specialist_resources_upkeep_food_39fdbdc2f9eeeef3
 	}
 	produces = {
 		trigger = {
-			planet = {
-				has_planet_flag = manufactorium_remnants
-			}
+			has_carrier_flag = manufactorium_remnants
 		}
-		alloys = @pif_manufactorium_specialist_job_output_output_alloys_7
+		alloys = @pif_jobs_manufactorium_specialist_resources_produces_alloys_f05fe8dfe9a802c1
 	}
 	upkeep = {
 		trigger = {
-			planet = {
-				has_planet_flag = manufactorium_remnants
-			}
+			has_carrier_flag = manufactorium_remnants
 		}
-		minerals = @pif_manufactorium_specialist_job_upkeep_upkeep_minerals_5
+		minerals = @pif_jobs_manufactorium_specialist_resources_upkeep_minerals_dfbe5a1749cebce1
 	}
 }

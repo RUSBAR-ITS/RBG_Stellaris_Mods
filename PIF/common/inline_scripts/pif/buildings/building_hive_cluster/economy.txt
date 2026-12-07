@@ -1,17 +1,30 @@
-# PIF building category: ECONOMY
-# Vanilla building: building_hive_cluster
-# Vanilla class: regular
-# Vanilla source: buildings/08_unity_buildings.txt
-
 resources = {
 	category = planet_buildings
 	cost = {
-		minerals = @pif_building_hive_cluster_cost_cost_minerals_1
-		exotic_gases = @pif_building_hive_cluster_cost_cost_exotic_gases_2
+		trigger = {
+			from? = {
+				is_nomadic = no
+			}
+		}
+		minerals = @pif_buildings_building_hive_cluster_resources_cost_minerals_2d7df549d20df2f4
+		mult = value:unitary_admin_building_cost_mult
+	}
+	cost = {
+		trigger = {
+			from? = {
+				is_nomadic = yes
+			}
+		}
+		rare_crystals = @pif_buildings_building_hive_cluster_resources_cost_rare_crystals_0dd26bf6e80f1f93
+		mult = value:unitary_admin_nomad_cost_mult
+	}
+	cost = {
+		exotic_gases = @pif_buildings_building_hive_cluster_resources_cost_exotic_gases_e0328f3427f4b2bb
+		mult = value:unitary_admin_building_cost_mult
 	}
 	upkeep = {
-		energy = @pif_building_hive_cluster_upkeep_upkeep_energy_1
-		exotic_gases = @pif_building_hive_cluster_upkeep_upkeep_exotic_gases_2
+		energy = @pif_buildings_building_hive_cluster_resources_upkeep_energy_cd570cc3f84c7df5
+		exotic_gases = @pif_buildings_building_hive_cluster_resources_upkeep_exotic_gases_9c26532979164b0e
 	}
 	upkeep = {
 		trigger = {
@@ -20,6 +33,6 @@ resources = {
 				has_edict = synaptic_reinforcement
 			}
 		}
-		energy = @pif_building_hive_cluster_upkeep_upkeep_energy_3
+		energy = @pif_buildings_building_hive_cluster_resources_upkeep_energy_58834721cdd70700
 	}
 }

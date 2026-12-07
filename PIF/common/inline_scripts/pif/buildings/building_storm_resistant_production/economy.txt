@@ -1,20 +1,29 @@
-# PIF building category: ECONOMY
-# Vanilla building: building_storm_resistant_production
-# Vanilla class: regular
-# Vanilla source: buildings/19_cosmic_storm_buildings.txt
-
 resources = {
 	category = planet_buildings_storm_tech
 	cost = {
-		minerals = @pif_building_storm_resistant_production_cost_cost_minerals_1
+		trigger = {
+			from? = {
+				is_nomadic = no
+			}
+		}
+		minerals = @pif_buildings_building_storm_resistant_production_resources_cost_minerals_59a0f0de51fde781
+	}
+	cost = {
+		trigger = {
+			from? = {
+				is_nomadic = yes
+			}
+		}
+		alloys = @pif_buildings_building_storm_resistant_production_resources_cost_alloys_e6eb1de1928c2ba5
+		mult = @pif_buildings_building_storm_resistant_production_resources_cost_mult_ba276e84245abaa6
 	}
 	upkeep = {
-		energy = @pif_building_storm_resistant_production_upkeep_upkeep_energy_1
+		energy = @pif_buildings_building_storm_resistant_production_resources_upkeep_energy_e7674f5ab3c4c358
 	}
 	upkeep = {
 		trigger = {
 			has_modifier = storm_hunkered_down_modifier
 		}
-		energy = @pif_building_storm_resistant_production_upkeep_upkeep_energy_1
+		energy = @pif_buildings_building_storm_resistant_production_resources_upkeep_energy_0f0a013e07b1e1cd
 	}
 }

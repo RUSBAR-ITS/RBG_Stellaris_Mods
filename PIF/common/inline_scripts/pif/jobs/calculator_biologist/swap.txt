@@ -1,8 +1,3 @@
-# PIF job category: SWAP
-# Vanilla job: calculator_biologist
-# Vanilla class: complex_drone
-# Vanilla source: pop_jobs/04_gestalt_jobs.txt
-
 swappable_data = {
 	default = {
 		condition_string = DRONE_JOB_TRIGGER
@@ -11,8 +6,7 @@ swappable_data = {
 	}
 	swap_type = {
 		trigger = {
-			exists = owner
-			owner = {
+			owner? = {
 				is_hive_empire = yes
 				is_wilderness_empire = no
 			}
@@ -26,9 +20,8 @@ swappable_data = {
 	}
 	swap_type = {
 		trigger = {
-			exists = owner
 			has_building = building_archaeostudies_faculty
-			owner = {
+			owner? = {
 				is_hive_empire = yes
 				is_wilderness_empire = no
 			}
@@ -42,9 +35,8 @@ swappable_data = {
 	}
 	swap_type = {
 		trigger = {
-			exists = owner
 			has_building = building_archaeostudies_faculty
-			owner = {
+			owner? = {
 				is_machine_empire = yes
 			}
 		}
@@ -57,8 +49,7 @@ swappable_data = {
 	}
 	swap_type = {
 		trigger = {
-			exists = owner
-			owner = {
+			owner? = {
 				is_wilderness_empire = yes
 			}
 		}

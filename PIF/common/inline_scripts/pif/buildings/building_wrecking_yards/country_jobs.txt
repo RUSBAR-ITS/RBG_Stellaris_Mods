@@ -1,22 +1,32 @@
-# PIF building category: COUNTRY_JOBS
-# Vanilla building: building_wrecking_yards
-# Vanilla class: branch
-# Vanilla source: buildings/14_branch_office_buildings.txt
-
 triggered_country_modifier = {
 	potential = {
 		branch_office_owner = {
 			has_valid_civic = civic_naval_contractors
 		}
 	}
-	job_capital_trader_add = @pif_building_wrecking_yards_country_jobs_job_capital_trader_add_1
+	job_capital_trader_add = @pif_buildings_building_wrecking_yards_triggered_country_modifier_job_capital_trader_add_094aa546d4ada852
 }
-
 triggered_country_modifier = {
 	potential = {
 		branch_office_owner = {
 			has_valid_civic = civic_corporate_catalytic_processing
 		}
 	}
-	job_capital_trader_add = @pif_building_wrecking_yards_country_jobs_job_capital_trader_add_1
+	job_capital_trader_add = @pif_buildings_building_wrecking_yards_triggered_country_modifier_job_capital_trader_add_23fdc8a68a65cd8c
+}
+triggered_country_modifier = {
+	potential = {
+		branch_office_owner = {
+			has_valid_civic = civic_caravan_masters_corporate
+		}
+	}
+	job_capital_trader_add = @pif_buildings_building_wrecking_yards_triggered_country_modifier_job_capital_trader_add_060ab3c21e97ed33
+}
+triggered_country_modifier = {
+	potential = {
+		branch_office_owner = {
+			has_valid_civic = civic_warmongers_corporate
+		}
+	}
+	job_capital_trader_add = @pif_buildings_building_wrecking_yards_triggered_country_modifier_job_capital_trader_add_fc26c3d26e4a78e0
 }

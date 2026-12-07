@@ -1,10 +1,5 @@
-# Planetary Infrastructure Framework (PIF)
-# Generated from vanilla buildings/02_government_buildings.txt
-# Object type: building
-# Building class: regular
-
 building_gaiaseeders_pc_gaia = {
-	base_buildtime = @pif_building_gaiaseeders_pc_gaia_construction_base_buildtime_1
+	base_buildtime = @pif_buildings_building_gaiaseeders_pc_gaia_base_buildtime
 	position_priority = 0
 	icon = building_gaiaseeders_4
 	category = government
@@ -25,7 +20,7 @@ building_gaiaseeders_pc_gaia = {
 	triggered_desc = {
 		text = gaia_seeder_bloom_timer_tooltip
 		trigger = {
-			has_planet_flag = gaia_seeder_bloom_timer
+			has_carrier_flag = gaia_seeder_bloom_timer
 		}
 	}
 	inline_script = "pif/buildings/building_gaiaseeders_pc_gaia/building_config"

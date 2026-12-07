@@ -1,29 +1,13 @@
-# PIF job category: POP_CONFIG
-# Vanilla job: primitive_priest
-# Vanilla class: specialist
-# Vanilla source: pop_jobs/05_primitive_jobs.txt
-
-tags = {}
-
+tags = { }
 weight = {
-	weight = @pif_primitive_priest_job_weight_weight_1
+	weight = @pif_jobs_primitive_priest_weight_weight_afd88186864fd345
 	mult = value:scripted_modifier_job_weight_mult|MODIFIER|pop_job_amenities_mult|
 	modifier = {
-		factor = @pif_primitive_priest_job_weight_factor_2
+		factor = @pif_jobs_primitive_priest_weight_modifier_factor_9ddcb7967837a6b6
 		is_spiritualist = yes
 	}
 	modifier = {
-		factor = @pif_primitive_priest_job_weight_factor_3
+		factor = @pif_jobs_primitive_priest_weight_modifier_factor_7dadbbc192a1b435
 		is_materialist = yes
-	}
-}
-
-promotion = {
-	time = @pif_primitive_priest_promotion_time_1
-	effect = {
-		pop_amount_change_category = {
-			CATEGORY = specialist
-			AMOUNT = local_pop_amount
-		}
 	}
 }

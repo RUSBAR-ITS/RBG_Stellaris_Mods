@@ -1,11 +1,20 @@
-# PIF building category: TPM
-# Vanilla building: building_ozone_thickener
-# Vanilla class: regular
-# Vanilla source: buildings/21_wilderness_buildings.txt
-
+planet_modifier = {
+	planet_orbital_bombardment_damage = @pif_buildings_building_ozone_thickener_planet_modifier_planet_orbital_bombardment_damage
+}
 triggered_planet_modifier = {
 	potential = {
 		has_cosmic_storms_dlc = yes
 	}
-	planet_storm_devastation_mult = -0.5
+	planet_storm_devastation_mult = @pif_buildings_building_ozone_thickener_triggered_planet_modifier_planet_storm_devastation_mult_fc11491c433dd5a9
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_wilderness_empire = yes
+			has_tradition = tr_purity_finish
+		}
+	}
+	planet_building_build_speed_mult = @pif_buildings_building_ozone_thickener_triggered_planet_modifier_planet_building_build_speed_mult_9f9683fa61e49152
+	planet_decision_enact_speed_mult = @pif_buildings_building_ozone_thickener_triggered_planet_modifier_planet_decision_enact_speed_mult_2180c8b8b6cd95eb
 }

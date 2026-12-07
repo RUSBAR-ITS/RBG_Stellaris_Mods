@@ -1,72 +1,60 @@
-# PIF job category: ECONOMY
-# Vanilla job: mining_drone
-# Vanilla class: simple_drone
-# Vanilla source: pop_jobs/04_gestalt_jobs.txt
-
 resources = {
 	category = planet_miners
 	produces = {
 		trigger = {
-			exists = planet
-			planet = {
+			colony? = {
 				NOR = {
 					has_deposit = d_space_ship_graveyard
 					is_planet_class = pc_shattered_ring_habitable
 				}
 			}
 		}
-		minerals = @pif_mining_drone_job_output_output_minerals_1
+		minerals = @pif_jobs_mining_drone_resources_produces_minerals_542d93839ff90655
 	}
 	produces = {
 		trigger = {
-			exists = planet
-			planet = {
+			colony? = {
 				OR = {
 					has_deposit = d_space_ship_graveyard
 					is_planet_class = pc_shattered_ring_habitable
 				}
 			}
 		}
-		minerals = @pif_mining_drone_job_output_output_minerals_2
-		alloys = @pif_mining_drone_job_output_output_alloys_3
+		minerals = @pif_jobs_mining_drone_resources_produces_minerals_a91cfb8dfcc57289
+		alloys = @pif_jobs_mining_drone_resources_produces_alloys_e6752f63a9e82cd7
 	}
 	produces = {
 		trigger = {
-			planet = {
-				has_planet_flag = has_material_requisitorium
-			}
+			has_carrier_flag = has_material_requisitorium
 		}
-		minerals = @pif_mining_drone_job_output_output_minerals_4
+		minerals = @pif_jobs_mining_drone_resources_produces_minerals_f3670cbb06ec9a4a
 	}
 	produces = {
 		trigger = {
-			exists = planet
-			planet = {
+			colony? = {
 				miner_is_thermoforger_trigger = yes
 			}
 		}
-		minerals = @pif_mining_drone_job_output_output_minerals_5
-		alloys = @pif_mining_drone_job_output_output_alloys_6
+		minerals = @pif_jobs_mining_drone_resources_produces_minerals_28a88e6db5619352
+		alloys = @pif_jobs_mining_drone_resources_produces_alloys_b9639ca171aea9fd
 	}
 	upkeep = {
 		trigger = {
-			exists = planet
-			planet = {
+			colony? = {
 				miner_is_thermoforger_trigger = yes
 			}
 		}
-		energy = @pif_mining_drone_job_upkeep_upkeep_energy_1
+		energy = @pif_jobs_mining_drone_resources_upkeep_energy_6dcf1f6e586f3533
 	}
 }
-
 overlord_resources = {
 	category = planet_requisitioned_minerals
 	produces = {
 		trigger = {
-			planet = {
-				has_planet_flag = has_material_requisitorium
+			colony = {
+				has_carrier_flag = has_material_requisitorium
 			}
 		}
-		minerals = @pif_mining_drone_overlord_output_overlord_output_minerals_1
+		minerals = @pif_jobs_mining_drone_overlord_resources_produces_minerals_0cec2fff363b0694
 	}
 }

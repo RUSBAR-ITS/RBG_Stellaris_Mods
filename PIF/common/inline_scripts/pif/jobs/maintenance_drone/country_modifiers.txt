@@ -1,6 +1,10 @@
-# PIF job category: COUNTRY_MODIFIERS
-# Vanilla job: maintenance_drone
-# Vanilla class: special_other
-# Vanilla source: pop_jobs/04_gestalt_jobs.txt
-
-# Empty PIF job category hook.
+triggered_country_modifier = {
+	potential = {
+		owner? = {
+			has_active_tenet = tenet_militia_conscription
+			is_nomadic = yes
+		}
+	}
+	shipclass_starbase_hull_mult = @pif_jobs_maintenance_drone_triggered_country_modifier_shipclass_starbase_hull_mult_c82f50962f775869
+	mult = owner.modifier:tenet_militia_conscription_arkship_hull_modifier
+}

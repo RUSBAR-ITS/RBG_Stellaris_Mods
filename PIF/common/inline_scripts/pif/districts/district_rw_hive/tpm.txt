@@ -1,14 +1,6 @@
-# PIF category: TPM
-# Vanilla district: district_rw_hive
-# Vanilla source: districts/04_ringworld_districts.txt
-
-triggered_planet_modifier = {
-	potential = {
-		always = yes
-	}
-	planet_housing_add = @pif_district_rw_hive_housing_planet_housing_add
+planet_modifier = {
+	planet_housing_add = @pif_districts_district_rw_hive_planet_modifier_planet_housing_add
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -17,10 +9,9 @@ triggered_planet_modifier = {
 		}
 	}
 	modifier = {
-		planet_housing_add = @pif_district_rw_hive_housing_planet_housing_add_2
+		planet_housing_add = @pif_districts_district_rw_hive_triggered_planet_modifier_modifier_planet_housing_add_df0fa74ef1805287
 	}
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -29,19 +20,17 @@ triggered_planet_modifier = {
 		}
 	}
 	modifier = {
-		planet_housing_add = @pif_district_rw_hive_housing_planet_housing_add_2
+		planet_housing_add = @pif_districts_district_rw_hive_triggered_planet_modifier_modifier_planet_housing_add_1cfdee3e439de7f2
 	}
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
 	}
 	modifier = {
-		job_coordinator_add = @pif_district_rw_hive_jobs_job_coordinator_add
+		job_coordinator_add = @pif_districts_district_rw_hive_triggered_planet_modifier_modifier_job_coordinator_add_dcb53e9f32ec7974
 	}
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -50,10 +39,9 @@ triggered_planet_modifier = {
 		}
 	}
 	modifier = {
-		planet_housing_add = @pif_district_rw_hive_housing_planet_housing_add_2
+		planet_housing_add = @pif_districts_district_rw_hive_triggered_planet_modifier_modifier_planet_housing_add_11897c68fb509bd5
 	}
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -62,6 +50,6 @@ triggered_planet_modifier = {
 		}
 	}
 	modifier = {
-		job_production_overseer_add = @pif_district_rw_hive_jobs_job_production_overseer_add
+		job_production_overseer_add = @pif_districts_district_rw_hive_triggered_planet_modifier_modifier_job_production_overseer_add_26295dad310bad07
 	}
 }

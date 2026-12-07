@@ -1,7 +1,3 @@
-# PIF category: TPM
-# Vanilla district: district_mindlink
-# Vanilla source: districts/00_special_districts.txt
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -10,17 +6,12 @@ triggered_planet_modifier = {
 			has_tradition = tr_purity_finish
 		}
 	}
-	planet_building_build_speed_mult = @pif_district_mindlink_infrastructure_effects_planet_building_build_speed_mult
-	planet_decision_enact_speed_mult = @pif_district_mindlink_infrastructure_effects_planet_decision_enact_speed_mult
+	planet_building_build_speed_mult = @pif_districts_district_mindlink_triggered_planet_modifier_planet_building_build_speed_mult_9f9683fa61e49152
+	planet_decision_enact_speed_mult = @pif_districts_district_mindlink_triggered_planet_modifier_planet_decision_enact_speed_mult_2180c8b8b6cd95eb
 }
-
-triggered_planet_modifier = {
-	potential = {
-		always = yes
-	}
-	planet_housing_add = @pif_district_mindlink_housing_planet_housing_add
+planet_modifier = {
+	planet_housing_add = @pif_districts_district_mindlink_planet_modifier_planet_housing_add
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -29,10 +20,9 @@ triggered_planet_modifier = {
 		}
 	}
 	modifier = {
-		job_transference_volunteer_add = @pif_district_mindlink_jobs_job_transference_volunteer_add
+		job_transference_volunteer_add = @pif_districts_district_mindlink_triggered_planet_modifier_modifier_job_transference_volunteer_ad_e66a555e2003bc79
 	}
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -41,11 +31,10 @@ triggered_planet_modifier = {
 		}
 	}
 	modifier = {
-		planet_housing_add = @pif_district_mindlink_housing_planet_housing_add_2
-		job_transference_drone_add = @pif_district_mindlink_jobs_job_transference_drone_add
+		planet_housing_add = @pif_districts_district_mindlink_triggered_planet_modifier_modifier_planet_housing_add_61b08514cb3fb302
+		job_transference_drone_add = @pif_districts_district_mindlink_triggered_planet_modifier_modifier_job_transference_drone_add_cb76e5910492e210
 	}
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -54,10 +43,9 @@ triggered_planet_modifier = {
 		}
 	}
 	modifier = {
-		planet_housing_add = @pif_district_mindlink_housing_planet_housing_add_3
+		planet_housing_add = @pif_districts_district_mindlink_triggered_planet_modifier_modifier_planet_housing_add_a84b4faac190a718
 	}
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -66,10 +54,9 @@ triggered_planet_modifier = {
 		}
 	}
 	modifier = {
-		planet_housing_add = @pif_district_mindlink_housing_planet_housing_add_4
+		planet_housing_add = @pif_districts_district_mindlink_triggered_planet_modifier_modifier_planet_housing_add_a1758f6cc4976c39
 	}
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -78,10 +65,9 @@ triggered_planet_modifier = {
 		}
 	}
 	modifier = {
-		planet_housing_add = @pif_district_mindlink_housing_planet_housing_add_4
+		planet_housing_add = @pif_districts_district_mindlink_triggered_planet_modifier_modifier_planet_housing_add_df0fa74ef1805287
 	}
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -93,6 +79,6 @@ triggered_planet_modifier = {
 		}
 	}
 	modifier = {
-		planet_housing_add = @pif_district_mindlink_housing_planet_housing_add_4
+		planet_housing_add = @pif_districts_district_mindlink_triggered_planet_modifier_modifier_planet_housing_add_4b1431f102ac33c9
 	}
 }

@@ -1,8 +1,54 @@
-# PIF building category: TPM
-# Vanilla building: aesthetic_wonders_holomuseum
-# Vanilla class: special
-# Vanilla source: buildings/21_grand_archive_buildings.txt
-
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_wilderness_empire = yes
+			has_tradition = tr_purity_finish
+		}
+	}
+	planet_building_build_speed_mult = @pif_buildings_aesthetic_wonders_holomuseum_triggered_planet_modifier_planet_building_build_speed_mult_9f9683fa61e49152
+	planet_decision_enact_speed_mult = @pif_buildings_aesthetic_wonders_holomuseum_triggered_planet_modifier_planet_decision_enact_speed_mult_2180c8b8b6cd95eb
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_regular_empire = yes
+		}
+	}
+	job_entertainer_add = @pif_buildings_aesthetic_wonders_holomuseum_triggered_planet_modifier_job_entertainer_add_7833e11a82ef8c81
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_gestalt = yes
+		}
+	}
+	job_logistics_drone_add = @pif_buildings_aesthetic_wonders_holomuseum_triggered_planet_modifier_job_logistics_drone_add_be18144cd2d02603
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_gestalt = yes
+			has_active_tradition = tr_logistics_2
+		}
+	}
+	job_logistics_drone_add = @pif_buildings_aesthetic_wonders_holomuseum_triggered_planet_modifier_job_logistics_drone_add_ce2f3c00dc2f8ca6
+	mult = @pif_buildings_aesthetic_wonders_holomuseum_triggered_planet_modifier_mult_63ddfedc20fdcaf1
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_regular_empire = yes
+		}
+	}
+	planet_entertainers_unity_produces_add = @pif_buildings_aesthetic_wonders_holomuseum_triggered_planet_modifier_planet_entertainers_unity_produces_add_ecfc83fcd067473a
+	planet_entertainers_physics_research_produces_add = @pif_buildings_aesthetic_wonders_holomuseum_triggered_planet_modifier_planet_entertainers_physics_research_p_617a075a74c7e4f5
+	planet_entertainers_consumer_goods_upkeep_add = @pif_buildings_aesthetic_wonders_holomuseum_triggered_planet_modifier_planet_entertainers_consumer_goods_upk_4607b667ed97665d
+}
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -11,11 +57,10 @@ triggered_planet_modifier = {
 			has_ascension_perk = ap_archaeoengineers
 		}
 	}
-	job_entertainer_add = @pif_aesthetic_wonders_holomuseum_jobs_job_entertainer_add_1
-	planet_entertainers_unity_produces_add = @pif_aesthetic_wonders_holomuseum_economic_modifiers_planet_entertainers_unity_produces_add_2
-	planet_entertainers_physics_research_produces_add = @pif_aesthetic_wonders_holomuseum_economic_modifiers_planet_entertainers_physics_research_produces_add_3
+	job_entertainer_add = @pif_buildings_aesthetic_wonders_holomuseum_triggered_planet_modifier_job_entertainer_add_f7f5fc298697ee85
+	planet_entertainers_unity_produces_add = @pif_buildings_aesthetic_wonders_holomuseum_triggered_planet_modifier_planet_entertainers_unity_produces_add_7ac894caddfa1e76
+	planet_entertainers_physics_research_produces_add = @pif_buildings_aesthetic_wonders_holomuseum_triggered_planet_modifier_planet_entertainers_physics_research_p_a9535cf3816c8012
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -23,12 +68,11 @@ triggered_planet_modifier = {
 			is_gestalt = yes
 		}
 	}
-	job_evaluator_add = @pif_aesthetic_wonders_holomuseum_jobs_job_evaluator_add_2
-	planet_evaluators_unity_produces_add = @pif_aesthetic_wonders_holomuseum_economic_modifiers_planet_evaluators_unity_produces_add_5
-	planet_evaluators_physics_research_produces_add = @pif_aesthetic_wonders_holomuseum_economic_modifiers_planet_evaluators_physics_research_produces_add_6
-	planet_evaluators_minerals_upkeep_add = @pif_aesthetic_wonders_holomuseum_economic_modifiers_planet_evaluators_minerals_upkeep_add_7
+	job_evaluator_add = @pif_buildings_aesthetic_wonders_holomuseum_triggered_planet_modifier_job_evaluator_add_ace1ac363072397d
+	planet_evaluators_unity_produces_add = @pif_buildings_aesthetic_wonders_holomuseum_triggered_planet_modifier_planet_evaluators_unity_produces_add_8ad8dcbfbf3f803b
+	planet_evaluators_physics_research_produces_add = @pif_buildings_aesthetic_wonders_holomuseum_triggered_planet_modifier_planet_evaluators_physics_research_pro_4cc7eb28cdb56847
+	planet_evaluators_minerals_upkeep_add = @pif_buildings_aesthetic_wonders_holomuseum_triggered_planet_modifier_planet_evaluators_minerals_upkeep_add_0c614a80c0c55d3e
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -37,7 +81,7 @@ triggered_planet_modifier = {
 			has_ascension_perk = ap_archaeoengineers
 		}
 	}
-	job_evaluator_add = @pif_aesthetic_wonders_holomuseum_jobs_job_evaluator_add_2
-	planet_evaluators_unity_produces_add = @pif_aesthetic_wonders_holomuseum_economic_modifiers_planet_evaluators_unity_produces_add_5
-	planet_evaluators_physics_research_produces_add = @pif_aesthetic_wonders_holomuseum_economic_modifiers_planet_evaluators_physics_research_produces_add_6
+	job_evaluator_add = @pif_buildings_aesthetic_wonders_holomuseum_triggered_planet_modifier_job_evaluator_add_65a9a7bbc908fdd0
+	planet_evaluators_unity_produces_add = @pif_buildings_aesthetic_wonders_holomuseum_triggered_planet_modifier_planet_evaluators_unity_produces_add_58cdaf8175eea799
+	planet_evaluators_physics_research_produces_add = @pif_buildings_aesthetic_wonders_holomuseum_triggered_planet_modifier_planet_evaluators_physics_research_pro_208778eb32f16744
 }

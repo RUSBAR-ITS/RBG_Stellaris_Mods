@@ -1,9 +1,7 @@
-# Planetary Infrastructure Framework (PIF)
-# Generated from vanilla districts/00_urban_districts.txt
-# Object class: real
-
+@base_cost = 300
+@city_cost = 500
 district_city = {
-	base_buildtime = @pif_district_city_construction_build_time_days
+	base_buildtime = @pif_districts_district_city_base_buildtime
 	default_starting_district = yes
 	overlay_icon = GFX_district_government
 	show_on_uncolonized = {
@@ -22,14 +20,8 @@ district_city = {
 	}
 	triggered_name = {
 		trigger = {
-			num_zones = {
-				type = zone_research_unity
-				value > 0
-			}
-			num_zones = {
-				type = zone_industrial
-				value > 0
-			}
+			has_any_research_unity_zone = yes
+			has_mixed_industrial_zone = yes
 			exists = owner
 			owner = {
 				num_owned_planets = 1
@@ -39,14 +31,8 @@ district_city = {
 	}
 	triggered_name = {
 		trigger = {
-			num_zones = {
-				type = zone_research_unity
-				value > 0
-			}
-			num_zones = {
-				type = zone_industrial
-				value > 0
-			}
+			has_any_research_unity_zone = yes
+			has_mixed_industrial_zone = yes
 			exists = owner
 			owner = {
 				is_spiritualist = yes
@@ -56,10 +42,7 @@ district_city = {
 	}
 	triggered_name = {
 		trigger = {
-			num_zones = {
-				type = zone_research_unity
-				value > 0
-			}
+			has_any_research_unity_zone = yes
 			num_zones = {
 				type = zone_foundry
 				value > 0
@@ -73,10 +56,7 @@ district_city = {
 	}
 	triggered_name = {
 		trigger = {
-			num_zones = {
-				type = zone_research_unity
-				value > 0
-			}
+			has_any_research_unity_zone = yes
 			num_zones = {
 				type = zone_factory
 				value > 0
@@ -90,10 +70,7 @@ district_city = {
 	}
 	triggered_name = {
 		trigger = {
-			num_zones = {
-				type = zone_research_unity
-				value > 0
-			}
+			has_any_research_unity_zone = yes
 			OR = {
 				num_zones = {
 					type = zone_research
@@ -110,10 +87,7 @@ district_city = {
 	}
 	triggered_name = {
 		trigger = {
-			num_zones = {
-				type = zone_research_unity
-				value > 0
-			}
+			has_any_research_unity_zone = yes
 			num_zones = {
 				type = zone_fortress
 				value > 0
@@ -127,10 +101,7 @@ district_city = {
 	}
 	triggered_name = {
 		trigger = {
-			num_zones = {
-				type = zone_research_unity
-				value > 0
-			}
+			has_any_research_unity_zone = yes
 			num_zones = {
 				type = zone_unity_spiritualist
 				value > 0
@@ -144,10 +115,7 @@ district_city = {
 	}
 	triggered_name = {
 		trigger = {
-			num_zones = {
-				type = zone_research_unity
-				value > 0
-			}
+			has_any_research_unity_zone = yes
 			num_zones = {
 				type = zone_trade
 				value > 0
@@ -209,10 +177,7 @@ district_city = {
 						value > 0
 					}
 				}
-				num_zones = {
-					type = zone_research_unity
-					value > 0
-				}
+				has_any_research_unity_zone = yes
 			}
 			exists = owner
 			owner = {
@@ -257,10 +222,7 @@ district_city = {
 	}
 	triggered_name = {
 		trigger = {
-			num_zones = {
-				type = zone_industrial
-				value > 0
-			}
+			has_mixed_industrial_zone = yes
 			num_zones = {
 				type = zone_unity_spiritualist
 				value > 0
@@ -287,23 +249,14 @@ district_city = {
 	}
 	triggered_name = {
 		trigger = {
-			num_zones = {
-				type = zone_research_unity
-				value > 0
-			}
-			num_zones = {
-				type = zone_industrial
-				value > 0
-			}
+			has_any_research_unity_zone = yes
+			has_mixed_industrial_zone = yes
 		}
 		text = city_research_bureaucracy_industrial_1
 	}
 	triggered_name = {
 		trigger = {
-			num_zones = {
-				type = zone_research_unity
-				value > 0
-			}
+			has_any_research_unity_zone = yes
 			num_zones = {
 				type = zone_foundry
 				value > 0
@@ -313,10 +266,7 @@ district_city = {
 	}
 	triggered_name = {
 		trigger = {
-			num_zones = {
-				type = zone_research_unity
-				value > 0
-			}
+			has_any_research_unity_zone = yes
 			num_zones = {
 				type = zone_factory
 				value > 0
@@ -326,10 +276,7 @@ district_city = {
 	}
 	triggered_name = {
 		trigger = {
-			num_zones = {
-				type = zone_research_unity
-				value > 0
-			}
+			has_any_research_unity_zone = yes
 			OR = {
 				num_zones = {
 					type = zone_research
@@ -342,10 +289,7 @@ district_city = {
 	}
 	triggered_name = {
 		trigger = {
-			num_zones = {
-				type = zone_research_unity
-				value > 0
-			}
+			has_any_research_unity_zone = yes
 			num_zones = {
 				type = zone_fortress
 				value > 0
@@ -355,10 +299,7 @@ district_city = {
 	}
 	triggered_name = {
 		trigger = {
-			num_zones = {
-				type = zone_research_unity
-				value > 0
-			}
+			has_any_research_unity_zone = yes
 			num_zones = {
 				type = zone_unity
 				value > 0
@@ -368,10 +309,7 @@ district_city = {
 	}
 	triggered_name = {
 		trigger = {
-			num_zones = {
-				type = zone_research_unity
-				value > 0
-			}
+			has_any_research_unity_zone = yes
 			num_zones = {
 				type = zone_trade
 				value > 0
@@ -450,10 +388,7 @@ district_city = {
 						value > 0
 					}
 				}
-				num_zones = {
-					type = zone_research_unity
-					value > 0
-				}
+				has_any_research_unity_zone = yes
 			}
 		}
 		text = city_research_bureaucracy_1
@@ -586,10 +521,7 @@ district_city = {
 	}
 	triggered_name = {
 		trigger = {
-			num_zones = {
-				type = zone_industrial
-				value > 0
-			}
+			has_mixed_industrial_zone = yes
 			num_zones = {
 				type = zone_foundry
 				value > 0
@@ -599,10 +531,7 @@ district_city = {
 	}
 	triggered_name = {
 		trigger = {
-			num_zones = {
-				type = zone_industrial
-				value > 0
-			}
+			has_mixed_industrial_zone = yes
 			num_zones = {
 				type = zone_factory
 				value > 0
@@ -612,10 +541,7 @@ district_city = {
 	}
 	triggered_name = {
 		trigger = {
-			num_zones = {
-				type = zone_industrial
-				value > 0
-			}
+			has_mixed_industrial_zone = yes
 			OR = {
 				num_zones = {
 					type = zone_research
@@ -628,10 +554,7 @@ district_city = {
 	}
 	triggered_name = {
 		trigger = {
-			num_zones = {
-				type = zone_industrial
-				value > 0
-			}
+			has_mixed_industrial_zone = yes
 			num_zones = {
 				type = zone_fortress
 				value > 0
@@ -641,10 +564,7 @@ district_city = {
 	}
 	triggered_name = {
 		trigger = {
-			num_zones = {
-				type = zone_industrial
-				value > 0
-			}
+			has_mixed_industrial_zone = yes
 			num_zones = {
 				type = zone_unity
 				value > 0
@@ -654,10 +574,7 @@ district_city = {
 	}
 	triggered_name = {
 		trigger = {
-			num_zones = {
-				type = zone_industrial
-				value > 0
-			}
+			has_mixed_industrial_zone = yes
 			num_zones = {
 				type = zone_trade
 				value > 0
@@ -668,10 +585,7 @@ district_city = {
 	triggered_name = {
 		trigger = {
 			OR = {
-				num_zones = {
-					type = zone_industrial
-					value > 0
-				}
+				has_mixed_industrial_zone = yes
 				AND = {
 					num_zones = {
 						type = zone_foundry
@@ -756,14 +670,8 @@ district_city = {
 	}
 	triggered_flavor_desc = {
 		trigger = {
-			num_zones = {
-				type = zone_research_unity
-				value > 0
-			}
-			num_zones = {
-				type = zone_industrial
-				value > 0
-			}
+			has_any_research_unity_zone = yes
+			has_mixed_industrial_zone = yes
 			exists = owner
 			owner = {
 				num_owned_planets = 1
@@ -773,14 +681,8 @@ district_city = {
 	}
 	triggered_flavor_desc = {
 		trigger = {
-			num_zones = {
-				type = zone_research_unity
-				value > 0
-			}
-			num_zones = {
-				type = zone_industrial
-				value > 0
-			}
+			has_any_research_unity_zone = yes
+			has_mixed_industrial_zone = yes
 			exists = owner
 			owner = {
 				is_spiritualist = yes
@@ -790,10 +692,7 @@ district_city = {
 	}
 	triggered_flavor_desc = {
 		trigger = {
-			num_zones = {
-				type = zone_research_unity
-				value > 0
-			}
+			has_any_research_unity_zone = yes
 			num_zones = {
 				type = zone_foundry
 				value > 0
@@ -807,10 +706,7 @@ district_city = {
 	}
 	triggered_flavor_desc = {
 		trigger = {
-			num_zones = {
-				type = zone_research_unity
-				value > 0
-			}
+			has_any_research_unity_zone = yes
 			num_zones = {
 				type = zone_factory
 				value > 0
@@ -824,10 +720,7 @@ district_city = {
 	}
 	triggered_flavor_desc = {
 		trigger = {
-			num_zones = {
-				type = zone_research_unity
-				value > 0
-			}
+			has_any_research_unity_zone = yes
 			OR = {
 				num_zones = {
 					type = zone_research
@@ -844,10 +737,7 @@ district_city = {
 	}
 	triggered_flavor_desc = {
 		trigger = {
-			num_zones = {
-				type = zone_research_unity
-				value > 0
-			}
+			has_any_research_unity_zone = yes
 			num_zones = {
 				type = zone_fortress
 				value > 0
@@ -861,10 +751,7 @@ district_city = {
 	}
 	triggered_flavor_desc = {
 		trigger = {
-			num_zones = {
-				type = zone_research_unity
-				value > 0
-			}
+			has_any_research_unity_zone = yes
 			num_zones = {
 				type = zone_unity_spiritualist
 				value > 0
@@ -874,10 +761,7 @@ district_city = {
 	}
 	triggered_flavor_desc = {
 		trigger = {
-			num_zones = {
-				type = zone_research_unity
-				value > 0
-			}
+			has_any_research_unity_zone = yes
 			num_zones = {
 				type = zone_trade
 				value > 0
@@ -959,10 +843,7 @@ district_city = {
 	}
 	triggered_flavor_desc = {
 		trigger = {
-			num_zones = {
-				type = zone_industrial
-				value > 0
-			}
+			has_mixed_industrial_zone = yes
 			num_zones = {
 				type = zone_unity_spiritualist
 				value > 0
@@ -985,23 +866,14 @@ district_city = {
 	}
 	triggered_flavor_desc = {
 		trigger = {
-			num_zones = {
-				type = zone_research_unity
-				value > 0
-			}
-			num_zones = {
-				type = zone_industrial
-				value > 0
-			}
+			has_any_research_unity_zone = yes
+			has_mixed_industrial_zone = yes
 		}
 		text = city_research_bureaucracy_industrial_1_desc
 	}
 	triggered_flavor_desc = {
 		trigger = {
-			num_zones = {
-				type = zone_research_unity
-				value > 0
-			}
+			has_any_research_unity_zone = yes
 			num_zones = {
 				type = zone_foundry
 				value > 0
@@ -1011,10 +883,7 @@ district_city = {
 	}
 	triggered_flavor_desc = {
 		trigger = {
-			num_zones = {
-				type = zone_research_unity
-				value > 0
-			}
+			has_any_research_unity_zone = yes
 			num_zones = {
 				type = zone_factory
 				value > 0
@@ -1024,10 +893,7 @@ district_city = {
 	}
 	triggered_flavor_desc = {
 		trigger = {
-			num_zones = {
-				type = zone_research_unity
-				value > 0
-			}
+			has_any_research_unity_zone = yes
 			OR = {
 				num_zones = {
 					type = zone_research
@@ -1040,10 +906,7 @@ district_city = {
 	}
 	triggered_flavor_desc = {
 		trigger = {
-			num_zones = {
-				type = zone_research_unity
-				value > 0
-			}
+			has_any_research_unity_zone = yes
 			num_zones = {
 				type = zone_fortress
 				value > 0
@@ -1053,10 +916,7 @@ district_city = {
 	}
 	triggered_flavor_desc = {
 		trigger = {
-			num_zones = {
-				type = zone_research_unity
-				value > 0
-			}
+			has_any_research_unity_zone = yes
 			num_zones = {
 				type = zone_unity
 				value > 0
@@ -1066,10 +926,7 @@ district_city = {
 	}
 	triggered_flavor_desc = {
 		trigger = {
-			num_zones = {
-				type = zone_research_unity
-				value > 0
-			}
+			has_any_research_unity_zone = yes
 			num_zones = {
 				type = zone_trade
 				value > 0
@@ -1276,10 +1133,7 @@ district_city = {
 	}
 	triggered_flavor_desc = {
 		trigger = {
-			num_zones = {
-				type = zone_industrial
-				value > 0
-			}
+			has_mixed_industrial_zone = yes
 			num_zones = {
 				type = zone_foundry
 				value > 0
@@ -1289,10 +1143,7 @@ district_city = {
 	}
 	triggered_flavor_desc = {
 		trigger = {
-			num_zones = {
-				type = zone_industrial
-				value > 0
-			}
+			has_mixed_industrial_zone = yes
 			num_zones = {
 				type = zone_factory
 				value > 0
@@ -1302,10 +1153,7 @@ district_city = {
 	}
 	triggered_flavor_desc = {
 		trigger = {
-			num_zones = {
-				type = zone_industrial
-				value > 0
-			}
+			has_mixed_industrial_zone = yes
 			OR = {
 				num_zones = {
 					type = zone_research
@@ -1318,10 +1166,7 @@ district_city = {
 	}
 	triggered_flavor_desc = {
 		trigger = {
-			num_zones = {
-				type = zone_industrial
-				value > 0
-			}
+			has_mixed_industrial_zone = yes
 			num_zones = {
 				type = zone_fortress
 				value > 0
@@ -1331,10 +1176,7 @@ district_city = {
 	}
 	triggered_flavor_desc = {
 		trigger = {
-			num_zones = {
-				type = zone_industrial
-				value > 0
-			}
+			has_mixed_industrial_zone = yes
 			num_zones = {
 				type = zone_unity
 				value > 0
@@ -1348,10 +1190,7 @@ district_city = {
 	}
 	triggered_flavor_desc = {
 		trigger = {
-			num_zones = {
-				type = zone_industrial
-				value > 0
-			}
+			has_mixed_industrial_zone = yes
 			num_zones = {
 				type = zone_trade
 				value > 0
@@ -1362,10 +1201,7 @@ district_city = {
 	triggered_flavor_desc = {
 		trigger = {
 			OR = {
-				num_zones = {
-					type = zone_industrial
-					value > 0
-				}
+				has_mixed_industrial_zone = yes
 				AND = {
 					num_zones = {
 						type = zone_foundry

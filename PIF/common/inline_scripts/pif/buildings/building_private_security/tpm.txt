@@ -1,8 +1,27 @@
-# PIF building category: TPM
-# Vanilla building: building_private_security
-# Vanilla class: branch
-# Vanilla source: buildings/14_branch_office_buildings.txt
-
+triggered_planet_modifier = {
+	potential = {
+		owner = {
+			NOT = {
+				has_valid_civic = civic_dystopian_society
+			}
+		}
+		branch_office_owner = {
+			is_legit_or_legal_criminal = yes
+		}
+	}
+	job_enforcer_add = @pif_buildings_building_private_security_triggered_planet_modifier_job_enforcer_add_38ae6afe8ec4ca61
+}
+triggered_planet_modifier = {
+	potential = {
+		owner = {
+			has_valid_civic = civic_dystopian_society
+		}
+		branch_office_owner = {
+			is_legit_or_legal_criminal = yes
+		}
+	}
+	job_dystopian_enforcer_add = @pif_buildings_building_private_security_triggered_planet_modifier_job_dystopian_enforcer_add_fd31916c39ecb5bb
+}
 triggered_planet_modifier = {
 	potential = {
 		owner = {
@@ -14,11 +33,10 @@ triggered_planet_modifier = {
 			is_illegal_criminal = yes
 		}
 	}
-	job_criminal_add = @pif_building_private_security_jobs_job_criminal_add_3
-	job_enforcer_add = @pif_building_private_security_jobs_job_enforcer_add_4
-	planet_crime_add = @pif_building_private_security_planet_state_planet_crime_add_2
+	job_criminal_add = @pif_buildings_building_private_security_triggered_planet_modifier_job_criminal_add_9dfc5f42a88d0f8c
+	job_enforcer_add = @pif_buildings_building_private_security_triggered_planet_modifier_job_enforcer_add_edb6fe4247dd3c5f
+	planet_crime_add = @pif_buildings_building_private_security_triggered_planet_modifier_planet_crime_add_8ed28f193db8feba
 }
-
 triggered_planet_modifier = {
 	potential = {
 		owner = {
@@ -28,7 +46,64 @@ triggered_planet_modifier = {
 			is_illegal_criminal = yes
 		}
 	}
-	job_criminal_add = @pif_building_private_security_jobs_job_criminal_add_3
-	job_dystopian_enforcer_add = @pif_building_private_security_jobs_job_dystopian_enforcer_add_5
-	planet_crime_add = @pif_building_private_security_planet_state_planet_crime_add_2
+	job_criminal_add = @pif_buildings_building_private_security_triggered_planet_modifier_job_criminal_add_086a7af84198ebe6
+	job_dystopian_enforcer_add = @pif_buildings_building_private_security_triggered_planet_modifier_job_dystopian_enforcer_add_6eca90b631382577
+	planet_crime_add = @pif_buildings_building_private_security_triggered_planet_modifier_planet_crime_add_0fa038119d592a43
+}
+triggered_planet_modifier = {
+	potential = {
+		always = yes
+	}
+	planet_enforcers_trade_produces_add = @pif_buildings_building_private_security_triggered_planet_modifier_planet_enforcers_trade_produces_add_db04f5db03e1ebba
+}
+triggered_planet_modifier = {
+	potential = {
+		branch_office_owner = {
+			is_illegal_criminal = yes
+		}
+	}
+	planet_criminals_trade_produces_add = @pif_buildings_building_private_security_triggered_planet_modifier_planet_criminals_trade_produces_add_59d6a17699cb71a8
+}
+triggered_planet_modifier = {
+	potential = {
+		branch_office_owner = {
+			has_valid_civic = civic_indentured_assets
+		}
+	}
+	planet_enforcers_trade_produces_add = @pif_buildings_building_private_security_triggered_planet_modifier_planet_enforcers_trade_produces_add_913e88d97b9a7e93
+}
+triggered_planet_modifier = {
+	potential = {
+		branch_office_owner = {
+			has_valid_civic = civic_indentured_assets
+			is_illegal_criminal = yes
+		}
+	}
+	planet_criminals_trade_produces_add = @pif_buildings_building_private_security_triggered_planet_modifier_planet_criminals_trade_produces_add_45fecee5b6567654
+}
+triggered_planet_modifier = {
+	potential = {
+		branch_office_owner = {
+			has_valid_civic = civic_corporate_genetic_identification
+		}
+	}
+	planet_enforcers_trade_produces_add = @pif_buildings_building_private_security_triggered_planet_modifier_planet_enforcers_trade_produces_add_15f8588911fcb58b
+}
+triggered_planet_modifier = {
+	potential = {
+		branch_office_owner = {
+			has_valid_civic = civic_corporate_genetic_identification
+			is_illegal_criminal = yes
+		}
+	}
+	planet_criminals_trade_produces_add = @pif_buildings_building_private_security_triggered_planet_modifier_planet_criminals_trade_produces_add_221b911115ebce0b
+}
+triggered_planet_modifier = {
+	potential = {
+		branch_office_owner = {
+			is_criminal_syndicate = yes
+			is_legit_or_legal_criminal = yes
+		}
+	}
+	planet_crime_floor_add = @pif_buildings_building_private_security_triggered_planet_modifier_planet_crime_floor_add_a4c1e7f3181b2493
 }

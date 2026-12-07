@@ -1,47 +1,54 @@
-# PIF building category: ECONOMIC_MODIFIERS
-# Vanilla building: building_corporate_embassy
-# Vanilla class: branch
-# Vanilla source: buildings/14_branch_office_buildings.txt
-
 triggered_planet_modifier = {
 	potential = {
 		always = yes
 	}
-	planet_politicians_trade_produces_add = @pif_building_corporate_embassy_economic_modifiers_planet_politicians_trade_produces_add_1
+	planet_politicians_trade_produces_add = @pif_buildings_building_corporate_embassy_triggered_planet_modifier_planet_politicians_trade_produces_add_9027a7909a93efa3
 }
-
 triggered_planet_modifier = {
 	potential = {
 		branch_office_owner = {
 			has_valid_civic = civic_brand_loyalty
 		}
 	}
-	planet_politicians_trade_produces_add = @pif_building_corporate_embassy_economic_modifiers_planet_politicians_trade_produces_add_1
+	planet_politicians_trade_produces_add = @pif_buildings_building_corporate_embassy_triggered_planet_modifier_planet_politicians_trade_produces_add_aa800f9a39883993
 }
-
 triggered_planet_modifier = {
 	potential = {
 		branch_office_owner = {
 			has_valid_civic = civic_corporate_guided_sapience
 		}
 	}
-	planet_politicians_trade_produces_add = @pif_building_corporate_embassy_economic_modifiers_planet_politicians_trade_produces_add_1
+	planet_politicians_trade_produces_add = @pif_buildings_building_corporate_embassy_triggered_planet_modifier_planet_politicians_trade_produces_add_5b73e8d8ed614523
 }
-
 triggered_planet_modifier = {
 	potential = {
 		branch_office_owner = {
 			has_civic = civic_worker_coop
 		}
 	}
-	planet_politicians_trade_produces_add = @pif_building_corporate_embassy_economic_modifiers_planet_politicians_trade_produces_add_1
+	planet_politicians_trade_produces_add = @pif_buildings_building_corporate_embassy_triggered_planet_modifier_planet_politicians_trade_produces_add_4cf61f304662abe8
 }
-
 triggered_planet_modifier = {
 	potential = {
 		branch_office_owner = {
 			has_valid_civic = civic_secret_societies_corporate
 		}
 	}
-	planet_politicians_trade_produces_add = @pif_building_corporate_embassy_economic_modifiers_planet_politicians_trade_produces_add_1
+	planet_politicians_trade_produces_add = @pif_buildings_building_corporate_embassy_triggered_planet_modifier_planet_politicians_trade_produces_add_df66f223854c87c7
+}
+triggered_planet_modifier = {
+	potential = {
+		branch_office_owner = {
+			has_valid_civic = civic_corporate_open_stars_sovereignty
+		}
+	}
+	planet_politicians_trade_produces_add = @pif_buildings_building_corporate_embassy_triggered_planet_modifier_planet_politicians_trade_produces_add_e5669bf9059113ae
+}
+triggered_planet_modifier = {
+	potential = {
+		branch_office_owner = {
+			has_valid_civic = civic_social_concord_corporate
+		}
+	}
+	planet_politicians_trade_produces_add = @pif_buildings_building_corporate_embassy_triggered_planet_modifier_planet_politicians_trade_produces_add_a92d2d983b7e5858
 }

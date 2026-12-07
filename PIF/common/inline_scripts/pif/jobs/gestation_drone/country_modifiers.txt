@@ -1,11 +1,3 @@
-# PIF job category: COUNTRY_MODIFIERS
-# Vanilla job: gestation_drone
-# Vanilla class: complex_drone
-# Vanilla source: pop_jobs/04_gestalt_jobs.txt
-
-triggered_country_modifier = {
-	potential = {
-		always = yes
-	}
-	logistic_growth_mult = @pif_gestation_drone_country_modifiers_logistic_growth_mult_1
+country_modifier = {
+	logistic_growth_mult = @pif_jobs_gestation_drone_country_modifier_logistic_growth_mult
 }

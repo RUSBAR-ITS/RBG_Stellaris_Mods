@@ -1,0 +1,24 @@
+resources = {
+	category = planet_buildings
+	cost = {
+		trigger = {
+			from? = {
+				is_nomadic = no
+			}
+		}
+		minerals = @pif_buildings_building_golden_museum_resources_cost_minerals_5485ea415f208bd8
+	}
+	cost = {
+		trigger = {
+			from? = {
+				is_nomadic = yes
+			}
+		}
+		alloys = @pif_buildings_building_golden_museum_resources_cost_alloys_c458cfce19bb4533
+		mult = @pif_buildings_building_golden_museum_resources_cost_mult_fcb71f4454f04bff
+	}
+	upkeep = {
+		energy = @pif_buildings_building_golden_museum_resources_upkeep_energy_cd570cc3f84c7df5
+		mult = @pif_buildings_building_golden_museum_resources_upkeep_mult_81ee36c05a5b7d5e
+	}
+}

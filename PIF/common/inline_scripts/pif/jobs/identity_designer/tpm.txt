@@ -1,6 +1,7 @@
-# PIF job category: TPM
-# Vanilla job: identity_designer
-# Vanilla class: specialist
-# Vanilla source: pop_jobs/13_machine_age_jobs.txt
-
-# Empty PIF job category hook.
+triggered_planet_modifier = {
+	potential = {
+		always = yes
+	}
+	branch_office_value_mult = @pif_jobs_identity_designer_triggered_planet_modifier_branch_office_value_mult_8575af2b7798b68f
+	mult = value:roboticist_branch_office_value_mult
+}

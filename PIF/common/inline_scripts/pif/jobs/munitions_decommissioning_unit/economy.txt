@@ -1,13 +1,8 @@
-# PIF job category: ECONOMY
-# Vanilla job: munitions_decommissioning_unit
-# Vanilla class: complex_drone
-# Vanilla source: pop_jobs/11_astral_planes_jobs.txt
-
 resources = {
 	category = planet_researchers
 	produces = {
-		alloys = @pif_munitions_decommissioning_unit_job_output_output_alloys_1
-		engineering_research = @pif_munitions_decommissioning_unit_job_output_output_engineering_research_2
+		alloys = @pif_jobs_munitions_decommissioning_unit_resources_produces_alloys_79255fa61720a643
+		engineering_research = @pif_jobs_munitions_decommissioning_unit_resources_produces_engineering_research_4f56fc404aebf828
 	}
 	produces = {
 		trigger = {
@@ -18,7 +13,7 @@ resources = {
 				}
 			}
 		}
-		minor_artifacts = @pif_munitions_decommissioning_unit_job_output_output_minor_artifacts_3
+		minor_artifacts = @pif_jobs_munitions_decommissioning_unit_resources_produces_minor_artifacts_1e80ad6a8278e4d4
 	}
 	produces = {
 		trigger = {
@@ -27,9 +22,9 @@ resources = {
 				has_ascension_perk = ap_archaeoengineers
 			}
 		}
-		minor_artifacts = @pif_munitions_decommissioning_unit_job_output_output_minor_artifacts_4
+		minor_artifacts = @pif_jobs_munitions_decommissioning_unit_resources_produces_minor_artifacts_5a8b22020820d23b
 	}
 	upkeep = {
-		food = @pif_munitions_decommissioning_unit_job_upkeep_upkeep_food_1
+		food = @pif_jobs_munitions_decommissioning_unit_resources_upkeep_food_f4782a7f0023bee3
 	}
 }

@@ -1,6 +1,81 @@
-# PIF job category: TPM
-# Vanilla job: warrior_drone
-# Vanilla class: complex_drone
-# Vanilla source: pop_jobs/04_gestalt_jobs.txt
-
-# Empty PIF job category hook.
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			is_nomadic = no
+		}
+	}
+	planet_defense_armies_add = @pif_jobs_warrior_drone_triggered_planet_modifier_planet_defense_armies_add_5c02d8734f4eb78a
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			any_owned_leader = {
+				is_councilor = yes
+				has_trait = leader_trait_bellicose
+			}
+		}
+	}
+	planet_defense_armies_add = @pif_jobs_warrior_drone_triggered_planet_modifier_planet_defense_armies_add_13d4ef9836a06a33
+	mult = value:bellicose_naval_cap
+}
+triggered_planet_modifier = {
+	modifier = {
+		planet_stability_add = @pif_jobs_warrior_drone_triggered_planet_modifier_modifier_planet_stability_add_31f967ae04893b7e
+	}
+	mult = colony.modifier:job_soldier_stability_add
+}
+triggered_planet_modifier = {
+	potential = {
+		colony? = {
+			exists = owner
+			owner = {
+				has_tradition = "tr_modularity_3"
+			}
+		}
+	}
+	planet_stability_add = @pif_jobs_warrior_drone_triggered_planet_modifier_planet_stability_add_c146e2f07a4e7773
+}
+triggered_planet_modifier = {
+	potential = {
+		has_councilor = {
+			COUNCILOR = "councilor_private_military_companies"
+		}
+	}
+	planet_stability_add = @pif_jobs_warrior_drone_triggered_planet_modifier_planet_stability_add_74f8d8123cc025a8
+	mult = value:councilor_level|TYPE|councilor_private_military_companies|
+}
+triggered_planet_modifier = {
+	potential = {
+		soldier_is_missile_crew_trigger = yes
+	}
+	weapon_type_explosive_weapon_damage_mult = @pif_jobs_warrior_drone_triggered_planet_modifier_weapon_type_explosive_weapon_damage_mu_223f52fcc5060f0f
+}
+triggered_planet_modifier = {
+	potential = {
+		soldier_is_ammunition_loader_trigger = yes
+	}
+	weapon_type_kinetic_weapon_damage_mult = @pif_jobs_warrior_drone_triggered_planet_modifier_weapon_type_kinetic_weapon_damage_mult_0b0f7c886ed25d89
+}
+triggered_planet_modifier = {
+	potential = {
+		soldier_is_laser_gunner_trigger = yes
+	}
+	weapon_type_energy_weapon_damage_mult = @pif_jobs_warrior_drone_triggered_planet_modifier_weapon_type_energy_weapon_damage_mult_5177e29685a2b5d3
+}
+triggered_planet_modifier = {
+	potential = {
+		soldier_is_flight_deck_crew_trigger = yes
+	}
+	weapon_type_strike_craft_weapon_damage_mult = @pif_jobs_warrior_drone_triggered_planet_modifier_weapon_type_strike_craft_weapon_damage_8a615727439ef310
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			has_active_tenet = tenet_autonomy
+			is_nomadic = yes
+		}
+	}
+	planet_amenities_no_happiness_add = @pif_jobs_warrior_drone_triggered_planet_modifier_planet_amenities_no_happiness_add_9e0234c2df59f0f3
+	mult = owner.modifier:tenet_autonomy_amenities_modifier
+}

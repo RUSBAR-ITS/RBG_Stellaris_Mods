@@ -1,14 +1,23 @@
-# PIF building category: ECONOMY
-# Vanilla building: primal_arena
-# Vanilla class: special
-# Vanilla source: buildings/21_grand_archive_buildings.txt
-
 resources = {
 	category = planet_buildings
 	cost = {
-		minerals = @pif_primal_arena_cost_cost_minerals_1
+		trigger = {
+			from? = {
+				is_nomadic = no
+			}
+		}
+		minerals = @pif_buildings_primal_arena_resources_cost_minerals_5485ea415f208bd8
+	}
+	cost = {
+		trigger = {
+			from? = {
+				is_nomadic = yes
+			}
+		}
+		alloys = @pif_buildings_primal_arena_resources_cost_alloys_c458cfce19bb4533
+		mult = @pif_buildings_primal_arena_resources_cost_mult_fcb71f4454f04bff
 	}
 	upkeep = {
-		energy = @pif_primal_arena_upkeep_upkeep_energy_1
+		energy = @pif_buildings_primal_arena_resources_upkeep_energy_cd570cc3f84c7df5
 	}
 }

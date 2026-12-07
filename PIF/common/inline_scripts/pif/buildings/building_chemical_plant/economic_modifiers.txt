@@ -1,27 +1,17 @@
-# PIF building category: ECONOMIC_MODIFIERS
-# Vanilla building: building_chemical_plant
-# Vanilla class: regular
-# Vanilla source: buildings/04_manufacturing_buildings.txt
-
-triggered_planet_modifier = {
-	potential = {
-		always = yes
-	}
-	industrial_jobs_volatile_motes_produces_add = @pif_building_chemical_plant_economic_modifiers_industrial_jobs_volatile_motes_produces_add_1
+planet_modifier = {
+	industrial_jobs_volatile_motes_produces_add = @pif_buildings_building_chemical_plant_planet_modifier_industrial_jobs_volatile_motes_produces_add
 }
-
 triggered_planet_modifier = {
 	potential = {
 		industrial_jobs_are_catalytic_trigger = no
 	}
-	planet_metallurgists_minerals_upkeep_add = @pif_building_chemical_plant_economic_modifiers_planet_metallurgists_minerals_upkeep_add_2
-	planet_artisans_minerals_upkeep_add = @pif_building_chemical_plant_economic_modifiers_planet_artisans_minerals_upkeep_add_3
+	planet_metallurgists_minerals_upkeep_add = @pif_buildings_building_chemical_plant_triggered_planet_modifier_planet_metallurgists_minerals_upkeep_a_1810948aeff61548
+	planet_artisans_minerals_upkeep_add = @pif_buildings_building_chemical_plant_triggered_planet_modifier_planet_artisans_minerals_upkeep_add_5bd683afc86375de
 }
-
 triggered_planet_modifier = {
 	potential = {
 		industrial_jobs_are_catalytic_trigger = yes
 	}
-	planet_metallurgists_food_upkeep_add = @pif_building_chemical_plant_economic_modifiers_planet_metallurgists_food_upkeep_add_4
-	planet_artisans_food_upkeep_add = @pif_building_chemical_plant_economic_modifiers_planet_artisans_food_upkeep_add_5
+	planet_metallurgists_food_upkeep_add = @pif_buildings_building_chemical_plant_triggered_planet_modifier_planet_metallurgists_food_upkeep_add_43bc4137b9354039
+	planet_artisans_food_upkeep_add = @pif_buildings_building_chemical_plant_triggered_planet_modifier_planet_artisans_food_upkeep_add_4d51728a319c37a5
 }

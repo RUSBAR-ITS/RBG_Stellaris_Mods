@@ -1,14 +1,21 @@
-# PIF zone category: TPM
-# Vanilla zone: zone_resort_grand_museum
-# Vanilla source: zones/00_zones.txt
-
 triggered_district_planet_modifier = {
 	potential = {
 		exists = owner
+		owner = {
+			is_gestalt = no
+		}
 	}
-	job_bureaucrat_add = @pif_zone_resort_grand_museum_jobs_unity_admin_job_amount_job_bureaucrat_add_1
+	job_culture_worker_add = @pif_zones_zone_resort_grand_museum_triggered_district_planet_modifier_job_culture_worker_add_176e926e49b09288
 }
-
 triggered_district_planet_modifier = {
-	planet_housing_add = @pif_zone_resort_grand_museum_housing_planet_housing_add_1
+	potential = {
+		exists = owner
+		owner = {
+			is_gestalt = yes
+		}
+	}
+	job_culture_worker_gestalt_add = @pif_zones_zone_resort_grand_museum_triggered_district_planet_modifier_job_culture_worker_gestalt_ad_d248029c4eb4065c
+}
+triggered_district_planet_modifier = {
+	planet_housing_add = @pif_zones_zone_resort_grand_museum_triggered_district_planet_modifier_planet_housing_add_a8b68f8b403566e0
 }

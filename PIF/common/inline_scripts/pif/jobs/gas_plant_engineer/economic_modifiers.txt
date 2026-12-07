@@ -1,15 +1,10 @@
-# PIF job category: ECONOMIC_MODIFIERS
-# Vanilla job: gas_plant_engineer
-# Vanilla class: specialist
-# Vanilla source: pop_jobs/06_event_jobs.txt
-
 triggered_planet_modifier = {
 	potential = {
-		planet = {
+		colony? = {
 			has_deposit = d_spore_vents
 		}
 	}
 	modifier = {
-		planet_jobs_exotic_gases_produces_mult = @pif_gas_plant_engineer_economic_modifiers_planet_jobs_exotic_gases_produces_mult_1
+		planet_jobs_exotic_gases_produces_mult = @pif_jobs_gas_plant_engineer_triggered_planet_modifier_modifier_planet_jobs_exotic_gases_prod_62d337997a7c36ea
 	}
 }

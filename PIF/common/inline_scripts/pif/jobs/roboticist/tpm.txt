@@ -1,47 +1,113 @@
-# PIF job category: TPM
-# Vanilla job: roboticist
-# Vanilla class: specialist
-# Vanilla source: pop_jobs/02_specialist_jobs.txt
-
+triggered_planet_modifier = {
+	planet_pop_assembly_add = @pif_jobs_roboticist_triggered_planet_modifier_planet_pop_assembly_add
+}
 triggered_planet_modifier = {
 	potential = {
-		exists = owner
-		owner = {
+		owner? = {
+			exists = ruler
+			ruler = {
+				has_trait = leader_trait_legendary_great_inventor
+			}
+			NOT = {
+				has_valid_civic = civic_dystopian_society
+			}
+		}
+	}
+	planet_amenities_add = @pif_jobs_roboticist_triggered_planet_modifier_planet_amenities_add_d374b26f8d8e5477
+	mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			exists = ruler
+			ruler = {
+				has_trait = leader_trait_legendary_great_inventor_2
+			}
+			NOT = {
+				has_valid_civic = civic_dystopian_society
+			}
+		}
+	}
+	planet_amenities_add = @pif_jobs_roboticist_triggered_planet_modifier_planet_amenities_add_38f44a0b7aae15ad
+	mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			exists = ruler
+			ruler = {
+				has_trait = leader_trait_legendary_great_inventor_3
+			}
+			NOT = {
+				has_valid_civic = civic_dystopian_society
+			}
+		}
+	}
+	planet_amenities_add = @pif_jobs_roboticist_triggered_planet_modifier_planet_amenities_add_4f4e48b4aa3c6fd9
+	mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			has_tradition = tr_modularity_2
+		}
+	}
+	planet_pop_assembly_add = @pif_jobs_roboticist_triggered_planet_modifier_planet_pop_assembly_add_5f5c28aeb9ac8356
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			has_active_tradition = tr_synthetics_prefabricated_components
+			NOT = {
+				has_valid_civic = civic_dystopian_society
+			}
+		}
+	}
+	planet_amenities_add = @pif_jobs_roboticist_triggered_planet_modifier_planet_amenities_add_38af0f1952e1fafc
+	mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
 			has_active_tradition = tr_cybernetics_metabolic_reprocessing
 		}
 	}
-	fake_pop_growth_mod = @pif_roboticist_tpm_fake_pop_growth_mod_1
+	fake_pop_growth_mod = @pif_jobs_roboticist_triggered_planet_modifier_fake_pop_growth_mod_685d5e0f1b87f47b
 }
-
 triggered_planet_modifier = {
 	potential = {
-		exists = owner
-		owner = {
+		check_modifier_value = {
+			modifier = job_roboticist_branch_office_value_mult
+			value > 0
+		}
+	}
+	branch_office_value_mult = @pif_jobs_roboticist_triggered_planet_modifier_branch_office_value_mult_bcb143a8c72f7083
+	mult = value:roboticist_branch_office_value_mult
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
 			has_policy_flag = computation_core_production
 		}
 	}
-	foundry_jobs_bonus_workforce_mult = @pif_roboticist_tpm_foundry_jobs_bonus_workforce_mult_2
-	artisan_jobs_bonus_workforce_mult = @pif_roboticist_tpm_artisan_jobs_bonus_workforce_mult_3
+	foundry_jobs_bonus_workforce_mult = @pif_jobs_roboticist_triggered_planet_modifier_foundry_jobs_bonus_workforce_mult_0e133ad0abfc69fd
+	artisan_jobs_bonus_workforce_mult = @pif_jobs_roboticist_triggered_planet_modifier_artisan_jobs_bonus_workforce_mult_a56cece465705c69
 }
-
 triggered_planet_modifier = {
 	potential = {
-		exists = owner
-		owner = {
+		owner? = {
 			has_policy_flag = computation_core_stability
 		}
 	}
-	bureaucrat_jobs_bonus_workforce_mult = @pif_roboticist_tpm_bureaucrat_jobs_bonus_workforce_mult_4
+	bureaucrat_jobs_bonus_workforce_mult = @pif_jobs_roboticist_triggered_planet_modifier_bureaucrat_jobs_bonus_workforce_mult_962d325d83f6a91c
 }
-
 triggered_planet_modifier = {
 	potential = {
-		exists = owner
-		owner = {
+		owner? = {
 			has_policy_flag = computation_core_research
 		}
 	}
-	physicist_jobs_bonus_workforce_mult = @pif_roboticist_tpm_physicist_jobs_bonus_workforce_mult_5
-	biologist_jobs_bonus_workforce_mult = @pif_roboticist_tpm_biologist_jobs_bonus_workforce_mult_6
-	engineer_jobs_bonus_workforce_mult = @pif_roboticist_tpm_engineer_jobs_bonus_workforce_mult_7
+	physicist_jobs_bonus_workforce_mult = @pif_jobs_roboticist_triggered_planet_modifier_physicist_jobs_bonus_workforce_mult_95828246fdbc53fb
+	biologist_jobs_bonus_workforce_mult = @pif_jobs_roboticist_triggered_planet_modifier_biologist_jobs_bonus_workforce_mult_8f395396a7aa59c5
+	engineer_jobs_bonus_workforce_mult = @pif_jobs_roboticist_triggered_planet_modifier_engineer_jobs_bonus_workforce_mult_5e7292dd95c7e3ec
 }

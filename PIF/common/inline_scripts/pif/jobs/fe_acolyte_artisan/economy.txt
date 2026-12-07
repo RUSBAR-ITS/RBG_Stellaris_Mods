@@ -1,27 +1,22 @@
-# PIF job category: ECONOMY
-# Vanilla job: fe_acolyte_artisan
-# Vanilla class: special_other
-# Vanilla source: pop_jobs/07_fallen_empire_jobs.txt
-
 resources = {
 	category = planet_jobs
 	produces = {
-		consumer_goods = @pif_fe_acolyte_artisan_job_output_output_consumer_goods_1
+		consumer_goods = @pif_jobs_fe_acolyte_artisan_resources_produces_consumer_goods_25fe0406706663f7
 	}
 	produces = {
 		trigger = {
-			planet = {
+			colony? = {
 				has_active_building = building_factory_2
 			}
 		}
-		consumer_goods = @pif_fe_acolyte_artisan_job_output_output_consumer_goods_2
+		consumer_goods = @pif_jobs_fe_acolyte_artisan_resources_produces_consumer_goods_aa84d879e2953a3a
 	}
 	produces = {
 		trigger = {
-			planet = {
+			colony? = {
 				has_active_building = building_factory_3
 			}
 		}
-		consumer_goods = @pif_fe_acolyte_artisan_job_output_output_consumer_goods_3
+		consumer_goods = @pif_jobs_fe_acolyte_artisan_resources_produces_consumer_goods_6176d9a9b1b7575e
 	}
 }

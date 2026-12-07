@@ -1,14 +1,6 @@
-# PIF category: TPM
-# Vanilla district: district_prison
-# Vanilla source: districts/00_urban_districts.txt
-
-triggered_planet_modifier = {
-	potential = {
-		always = yes
-	}
-	planet_housing_add = @pif_district_prison_housing_planet_housing_add
+planet_modifier = {
+	planet_housing_add = @pif_districts_district_prison_planet_modifier_planet_housing_add
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -17,10 +9,9 @@ triggered_planet_modifier = {
 		}
 	}
 	modifier = {
-		planet_housing_add = @pif_district_prison_housing_planet_housing_add_2
+		planet_housing_add = @pif_districts_district_prison_triggered_planet_modifier_modifier_planet_housing_add_a84b4faac190a718
 	}
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -29,10 +20,9 @@ triggered_planet_modifier = {
 		}
 	}
 	modifier = {
-		planet_housing_add = @pif_district_prison_housing_planet_housing_add_3
+		planet_housing_add = @pif_districts_district_prison_triggered_planet_modifier_modifier_planet_housing_add_a1758f6cc4976c39
 	}
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -41,10 +31,9 @@ triggered_planet_modifier = {
 		}
 	}
 	modifier = {
-		planet_housing_add = @pif_district_prison_housing_planet_housing_add_3
+		planet_housing_add = @pif_districts_district_prison_triggered_planet_modifier_modifier_planet_housing_add_df0fa74ef1805287
 	}
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -56,10 +45,9 @@ triggered_planet_modifier = {
 		}
 	}
 	modifier = {
-		planet_housing_add = @pif_district_prison_housing_planet_housing_add_4
+		planet_housing_add = @pif_districts_district_prison_triggered_planet_modifier_modifier_planet_housing_add_4b1431f102ac33c9
 	}
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -70,9 +58,8 @@ triggered_planet_modifier = {
 			}
 		}
 	}
-	job_enforcer_add = @pif_district_prison_jobs_job_enforcer_add
+	job_enforcer_add = @pif_districts_district_prison_triggered_planet_modifier_job_enforcer_add_8b8f2ed2905b4af0
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -81,9 +68,8 @@ triggered_planet_modifier = {
 			has_valid_civic = civic_dystopian_society
 		}
 	}
-	job_dystopian_enforcer_add = @pif_district_prison_jobs_job_dystopian_enforcer_add
+	job_dystopian_enforcer_add = @pif_districts_district_prison_triggered_planet_modifier_job_dystopian_enforcer_add_0af7f6d72592f5c1
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -92,6 +78,6 @@ triggered_planet_modifier = {
 		}
 	}
 	modifier = {
-		job_production_overseer_add = @pif_district_prison_jobs_job_production_overseer_add
+		job_production_overseer_add = @pif_districts_district_prison_triggered_planet_modifier_modifier_job_production_overseer_add_26295dad310bad07
 	}
 }

@@ -1,25 +1,18 @@
-# PIF job category: ECONOMY
-# Vanilla job: calculator_physicist
-# Vanilla class: complex_drone
-# Vanilla source: pop_jobs/04_gestalt_jobs.txt
-
 resources = {
 	category = planet_physicists
 	produces = {
 		trigger = {
-			exists = planet
-			planet = {
+			colony? = {
 				physicist_is_extradimensional_research_unit_trigger = no
 			}
 		}
-		physics_research = @pif_calculator_physicist_job_output_output_physics_research_1
+		physics_research = @pif_jobs_calculator_physicist_resources_produces_physics_research_6ce6a3ea7563cbd7
 	}
 	produces = {
 		trigger = {
-			exists = planet
-			planet = {
+			colony? = {
 				physicist_is_astrometeorologist_trigger = yes
-				solar_system = {
+				solar_system? = {
 					OR = {
 						has_environmental_effects = yes
 						has_star_flag = storm_system
@@ -27,120 +20,106 @@ resources = {
 				}
 			}
 		}
-		physics_research = @pif_calculator_physicist_job_output_output_physics_research_2
+		physics_research = @pif_jobs_calculator_physicist_resources_produces_physics_research_58368f7528eb7f30
 	}
 	produces = {
 		trigger = {
-			exists = planet
-			planet = {
+			colony? = {
 				physicist_is_extradimensional_research_unit_trigger = yes
 			}
 		}
-		alloys = @pif_calculator_physicist_job_output_output_alloys_3
-		minerals = @pif_calculator_physicist_job_output_output_minerals_4
-		physics_research = @pif_calculator_physicist_job_output_output_physics_research_1
-		multiplier = planet.value:materiality_engine_produces_mult
+		alloys = @pif_jobs_calculator_physicist_resources_produces_alloys_7b13e0fac838aceb
+		minerals = @pif_jobs_calculator_physicist_resources_produces_minerals_8a02c0072a49998f
+		physics_research = @pif_jobs_calculator_physicist_resources_produces_physics_research_217bbeeeae826a20
+		multiplier = colony.value:materiality_engine_produces_mult
 	}
 	upkeep = {
 		trigger = {
-			exists = owner
-			owner = {
+			owner? = {
 				is_hive_empire = no
 			}
-			exists = planet
-			planet = {
+			colony? = {
 				physicist_is_extradimensional_research_unit_trigger = no
 			}
 		}
-		energy = @pif_calculator_physicist_job_upkeep_upkeep_energy_1
+		energy = @pif_jobs_calculator_physicist_resources_upkeep_energy_8b9be09f277dcf3a
 	}
 	upkeep = {
 		trigger = {
-			exists = owner
-			owner = {
+			owner? = {
 				is_hive_empire = no
 			}
-			planet = {
-				has_planet_flag = has_science_ministry
-			}
+			has_carrier_flag = has_science_ministry
 		}
-		energy = @pif_calculator_physicist_job_upkeep_upkeep_energy_2
+		energy = @pif_jobs_calculator_physicist_resources_upkeep_energy_b04201edb65d7fbd
 	}
 	upkeep = {
 		trigger = {
-			exists = owner
-			owner = {
+			owner? = {
 				is_hive_empire = yes
 			}
 		}
-		minerals = @pif_calculator_physicist_job_upkeep_upkeep_minerals_3
+		minerals = @pif_jobs_calculator_physicist_resources_upkeep_minerals_e1e0ba70345e8d12
 	}
 	upkeep = {
 		trigger = {
-			exists = owner
-			owner = {
+			owner? = {
 				is_hive_empire = yes
 			}
-			planet = {
-				has_planet_flag = has_science_ministry
-			}
+			has_carrier_flag = has_science_ministry
 		}
-		minerals = @pif_calculator_physicist_job_upkeep_upkeep_minerals_4
+		minerals = @pif_jobs_calculator_physicist_resources_upkeep_minerals_4145d28c200b8fd8
 	}
 	produces = {
 		trigger = {
 			physicist_is_space_time_researcher_trigger = yes
 		}
-		physics_research = @pif_calculator_physicist_job_output_output_physics_research_5
-		sr_dark_matter = @pif_calculator_physicist_job_output_output_sr_dark_matter_6
+		physics_research = @pif_jobs_calculator_physicist_resources_produces_physics_research_add44dd717ba1d52
+		sr_dark_matter = @pif_jobs_calculator_physicist_resources_produces_sr_dark_matter_bd7c8ac2224d70f2
 	}
 	upkeep = {
 		trigger = {
 			physicist_is_space_time_researcher_trigger = yes
-			exists = owner
-			owner = {
+			owner? = {
 				is_hive_empire = yes
 			}
 		}
-		minerals = @pif_calculator_physicist_job_upkeep_upkeep_minerals_3
+		minerals = @pif_jobs_calculator_physicist_resources_upkeep_minerals_7b23504516eaf178
 	}
 	upkeep = {
 		trigger = {
 			physicist_is_space_time_researcher_trigger = yes
-			exists = owner
-			owner = {
+			owner? = {
 				is_hive_empire = no
 			}
 		}
-		energy = @pif_calculator_physicist_job_upkeep_upkeep_energy_1
+		energy = @pif_jobs_calculator_physicist_resources_upkeep_energy_76b24d64fe596d70
 	}
 	upkeep = {
 		trigger = {
-			exists = planet
-			planet = {
+			colony? = {
 				physicist_is_extradimensional_research_unit_trigger = yes
 			}
 		}
-		sr_zro = @pif_calculator_physicist_job_upkeep_upkeep_sr_zro_5
+		sr_zro = @pif_jobs_calculator_physicist_resources_upkeep_sr_zro_3698805f2aa6e212
 	}
 }
-
 overlord_resources = {
 	category = planet_requisitioned_research
 	produces = {
 		trigger = {
-			planet = {
-				has_planet_flag = has_science_ministry
+			colony = {
+				has_carrier_flag = has_science_ministry
 			}
 		}
-		physics_research = @pif_calculator_physicist_overlord_output_overlord_output_physics_research_1
+		physics_research = @pif_jobs_calculator_physicist_overlord_resources_produces_physics_research_085c22964311bf4a
 	}
 	produces = {
 		trigger = {
-			planet = {
-				has_planet_flag = has_science_ministry
+			colony = {
+				has_carrier_flag = has_science_ministry
 				physicist_is_astrometeorologist_trigger = yes
-				solar_system = {
+				solar_system? = {
 					OR = {
 						has_environmental_effects = yes
 						has_star_flag = storm_system
@@ -148,6 +127,6 @@ overlord_resources = {
 				}
 			}
 		}
-		physics_research = @pif_calculator_physicist_overlord_output_overlord_output_physics_research_2
+		physics_research = @pif_jobs_calculator_physicist_overlord_resources_produces_physics_research_95d92bd6294484d8
 	}
 }

@@ -1,8 +1,21 @@
-# PIF building category: TPM
-# Vanilla building: building_robot_assembly_complex
-# Vanilla class: regular
-# Vanilla source: buildings/01_pop_assembly_buildings.txt
-
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_gestalt = no
+		}
+	}
+	job_roboticist_add = @pif_buildings_building_robot_assembly_complex_triggered_planet_modifier_job_roboticist_add_858019b9af6fe30d
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_gestalt = yes
+		}
+	}
+	job_replicator_add = @pif_buildings_building_robot_assembly_complex_triggered_planet_modifier_job_replicator_add_49709fb90aba44ca
+}
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -18,10 +31,20 @@ triggered_planet_modifier = {
 		}
 	}
 	modifier = {
-		auto_mod_monthly_add = @pif_building_robot_assembly_complex_tpm_auto_mod_monthly_add_1
+		auto_mod_monthly_add = @pif_buildings_building_robot_assembly_complex_triggered_planet_modifier_modifier_auto_mod_monthly_add_bd82bab0a4094d6e
 	}
 }
-
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			has_country_flag = synth_unscheduled_updates
+		}
+	}
+	modifier = {
+		planet_pop_assembly_mult = @pif_buildings_building_robot_assembly_complex_triggered_planet_modifier_modifier_planet_pop_assembly_mult_6434dcc64d7a6089
+	}
+}
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -30,7 +53,51 @@ triggered_planet_modifier = {
 		}
 	}
 	modifier = {
-		planet_pop_assembly_mult = @pif_building_robot_assembly_complex_pop_modifiers_planet_pop_assembly_mult_2
-		planet_stability_add = @pif_building_robot_assembly_complex_planet_state_planet_stability_add_4
+		planet_pop_assembly_mult = @pif_buildings_building_robot_assembly_complex_triggered_planet_modifier_modifier_planet_pop_assembly_mult_ba2ed5a5cdf5901e
+		planet_stability_add = @pif_buildings_building_robot_assembly_complex_triggered_planet_modifier_modifier_planet_stability_add_09c2569b90f268b9
+	}
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			has_country_flag = synth_focus_rulers
+		}
+	}
+	modifier = {
+		planet_jobs_ruler_produces_mult = @pif_buildings_building_robot_assembly_complex_triggered_planet_modifier_modifier_planet_jobs_ruler_produces_mu_5fee3421bd9b8385
+	}
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			has_country_flag = synth_focus_specialists
+		}
+	}
+	modifier = {
+		planet_jobs_specialist_produces_mult = @pif_buildings_building_robot_assembly_complex_triggered_planet_modifier_modifier_planet_jobs_specialist_produc_cc2eb9e8a9b9347b
+	}
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			has_country_flag = synth_focus_workers
+		}
+	}
+	modifier = {
+		planet_jobs_worker_produces_mult = @pif_buildings_building_robot_assembly_complex_triggered_planet_modifier_modifier_planet_jobs_worker_produces_m_7cd5b45eb595e4ab
+	}
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			has_country_flag = synth_focus_upkeep
+		}
+	}
+	modifier = {
+		planet_jobs_upkeep_mult = @pif_buildings_building_robot_assembly_complex_triggered_planet_modifier_modifier_planet_jobs_upkeep_mult_8d66b3a40ffe5aa0
 	}
 }

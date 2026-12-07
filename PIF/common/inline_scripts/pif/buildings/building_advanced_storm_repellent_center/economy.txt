@@ -1,16 +1,27 @@
-# PIF building category: ECONOMY
-# Vanilla building: building_advanced_storm_repellent_center
-# Vanilla class: regular
-# Vanilla source: buildings/19_cosmic_storm_buildings.txt
-
 resources = {
 	category = planet_buildings_storm_tech
 	cost = {
-		minerals = @pif_building_advanced_storm_repellent_center_cost_cost_minerals_1
-		rare_crystals = @pif_building_advanced_storm_repellent_center_cost_cost_rare_crystals_2
+		trigger = {
+			from? = {
+				is_nomadic = no
+			}
+		}
+		minerals = @pif_buildings_building_advanced_storm_repellent_center_resources_cost_minerals_59a0f0de51fde781
+	}
+	cost = {
+		trigger = {
+			from? = {
+				is_nomadic = yes
+			}
+		}
+		exotic_gases = @pif_buildings_building_advanced_storm_repellent_center_resources_cost_exotic_gases_677ebb6a2dbe407f
+		mult = @pif_buildings_building_advanced_storm_repellent_center_resources_cost_mult_ba276e84245abaa6
+	}
+	cost = {
+		rare_crystals = @pif_buildings_building_advanced_storm_repellent_center_resources_cost_rare_crystals_93ee4c14ebb285f4
 	}
 	upkeep = {
-		energy = @pif_building_advanced_storm_repellent_center_upkeep_upkeep_energy_1
-		rare_crystals = @pif_building_advanced_storm_repellent_center_upkeep_upkeep_rare_crystals_2
+		energy = @pif_buildings_building_advanced_storm_repellent_center_resources_upkeep_energy_e7674f5ab3c4c358
+		rare_crystals = @pif_buildings_building_advanced_storm_repellent_center_resources_upkeep_rare_crystals_85f85862c88adb40
 	}
 }

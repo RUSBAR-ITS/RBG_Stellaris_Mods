@@ -1,0 +1,30 @@
+is_capped_by_modifier = @pif_jobs_livestock_zoo_beast_infernal_is_capped_by_modifier
+possible_pre_triggers = {
+	is_sapient = yes
+	is_robotic = no
+}
+possible = {
+	exists = owner
+	OR = {
+		AND = {
+			has_citizenship_type = {
+				type = citizenship_slavery
+				country = owner
+			}
+			has_slavery_type = {
+				type = slavery_livestock
+			}
+		}
+		has_citizenship_type = {
+			type = citizenship_protected_drone
+			country = owner
+		}
+	}
+	colony = {
+		owner? = {
+			has_valid_civic = civic_warrior_culture
+		}
+		has_active_building = building_xeno_zoo
+	}
+	is_infernal = yes
+}

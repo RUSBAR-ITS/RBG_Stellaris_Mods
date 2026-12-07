@@ -1,68 +1,79 @@
-# PIF job category: PLANET_STATE
-# Vanilla job: physicist
-# Vanilla class: specialist
-# Vanilla source: pop_jobs/02_specialist_jobs.txt
-
 triggered_planet_modifier = {
 	potential = {
-		planet = {
+		owner? = {
+			has_active_tradition = tr_discovery_faith_in_science
+		}
+	}
+	planet_amenities_add = @pif_jobs_physicist_triggered_planet_modifier_planet_amenities_add_88e7b400a81269a5
+	mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+}
+triggered_planet_modifier = {
+	potential = {
+		leader? = {
+			has_trait = leader_trait_nomadic_caregiver
+		}
+		owner? = {
+			NOT = {
+				has_valid_civic = civic_dystopian_society
+			}
+		}
+	}
+	planet_amenities_add = @pif_jobs_physicist_triggered_planet_modifier_planet_amenities_add_66ffbfc5d674ac20
+	mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+}
+triggered_planet_modifier = {
+	potential = {
+		colony? = {
 			has_modifier = dportal_trade_normal
 		}
-		exists = owner
-		owner = {
+		owner? = {
 			NOT = {
 				has_valid_civic = civic_dystopian_society
 			}
 		}
 	}
-	planet_amenities_add = @pif_physicist_planet_state_planet_amenities_add_1
+	planet_amenities_add = @pif_jobs_physicist_triggered_planet_modifier_planet_amenities_add_f34609a7145ea581
 	mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
 }
-
 triggered_planet_modifier = {
 	potential = {
-		planet = {
+		colony? = {
 			has_modifier = dportal_trade_high
 		}
-		exists = owner
-		owner = {
+		owner? = {
 			NOT = {
 				has_valid_civic = civic_dystopian_society
 			}
 		}
 	}
-	planet_amenities_add = @pif_physicist_planet_state_planet_amenities_add_2
+	planet_amenities_add = @pif_jobs_physicist_triggered_planet_modifier_planet_amenities_add_a2347ca4f3f83c9d
 	mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
 }
-
 triggered_planet_modifier = {
 	potential = {
-		planet = {
+		colony? = {
 			has_modifier = dportal_trade_low
 		}
-		exists = owner
-		owner = {
+		owner? = {
 			NOT = {
 				has_valid_civic = civic_dystopian_society
 			}
 		}
 	}
-	planet_amenities_add = @pif_physicist_planet_state_planet_amenities_add_3
+	planet_amenities_add = @pif_jobs_physicist_triggered_planet_modifier_planet_amenities_add_3b7e14ba3dc87dbb
 	mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
 }
-
 triggered_planet_modifier = {
 	potential = {
-		planet = {
+		colony? = {
 			has_modifier = dportal_trade_crisis
 		}
-		exists = owner
-		owner = {
+		owner? = {
 			NOT = {
 				has_valid_civic = civic_dystopian_society
 			}
 		}
 	}
-	planet_amenities_add = @pif_physicist_planet_state_planet_amenities_add_4
+	planet_amenities_add = @pif_jobs_physicist_triggered_planet_modifier_planet_amenities_add_6ec0a8ecc0a5b104
 	mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
 }

@@ -1,10 +1,20 @@
-# PIF zone category: ECONOMY
-# Vanilla zone: zone_fortress_arcology
-# Vanilla source: zones/04_secondary_zones.txt
-
 resources = {
 	category = planet_zones
 	cost = {
-		minerals = @pif_zone_fortress_arcology_construction_zone_construction_cost_minerals_2
+		trigger = {
+			from? = {
+				is_nomadic = no
+			}
+		}
+		minerals = @pif_zones_zone_fortress_arcology_resources_cost_minerals_7491c97dc3acdb84
+	}
+	cost = {
+		trigger = {
+			from? = {
+				is_nomadic = yes
+			}
+		}
+		alloys = @pif_zones_zone_fortress_arcology_resources_cost_alloys_2f8a3b012487e5df
+		mult = @pif_zones_zone_fortress_arcology_resources_cost_mult_d827a33616433d19
 	}
 }

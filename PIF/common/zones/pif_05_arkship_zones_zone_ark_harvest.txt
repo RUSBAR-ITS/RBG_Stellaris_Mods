@@ -1,0 +1,13 @@
+zone_ark_harvest = {
+	icon = GFX_district_specialization_minerals
+	base_buildtime = @pif_zones_zone_ark_harvest_base_buildtime_89c57928f9b03a86
+	swap_type = district_ark_harvest
+	swap_type_weight = 5
+	max_buildings = @pif_zone_ark_harvest_building_capacity_max_buildings_1
+	inline_script = "pif/zones/zone_ark_harvest/availability"
+	inline_script = "pif/zones/zone_ark_harvest/zone_config"
+	inline_script = "pif/zones/zone_ark_harvest/economy"
+	inline_script = "pif/zones/zone_ark_harvest/tpm"
+	inline_script = "pif/zones/zone_ark_harvest/lifecycle"
+	inline_script = "pif/zones/zone_ark_harvest/ai"
+}

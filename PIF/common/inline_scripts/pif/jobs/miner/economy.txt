@@ -1,79 +1,66 @@
-# PIF job category: ECONOMY
-# Vanilla job: miner
-# Vanilla class: worker
-# Vanilla source: pop_jobs/03_worker_jobs.txt
-
 resources = {
 	category = planet_miners
 	produces = {
-		minerals = @pif_miner_job_output_output_minerals_1
+		minerals = @pif_jobs_miner_resources_produces_minerals_e09b3ae0d59f21c7
 	}
 	produces = {
 		trigger = {
-			exists = planet
-			planet = {
+			colony? = {
 				miner_is_scrap_miner_trigger = yes
 			}
 		}
-		minerals = @pif_miner_job_output_output_minerals_2
-		alloys = @pif_miner_job_output_output_alloys_3
+		minerals = @pif_jobs_miner_resources_produces_minerals_6ee0f417458e33e2
+		alloys = @pif_jobs_miner_resources_produces_alloys_1b04d7fce3618a2f
 	}
 	produces = {
 		trigger = {
-			exists = planet
-			planet = {
+			colony? = {
 				miner_is_cave_cleaner_trigger = yes
 			}
 		}
-		minerals = @pif_miner_job_output_output_minerals_4
+		minerals = @pif_jobs_miner_resources_produces_minerals_9c7d985e1dd22f73
 	}
 	produces = {
 		trigger = {
-			exists = planet
-			planet = {
+			colony? = {
 				miner_is_turtle_miner_trigger = yes
 			}
 		}
-		minerals = @pif_miner_job_output_output_minerals_5
-		food = @pif_miner_job_output_output_food_6
+		minerals = @pif_jobs_miner_resources_produces_minerals_09773f74ddad04f0
+		food = @pif_jobs_miner_resources_produces_food_e24b280b41b16c22
 	}
 	produces = {
 		trigger = {
-			planet = {
-				has_planet_flag = has_material_requisitorium
-			}
+			has_carrier_flag = has_material_requisitorium
 		}
-		minerals = @pif_miner_job_output_output_minerals_2
+		minerals = @pif_jobs_miner_resources_produces_minerals_f3670cbb06ec9a4a
 	}
 	produces = {
 		trigger = {
-			exists = planet
-			planet = {
+			colony? = {
 				miner_is_thermoforger_trigger = yes
 			}
 		}
-		minerals = @pif_miner_job_output_output_minerals_7
-		alloys = @pif_miner_job_output_output_alloys_8
+		minerals = @pif_jobs_miner_resources_produces_minerals_28a88e6db5619352
+		alloys = @pif_jobs_miner_resources_produces_alloys_b9639ca171aea9fd
 	}
 	upkeep = {
 		trigger = {
-			exists = planet
-			planet = {
+			colony? = {
 				miner_is_thermoforger_trigger = yes
 			}
 		}
-		energy = @pif_miner_job_upkeep_upkeep_energy_1
+		energy = @pif_jobs_miner_resources_upkeep_energy_6dcf1f6e586f3533
 	}
 }
-
 overlord_resources = {
 	category = planet_requisitioned_minerals
 	produces = {
 		trigger = {
-			planet = {
-				has_planet_flag = has_material_requisitorium
+			colony = {
+				has_carrier_flag = has_material_requisitorium
 			}
 		}
-		minerals = @pif_miner_overlord_output_overlord_output_minerals_1
+		minerals = @pif_jobs_miner_overlord_resources_produces_minerals_0cec2fff363b0694
 	}
 }

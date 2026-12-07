@@ -1,8 +1,3 @@
-# PIF job category: AVAILABILITY
-# Vanilla job: mortal_initiate
-# Vanilla class: worker
-# Vanilla source: pop_jobs/03_worker_jobs.txt
-
 possible_pre_triggers = {
 	has_owner = yes
 	is_sapient = yes
@@ -10,9 +5,7 @@ possible_pre_triggers = {
 	is_being_purged = no
 	is_being_assimilated = no
 }
-
 possible_precalc = can_fill_worker_job
-
 possible = {
 	NOR = {
 		has_trait = trait_mechanical

@@ -1,8 +1,14 @@
-# PIF building category: TPM
-# Vanilla building: building_spawning_pool
-# Vanilla class: regular
-# Vanilla source: buildings/01_pop_assembly_buildings.txt
-
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_hive_empire = yes
+		}
+	}
+	modifier = {
+		job_spawning_drone_add = @pif_buildings_building_spawning_pool_triggered_planet_modifier_modifier_job_spawning_drone_add_475dd49284d5ab9e
+	}
+}
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -14,10 +20,9 @@ triggered_planet_modifier = {
 		}
 	}
 	modifier = {
-		auto_mod_monthly_add = @pif_building_spawning_pool_tpm_auto_mod_monthly_add_1
+		auto_mod_monthly_add = @pif_buildings_building_spawning_pool_triggered_planet_modifier_modifier_auto_mod_monthly_add_12859e0a4256e82d
 	}
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -29,6 +34,17 @@ triggered_planet_modifier = {
 		}
 	}
 	modifier = {
-		auto_mod_monthly_add = @pif_building_spawning_pool_tpm_auto_mod_monthly_add_1
+		auto_mod_monthly_add = @pif_buildings_building_spawning_pool_triggered_planet_modifier_modifier_auto_mod_monthly_add_59ce6647c9b10503
+	}
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			has_active_tradition = tr_cybernetics_synaptic_sub_processing
+		}
+	}
+	modifier = {
+		job_augmentor_drone_add = @pif_buildings_building_spawning_pool_triggered_planet_modifier_modifier_job_augmentor_drone_add_6fe3d3e175f77052
 	}
 }

@@ -1,0 +1,20 @@
+resources = {
+	category = planet_traders
+	produces = {
+		trade = @pif_jobs_ark_waystation_trader_resources_produces_trade_eef2cad382c5c057
+	}
+	upkeep = {
+		consumer_goods = @pif_jobs_ark_waystation_trader_resources_upkeep_consumer_goods_d0964d7a743dd29e
+	}
+}
+overlord_resources = {
+	category = planet_corporate_franchising_meddling
+	produces = {
+		trigger = {
+			colony? = {
+				has_carrier_flag = has_franchise_headquarters
+			}
+		}
+		unity = @pif_jobs_ark_waystation_trader_overlord_resources_produces_unity_bc777338e8206381
+	}
+}

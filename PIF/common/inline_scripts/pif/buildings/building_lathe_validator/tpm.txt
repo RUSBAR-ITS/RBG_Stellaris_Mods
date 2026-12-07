@@ -1,12 +1,7 @@
-# PIF building category: TPM
-# Vanilla building: building_lathe_validator
-# Vanilla class: regular
-# Vanilla source: buildings/20_machine_age_buildings.txt
-
 triggered_country_modifier = {
 	potential = {
 		always = yes
 	}
-	category_computing_research_speed_mult = 0.01
+	category_computing_research_speed_mult = @pif_buildings_building_lathe_validator_triggered_country_modifier_category_computing_research_speed_mul_0bf1424919182393
 	mult = value:num_chip_slave_raw
 }

@@ -1,0 +1,13 @@
+resources = {
+	category = planet_professors
+	produces = {
+		trigger = {
+			exists = owner
+		}
+		unity = @pif_jobs_professor_resources_produces_unity_d3d29676974cbff4
+		society_research = @pif_jobs_professor_resources_produces_society_research_9bdec8086048cba7
+	}
+	upkeep = {
+		consumer_goods = @pif_jobs_professor_resources_upkeep_consumer_goods_94ef87aa09c098f4
+	}
+}

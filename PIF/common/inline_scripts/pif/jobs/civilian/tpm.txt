@@ -1,6 +1,81 @@
-# PIF job category: TPM
-# Vanilla job: civilian
-# Vanilla class: special_other
-# Vanilla source: pop_jobs/00_other_jobs.txt
-
-# Empty PIF job category hook.
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			is_pleasure_seeker_empire = no
+			NOR = {
+				has_valid_civic = civic_dystopian_society
+				has_active_tenet = tenet_hedonism
+			}
+		}
+	}
+	planet_amenities_add = @pif_jobs_civilian_triggered_planet_modifier_planet_amenities_add_da58082a9cc87ea5
+	mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_pacifist = yes
+		}
+		colony? = {
+			has_ethics_output = yes
+		}
+	}
+	planet_amenities_add = @pif_jobs_civilian_triggered_planet_modifier_planet_amenities_add_ab161b815ad44939
+	mult = value:scripted_modifier_ethics_weight_mult|MODIFIER|pop_job_amenities_mult|ETHIC|pacifist|
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_xenophobe = yes
+		}
+		colony? = {
+			has_ethics_output = yes
+		}
+	}
+	pop_citizen_happiness = @pif_jobs_civilian_triggered_planet_modifier_pop_citizen_happiness_ae0d9e622a265b88
+	mult = value:scripted_ethics_weight_mult|ETHIC|xenophobe|
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			is_xenophile = yes
+		}
+		colony? = {
+			has_ethics_output = yes
+		}
+	}
+	planet_pops_upkeep_mult = @pif_jobs_civilian_triggered_planet_modifier_planet_pops_upkeep_mult_375484475806f439
+	mult = value:scripted_ethics_weight_mult|ETHIC|xenophile|
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			has_active_tenet = tenet_hedonism
+			is_synthetic_empire = no
+		}
+	}
+	logistic_growth_mult = @pif_jobs_civilian_triggered_planet_modifier_logistic_growth_mult_f676296e598240a1
+	mult = owner.modifier:tenet_hedonism_logistic_growth_modifier
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			has_active_tenet = tenet_hedonism
+			is_synthetic_empire = yes
+		}
+	}
+	roboticist_jobs_bonus_workforce_mult = @pif_jobs_civilian_triggered_planet_modifier_roboticist_jobs_bonus_workforce_mult_9eb82411b4fca5b2
+	mult = owner.modifier:tenet_hedonism_roboticist_workforce_modifier
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			has_active_tenet = tenet_militia_conscription
+		}
+	}
+	planet_defense_armies_add = @pif_jobs_civilian_triggered_planet_modifier_planet_defense_armies_add_9b6b61087d3555a0
+	mult = owner.modifier:tenet_militia_conscription_defense_army_modifier
+}

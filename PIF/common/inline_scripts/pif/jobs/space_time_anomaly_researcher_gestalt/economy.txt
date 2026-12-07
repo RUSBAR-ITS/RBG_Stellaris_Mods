@@ -1,31 +1,24 @@
-# PIF job category: ECONOMY
-# Vanilla job: space_time_anomaly_researcher_gestalt
-# Vanilla class: complex_drone
-# Vanilla source: pop_jobs/06_event_jobs.txt
-
 resources = {
 	category = planet_researchers
 	produces = {
-		physics_research = @pif_space_time_anomaly_researcher_gestalt_job_output_output_physics_research_1
-		engineering_research = @pif_space_time_anomaly_researcher_gestalt_job_output_output_engineering_research_2
-		sr_dark_matter = @pif_space_time_anomaly_researcher_gestalt_job_output_output_sr_dark_matter_3
+		physics_research = @pif_jobs_space_time_anomaly_researcher_gestalt_resources_produces_physics_research_69db4e53f9b608d6
+		engineering_research = @pif_jobs_space_time_anomaly_researcher_gestalt_resources_produces_engineering_research_4f56fc404aebf828
+		sr_dark_matter = @pif_jobs_space_time_anomaly_researcher_gestalt_resources_produces_sr_dark_matter_07f5387452c68d8a
 	}
 	upkeep = {
 		trigger = {
-			exists = owner
-			owner = {
+			owner? = {
 				is_machine_empire = yes
 			}
 		}
-		energy = @pif_space_time_anomaly_researcher_gestalt_job_upkeep_upkeep_energy_1
+		energy = @pif_jobs_space_time_anomaly_researcher_gestalt_resources_upkeep_energy_99587f6d3b4e7cf9
 	}
 	upkeep = {
 		trigger = {
-			exists = owner
-			owner = {
+			owner? = {
 				is_hive_empire = yes
 			}
 		}
-		minerals = @pif_space_time_anomaly_researcher_gestalt_job_upkeep_upkeep_minerals_2
+		minerals = @pif_jobs_space_time_anomaly_researcher_gestalt_resources_upkeep_minerals_df4f823328b64406
 	}
 }

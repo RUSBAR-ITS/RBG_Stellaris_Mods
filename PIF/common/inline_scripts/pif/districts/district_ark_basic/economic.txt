@@ -1,0 +1,23 @@
+resources = {
+	category = planet_districts_farming
+	cost = {
+		alloys = @pif_districts_district_ark_basic_resources_cost_alloys_d74c53274fc4c6c6
+	}
+	cost = {
+		trigger = {
+			AND = {
+				exists = owner
+				owner = {
+					is_anglers_empire = yes
+				}
+				planet = {
+					has_climate = wet
+				}
+			}
+		}
+		alloys = @pif_districts_district_ark_basic_resources_cost_alloys_ef0ba4d335bf66f0
+	}
+	upkeep = {
+		energy = @pif_districts_district_ark_basic_resources_upkeep_energy_22a6374a53a682f9
+	}
+}

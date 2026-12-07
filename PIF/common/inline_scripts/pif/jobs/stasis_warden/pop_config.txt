@@ -1,93 +1,76 @@
-# PIF job category: POP_CONFIG
-# Vanilla job: stasis_warden
-# Vanilla class: specialist
-# Vanilla source: pop_jobs/06_event_jobs.txt
-
 tags = {
 	research
 	enforcer
 	crime
 }
-
 weight = {
-	weight = @pif_stasis_warden_job_weight_weight_1
+	weight = @pif_jobs_stasis_warden_weight_weight
 	modifier = {
-		mult = value:job_weights_modifier|JOB|enforcer|RESOURCE|unity|FACTOR|0.25|
 		owner = {
 			has_active_tradition = tr_domination_judgment_corps
 		}
 	}
 	modifier = {
-		factor = @pif_stasis_warden_job_weight_factor_2
-		planet = {
+		factor = @pif_jobs_stasis_warden_weight_modifier_factor_86ea593916c8aaec
+		colony? = {
 			planet_crime > 15
 		}
 	}
 	modifier = {
-		factor = @pif_stasis_warden_job_weight_factor_3
+		factor = @pif_jobs_stasis_warden_weight_modifier_factor_2f000044ede8dbae
 		has_citizenship_rights = no
 		NOT = {
 			has_trait = trait_mechanical
 		}
 	}
 	modifier = {
-		factor = @pif_stasis_warden_job_weight_factor_4
+		factor = @pif_jobs_stasis_warden_weight_modifier_factor_50720bf14b2e0106
 		has_trait = trait_resilient
 	}
 	modifier = {
-		factor = @pif_stasis_warden_job_weight_factor_4
+		factor = @pif_jobs_stasis_warden_weight_modifier_factor_d26d0e8001cb0bea
 		has_trait = trait_very_strong
 	}
 	modifier = {
-		factor = @pif_stasis_warden_job_weight_factor_5
+		factor = @pif_jobs_stasis_warden_weight_modifier_factor_d134258ffc85caf1
 		has_trait = trait_strong
 	}
 	modifier = {
-		factor = @pif_stasis_warden_job_weight_factor_6
+		factor = @pif_jobs_stasis_warden_weight_modifier_factor_c8ff4a9e6636e101
 		is_enslaved = yes
 		has_slavery_type = {
 			type = slavery_military
 		}
 	}
 	modifier = {
-		factor = @pif_stasis_warden_job_weight_factor_7
+		factor = @pif_jobs_stasis_warden_weight_modifier_factor_2efedf0dfddea4cb
 		has_trait = trait_weak
 	}
 	modifier = {
-		factor = @pif_stasis_warden_job_weight_factor_8
+		factor = @pif_jobs_stasis_warden_weight_modifier_factor_c436fdb807b1ff84
 		can_take_servant_job = yes
 	}
 	modifier = {
-		factor = @pif_stasis_warden_job_weight_factor_9
+		factor = @pif_jobs_stasis_warden_weight_modifier_factor_8cb210038c77c195
 		has_trait = trait_cybernetic
 	}
 	modifier = {
-		factor = @pif_stasis_warden_job_weight_factor_4
+		factor = @pif_jobs_stasis_warden_weight_modifier_factor_41c43637c7a5574f
 		has_trait = trait_presapient_earthbound
 	}
 	modifier = {
-		factor = @pif_stasis_warden_job_weight_factor_9
+		factor = @pif_jobs_stasis_warden_weight_modifier_factor_90e549c1dff153fe
 		has_trait = trait_limited_regeneration
 	}
 	modifier = {
-		factor = @pif_stasis_warden_job_weight_factor_10
+		factor = @pif_jobs_stasis_warden_weight_modifier_factor_49629368e796c4b2
 		is_enslaved = yes
 		has_slavery_type = {
 			type = slavery_indentured
 		}
 	}
 	modifier = {
-		factor = @pif_stasis_warden_job_weight_factor_4
+		factor = @pif_jobs_stasis_warden_weight_modifier_factor_d84b07f24703e826
 		has_trait = trait_lithoid
-	}
-}
-
-promotion = {
-	time = @pif_stasis_warden_promotion_time_1
-	effect = {
-		pop_amount_change_category = {
-			CATEGORY = specialist
-			AMOUNT = local_pop_amount
-		}
 	}
 }

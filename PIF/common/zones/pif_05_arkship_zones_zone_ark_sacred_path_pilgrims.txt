@@ -1,0 +1,19 @@
+zone_ark_sacred_path_pilgrims = {
+	icon = GFX_district_specialization_ark_pilgrimage
+	base_buildtime = @pif_zones_zone_ark_sacred_path_pilgrims_base_buildtime_330694a519772c5a
+	triggered_desc = {
+		text = zone_ark_sacred_path_pilgrims_tt
+		trigger = {
+			owner? = {
+				has_origin = origin_sacred_path
+			}
+		}
+	}
+	max_buildings = @pif_zone_ark_sacred_path_pilgrims_building_capacity_max_buildings_1
+	inline_script = "pif/zones/zone_ark_sacred_path_pilgrims/availability"
+	inline_script = "pif/zones/zone_ark_sacred_path_pilgrims/zone_config"
+	inline_script = "pif/zones/zone_ark_sacred_path_pilgrims/economy"
+	inline_script = "pif/zones/zone_ark_sacred_path_pilgrims/tpm"
+	inline_script = "pif/zones/zone_ark_sacred_path_pilgrims/lifecycle"
+	inline_script = "pif/zones/zone_ark_sacred_path_pilgrims/ai"
+}

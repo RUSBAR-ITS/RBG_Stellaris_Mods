@@ -1,15 +1,6 @@
-# PIF building category: JOBS
-# Vanilla building: building_hive_primitive_mine
-# Vanilla class: regular
-# Vanilla source: buildings/11_primitive_buildings.txt
-
-triggered_planet_modifier = {
-	potential = {
-		always = yes
-	}
-	job_primitive_hive_miner_add = @pif_building_hive_primitive_mine_jobs_job_primitive_hive_miner_add_1
+planet_modifier = {
+	job_primitive_hive_miner_add = @pif_buildings_building_hive_primitive_mine_planet_modifier_job_primitive_hive_miner_add
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -17,5 +8,5 @@ triggered_planet_modifier = {
 			is_lithoid_empire = yes
 		}
 	}
-	job_primitive_hive_miner_add = @pif_building_hive_primitive_mine_jobs_job_primitive_hive_miner_add_2
+	job_primitive_hive_miner_add = @pif_buildings_building_hive_primitive_mine_triggered_planet_modifier_job_primitive_hive_miner_add_a5bef2915902c915
 }

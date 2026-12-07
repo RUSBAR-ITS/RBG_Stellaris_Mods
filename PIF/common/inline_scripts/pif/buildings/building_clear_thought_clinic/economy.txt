@@ -1,16 +1,25 @@
-# PIF building category: ECONOMY
-# Vanilla building: building_clear_thought_clinic
-# Vanilla class: branch
-# Vanilla source: buildings/14_branch_office_buildings.txt
-
 resources = {
 	category = planet_branch_office_buildings
 	cost = {
-		minerals = @pif_building_clear_thought_clinic_cost_cost_minerals_1
+		trigger = {
+			from? = {
+				is_nomadic = no
+			}
+		}
+		minerals = @pif_buildings_building_clear_thought_clinic_resources_cost_minerals_74b8766ebff26e4c
+	}
+	cost = {
+		trigger = {
+			from? = {
+				is_nomadic = yes
+			}
+		}
+		alloys = @pif_buildings_building_clear_thought_clinic_resources_cost_alloys_aac44934615b6ce7
+		mult = @pif_buildings_building_clear_thought_clinic_resources_cost_mult_d97ce6e4a9826a6d
 	}
 	produces = {
-		energy = @pif_building_clear_thought_clinic_economic_modifiers_produces_energy_1
-		society_research = @pif_building_clear_thought_clinic_economic_modifiers_produces_society_research_2
+		energy = @pif_buildings_building_clear_thought_clinic_resources_produces_energy_00d43929844e5fa6
+		society_research = @pif_buildings_building_clear_thought_clinic_resources_produces_society_research_307c42bb09ef56aa
 		mult = value:branch_office_value_for_buildings
 	}
 }

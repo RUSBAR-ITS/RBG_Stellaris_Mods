@@ -1,18 +1,10 @@
-# PIF job category: POP_CONFIG
-# Vanilla job: neural_chip
-# Vanilla class: special_other
-# Vanilla source: pop_jobs/13_machine_age_jobs.txt
-
-first_come_first_served = @pif_neural_chip_job_flags_first_come_first_served_2
-
+first_come_first_served = @pif_jobs_neural_chip_first_come_first_served
 tags = {
 	research
 }
-
 weight = {
-	weight = @pif_neural_chip_job_weight_weight_1
+	weight = @pif_jobs_neural_chip_weight_weight
 }
-
 auto_trait_prio = {
 	trait_intelligent
 	trait_artificial_intelligence

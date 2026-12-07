@@ -1,39 +1,31 @@
-# PIF job category: ECONOMY
-# Vanilla job: astral_drone
-# Vanilla class: complex_drone
-# Vanilla source: pop_jobs/11_astral_planes_jobs.txt
-
 resources = {
 	category = planet_researchers
 	produces = {
-		physics_research = @pif_astral_drone_job_output_output_physics_research_1
-		engineering_research = @pif_astral_drone_job_output_output_engineering_research_2
-		society_research = @pif_astral_drone_job_output_output_society_research_3
-		astral_threads = @pif_astral_drone_job_output_output_astral_threads_4
+		physics_research = @pif_jobs_astral_drone_resources_produces_physics_research_69db4e53f9b608d6
+		engineering_research = @pif_jobs_astral_drone_resources_produces_engineering_research_4f56fc404aebf828
+		society_research = @pif_jobs_astral_drone_resources_produces_society_research_8030068ce8db6723
+		astral_threads = @pif_jobs_astral_drone_resources_produces_astral_threads_547c68a8bcc8d103
 	}
 	upkeep = {
-		minerals = @pif_astral_drone_job_upkeep_upkeep_minerals_1
+		minerals = @pif_jobs_astral_drone_resources_upkeep_minerals_43d4415db7bcd85e
 	}
 	upkeep = {
 		trigger = {
-			planet = {
-				has_planet_flag = has_science_ministry
-			}
+			has_carrier_flag = has_science_ministry
 		}
-		minerals = @pif_astral_drone_job_upkeep_upkeep_minerals_2
+		minerals = @pif_jobs_astral_drone_resources_upkeep_minerals_4ac163d6f222fc0f
 	}
 }
-
 overlord_resources = {
 	category = planet_requisitioned_research
 	produces = {
 		trigger = {
-			planet = {
-				has_planet_flag = has_science_ministry
+			colony? = {
+				has_carrier_flag = has_science_ministry
 			}
 		}
-		physics_research = @pif_astral_drone_overlord_output_overlord_output_physics_research_1
-		engineering_research = @pif_astral_drone_overlord_output_overlord_output_engineering_research_2
-		society_research = @pif_astral_drone_overlord_output_overlord_output_society_research_3
+		physics_research = @pif_jobs_astral_drone_overlord_resources_produces_physics_research_569f6dbfa3d2f7cb
+		engineering_research = @pif_jobs_astral_drone_overlord_resources_produces_engineering_research_1489145ff9319be1
+		society_research = @pif_jobs_astral_drone_overlord_resources_produces_society_research_93fc887412fd845c
 	}
 }

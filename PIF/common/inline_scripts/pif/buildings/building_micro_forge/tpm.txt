@@ -1,6 +1,10 @@
-# PIF building category: TPM
-# Vanilla building: building_micro_forge
-# Vanilla class: regular
-# Vanilla source: buildings/13_fallen_empire_buildings.txt
-
-# Empty PIF building category hook.
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			is_wilderness_empire = yes
+			has_tradition = tr_purity_finish
+		}
+	}
+	planet_building_build_speed_mult = @pif_buildings_building_micro_forge_triggered_planet_modifier_planet_building_build_speed_mult_36de3a493200833a
+	planet_decision_enact_speed_mult = @pif_buildings_building_micro_forge_triggered_planet_modifier_planet_decision_enact_speed_mult_fa5411a1281b0b16
+}

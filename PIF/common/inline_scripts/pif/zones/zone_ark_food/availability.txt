@@ -1,0 +1,27 @@
+potential = {
+	hidden_trigger = {
+		owner? = {
+			is_wilderness_empire = no
+		}
+	}
+	OR = {
+		owner = {
+			is_anglers_empire = no
+		}
+		is_wet = no
+	}
+}
+unlock = {
+	hidden_trigger = {
+		owner? = {
+			is_wilderness_empire = no
+		}
+	}
+	OR = {
+		owner = {
+			is_anglers_empire = no
+		}
+		is_wet = no
+	}
+}
+show_in_tech = tech_food_processing_1

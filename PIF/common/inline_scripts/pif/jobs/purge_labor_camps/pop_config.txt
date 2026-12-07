@@ -1,33 +1,13 @@
-# PIF job category: POP_CONFIG
-# Vanilla job: purge_labor_camps
-# Vanilla class: special_other
-# Vanilla source: pop_jobs/00_other_jobs.txt
-
-first_come_first_served = @pif_purge_labor_camps_job_flags_first_come_first_served_2
-
-demotion = {
-	time = @pif_purge_labor_camps_demotion_time_1
-	effect = {
-		pop_amount_change_category = {
-			CATEGORY = purge
-			AMOUNT = local_pop_amount
-		}
-	}
-}
-
-tags = {}
-
-ignores_sapience = @pif_purge_labor_camps_job_flags_ignores_sapience_3
-
+first_come_first_served = @pif_jobs_purge_labor_camps_first_come_first_served
+tags = { }
+ignores_sapience = @pif_jobs_purge_labor_camps_ignores_sapience
 weight = {
-	weight = @pif_purge_labor_camps_job_weight_weight_1
+	weight = @pif_jobs_purge_labor_camps_weight_weight
 	modifier = {
-		factor = @pif_purge_labor_camps_job_weight_factor_2
-		exists = planet
-		exists = planet.controller
+		factor = @pif_jobs_purge_labor_camps_weight_modifier_factor_4f3b8fc9e99f8013
 		OR = {
 			has_pop_group_flag = event_purge
-			planet.controller = {
+			colony.controller? = {
 				OR = {
 					is_country_type = swarm
 					is_country_type = ai_empire
@@ -36,14 +16,12 @@ weight = {
 		}
 	}
 	modifier = {
-		factor = @pif_purge_labor_camps_job_weight_factor_3
+		factor = @pif_jobs_purge_labor_camps_weight_modifier_factor_898f93898a4d0a76
 		has_pop_group_flag = event_purge
 	}
 	modifier = {
-		factor = @pif_purge_labor_camps_job_weight_factor_3
-		exists = planet
-		exists = planet.controller
-		planet.controller = {
+		factor = @pif_jobs_purge_labor_camps_weight_modifier_factor_3a5c479989ac3a29
+		colony.controller? = {
 			OR = {
 				is_country_type = swarm
 				is_country_type = ai_empire

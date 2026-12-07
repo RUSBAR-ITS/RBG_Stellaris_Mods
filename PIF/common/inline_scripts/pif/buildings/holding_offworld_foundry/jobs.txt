@@ -1,8 +1,3 @@
-# PIF building category: JOBS
-# Vanilla building: holding_offworld_foundry
-# Vanilla class: holding
-# Vanilla source: buildings/15_overlord_holdings.txt
-
 triggered_planet_modifier = {
 	potential = {
 		exists = planet.owner
@@ -11,9 +6,8 @@ triggered_planet_modifier = {
 			is_catalytic_empire = no
 		}
 	}
-	job_overlord_metallurgist_add = @pif_holding_offworld_foundry_jobs_job_overlord_metallurgist_add_1
+	job_overlord_metallurgist_add = @pif_buildings_holding_offworld_foundry_triggered_planet_modifier_job_overlord_metallurgist_add_24f36de8ddded5e1
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = planet.owner
@@ -22,9 +16,8 @@ triggered_planet_modifier = {
 			is_catalytic_empire = no
 		}
 	}
-	job_overlord_foundry_drone_add = @pif_holding_offworld_foundry_jobs_job_overlord_foundry_drone_add_2
+	job_overlord_foundry_drone_add = @pif_buildings_holding_offworld_foundry_triggered_planet_modifier_job_overlord_foundry_drone_add_f5dcee16bd81bac5
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = planet.owner
@@ -33,9 +26,8 @@ triggered_planet_modifier = {
 			is_catalytic_empire = no
 		}
 	}
-	job_overlord_fabricator_add = @pif_holding_offworld_foundry_jobs_job_overlord_fabricator_add_3
+	job_overlord_fabricator_add = @pif_buildings_holding_offworld_foundry_triggered_planet_modifier_job_overlord_fabricator_add_e0795e5724b3a85d
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = planet.owner
@@ -44,9 +36,8 @@ triggered_planet_modifier = {
 			is_gestalt = no
 		}
 	}
-	job_overlord_catalytic_technician_add = @pif_holding_offworld_foundry_jobs_job_overlord_catalytic_technician_add_4
+	job_overlord_catalytic_technician_add = @pif_buildings_holding_offworld_foundry_triggered_planet_modifier_job_overlord_catalytic_technician_add_285e58bfed8d925c
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = planet.owner
@@ -55,5 +46,5 @@ triggered_planet_modifier = {
 			is_gestalt = yes
 		}
 	}
-	job_overlord_catalytic_drone_add = @pif_holding_offworld_foundry_jobs_job_overlord_catalytic_drone_add_5
+	job_overlord_catalytic_drone_add = @pif_buildings_holding_offworld_foundry_triggered_planet_modifier_job_overlord_catalytic_drone_add_5048aa8e27044cc0
 }

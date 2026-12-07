@@ -1,14 +1,14 @@
-# Planetary Infrastructure Framework (PIF)
-# Generated from vanilla districts/02_rural_districts.txt
-# Object class: real
-
+@base_cost = 300
+@city_cost = 500
+@rural_district_ai_coefficient = 0.75
 district_polytechnic = {
 	expansion_planner = no
-	base_buildtime = @pif_district_polytechnic_construction_build_time_days
+	base_buildtime = @pif_districts_district_polytechnic_base_buildtime
 	overlay_icon = GFX_district_research
 	is_uncapped = {
 		always = no
 	}
+	shared_capacity_modifier = district_polytechnic
 	show_on_uncolonized = {
 		uses_district_set = volcanic_world
 	}

@@ -1,61 +1,52 @@
-# PIF building category: AI
-# Vanilla building: building_organic_sanctuary
-# Vanilla class: regular
-# Vanilla source: buildings/08_unity_buildings.txt
-
 ai_resource_production = {
-	unity = @pif_building_organic_sanctuary_ai_unity_1
-	physics_research = @pif_building_organic_sanctuary_ai_physics_research_2
-	alloys = @pif_building_organic_sanctuary_ai_alloys_3
+	unity = @pif_buildings_building_organic_sanctuary_ai_resource_production_unity_ba5cf6aba4bea586
+	physics_research = @pif_buildings_building_organic_sanctuary_ai_resource_production_physics_research_e3d4a2bfb0f91bb8
+	alloys = @pif_buildings_building_organic_sanctuary_ai_resource_production_alloys_5c773950c182959c
 	trigger = {
 		NOT = {
 			has_building = building_organic_sanctuary
 		}
 	}
 }
-
-ai_weight_coefficient = @pif_building_organic_sanctuary_ai_ai_weight_coefficient_4
-
+ai_weight_coefficient = @pif_buildings_building_organic_sanctuary_ai_weight_coefficient
 ai_resource_production = {
-	unity = @pif_building_organic_sanctuary_ai_unity_1
-	physics_research = @pif_building_organic_sanctuary_ai_physics_research_2
+	unity = @pif_buildings_building_organic_sanctuary_ai_resource_production_unity_61eed2f135714cf4
+	physics_research = @pif_buildings_building_organic_sanctuary_ai_resource_production_physics_research_8dc160ac33deaf55
 	trigger = {
 		any_owned_pop_group = {
 			is_pop_category = bio_trophy_unemployment
 		}
 		planet_resource_compare = {
 			resource = physics_research
-			value >= @pif_building_organic_sanctuary_ai_value_5
+			value >= 100
 			type = produces
 		}
 	}
 }
-
 ai_resource_production = {
-	unity = @pif_building_organic_sanctuary_ai_unity_1
-	alloys = @pif_building_organic_sanctuary_ai_alloys_6
+	unity = @pif_buildings_building_organic_sanctuary_ai_resource_production_unity_c08b706c74bd935d
+	alloys = @pif_buildings_building_organic_sanctuary_ai_resource_production_alloys_dac717cc9311734b
 	trigger = {
 		any_owned_pop_group = {
 			is_pop_category = bio_trophy_unemployment
 		}
 		planet_resource_compare = {
 			resource = alloys
-			value >= @pif_building_organic_sanctuary_ai_value_5
+			value >= 100
 			type = produces
 		}
 	}
 }
-
 ai_resource_production = {
-	unity = @pif_building_organic_sanctuary_ai_unity_1
-	consumer_goods = @pif_building_organic_sanctuary_ai_consumer_goods_7
+	unity = @pif_buildings_building_organic_sanctuary_ai_resource_production_unity_b7e79f0259b628b6
+	consumer_goods = @pif_buildings_building_organic_sanctuary_ai_resource_production_consumer_goods_01c515e2c4c26b50
 	trigger = {
 		any_owned_pop_group = {
 			is_pop_category = bio_trophy_unemployment
 		}
 		planet_resource_compare = {
 			resource = consumer_goods
-			value >= @pif_building_organic_sanctuary_ai_value_5
+			value >= 100
 			type = produces
 		}
 	}

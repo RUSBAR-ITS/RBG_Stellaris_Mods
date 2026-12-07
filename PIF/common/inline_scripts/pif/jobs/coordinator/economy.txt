@@ -1,51 +1,71 @@
-# PIF job category: ECONOMY
-# Vanilla job: coordinator
-# Vanilla class: complex_drone
-# Vanilla source: pop_jobs/04_gestalt_jobs.txt
-
 resources = {
 	category = planet_bureaucrats
 	produces = {
-		unity = @pif_coordinator_job_output_output_unity_1
+		unity = @pif_jobs_coordinator_resources_produces_unity_a326bcec2df2506d
 	}
 	produces = {
 		trigger = {
-			exists = owner
-			owner = {
+			owner? = {
 				is_memorialist_empire = yes
 			}
 		}
-		unity = @pif_coordinator_job_output_output_unity_2
+		unity = @pif_jobs_coordinator_resources_produces_unity_c19f56b500e0b891
 	}
 	upkeep = {
 		trigger = {
-			exists = owner
-			owner = {
+			owner? = {
 				is_hive_empire = yes
 				is_lithoid_or_infernal_empire = no
 			}
 		}
-		food = @pif_coordinator_job_upkeep_upkeep_food_1
-		energy = @pif_coordinator_job_upkeep_upkeep_energy_2
+		food = @pif_jobs_coordinator_resources_upkeep_food_6879ad2e3627913e
+		energy = @pif_jobs_coordinator_resources_upkeep_energy_d36743da6d4a1d22
 	}
 	upkeep = {
 		trigger = {
-			exists = owner
-			owner = {
+			owner? = {
 				is_hive_empire = yes
 				is_lithoid_or_infernal_empire = yes
 			}
 		}
-		minerals = @pif_coordinator_job_upkeep_upkeep_minerals_3
-		energy = @pif_coordinator_job_upkeep_upkeep_energy_2
+		minerals = @pif_jobs_coordinator_resources_upkeep_minerals_1808130479b7d0a4
+		energy = @pif_jobs_coordinator_resources_upkeep_energy_c54d9394afbe6159
 	}
 	upkeep = {
 		trigger = {
-			exists = owner
-			owner = {
+			owner? = {
 				is_hive_empire = no
 			}
 		}
-		energy = @pif_coordinator_job_upkeep_upkeep_energy_4
+		energy = @pif_jobs_coordinator_resources_upkeep_energy_0b7ccd29fc1c3b6e
+	}
+	produces = {
+		trigger = {
+			owner? = {
+				is_gestalt = no
+			}
+			colony? = {
+				has_modifier = nomad_contract_colony_support_civilian
+			}
+		}
+		consumer_goods = @pif_jobs_coordinator_resources_produces_consumer_goods_495f88900d0f2db5
+	}
+	produces = {
+		trigger = {
+			colony? = {
+				has_modifier = nomad_contract_colony_support_scientific
+			}
+		}
+		physics_research = @pif_jobs_coordinator_resources_produces_physics_research_a8f64145c872c640
+		engineering_research = @pif_jobs_coordinator_resources_produces_engineering_research_f1f91ebf24001092
+		society_research = @pif_jobs_coordinator_resources_produces_society_research_6942afdaadf32d2c
+	}
+	produces = {
+		trigger = {
+			colony? = {
+				has_modifier = nomad_contract_colony_support_military
+			}
+		}
+		alloys = @pif_jobs_coordinator_resources_produces_alloys_8777e2d761f1b916
 	}
 }

@@ -1,19 +1,11 @@
-# PIF job category: POP_CONFIG
-# Vanilla job: overlord_manager
-# Vanilla class: specialist
-# Vanilla source: pop_jobs/08_overlord_jobs.txt
-
-can_set_priority = @pif_overlord_manager_job_flags_can_set_priority_2
-
+can_set_priority = @pif_jobs_overlord_manager_can_set_priority
 tags = {
 	trade
 	unity
 }
-
 weight = {
-	weight = @pif_overlord_manager_job_weight_weight_1
+	weight = @pif_jobs_overlord_manager_weight_weight
 }
-
 auto_trait_prio = {
 	trait_thrifty
 	trait_commercial_genius
@@ -21,14 +13,4 @@ auto_trait_prio = {
 	trait_cyborg_trading_algorithms
 	trait_malleable_trade
 	trait_adaptive_trade
-}
-
-promotion = {
-	time = @pif_overlord_manager_promotion_time_1
-	effect = {
-		pop_amount_change_category = {
-			CATEGORY = specialist
-			AMOUNT = local_pop_amount
-		}
-	}
 }

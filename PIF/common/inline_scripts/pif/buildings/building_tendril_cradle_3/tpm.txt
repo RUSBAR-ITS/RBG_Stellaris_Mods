@@ -1,12 +1,15 @@
-# PIF building category: TPM
-# Vanilla building: building_tendril_cradle_3
-# Vanilla class: regular
-# Vanilla source: buildings/21_wilderness_buildings.txt
-
+planet_modifier = {
+	job_logistics_drone_add = @pif_buildings_building_tendril_cradle_3_planet_modifier_job_logistics_drone_add
+	planet_pops_trade_produces_mult = @pif_buildings_building_tendril_cradle_3_planet_modifier_planet_pops_trade_produces_mult
+}
 triggered_planet_modifier = {
 	potential = {
-		always = yes
+		exists = owner
+		owner = {
+			is_wilderness_empire = yes
+			has_tradition = tr_purity_finish
+		}
 	}
-	job_logistics_drone_add = @pif_building_tendril_cradle_3_jobs_job_logistics_drone_add_1
-	planet_pops_trade_produces_mult = @pif_building_tendril_cradle_3_economic_modifiers_planet_pops_trade_produces_mult_1
+	planet_building_build_speed_mult = @pif_buildings_building_tendril_cradle_3_triggered_planet_modifier_planet_building_build_speed_mult_9f9683fa61e49152
+	planet_decision_enact_speed_mult = @pif_buildings_building_tendril_cradle_3_triggered_planet_modifier_planet_decision_enact_speed_mult_2180c8b8b6cd95eb
 }

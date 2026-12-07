@@ -1,10 +1,4 @@
-# PIF building category: AVAILABILITY
-# Vanilla building: building_akx_worm_3
-# Vanilla class: regular
-# Vanilla source: buildings/12_event_buildings.txt
-
-planet_limit = @pif_building_akx_worm_3_limits_planet_limit_1
-
+planet_limit = @pif_buildings_building_akx_worm_3_planet_limit
 potential = {
 	exists = planet
 	planet = {
@@ -15,7 +9,6 @@ potential = {
 		has_modifier = slave_colony
 	}
 }
-
 prerequisites = {
 	"tech_akx_worm_3"
 }

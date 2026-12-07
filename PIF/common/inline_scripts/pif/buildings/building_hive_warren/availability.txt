@@ -1,8 +1,3 @@
-# PIF building category: AVAILABILITY
-# Vanilla building: building_hive_warren
-# Vanilla class: regular
-# Vanilla source: buildings/07_amenity_buildings.txt
-
 potential = {
 	exists = owner
 	owner = {
@@ -10,11 +5,11 @@ potential = {
 		is_wilderness_empire = no
 	}
 	OR = {
-		has_planet_flag = ignore_ai_building_limitations
+		has_carrier_flag = ignore_ai_building_limitations
 		owner = {
 			is_ai = no
 		}
-		free_amenities < @pif_building_hive_warren_availability_thresholds_free_amenities_1
+		free_amenities < @pif_buildings_building_hive_warren_potential_or_free_amenities
 		days_passed = 0
 	}
 }

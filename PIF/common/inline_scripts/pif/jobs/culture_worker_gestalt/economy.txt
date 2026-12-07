@@ -1,0 +1,54 @@
+resources = {
+	category = planet_culture_workers
+	produces = {
+		unity = @pif_jobs_culture_worker_gestalt_resources_produces_unity_5a59243506f7f92c
+	}
+	upkeep = {
+		trigger = {
+			owner? = {
+				is_hive_empire = yes
+			}
+		}
+		minerals = @pif_jobs_culture_worker_gestalt_resources_upkeep_minerals_26c424f16e3f434f
+	}
+	upkeep = {
+		trigger = {
+			owner? = {
+				is_machine_empire = yes
+			}
+		}
+		energy = @pif_jobs_culture_worker_gestalt_resources_upkeep_energy_9756f2274d4532f1
+	}
+	produces = {
+		trigger = {
+			owner? = {
+				ideology? = {
+					is_materialist = yes
+				}
+			}
+		}
+		physics_research = @pif_jobs_culture_worker_gestalt_resources_produces_physics_research_9636ef9877e93aeb
+		society_research = @pif_jobs_culture_worker_gestalt_resources_produces_society_research_c6892089ab3825b8
+		engineering_research = @pif_jobs_culture_worker_gestalt_resources_produces_engineering_research_b1d546f94e1a4d55
+	}
+	produces = {
+		trigger = {
+			owner? = {
+				ideology? = {
+					is_spiritualist = yes
+				}
+			}
+		}
+		unity = @pif_jobs_culture_worker_gestalt_resources_produces_unity_a13714235a3c3945
+	}
+	produces = {
+		trigger = {
+			owner? = {
+				ideology? = {
+					is_egalitarian = yes
+				}
+			}
+		}
+		trade = @pif_jobs_culture_worker_gestalt_resources_produces_trade_66bf375e863aecb1
+	}
+}

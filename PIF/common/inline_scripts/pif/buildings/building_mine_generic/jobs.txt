@@ -1,8 +1,3 @@
-# PIF building category: JOBS
-# Vanilla building: building_mine_generic
-# Vanilla class: regular
-# Vanilla source: buildings/03_resource_buildings.txt
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -12,10 +7,9 @@ triggered_planet_modifier = {
 		}
 	}
 	modifier = {
-		job_miner_add = @pif_building_mine_generic_jobs_job_miner_add_1
+		job_miner_add = @pif_buildings_building_mine_generic_triggered_planet_modifier_modifier_job_miner_add_2b516473c5dba226
 	}
 }
-
 triggered_planet_modifier = {
 	potential = {
 		NOT = {
@@ -27,10 +21,9 @@ triggered_planet_modifier = {
 		}
 	}
 	modifier = {
-		job_fe_acolyte_mine_add = @pif_building_mine_generic_jobs_job_fe_acolyte_mine_add_2
+		job_fe_acolyte_mine_add = @pif_buildings_building_mine_generic_triggered_planet_modifier_modifier_job_fe_acolyte_mine_add_cebbeccdda86aae7
 	}
 }
-
 triggered_planet_modifier = {
 	potential = {
 		exists = owner
@@ -39,6 +32,6 @@ triggered_planet_modifier = {
 		}
 	}
 	modifier = {
-		job_mining_drone_add = @pif_building_mine_generic_jobs_job_mining_drone_add_3
+		job_mining_drone_add = @pif_buildings_building_mine_generic_triggered_planet_modifier_modifier_job_mining_drone_add_e299ae49592be03a
 	}
 }

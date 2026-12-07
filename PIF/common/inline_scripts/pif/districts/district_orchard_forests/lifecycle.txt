@@ -1,15 +1,9 @@
-# PIF category: LIFECYCLE
-# Vanilla district: district_orchard_forests
-# Vanilla source: districts/05_wilderness_districts.txt
-
-conversion_ratio = @pif_district_orchard_forests_conversion_conversion_ratio
-
+conversion_ratio = @pif_districts_district_orchard_forests_conversion_ratio
 convert_to = {
 	district_farming
 	district_nexus_3
 	district_hive_3
 }
-
 on_queued = {
 	if = {
 		limit = {
@@ -39,7 +33,6 @@ on_queued = {
 		}
 	}
 }
-
 on_unqueued = {
 	unqueue_biomass_effect = yes
 }

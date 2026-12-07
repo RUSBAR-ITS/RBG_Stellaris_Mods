@@ -1,23 +1,16 @@
-# PIF job category: POP_MODIFIERS
-# Vanilla job: augmentor_drone
-# Vanilla class: complex_drone
-# Vanilla source: pop_jobs/13_machine_age_jobs.txt
-
 triggered_planet_modifier = {
 	potential = {
 		is_cyborg_empire = yes
 	}
-	logistic_growth_mult = @pif_augmentor_drone_pop_modifiers_logistic_growth_mult_1
-	bonus_pop_growth_mult = @pif_augmentor_drone_pop_modifiers_bonus_pop_growth_mult_2
+	logistic_growth_mult = @pif_jobs_augmentor_drone_triggered_planet_modifier_logistic_growth_mult_e78729d98a38a36d
+	bonus_pop_growth_mult = @pif_jobs_augmentor_drone_triggered_planet_modifier_bonus_pop_growth_mult_a96597e79fe23140
 }
-
 triggered_planet_pop_group_modifier_for_species = {
 	potential = {
-		exists = owner
-		owner = {
+		owner? = {
 			has_valid_civic = civic_machine_assimilator
 		}
 		has_trait = trait_cybernetic
 	}
-	bonus_pop_growth = @pif_augmentor_drone_pop_modifiers_bonus_pop_growth_3
+	bonus_pop_growth = @pif_jobs_augmentor_drone_triggered_planet_pop_group_modifier_for_species_bonus_pop_growth_fd86724858b9a1c4
 }

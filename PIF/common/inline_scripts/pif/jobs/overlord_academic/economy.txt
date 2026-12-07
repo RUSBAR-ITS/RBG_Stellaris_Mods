@@ -1,25 +1,19 @@
-# PIF job category: ECONOMY
-# Vanilla job: overlord_academic
-# Vanilla class: specialist
-# Vanilla source: pop_jobs/08_overlord_jobs.txt
-
 resources = {
 	category = planet_overlord_academics
 	produces = {
-		physics_research = @pif_overlord_academic_job_output_output_physics_research_1
-		engineering_research = @pif_overlord_academic_job_output_output_engineering_research_2
-		society_research = @pif_overlord_academic_job_output_output_society_research_3
+		physics_research = @pif_jobs_overlord_academic_resources_produces_physics_research_2b2e0610ab78b7be
+		engineering_research = @pif_jobs_overlord_academic_resources_produces_engineering_research_16500d85b8c99f7c
+		society_research = @pif_jobs_overlord_academic_resources_produces_society_research_08926a2c2a97ddcf
 	}
 	upkeep = {
-		consumer_goods = @pif_overlord_academic_job_upkeep_upkeep_consumer_goods_1
+		consumer_goods = @pif_jobs_overlord_academic_resources_upkeep_consumer_goods_f85d93aaafd585bd
 	}
 }
-
 overlord_resources = {
 	category = planet_overlord_academics
 	produces = {
-		physics_research = @pif_overlord_academic_overlord_output_overlord_output_physics_research_1
-		engineering_research = @pif_overlord_academic_overlord_output_overlord_output_engineering_research_2
-		society_research = @pif_overlord_academic_overlord_output_overlord_output_society_research_3
+		physics_research = @pif_jobs_overlord_academic_overlord_resources_produces_physics_research_2d61700923db2927
+		engineering_research = @pif_jobs_overlord_academic_overlord_resources_produces_engineering_research_ad077e6c957e7ab4
+		society_research = @pif_jobs_overlord_academic_overlord_resources_produces_society_research_285b09ca6681b8f3
 	}
 }

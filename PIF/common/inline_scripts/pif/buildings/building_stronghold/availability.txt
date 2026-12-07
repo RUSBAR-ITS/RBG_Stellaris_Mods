@@ -1,8 +1,3 @@
-# PIF building category: AVAILABILITY
-# Vanilla building: building_stronghold
-# Vanilla class: regular
-# Vanilla source: buildings/09_army_buildings.txt
-
 potential = {
 	exists = owner
 	NOT = {
@@ -12,11 +7,10 @@ potential = {
 		is_wilderness_empire = no
 	}
 }
-
 allow = {
 	exists = owner
 	OR = {
-		has_planet_flag = ignore_ai_building_limitations
+		has_carrier_flag = ignore_ai_building_limitations
 		owner = {
 			is_ai = no
 		}
@@ -33,11 +27,9 @@ allow = {
 		}
 	}
 }
-
 prerequisites = {
 	"tech_planetary_defenses"
 }
-
 show_tech_unlock_if = {
 	is_wilderness_empire = no
 }

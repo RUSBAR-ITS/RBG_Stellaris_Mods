@@ -1,6 +1,23 @@
-# PIF job category: TPM
-# Vanilla job: criminal
-# Vanilla class: special_other
-# Vanilla source: pop_jobs/00_other_jobs.txt
-
-# Empty PIF job category hook.
+planet_modifier = {
+	branch_office_criminal_syndicate_value_add = @pif_jobs_criminal_planet_modifier_branch_office_criminal_syndicate_value_add
+}
+triggered_planet_modifier = {
+	potential = {
+		colony = {
+			has_branch_office = yes
+			branch_office_owner = {
+				has_councilor = {
+					COUNCILOR = "councilor_criminal_heritage"
+				}
+			}
+		}
+	}
+	branch_office_criminal_syndicate_value_add = @pif_jobs_criminal_triggered_planet_modifier_branch_office_criminal_syndicate_value_5199fe7f02b91e0a
+	mult = value:pop_branch_office_councilor_level|TYPE|councilor_criminal_heritage|
+}
+triggered_planet_modifier = {
+	potential = {
+		has_force_of_will_dlc = yes
+	}
+	pop_government_ethic_attraction = @pif_jobs_criminal_triggered_planet_modifier_pop_government_ethic_attraction_a0ced4345282787d
+}

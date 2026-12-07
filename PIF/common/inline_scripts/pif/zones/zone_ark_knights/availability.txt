@@ -1,0 +1,28 @@
+potential = {
+	owner? = {
+		has_origin = origin_toxic_knights
+		NOT = {
+			has_country_flag = quest_abandoned
+		}
+	}
+	OR = {
+		has_carrier_flag = toxic_knights_arkship
+		has_planet_flag = toxic_knights_settled_world
+		has_building = building_order_castle
+	}
+}
+unlock = {
+	hidden_trigger = {
+		owner? = {
+			has_origin = origin_toxic_knights
+			NOT = {
+				has_country_flag = quest_abandoned
+			}
+		}
+		OR = {
+			has_carrier_flag = toxic_knights_arkship
+			has_planet_flag = toxic_knights_settled_world
+			has_building = building_order_castle
+		}
+	}
+}

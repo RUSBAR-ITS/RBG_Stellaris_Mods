@@ -1,14 +1,24 @@
-# PIF building category: ECONOMY
-# Vanilla building: building_sacrificial_temple_1
-# Vanilla class: regular
-# Vanilla source: buildings/08_unity_buildings.txt
-
 resources = {
 	category = planet_buildings
 	cost = {
-		minerals = @pif_building_sacrificial_temple_1_cost_cost_minerals_1
+		trigger = {
+			from? = {
+				is_nomadic = no
+			}
+		}
+		minerals = @pif_buildings_building_sacrificial_temple_1_resources_cost_minerals_2d7df549d20df2f4
+		mult = value:unitary_admin_building_cost_mult
+	}
+	cost = {
+		trigger = {
+			from? = {
+				is_nomadic = yes
+			}
+		}
+		rare_crystals = @pif_buildings_building_sacrificial_temple_1_resources_cost_rare_crystals_0dd26bf6e80f1f93
+		mult = value:unitary_admin_nomad_cost_mult
 	}
 	upkeep = {
-		energy = @pif_building_sacrificial_temple_1_upkeep_upkeep_energy_1
+		energy = @pif_buildings_building_sacrificial_temple_1_resources_upkeep_energy_cd570cc3f84c7df5
 	}
 }

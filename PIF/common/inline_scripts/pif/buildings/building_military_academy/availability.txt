@@ -1,10 +1,4 @@
-# PIF building category: AVAILABILITY
-# Vanilla building: building_military_academy
-# Vanilla class: regular
-# Vanilla source: buildings/09_army_buildings.txt
-
-empire_limit = @pif_building_military_academy_limits_empire_limit_1
-
+empire_limit = @pif_buildings_building_military_academy_empire_limit
 potential = {
 	exists = owner
 	owner = {
@@ -18,7 +12,6 @@ potential = {
 		has_modifier = penal_colony
 	}
 }
-
 allow = {
 	OR = {
 		has_major_upgraded_capital = yes
@@ -30,7 +23,6 @@ allow = {
 		}
 	}
 }
-
 prerequisites = {
 	"tech_centralized_command"
 }

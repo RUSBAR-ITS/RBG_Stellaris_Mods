@@ -1,11 +1,3 @@
-# PIF building category: TPM
-# Vanilla building: building_mining_districts_4
-# Vanilla class: regular
-# Vanilla source: buildings/03_resource_buildings.txt
-
-triggered_planet_modifier = {
-	potential = {
-		always = yes
-	}
-	district_mining_max_add = 8
+planet_modifier = {
+	district_mining_max_add = @pif_buildings_building_mining_districts_4_planet_modifier_district_mining_max_add
 }
