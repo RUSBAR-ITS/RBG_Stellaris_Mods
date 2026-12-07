@@ -54,7 +54,7 @@ The test browser expanded all 1,358 pages. Each count is the number of technolog
 | Generic saved-target or saved-object label | 166 / 166 | 0 / 0 |
 | Empty logical group heading | 33 / 33 | 0 / 0 |
 
-All previous reward addresses and sources remained present. The collapsed and expanded Blue Lasers card matched its standalone page. The wording reports are `TMP/WEB_STTV/condition-targets/reports/visible-before.json` and `visible-final.json`. The browser results are in `TMP/WEB_STTV/condition-targets-final/reports/release/pages.json`. Run the wording audit with `--check` to fail the check if a tracked placeholder or empty group reappears.
+All previous reward addresses and sources remained present. The collapsed and expanded Blue Lasers card matched its standalone page. The wording reports are [visible-before.json](../../../Docs/evidence/condition-targets/visible-before.json) and [visible-final.json](../../../Docs/evidence/condition-targets/visible-final.json). The browser results are in [pages.json](../../../Docs/evidence/condition-targets-final/release/pages.json). Run the wording audit with `--check` to fail the check if a tracked placeholder or empty group reappears.
 
 | Technology | What the page shows | Script evidence |
 |---|---|---|

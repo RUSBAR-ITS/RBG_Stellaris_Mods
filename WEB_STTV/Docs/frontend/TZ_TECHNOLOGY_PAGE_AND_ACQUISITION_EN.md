@@ -35,7 +35,7 @@ The survey checked expanded objects in the current export. To identify additiona
 - `common/country_focus/focus_rewards`, `common/federation_perks`, `common/specialist_subject_perks`, `common/tradable_actions`;
 - `common/patrons` (patron definitions), `common/fallen_empires`, `common/solar_system_initializers`.
 
-The 32 DLC ZIP archives checked contained no gameplay TXT files under the surveyed roots. The per-technology lists and command locations are in the reports for this run. [All technologies](../../../TMP/WEB_STTV/technology-acquisition-tooltips/reports/TECHNOLOGIES_EN.md) · [Command locations](../../../TMP/WEB_STTV/technology-acquisition-tooltips/reports/technology-acquisition.json)
+The 32 DLC ZIP archives checked contained no gameplay TXT files under the surveyed roots. The per-technology lists and command locations are in the reports for this run. [All technologies](../evidence/technology-acquisition-tooltips/TECHNOLOGIES_EN.md) · [Command locations](../evidence/technology-acquisition-tooltips/technology-acquisition.json)
 
 ## Card actions
 
@@ -74,6 +74,6 @@ The survey covers all 679 base technologies in snapshot 4.5.4. Each command occu
 
 Each confirmed branch retains its immediate source and conditions. When several earlier events lead to a call, each immediate caller is displayed with one verified path back to an entry point. The report records why a grant to another empire or an unresolved path was excluded. An absent section means that the survey confirmed no scripted reward of that type.
 
-[Per-technology audit](../../../TMP/WEB_STTV/technology-acquisition-tooltips/reports/player-paths.json) · [Snapshot check](../../src/server/tests/acquisition_acceptance.py) · [Published API check](../../src/server/tests/acquisition_http_acceptance.py)
+[Per-technology audit](../evidence/technology-acquisition-tooltips/player-paths.json) · [Snapshot check](../../src/server/tests/acquisition_acceptance.py) · [Published API check](../../src/server/tests/acquisition_http_acceptance.py)
 
-The deployment check compared the API sections for all 679 IDs after an index reset. Selected technologies were also checked in RU and EN with all DLCs explicitly disabled. The browser check compared the Living Metal page and tooltip, including both anomaly outcomes. [API results](../../../TMP/WEB_STTV/technology-acquisition-tooltips/reports/published-verification.json)
+The deployment check compared the API sections for all 679 IDs after an index reset. Selected technologies were also checked in RU and EN with all DLCs explicitly disabled. The browser check compared the Living Metal page and tooltip, including both anomaly outcomes. [API results](../evidence/technology-acquisition-tooltips/published-verification.json)

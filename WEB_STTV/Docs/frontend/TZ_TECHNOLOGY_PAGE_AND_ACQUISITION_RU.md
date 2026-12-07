@@ -35,7 +35,7 @@
 - `common/country_focus/focus_rewards`, `common/federation_perks`, `common/specialist_subject_perks`, `common/tradable_actions`;
 - `common/patrons` (определения самих покровителей), `common/fallen_empires`, `common/solar_system_initializers`.
 
-В 32 проверенных ZIP-архивах DLC игровых TXT этих каталогов нет. Поштучный двуязычный список и адреса вхождений находятся в отчётах этого прогона. [Все технологии](../../../TMP/WEB_STTV/technology-acquisition-tooltips/reports/TECHNOLOGIES_RU.md) · [Адреса команд](../../../TMP/WEB_STTV/technology-acquisition-tooltips/reports/technology-acquisition.json)
+В 32 проверенных ZIP-архивах DLC игровых TXT этих каталогов нет. Поштучный двуязычный список и адреса вхождений находятся в отчётах этого прогона. [Все технологии](../evidence/technology-acquisition-tooltips/TECHNOLOGIES_RU.md) · [Адреса команд](../evidence/technology-acquisition-tooltips/technology-acquisition.json)
 
 ## Действия карточки
 
@@ -74,6 +74,6 @@
 
 Для каждой подтверждённой ветви сохранены непосредственный источник и условия. Если к вызову ведёт несколько более ранних событий, для каждого непосредственного вызова показывается один проверенный путь до исходного события или действия. Для выдач другой империи и неразрешённых путей в отчёте указана причина исключения. Отсутствие раздела означает отсутствие подтверждённой скриптовой награды этого типа.
 
-[Отчёт по всем технологиям](../../../TMP/WEB_STTV/technology-acquisition-tooltips/reports/player-paths.json) · [Проверка снимка](../../src/server/tests/acquisition_acceptance.py) · [Проверка опубликованного API](../../src/server/tests/acquisition_http_acceptance.py)
+[Отчёт по всем технологиям](../evidence/technology-acquisition-tooltips/player-paths.json) · [Проверка снимка](../../src/server/tests/acquisition_acceptance.py) · [Проверка опубликованного API](../../src/server/tests/acquisition_http_acceptance.py)
 
-На стенде сверены разделы API для всех 679 ID после сброса указателя. Для контрольных технологий проверены RU и EN с явно отключёнными DLC. В браузере сверены тексты страницы и тултипа «Живого металла», включая обе награды аномалии. [Отчёт API](../../../TMP/WEB_STTV/technology-acquisition-tooltips/reports/published-verification.json)
+На стенде сверены разделы API для всех 679 ID после сброса указателя. Для контрольных технологий проверены RU и EN с явно отключёнными DLC. В браузере сверены тексты страницы и тултипа «Живого металла», включая обе награды аномалии. [Отчёт API](../evidence/technology-acquisition-tooltips/published-verification.json)

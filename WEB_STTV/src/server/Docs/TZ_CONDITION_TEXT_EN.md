@@ -112,7 +112,7 @@ Game examples are drawn from the [fifth crisis level](<E:/SteamLibrary/steamapps
 
 ## First-stage inventory
 
-The list includes all 132 distinct keys and paths behind the 134 spellings of the audited placeholder. The groupings establish a research queue. Confirm each actual form against its key, operand and context. The target names and compound paths in the first row share a scope traversal rule. The inventory also contains operands and affected technologies. [Snapshot working report](../../../../TMP/WEB_STTV/technology-page-readability/reports/inventory.json)
+The list includes all 132 distinct keys and paths behind the 134 spellings of the audited placeholder. The groupings establish a research queue. Confirm each actual form against its key, operand and context. The target names and compound paths in the first row share a scope traversal rule. The inventory also contains operands and affected technologies. [Snapshot working report](../../../Docs/evidence/technology-page-readability/inventory.json)
 
 | Research group | Keys or paths |
 | --- | --- |

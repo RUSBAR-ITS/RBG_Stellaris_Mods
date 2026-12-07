@@ -71,4 +71,4 @@ Scanned installed common, events, map and prescripted_countries scripts and DLC 
 
 Known NPC grants and branches excluding the player are kept separate from player rewards. Source definitions include 206 technology_swap blocks without separate published pages. The audit covers base pages with all DLC enabled. Combat debris, campaign-specific random pools and duplicate-weight precedence remain for in-game verification. Length thresholds select examples for review and do not by themselves establish a defect.
 
-[Inventory with sources and diagnostics](<../../../../TMP/WEB_STTV/technology-audit/reports/audit.json>) · [Vanilla command locations](<../../../../TMP/WEB_STTV/technology-audit/reports/vanilla-sites.json>) · [Fresh browser results](<../../../../TMP/WEB_STTV/technology-audit/reports/browser/pages.json>)
+[Inventory with sources and diagnostics](<../tests/fixtures/technology_acquisition_4_5_4/audit.json>) · [Vanilla command locations](<../../../Docs/evidence/technology-audit/vanilla-sites.json>) · [Fresh browser results](<../../../Docs/evidence/technology-audit/browser/pages.json>)

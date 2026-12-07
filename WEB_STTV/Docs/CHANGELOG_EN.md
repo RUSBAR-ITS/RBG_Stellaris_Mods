@@ -2,6 +2,7 @@
 
 ## Contents
 
+- [2026-12-07 — Acceptance reports](#2026-12-07--acceptance-reports)
 - [2026-11-25 — Specification for 4.6.0 sources and conditions](#2026-11-25--specification-for-460-sources-and-conditions)
 - [2026-11-25 — Parser support for the Willpower effect](#2026-11-25--parser-support-for-the-willpower-effect)
 - [2026-11-22 — Event technologies and participants in conditions](#2026-11-22--event-technologies-and-participants-in-conditions)
@@ -264,6 +265,10 @@
 - [2026-11-15 — first specification part](#2026-11-15--first-specification-part)
 - [2026-11-15 — initial concept](#2026-11-15--initial-concept)
 
+## 2026-12-07 — Acceptance reports
+
+Reports cited by the documentation now live in the [acceptance evidence directory](evidence/). The [Stellaris 4.5.4 technology acquisition baseline](../src/server/tests/fixtures/technology_acquisition_4_5_4/audit.json) resides with the server tests and covers 679 technologies.
+
 ## 2026-11-25 — Specification for 4.6.0 sources and conditions
 
 The [draft specification](TZ_STELLARIS_4_6_0_SOURCES_AND_CONDITIONS_EN.md) covers importing crisis perks and ideology tenets, tracing their technology awards and rendering new conditions in RU and EN. Local parsing of both directories found 200 objects and eight direct reward commands after expansion.
@@ -338,7 +343,7 @@ Added handling for condition forms, scopes and typed acquisition sources. Added 
 
 The v4.5.4 stand was rebuilt from 783 parsed script files. After a full `wiki` drop the loader imported and verified 345,269 documents across 106 collections. All previous localization keys were recovered, with 418 additional RU/EN records. The image profile processed 923 files. Import took 600 seconds and verification took 468 seconds.
 
-Browser acceptance opened all 679 technologies in both languages. It compared text, sources and reward addresses across 1,358 pages and checked inline images. Checks included calculated stockpile thresholds, clearing the collection from system settings and reading a prepared tooltip after a server restart. Of the 281 previously recorded check/flag combinations, 259 still carry diagnostics. The working reports include original expressions and their use sites. [Stand reconciliation](../../TMP/WEB_STTV/condition-text/reports/acceptance.json) · [Page checks](../../TMP/WEB_STTV/condition-text/reports/release/pages.json) · [Conditions](../../TMP/WEB_STTV/condition-text/reports/operands.json)
+Browser acceptance opened all 679 technologies in both languages. It compared text, sources and reward addresses across 1,358 pages and checked inline images. Checks included calculated stockpile thresholds, clearing the collection from system settings and reading a prepared tooltip after a server restart. Of the 281 previously recorded check/flag combinations, 259 still carry diagnostics. The working reports include original expressions and their use sites. [Stand reconciliation](evidence/condition-text/acceptance.json) · [Page checks](evidence/condition-text/release/pages.json) · [Conditions](evidence/condition-text/operands.json)
 
 ## 2026-11-21 — Game condition text specification draft
 
