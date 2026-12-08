@@ -1,6 +1,23 @@
-# Changelog
+# PIF MZBS changelog
+
+## Contents
+
+- [2.0.0](#200)
+- [1.0.0](#100)
+- [0.1.1](#011)
+- [0.1.0](#010)
+- [Documentation update](#documentation-update)
+
+## 2.0.0
+
+- Migrated MZBS to Planetary Infrastructure Framework 2.0.0 for Stellaris `v4.6.1`.
+- Updated the Workshop cover with holograms of planned districts and buildings along the colony's coast.
+- Added the arkship urban district to all five secondary zone presets. The default now gives each of the 17 supported districts one government slot and five secondary slots.
+- Added building limits for 9 urban arkship zones, 17 specialized arkship zones and both rural fortress zones. The building presets now cover 136 zones. The default limits are 24 for the government zone, 12 for main district secondary zones and 24 for resource and specialized zones.
+- Updated the preset guides and added a list of affected vanilla files and objects. [Affected files and objects](AFFECTED_VANILLA_FILES_EN.md)
 
 ## 1.0.0
+
 - Release
 
 ## 0.1.1

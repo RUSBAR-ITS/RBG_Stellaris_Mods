@@ -1,12 +1,20 @@
 # PIF - More Secondary Zones and Building Slots
 
-Version: `1.0.0`  
-Supported Stellaris version: `v4.3.7`  
-Category: `Gameplay`
+## Contents
 
-This is a PIF-compatible preset mod for increasing secondary zones and zone building capacity.
+- [Load order](#load-order)
+- [Default active configuration](#default-active-configuration)
+- [Preset categories](#preset-categories)
+- [How to switch presets](#how-to-switch-presets)
+- [Example](#example)
+- [Scripted variable load order](#scripted-variable-load-order)
+- [Zone slot behavior](#zone-slot-behavior)
+- [Troubleshooting](#troubleshooting)
+- [Existing saves and secondary zone count](#existing-saves-and-secondary-zone-count)
 
 ## Load order
+
+MZBS `2.0.0` is a `Gameplay` mod that requires Planetary Infrastructure Framework (PIF) `2.0.0` for Stellaris `v4.6.1`. Its presets control how many secondary zones a district has and how many buildings each zone can hold.
 
 ```txt
 Planetary Infrastructure Framework
@@ -24,6 +32,8 @@ The mod must load after PIF so its PIF inline-script hook files replace the defa
 | Government zone building capacity | 24 |
 | Main secondary zone building capacity | 12 |
 | Resource / specialized zone building capacity | 24 |
+
+With the default presets, an arkship's urban district has one government zone and five secondary zones. The government zone holds up to 24 buildings, and each of the nine new urban specializations holds up to 12. The reactor, basic resource, military and Forever Cruise districts each have one specialization slot. Each of the 17 specialized arkship zones and both new rural fortress zones have a limit of 24 buildings.
 
 ## Preset categories
 
@@ -61,7 +71,7 @@ _presets/04_resource_zone_capacity/024_buildings_default/common
 
 This mod intentionally stores capacity presets in files starting with `000_piz_`.
 
-Stellaris scripted variables use the first declaration that is loaded. The preset files must be loaded before PIF's `pif_zones_building_capacity_variables.txt`, so the PIF variables are already taken when PIF reads its default values.
+Stellaris uses the first scripted variable declaration it loads. The `000_piz_` prefix makes the game read the preset values before the defaults in PIF 2.0.0's `pif_zones_variables.txt`.
 
 Expected duplicate-variable warnings, if present, must point to PIF files. If duplicate-variable warnings point to `000_piz_*` files, the preset did not load early enough.
 
@@ -73,12 +83,14 @@ Additional secondary zone slots reuse the existing final secondary slot type:
 slot_city_02
 slot_habitat_02
 slot_resort_02
+slot_ark_city_02
 ```
 
-This follows the same pattern as existing working zone-slot expansion mods. These additional slots inherit the normal unlock rules of the repeated slot type.
+The zone count preset applies to 17 districts. Each extra slot inherits the unlock conditions of the repeated slot type. The arkship's first secondary urban slot is always `slot_ark_city_01`. For example, the five-zone preset follows it with four copies of `slot_ark_city_02`. The government slot is counted separately.
 
 ## Troubleshooting
 
+If extra zone rows appear but you cannot select a zone, or switching presets has no effect, clear the Stellaris cache and restart the game.
 
 ```txt
 Documents/Paradox Interactive/Stellaris/cache

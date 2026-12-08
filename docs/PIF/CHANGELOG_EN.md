@@ -10,7 +10,7 @@
 - The Steam description explains that changes to the build rules break backward compatibility with PIF 1.0.0.
 - Replaced the five legacy layer specifications with a [v4.6.1 builder reference](../../Instruments/PIF_Build_Support/docs/PIF_TOOLS_REFERENCE_EN.md) linked to the active rules. Moved the object inventory and changelog to `docs/PIF/`.
 - Updated the [Steam Workshop description](WORKSHOP_DESCRIPTION_EN.txt) and restored the original invitation to report bugs and compatibility problems. Added a [modder’s guide](README_EN.md) with examples of overriding the research lab’s settings and scripts.
-- Updated the mod cover with a colony at dawn and five icons styled after the Stellaris planet interface.
+- Updated the mod cover with a colony at dawn and five icons styled after the Stellaris planet interface. The Steam Workshop preview uses a 256-color PNG. At its original 1254 × 1254 resolution, the file is 831,119 bytes, below the launcher's 1 MiB limit.
 - Promoted the tested build to the `PIF/` distribution directory. The mod version is `2.0.0`, with exact game compatibility set to `supported_version="v4.6.1"`.
 - During the game run, the engine selected the PIF definitions for all 1,214 objects and reached galaxy generation. [Affected vanilla files and objects](AFFECTED_VANILLA_FILES_EN.md)
 
