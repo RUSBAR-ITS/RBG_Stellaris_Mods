@@ -2,6 +2,10 @@
 
 ## Contents
 
+- [2.0.0](#200)
+- [1.1.10](#1110)
+- [1.1.9](#119)
+- [1.1.8](#118)
 - [1.1.7](#117)
 - [1.1.6](#116)
 - [1.1.5](#115)
@@ -11,6 +15,26 @@
 - [1.1.1](#111)
 - [1.1.0](#110)
 - [Unreleased](#unreleased)
+
+## 2.0.0
+
+[Русская версия](CHANGELOG_RU.md)
+
+- Synchronized all 500 profiles with PIF_MZBS 2.0.1. Resource and specialized zones support 4, 8, 20, 40 and 60 building slots. The active profile is `S05_G024_MS012_R020_default`.
+- Recalculated building and marker rows, lower card heights and pitches, and scroll grid heights. R020 has five building rows in a 325-unit card. R060 has fifteen rows in an 845-unit card.
+- Updated the settings, worked examples and preset indexes in English and Russian. Updated the local launcher descriptor to version 2.0.0.
+
+## 1.1.10
+
+- Replaced the mod cover with a planetary capital at dawn and two holographic specialization rows for Archives and Mixed Industry.
+
+## 1.1.9
+
+- Removed the trial feature list. The 180-unit strip between the planet portrait and colony summary is empty. Restored the active GUI and default MZBS preset from version 1.1.7.
+
+## 1.1.8
+
+- Added a trial feature list between the planet portrait and colony summary in the active GUI and `S05_G024_MS012_R024_default`. It uses the native `deposits_list` name, its own scroll area and 5 × 10 margins. Population of the second list and the entries it receives require an in-game check.
 
 ## 1.1.7
 

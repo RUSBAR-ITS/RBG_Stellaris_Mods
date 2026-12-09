@@ -1,6 +1,6 @@
-# BPV Reborn - Configure Zone Rows Mode
+# BPV Reborn - Configure Zone Rows Mode 2.0.0
 
-Configurable Planet View layout framework for Stellaris, built as a submod for **UI Overhaul Dynamic**.
+Planet View layout for Stellaris `v4.6.1` and **UI Overhaul Dynamic**. The active profile matches the PIF_MZBS 2.0.1 defaults: 5 secondary zones, 24 government buildings, 12 buildings per main secondary zone and 20 per resource or specialized zone. [Preset index](PIF_PRESET_INDEX_EN.md) · [Русское руководство](README_RU.md)
 
 This mod changes the **interface layout only**. It gives Planet View enough UI space to display larger BPV-style zone and building-slot layouts, but it does not add districts, zones, buildings, or building slots by itself. Game data and other mods still decide what actually exists.
 
@@ -25,9 +25,35 @@ This mod changes the **interface layout only**. It gives Planet View enough UI s
 - [Configuration workflow](#configuration-workflow)
 - [Active user-tuned grid values](#active-user-tuned-grid-values)
 - [Manual calculation guide](#manual-calculation-guide)
+  - [Building grid width](#building-grid-width)
+  - [Building grid height](#building-grid-height)
+  - [How to calculate row count from slot count](#how-to-calculate-row-count-from-slot-count)
+  - [Secondary zone entry height](#secondary-zone-entry-height)
+  - [Secondary zones list height inside the main district card](#secondary-zones-list-height-inside-the-main-district-card)
+  - [City zone required height](#city-zone-required-height)
+  - [Main district card height](#main-district-card-height)
+  - [Main districts scroll-content height](#main-districts-scroll-content-height)
+  - [Main districts viewport and gap](#main-districts-viewport-and-gap)
+  - [Lower district card height](#lower-district-card-height)
+  - [Lower district grid row height](#lower-district-grid-row-height)
+  - [Lower districts scroll-content height](#lower-districts-scroll-content-height)
+  - [Lower districts viewport height](#lower-districts-viewport-height)
+  - [Current visual spacing values](#current-visual-spacing-values)
   - [Construction queue height](#construction-queue-height)
 - [What to recalculate when changing common values](#what-to-recalculate-when-changing-common-values)
+  - [If you change slot size](#if-you-change-slot-size)
+  - [If you change city zone rows](#if-you-change-city-zone-rows)
+  - [If you change secondary zone rows](#if-you-change-secondary-zone-rows)
+  - [If you change secondary zone entry count](#if-you-change-secondary-zone-entry-count)
+  - [If you change lower district rows](#if-you-change-lower-district-rows)
+  - [If you change any column count](#if-you-change-any-column-count)
+  - [If you change lower district cards per row](#if-you-change-lower-district-cards-per-row)
+  - [If you change visual padding or viewport spacing](#if-you-change-visual-padding-or-viewport-spacing)
 - [Testing checklist](#testing-checklist)
+  - [Resolutions and UI scale](#resolutions-and-ui-scale)
+  - [Planet and colony types](#planet-and-colony-types)
+  - [UI states](#ui-states)
+  - [Regression checks after UOD updates](#regression-checks-after-uod-updates)
 - [PIF gameplay preset compatibility](#pif-gameplay-preset-compatibility)
 - [Credits](#credits)
 
@@ -53,8 +79,10 @@ This mod overrides part of `planet_view.gui`, so other UI mods that also overrid
 ```text
 descriptor.mod
 interface/zz_bpv_planet_view.gui
-README.md
-CHANGELOG.md
+_presets/PIF_More_Secondary_Zones_and_Building_Slots/
+README_EN.md / README_RU.md
+PIF_PRESET_INDEX_EN.md / PIF_PRESET_INDEX_RU.md
+CHANGELOG_EN.md / CHANGELOG_RU.md
 ```
 
 The main layout file is:
@@ -77,7 +105,7 @@ zone_entry
 
 ## Variable reference and default values
 
-The tables below use the 48-slot reference profile. The active MZBS preset has 24 slots per lower district and six building rows. It intentionally lives in `README.md` instead of the `.gui` file, so the layout code stays readable while the configuration meaning is still documented.
+The tables give the values in the shipped `S05_G024_MS012_R020_default` GUI. Its lower district card has four building columns and five rows.
 
 There are two kinds of values here:
 
@@ -104,15 +132,15 @@ Calculation helper     = used only by this guide when recalculating active value
 |---|---:|---|---|
 | `@BPV_BUILDING_SLOT_SIZE` | `52` | Active GUI value | Width and height of one building slot cell. |
 | `@BPV_CITY_ZONE_BUILDING_SLOT_COLUMNS` | `6` | Active GUI value | Number of building slot columns shown in the main city zone grid. Treat as a layout-safe constant for normal presets. |
-| `@BPV_CITY_ZONE_BUILDING_SLOT_ROWS` | `8` | Active GUI value | Number of building slot rows shown in the main city zone grid. |
-| `@BPV_SECONDARY_ZONE_ENTRY_COUNT` | `2` | Active GUI value | Number of secondary zone entries reserved inside the main district card. |
+| `@BPV_CITY_ZONE_BUILDING_SLOT_ROWS` | `4` | Active GUI value | Number of building slot rows shown in the main city zone grid. |
+| `@BPV_SECONDARY_ZONE_ENTRY_COUNT` | `5` | Active GUI value | Number of secondary zone entries reserved inside the main district card. |
 | `@BPV_SECONDARY_ZONE_BUILDING_SLOT_COLUMNS` | `6` | Active GUI value | Number of building slot columns shown in each secondary zone entry. Treat as a layout-safe constant for normal presets. |
-| `@BPV_SECONDARY_ZONE_BUILDING_SLOT_ROWS` | `8` | Active GUI value | Number of building slot rows shown in each secondary zone entry. |
+| `@BPV_SECONDARY_ZONE_BUILDING_SLOT_ROWS` | `2` | Active GUI value | Number of building slot rows shown in each secondary zone entry. |
 | `@BPV_LOWER_DISTRICT_BUILDING_SLOT_COLUMNS` | `4` | Active GUI value | Number of building slot columns shown inside each lower district card. Treat as a layout-safe constant for normal presets. |
-| `@BPV_LOWER_DISTRICT_BUILDING_SLOT_ROWS` | `12` | Active GUI value | Number of building slot rows shown inside each lower district card. |
-| `@BPV_CITY_ZONE_BUILDING_SLOT_TARGET_COUNT` | `48` | Calculation helper | Target number of city zone building slots. Use it only to calculate city zone rows manually. |
-| `@BPV_SECONDARY_ZONE_BUILDING_SLOT_TARGET_COUNT` | `48` | Calculation helper | Target number of secondary zone building slots. Use it only to calculate secondary zone rows manually. |
-| `@BPV_LOWER_DISTRICT_BUILDING_SLOT_TARGET_COUNT` | `48` | Calculation helper | Target number of lower district building slots. Use it only to calculate lower district rows manually. |
+| `@BPV_LOWER_DISTRICT_BUILDING_SLOT_ROWS` | `5` | Active GUI value | Number of building slot rows shown inside each lower district card. |
+| `@BPV_CITY_ZONE_BUILDING_SLOT_TARGET_COUNT` | `24` | Calculation helper | Target number of city zone building slots. Use it only to calculate city zone rows manually. |
+| `@BPV_SECONDARY_ZONE_BUILDING_SLOT_TARGET_COUNT` | `12` | Calculation helper | Target number of secondary zone building slots. Use it only to calculate secondary zone rows manually. |
+| `@BPV_LOWER_DISTRICT_BUILDING_SLOT_TARGET_COUNT` | `20` | Calculation helper | Target number of lower district building slots. Use it only to calculate lower district rows manually. |
 
 ### District area geometry
 
@@ -137,9 +165,9 @@ Calculation helper     = used only by this guide when recalculating active value
 | `@BPV_DISTRICTS_HEADER_EXTRA_HEIGHT` | `22` | Active GUI value | Adds to the original 38-unit header height and window height and moves the district viewports down by the same amount. |
 | `@BPV_MAIN_DISTRICT_ZONES_TOP_Y` | `35` | Active GUI value | Y-position where city and secondary zone blocks start inside the main district card. |
 | `@BPV_MAIN_DISTRICTS_VIEWPORT_HEIGHT` | `264` | Active GUI value | Visible height of the main districts scroll viewport. |
-| `@BPV_MAIN_DISTRICT_CARD_HEIGHT` | `891` | Active GUI value | Actual height of one main district card. Recalculate when city or secondary zone height changes. |
-| `@BPV_MAIN_DISTRICT_MARKER_ROWS` | `72` | Active GUI value | Full marker rows below Y = 170. |
-| `@BPV_MAIN_DISTRICTS_SCROLL_CONTENT_HEIGHT` | `891` | Active GUI value | Full scroll-content height for the main districts scroll area. |
+| `@BPV_MAIN_DISTRICT_CARD_HEIGHT` | `615` | Active GUI value | Actual height of one main district card. Recalculate when city or secondary zone height changes. |
+| `@BPV_MAIN_DISTRICT_MARKER_ROWS` | `44` | Active GUI value | Full marker rows below Y = 170. |
+| `@BPV_MAIN_DISTRICTS_SCROLL_CONTENT_HEIGHT` | `615` | Active GUI value | Full scroll-content height for the main districts scroll area. |
 | `@BPV_MAIN_TO_LOWER_DISTRICTS_GAP` | `10` | Active GUI value | Vertical gap between the main districts viewport and the lower districts viewport. |
 | `@BPV_MAIN_DISTRICT_CARD_REQUIRED_BOTTOM_PADDING` | `10` | Calculation helper | Bottom padding used when manually calculating required main district card height. |
 | `@BPV_MAIN_DISTRICTS_SCROLL_TRAILING_PADDING` | `0` | Calculation helper | Extra scroll-content height after the main district card. |
@@ -165,8 +193,8 @@ Calculation helper     = used only by this guide when recalculating active value
 
 | Variable | Default | Kind | Meaning |
 |---|---:|---|---|
-| `@BPV_LOWER_DISTRICT_CARD_HEIGHT` | `689` | Active GUI value | Actual height of one lower district card. Recalculate when lower district slot rows change. |
-| `@BPV_LOWER_DISTRICT_MARKER_ROWS` | `49` | Active GUI value | Full marker rows below Y = 190. |
+| `@BPV_LOWER_DISTRICT_CARD_HEIGHT` | `325` | Active GUI value | Actual height of one lower district card. Recalculate when lower district slot rows change. |
+| `@BPV_LOWER_DISTRICT_MARKER_ROWS` | `13` | Active GUI value | Full marker rows below Y = 190. |
 | `@BPV_LOWER_DISTRICT_CARDS_PER_ROW` | `3` | Active GUI value | Number of lower district cards placed in one row of the lower districts grid. |
 | `@BPV_LOWER_DISTRICT_SCROLL_ROWS` | `3` | Active GUI value | Number of lower card rows reserved for scrolling. |
 | `@BPV_LOWER_GRID_INSET` | `5` | Active GUI value | Lower grid inset and shared horizontal padding for lower card contents. |
@@ -175,7 +203,7 @@ Calculation helper     = used only by this guide when recalculating active value
 | `@BPV_LOWER_DISTRICT_TOP_ROW_HEIGHT` | `35` | Active GUI value | Height of the top row area in a lower district card. |
 | `@BPV_LOWER_DISTRICT_HEADER_EXTRA_Y` | `20` | Active GUI value | Additional vertical offset applied to lower district card contents below the top row. |
 | `@BPV_LOWER_DISTRICTS_VIEWPORT_HEIGHT` | `284` | Active GUI value | Visible height of the lower districts scroll viewport. The tall layout below a scaled width of 2560 uses this value minus 40. |
-| `@BPV_LOWER_DISTRICTS_GRID_ROW_HEIGHT` | `699` | Active GUI value | Height of one lower-district grid row: lower district card height plus row trailing padding. |
+| `@BPV_LOWER_DISTRICTS_GRID_ROW_HEIGHT` | `335` | Active GUI value | Height of one lower-district grid row: lower district card height plus row trailing padding. |
 | `@BPV_LOWER_DISTRICT_CARD_MIN_HEIGHT` | `280` | Calculation helper | Minimum allowed lower district card height used when manually choosing the final card height. |
 | `@BPV_LOWER_DISTRICT_CARD_INNER_BOTTOM_PADDING` | `10` | Calculation helper | Inner bottom padding used when manually calculating required lower district card height. |
 | `@BPV_LOWER_DISTRICTS_ROW_TRAILING_PADDING` | `10` | Calculation helper | Padding after each lower district row, including the trailing padding after the last row. |
@@ -202,7 +230,7 @@ The 1400-unit window has a district area from X = 10 to 1070 and four 320-unit s
 
 ### Default value map
 
-This block uses the 48-slot reference configuration. The shipped root GUI uses the default MZBS profile described at the end of this guide. Values marked as calculation helpers are documented here for manual recalculation; they are not assigned in the cleaned `.gui` file unless they are also listed above as active GUI values.
+The values below correspond to the active MZBS profile. Calculation helpers describe the operands used in this guide. Only the active settings are declared in the GUI.
 
 ```text
 @planet_pop_category_width = 1177
@@ -213,18 +241,18 @@ This block uses the 48-slot reference configuration. The shipped root GUI uses t
 @planet_portrait_window_height_1200 = 336
 @planet_portrait_window_height_1440 = 376
 
-@BPV_CITY_ZONE_BUILDING_SLOT_TARGET_COUNT = 48            # calculation helper
-@BPV_SECONDARY_ZONE_BUILDING_SLOT_TARGET_COUNT = 48       # calculation helper
-@BPV_LOWER_DISTRICT_BUILDING_SLOT_TARGET_COUNT = 48       # calculation helper
+@BPV_CITY_ZONE_BUILDING_SLOT_TARGET_COUNT = 24            # calculation helper
+@BPV_SECONDARY_ZONE_BUILDING_SLOT_TARGET_COUNT = 12       # calculation helper
+@BPV_LOWER_DISTRICT_BUILDING_SLOT_TARGET_COUNT = 20       # calculation helper
 
 @BPV_BUILDING_SLOT_SIZE = 52
 @BPV_CITY_ZONE_BUILDING_SLOT_COLUMNS = 6
-@BPV_CITY_ZONE_BUILDING_SLOT_ROWS = 8
-@BPV_SECONDARY_ZONE_ENTRY_COUNT = 2
+@BPV_CITY_ZONE_BUILDING_SLOT_ROWS = 4
+@BPV_SECONDARY_ZONE_ENTRY_COUNT = 5
 @BPV_SECONDARY_ZONE_BUILDING_SLOT_COLUMNS = 6
-@BPV_SECONDARY_ZONE_BUILDING_SLOT_ROWS = 8
+@BPV_SECONDARY_ZONE_BUILDING_SLOT_ROWS = 2
 @BPV_LOWER_DISTRICT_BUILDING_SLOT_COLUMNS = 4
-@BPV_LOWER_DISTRICT_BUILDING_SLOT_ROWS = 12
+@BPV_LOWER_DISTRICT_BUILDING_SLOT_ROWS = 5
 @BPV_LOWER_DISTRICT_CARDS_PER_ROW = 3
 @BPV_LOWER_DISTRICT_SCROLL_ROWS = 3
 @BPV_LOWER_GRID_INSET = 5
@@ -254,10 +282,11 @@ This block uses the 48-slot reference configuration. The shipped root GUI uses t
 @BPV_MAIN_DISTRICT_CARD_REQUIRED_BOTTOM_PADDING = 10      # calculation helper
 @BPV_MAIN_DISTRICTS_SCROLL_TRAILING_PADDING = 0           # calculation helper
 @BPV_MAIN_DISTRICT_CARD_MIN_HEIGHT = 264                  # calculation helper
+@BPV_MAIN_TO_LOWER_DISTRICTS_GAP = 10
 @BPV_MAIN_DISTRICTS_VIEWPORT_HEIGHT = 264
-@BPV_MAIN_DISTRICT_CARD_HEIGHT = 891
-@BPV_MAIN_DISTRICT_MARKER_ROWS = 72
-@BPV_MAIN_DISTRICTS_SCROLL_CONTENT_HEIGHT = 891
+@BPV_MAIN_DISTRICT_CARD_HEIGHT = 615
+@BPV_MAIN_DISTRICT_MARKER_ROWS = 44
+@BPV_MAIN_DISTRICTS_SCROLL_CONTENT_HEIGHT = 615
 
 @BPV_CITY_ZONE_X = 143
 @BPV_CITY_ZONE_BUILDING_GRID_X = 5
@@ -270,13 +299,13 @@ This block uses the 48-slot reference configuration. The shipped root GUI uses t
 @BPV_SECONDARY_ZONE_ENTRY_BOTTOM_PADDING = 2
 @BPV_SECONDARY_ZONE_ENTRY_VERTICAL_GAP = 10
 
-@BPV_LOWER_DISTRICT_CARD_HEIGHT = 689
-@BPV_LOWER_DISTRICT_MARKER_ROWS = 49
+@BPV_LOWER_DISTRICT_CARD_HEIGHT = 325
+@BPV_LOWER_DISTRICT_MARKER_ROWS = 13
 @BPV_LOWER_DISTRICT_TOP_ROW_HEIGHT = 35
 @BPV_LOWER_DISTRICT_HEADER_EXTRA_Y = 20
 @BPV_LOWER_DISTRICTS_VIEWPORT_HEIGHT = 284
 @BPV_LOWER_DISTRICTS_ROW_TRAILING_PADDING = 10            # calculation helper
-@BPV_LOWER_DISTRICTS_GRID_ROW_HEIGHT = 699
+@BPV_LOWER_DISTRICTS_GRID_ROW_HEIGHT = 335
 
 @BPV_VIEW_WIDTH = 1220
 @BPV_VIEW_EXTRA_WIDTH = 180
@@ -310,13 +339,13 @@ Secondary zone:  6 columns x 8 rows  = 48 slots per secondary zone entry
 Lower district:  4 columns x 12 rows = 48 slots per lower district card
 ```
 
-Current secondary zone entries inside the main district card:
+Secondary zone entries in this custom reference profile:
 
 ```text
 2 secondary zone entries
 ```
 
-Current lower district card layout:
+Lower district layout in this reference profile:
 
 ```text
 3 lower district cards per row
@@ -363,7 +392,7 @@ Examples:
 
 ## Configuration presets
 
-These presets are complete calculation examples for common target values. They keep the horizontal layout stable and change only the number of rows.
+Vanilla, Expanded and Huge below are custom worked examples. The 500 selectable MZBS combinations are listed in the [2.0.0 preset index](PIF_PRESET_INDEX_EN.md). They keep the horizontal layout stable and change only the number of rows.
 
 The `*_TARGET_COUNT` values are calculation helpers for this guide. The game UI uses the active row and column values in `zz_bpv_planet_view.gui`.
 
@@ -620,6 +649,8 @@ Do not change only the target slot count. The GUI uses columns and rows. If you 
 
 ## Manual calculation guide
 
+The worked values in this section use `S05_G024_MS012_R020_default`. To calculate another profile, substitute its S, G, MS and R values.
+
 ### Building grid width
 
 For every zone, grid width is:
@@ -647,9 +678,9 @@ number of rows * slot size
 Current examples:
 
 ```text
-City zone grid height:       8 * 52 = 416
-Secondary zone grid height:  8 * 52 = 416
-Lower district grid height: 12 * 52 = 624
+City zone grid height:       4 * 52 = 208
+Secondary zone grid height:  2 * 52 = 104
+Lower district grid height:  5 * 52 = 260
 ```
 
 ### How to calculate row count from slot count
@@ -666,7 +697,8 @@ Examples:
 48 slots / 6 columns = 8 rows
 49 slots / 6 columns = 8 full rows plus 1 remaining slot, so use 9 rows
 50 slots / 6 columns = 8 full rows plus 2 remaining slots, so use 9 rows
-48 slots / 4 columns = 12 rows
+20 slots / 4 columns = 5 rows
+60 slots / 4 columns = 15 rows
 ```
 
 ### Secondary zone entry height
@@ -680,7 +712,7 @@ secondary entry height = secondary zone rows * slot size + secondary entry botto
 Current value:
 
 ```text
-8 * 52 + 2 = 418
+2 * 52 + 2 = 106
 ```
 
 This value is currently used directly in `zone_entry` as:
@@ -702,7 +734,7 @@ The current layout uses the same value for the vertical gap between entries and 
 Current value:
 
 ```text
-35 + 10 + ((418 + 10) * 2) - 10 = 891
+35 + 10 + ((106 + 10) * 5) - 10 = 615
 ```
 
 The final unused gap is subtracted because the last entry does not need a gap after it.
@@ -718,7 +750,7 @@ city required height = top position + bottom padding + city zone rows * slot siz
 Current value:
 
 ```text
-35 + 10 + 8 * 52 = 461
+35 + 10 + 4 * 52 = 253
 ```
 
 ### Main district card height
@@ -737,10 +769,10 @@ Current values:
 
 ```text
 minimum main card height:        264
-city zone required height:       461
-secondary zones required height: 891
+city zone required height:       253
+secondary zones required height: 615
 
-main district card height:       891
+main district card height:       615
 ```
 
 Then update:
@@ -757,7 +789,7 @@ The main districts scroll content must be at least the main district card height
 Current value:
 
 ```text
-891 + 0 = 891
+615 + 0 = 615
 ```
 
 Then update:
@@ -801,9 +833,10 @@ Current values:
 
 ```text
 minimum lower card height: 190 + 9 marker rows * 10 = 280
-building grid requirement: 35 + 20 + 12 * 52 + 10 = 689
+building grid requirement: 35 + 20 + 5 * 52 + 10 = 325
 
-lower district card height: 689
+lower district card height: 325
+full marker rows: floor((325 - 190) / 10) = 13
 ```
 
 Then update:
@@ -822,7 +855,7 @@ One lower district grid row is the lower district card plus trailing row padding
 Current value:
 
 ```text
-689 + 10 = 699
+325 + 10 = 335
 ```
 
 Then update:
@@ -839,6 +872,7 @@ The native `districts_grid_window` owns the scrollbar and contains `districts_gr
 number of card rows = ceil(displayed district types / cards per row)
 row pitch = lower district card height + trailing padding
 grid content height = BPV_LOWER_DISTRICT_SCROLL_ROWS * row pitch
+default grid content height = 3 * 335 = 1005
 ```
 
 ### Lower districts viewport height
@@ -1012,50 +1046,17 @@ Then repeat the testing checklist above.
 
 ## PIF gameplay preset compatibility
 
-Version `1.1.0` adds a generated visual preset pack for **PIF - More Secondary Zones and Building Slots**.
+The 500 visual profiles match the four preset categories in PIF_MZBS 2.0.1. Choose your combination of secondary zone count (S), government capacity (G), main secondary capacity (MS) and resource capacity (R). Copy that profile's `interface` directory into the CZRM root, replace `zz_bpv_planet_view.gui` and restart Stellaris. Restoring the default uses the same steps with `S05_G024_MS012_R020_default`. [All 500 profiles and dimensions](PIF_PRESET_INDEX_EN.md)
 
-The root profile uses the five-specialization MZBS default. The selected visual preset goes in this file:
+| R | Building rows | Lower card height | Card pitch | Marker rows | Scroll grid height |
+|---:|---:|---:|---:|---:|---:|
+| 4 | 1 | 280 | 290 | 9 | 870 |
+| 8 | 2 | 280 | 290 | 9 | 870 |
+| 20 | 5 | 325 | 335 | 13 | 1005 |
+| 40 | 10 | 585 | 595 | 39 | 1785 |
+| 60 | 15 | 845 | 855 | 65 | 2565 |
 
-```text
-interface/zz_bpv_planet_view.gui
-```
-
-PIF-compatible visual presets are stored here:
-
-```text
-_presets/PIF_More_Secondary_Zones_and_Building_Slots/
-```
-
-Each preset folder contains:
-
-```text
-interface/zz_bpv_planet_view.gui
-```
-
-To activate a preset, choose the folder matching the gameplay preset combination, copy its `interface` directory into this mod root, replace files, and restart the game.
-
-Default gameplay visual preset:
-
-```text
-S05_G024_MS012_R024_default
-```
-
-Default calculated values:
-
-```text
-@BPV_CITY_ZONE_BUILDING_SLOT_ROWS = 4
-@BPV_SECONDARY_ZONE_ENTRY_COUNT = 5
-@BPV_SECONDARY_ZONE_BUILDING_SLOT_ROWS = 2
-@BPV_LOWER_DISTRICT_BUILDING_SLOT_ROWS = 6
-@BPV_MAIN_DISTRICT_CARD_HEIGHT = 615
-@BPV_MAIN_DISTRICT_MARKER_ROWS = 44
-@BPV_MAIN_DISTRICTS_SCROLL_CONTENT_HEIGHT = 615
-@BPV_LOWER_DISTRICT_CARD_HEIGHT = 377
-@BPV_LOWER_DISTRICT_MARKER_ROWS = 18
-@BPV_LOWER_DISTRICTS_GRID_ROW_HEIGHT = 387
-```
-
-See `PIF_PRESET_INDEX.md` for the full list of 500 generated presets and the exact calculated values.
+For an in-game check, use matching MZBS and CZRM profiles. Select building slot 20 with R020 and slot 60 with R060, scroll to the last lower card on a colony with seven or more district types, and open the fifth specialization on the default profile.
 
 ## Credits
 

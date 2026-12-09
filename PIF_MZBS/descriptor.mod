@@ -1,5 +1,5 @@
 name="PIF - More Secondary Zones and Building Slots"
-version="2.0.0"
+version="2.0.1"
 tags={
 	"Gameplay"
 }

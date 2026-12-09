@@ -1,0 +1,28 @@
+[b]PIF - More Secondary Zones and Building Slots 2.0.1 for Stellaris v4.6.1[/b]
+
+Choose how many specializations a main district can have and how many buildings each zone can hold. With the defaults, for example, an arkship’s urban district has one government zone with room for 24 buildings and five secondary zones with room for 12 buildings each. Resource and specialized zones have their own limit, set to 20 buildings per zone by default.
+
+[h2]Four independent settings[/h2]
+The values in bold are active when you install the mod.
+[list]
+[*]Secondary zone slots per main district — 3, [b]5[/b], 10, 20 or 30. The government zone is counted separately.
+[*]Buildings in the government zone — 12, [b]24[/b], 48, 96 or 120.
+[*]Buildings per main district secondary zone — 6, [b]12[/b], 18 or 24.
+[*]Buildings per resource or specialized zone — 4, 8, [b]20[/b], 40 or 60.
+[/list]
+The secondary zone count applies to 17 district types, including urban districts on planets, ring worlds and arkships. The building capacity settings cover 136 zones.
+
+[h2]Installation and preset selection[/h2]
+Requires [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3733709595]Planetary Infrastructure Framework[/url] 2.0.0. In the launcher, place PIF before this mod.
+
+To change one setting, open [b]_presets[/b] in the mod folder. Choose a preset in the relevant category, copy its [b]common[/b] folder into the root of this mod, replace the files and restart Stellaris. For example, [b]04_resource_zone_capacity/060_buildings[/b] raises the limit for resource and specialized zones to 60 buildings. The other three categories keep their selected values.
+
+For larger building grids, [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3727799453]BPV Reborn - Configure Zone Rows Mode[/url] provides a matching visual profile for each combination of the four settings. The MZBS download includes a guide to switching gameplay presets in [b]README_PRESETS_EN.md[/b].
+
+[h2]Existing saves[/h2]
+Choose your secondary zone count before starting a new game when possible. In an existing save, a district you have already built may show the extra slots but prevent you from selecting a specialization in them.
+
+To restore the base PIF secondary zone count and keep your chosen building limits, remove the following folder from your local copy of MZBS.
+[code]common/inline_scripts/pif/districts/[/code]
+
+Thanks for reporting issues. Please include the district type, the preset you chose and whether you started the game before installing that preset.

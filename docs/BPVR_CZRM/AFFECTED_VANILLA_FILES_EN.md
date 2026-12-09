@@ -22,6 +22,8 @@ In 1.1.5 both `district_box_grid` widgets use five columns. The width of `zone_e
 
 In 1.1.7 the building frame and selection controls in `planet_district_entry_width_1` span four building slots per row. The district icon, counter and five markers share a center to the left. Each preset supplies its lower card height and `districts_grid_box` row pitch.
 
+In 2.0.0 the parameters of these widgets size all 500 MZBS 2.0.1 layouts. [Profiles and dimensions](../../BPVR_CZRM/PIF_PRESET_INDEX_EN.md)
+
 ## Related templates
 
 The arkship panel uses `arkship_side_view` and `arkship_build_queue_entry`, supplied by both the game and UI Overhaul Dynamic in `interface/planet_view.gui`. CZRM inherits those definitions. Gameplay definitions determine zone and slot availability.

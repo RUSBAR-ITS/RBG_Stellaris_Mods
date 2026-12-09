@@ -5,6 +5,7 @@
 - [Порядок загрузки](#порядок-загрузки)
 - [Активная default-конфигурация](#активная-default-конфигурация)
 - [Категории пресетов](#категории-пресетов)
+  - [Ресурсные и специализированные зоны](#ресурсные-и-специализированные-зоны)
 - [Как переключить пресет](#как-переключить-пресет)
 - [Пример](#пример)
 - [Порядок загрузки scripted variables](#порядок-загрузки-scripted-variables)
@@ -14,7 +15,7 @@
 
 ## Порядок загрузки
 
-MZBS `2.0.0` относится к категории `Gameplay` и требует Planetary Infrastructure Framework (PIF) `2.0.0` для Stellaris `v4.6.1`. Пресеты меняют число вторичных зон в районах и максимальное количество зданий в отдельных зонах.
+MZBS `2.0.1` относится к категории `Gameplay` и требует Planetary Infrastructure Framework (PIF) `2.0.0` для Stellaris `v4.6.1`. Пресеты меняют число вторичных зон в районах и максимальное количество зданий в отдельных зонах.
 
 ```txt
 Planetary Infrastructure Framework
@@ -31,9 +32,9 @@ PIF - More Secondary Zones and Building Slots
 | Secondary zone slots | 5 |
 | Вместимость government-зоны | 24 |
 | Вместимость secondary zones основного района | 12 |
-| Вместимость resource / specialized zones | 24 |
+| Вместимость ресурсных и специализированных зон | 20 |
 
-На ковчеге городской район по умолчанию получает одну правительственную и пять вторичных зон. В правительственной зоне можно разместить до 24 зданий, в каждой из девяти новых городских специализаций — до 12. У реакторного, ресурсного, военного и круизного районов ковчега по одному слоту специализации. Каждая из 17 профильных зон ковчега и обе новые сельские зоны-крепости получают предел в 24 здания.
+На ковчеге городской район по умолчанию получает одну правительственную и пять вторичных зон. В правительственной зоне можно разместить до 24 зданий, в каждой из девяти новых городских специализаций — до 12. У реакторного, ресурсного, военного и круизного районов ковчега по одному слоту специализации. Каждая из 17 профильных зон ковчега и обе новые сельские зоны-крепости вмещают до 20 зданий каждая.
 
 ## Категории пресетов
 
@@ -43,6 +44,18 @@ PIF - More Secondary Zones and Building Slots
 | `_presets/02_government_zone_capacity/` | Вместимость `zone_default` | `common/scripted_variables/000_piz_01_government_zone_capacity_variables.txt` |
 | `_presets/03_main_secondary_zone_capacity/` | Вместимость secondary zones основного района | `common/scripted_variables/000_piz_02_main_secondary_zone_capacity_variables.txt` |
 | `_presets/04_resource_zone_capacity/` | Вместимость resource / specialized zones | `common/scripted_variables/000_piz_03_resource_zone_capacity_variables.txt` |
+
+### Ресурсные и специализированные зоны
+
+| Пресет категории 04 | Зданий в одной зоне | Рядов по 4 ячейки в CZRM |
+|---|---:|---:|
+| [`004_buildings`](_presets/04_resource_zone_capacity/004_buildings/common) | 4 | 1 |
+| [`008_buildings`](_presets/04_resource_zone_capacity/008_buildings/common) | 8 | 2 |
+| [`020_buildings_default`](_presets/04_resource_zone_capacity/020_buildings_default/common) | 20 | 5 |
+| [`040_buildings`](_presets/04_resource_zone_capacity/040_buildings/common) | 40 | 10 |
+| [`060_buildings`](_presets/04_resource_zone_capacity/060_buildings/common) | 60 | 15 |
+
+В BPVR_CZRM 2.0.0 выберите профиль с таким же значением R. Профили R020 вмещают 20 зданий в пяти рядах, R060 — 60 зданий в пятнадцати.
 
 ## Как переключить пресет
 
@@ -58,13 +71,13 @@ PIF - More Secondary Zones and Building Slots
 
 ## Пример
 
-Чтобы использовать 10 вторичных зон, 48 зданий в government-зоне, 18 зданий во вторичных зонах основного района и 24 здания в resource-зонах, скопируй в корень мода эти папки:
+Чтобы использовать 10 вторичных зон, 48 зданий в government-зоне, 18 зданий во вторичных зонах основного района и 20 зданий в ресурсных зонах, скопируй в корень мода эти папки:
 
 ```txt
 _presets/01_secondary_zone_slots/10_secondary_zones/common
 _presets/02_government_zone_capacity/048_buildings/common
 _presets/03_main_secondary_zone_capacity/018_buildings/common
-_presets/04_resource_zone_capacity/024_buildings_default/common
+_presets/04_resource_zone_capacity/020_buildings_default/common
 ```
 
 ## Порядок загрузки scripted variables

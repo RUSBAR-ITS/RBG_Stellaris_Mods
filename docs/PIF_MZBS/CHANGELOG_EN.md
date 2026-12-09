@@ -2,11 +2,19 @@
 
 ## Contents
 
+- [2.0.1](#201)
 - [2.0.0](#200)
 - [1.0.0](#100)
 - [0.1.1](#011)
 - [0.1.0](#010)
 - [Documentation update](#documentation-update)
+
+## 2.0.1
+
+- Selected 30 secondary zones, 120 government buildings, 24 buildings per main district secondary zone and 60 per resource or specialized zone for the local `RB_TEST` playset.
+- Updated the Steam Workshop description with the current limits, preset selection instructions and existing-save behavior. [Workshop text](WORKSHOP_DESCRIPTION_EN.txt)
+- The preset guide identifies the matching BPVR_CZRM 2.0.0 visual profiles, including the fifteen-row R060 option.
+- Resource and specialized zones now support 4, 8, 20, 40 or 60 buildings per zone. The mod root uses the 20-building preset. The preset guide lists the four-slot row counts and the paths for switching presets.
 
 ## 2.0.0
 

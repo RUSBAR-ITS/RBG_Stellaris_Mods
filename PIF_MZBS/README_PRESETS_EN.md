@@ -5,6 +5,7 @@
 - [Load order](#load-order)
 - [Default active configuration](#default-active-configuration)
 - [Preset categories](#preset-categories)
+  - [Resource and specialized zones](#resource-and-specialized-zones)
 - [How to switch presets](#how-to-switch-presets)
 - [Example](#example)
 - [Scripted variable load order](#scripted-variable-load-order)
@@ -14,7 +15,7 @@
 
 ## Load order
 
-MZBS `2.0.0` is a `Gameplay` mod that requires Planetary Infrastructure Framework (PIF) `2.0.0` for Stellaris `v4.6.1`. Its presets control how many secondary zones a district has and how many buildings each zone can hold.
+MZBS `2.0.1` is a `Gameplay` mod that requires Planetary Infrastructure Framework (PIF) `2.0.0` for Stellaris `v4.6.1`. Its presets control how many secondary zones a district has and how many buildings each zone can hold.
 
 ```txt
 Planetary Infrastructure Framework
@@ -31,9 +32,9 @@ The mod must load after PIF so its PIF inline-script hook files replace the defa
 | Secondary zone slots | 5 |
 | Government zone building capacity | 24 |
 | Main secondary zone building capacity | 12 |
-| Resource / specialized zone building capacity | 24 |
+| Resource / specialized zone building capacity | 20 |
 
-With the default presets, an arkship's urban district has one government zone and five secondary zones. The government zone holds up to 24 buildings, and each of the nine new urban specializations holds up to 12. The reactor, basic resource, military and Forever Cruise districts each have one specialization slot. Each of the 17 specialized arkship zones and both new rural fortress zones have a limit of 24 buildings.
+With the default presets, an arkship's urban district has one government zone and five secondary zones. The government zone holds up to 24 buildings, and each of the nine new urban specializations holds up to 12. The reactor, basic resource, military and Forever Cruise districts each have one specialization slot. Each of the 17 specialized arkship zones and both new rural fortress zones can each hold up to 20 buildings.
 
 ## Preset categories
 
@@ -43,6 +44,18 @@ With the default presets, an arkship's urban district has one government zone an
 | `_presets/02_government_zone_capacity/` | `zone_default` building capacity | `common/scripted_variables/000_piz_01_government_zone_capacity_variables.txt` |
 | `_presets/03_main_secondary_zone_capacity/` | Building capacity of main-district secondary zones | `common/scripted_variables/000_piz_02_main_secondary_zone_capacity_variables.txt` |
 | `_presets/04_resource_zone_capacity/` | Building capacity of resource / specialized zones | `common/scripted_variables/000_piz_03_resource_zone_capacity_variables.txt` |
+
+### Resource and specialized zones
+
+| Category 04 preset | Buildings per zone | Four-slot rows in CZRM |
+|---|---:|---:|
+| [`004_buildings`](_presets/04_resource_zone_capacity/004_buildings/common) | 4 | 1 |
+| [`008_buildings`](_presets/04_resource_zone_capacity/008_buildings/common) | 8 | 2 |
+| [`020_buildings_default`](_presets/04_resource_zone_capacity/020_buildings_default/common) | 20 | 5 |
+| [`040_buildings`](_presets/04_resource_zone_capacity/040_buildings/common) | 40 | 10 |
+| [`060_buildings`](_presets/04_resource_zone_capacity/060_buildings/common) | 60 | 15 |
+
+In BPVR_CZRM 2.0.0, select a profile with the matching R value. R020 fits 20 buildings in five rows and R060 fits 60 buildings in fifteen.
 
 ## How to switch presets
 
@@ -58,13 +71,13 @@ Copy order between different categories does not matter because each category wr
 
 ## Example
 
-To use 10 secondary zones, 48 buildings in the government zone, 18 buildings in main secondary zones, and 24 buildings in resource zones, copy these folders into the mod root:
+To use 10 secondary zones, 48 buildings in the government zone, 18 buildings in main secondary zones, and 20 buildings in resource zones, copy these folders into the mod root:
 
 ```txt
 _presets/01_secondary_zone_slots/10_secondary_zones/common
 _presets/02_government_zone_capacity/048_buildings/common
 _presets/03_main_secondary_zone_capacity/018_buildings/common
-_presets/04_resource_zone_capacity/024_buildings_default/common
+_presets/04_resource_zone_capacity/020_buildings_default/common
 ```
 
 ## Scripted variable load order

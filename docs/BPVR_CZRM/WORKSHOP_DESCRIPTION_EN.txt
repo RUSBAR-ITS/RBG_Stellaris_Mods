@@ -1,0 +1,28 @@
+[b]BPV Reborn - Configure Zone Rows Mode 2.0.0 for Stellaris v4.6.1[/b]
+
+This mod reorganizes the Infrastructure tab in Planet View. Main district specializations stack vertically. The upper and lower district areas scroll independently, so you can reach the last building in a resource district and keep your place in the specialization list above. The game and your gameplay mods determine how many zones and building slots are available.
+
+[h2]How the layout works[/h2]
+[list]
+[*]The government zone and each main district specialization fit six building slots per row.
+[*]Lower districts are arranged three cards per row. Each card shows the district icon, count and markers for built and available districts on the left, with four building slots per row on the right.
+[*]A 20-building lower zone uses five rows. A 60-building zone uses fifteen. When making a custom layout, add rows to increase capacity. Each lower card is sized for four columns.
+[/list]
+
+[h2]Choosing an MZBS profile[/h2]
+The mod includes 500 visual profiles covering every combination of settings in [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3737495945]PIF - More Secondary Zones and Building Slots[/url] 2.0.1. If you use the MZBS defaults, the matching profile [b]S05_G024_MS012_R020_default[/b] is already active.
+
+Use the four parts of the name to match your MZBS settings.
+[list]
+[*][b]S[/b] — secondary zones per main district (3, 5, 10, 20 or 30).
+[*][b]G[/b] — buildings in the government zone (12, 24, 48, 96 or 120).
+[*][b]MS[/b] — buildings per main district secondary zone (6, 12, 18 or 24).
+[*][b]R[/b] — buildings per resource or specialized zone (4, 8, 20, 40 or 60).
+[/list]
+For example, if you only raised resource zone capacity from 20 to 60, choose [b]S05_G024_MS012_R060[/b]. Open that profile under [b]_presets/PIF_More_Secondary_Zones_and_Building_Slots/[/b], copy its [b]interface[/b] folder into the root of this mod, replace the file and restart Stellaris. The full profile list is in [b]PIF_PRESET_INDEX_EN.md[/b]. For settings and formulas, see [b]README_EN.md[/b].
+
+[h2]Requirements and compatibility[/h2]
+Requires [url=https://steamcommunity.com/sharedfiles/filedetails/?id=1623423360]UI Overhaul Dynamic[/url]. Place it before Configure Zone Rows Mode in the launcher. If you also use MZBS, load Configure Zone Rows Mode after MZBS as well. Other mods that change the same Planet View elements in [b]planet_view.gui[/b] may need a compatibility patch.
+
+[h2]Credits[/h2]
+Thanks to the authors of UI Overhaul Dynamic for the interface framework and to the authors of [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3556222090]BPV Reborn - Zone Double Row Mode[/url] for the original layout. If a slot is cut off or you cannot scroll to it, please include a screenshot, the profile name, your screen resolution and UI scale in your report.
