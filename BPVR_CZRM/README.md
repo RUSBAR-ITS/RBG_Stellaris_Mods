@@ -16,7 +16,7 @@ This mod changes the **interface layout only**. It gives Planet View enough UI s
   - [Lower district card geometry](#lower-district-card-geometry)
   - [Colony summary column](#colony-summary-column)
   - [Default value map](#default-value-map)
-- [Current default preset](#current-default-preset)
+- [48-slot reference profile](#48-slot-reference-profile)
 - [Layout safety rule: scale only vertically](#layout-safety-rule-scale-only-vertically)
 - [Configuration presets](#configuration-presets)
   - [Vanilla preset](#vanilla-preset)
@@ -77,7 +77,7 @@ zone_entry
 
 ## Variable reference and default values
 
-This section is the detailed reference for the preset values. It intentionally lives in `README.md` instead of the `.gui` file, so the layout code stays readable while the configuration meaning is still documented.
+The tables below use the 48-slot reference profile. The active MZBS preset has 24 slots per lower district and six building rows. It intentionally lives in `README.md` instead of the `.gui` file, so the layout code stays readable while the configuration meaning is still documented.
 
 There are two kinds of values here:
 
@@ -108,8 +108,8 @@ Calculation helper     = used only by this guide when recalculating active value
 | `@BPV_SECONDARY_ZONE_ENTRY_COUNT` | `2` | Active GUI value | Number of secondary zone entries reserved inside the main district card. |
 | `@BPV_SECONDARY_ZONE_BUILDING_SLOT_COLUMNS` | `6` | Active GUI value | Number of building slot columns shown in each secondary zone entry. Treat as a layout-safe constant for normal presets. |
 | `@BPV_SECONDARY_ZONE_BUILDING_SLOT_ROWS` | `8` | Active GUI value | Number of building slot rows shown in each secondary zone entry. |
-| `@BPV_LOWER_DISTRICT_BUILDING_SLOT_COLUMNS` | `3` | Active GUI value | Number of building slot columns shown inside each lower district card. Treat as a layout-safe constant for normal presets. |
-| `@BPV_LOWER_DISTRICT_BUILDING_SLOT_ROWS` | `16` | Active GUI value | Number of building slot rows shown inside each lower district card. |
+| `@BPV_LOWER_DISTRICT_BUILDING_SLOT_COLUMNS` | `4` | Active GUI value | Number of building slot columns shown inside each lower district card. Treat as a layout-safe constant for normal presets. |
+| `@BPV_LOWER_DISTRICT_BUILDING_SLOT_ROWS` | `12` | Active GUI value | Number of building slot rows shown inside each lower district card. |
 | `@BPV_CITY_ZONE_BUILDING_SLOT_TARGET_COUNT` | `48` | Calculation helper | Target number of city zone building slots. Use it only to calculate city zone rows manually. |
 | `@BPV_SECONDARY_ZONE_BUILDING_SLOT_TARGET_COUNT` | `48` | Calculation helper | Target number of secondary zone building slots. Use it only to calculate secondary zone rows manually. |
 | `@BPV_LOWER_DISTRICT_BUILDING_SLOT_TARGET_COUNT` | `48` | Calculation helper | Target number of lower district building slots. Use it only to calculate lower district rows manually. |
@@ -120,10 +120,25 @@ Calculation helper     = used only by this guide when recalculating active value
 |---|---:|---|---|
 | `@BPV_DISTRICTS_AREA_BASE_WIDTH` | `570` | Active GUI value | Base UIOD districts area width before BPV extra width is added. |
 | `@BPV_DISTRICTS_AREA_EXTRA_WIDTH` | `310` | Active GUI value | Extra width added to the BPV districts area and main district cards over the base width. |
+| `@BPV_DISTRICTS_LEFT_INSET` | `10` | Active GUI value | Left edge of the districts header and both district areas. |
+| `@BPV_DISTRICT_MARKER_COLUMNS` | `5` | Active GUI value | Built and available district markers per row in either card. |
+| `@BPV_DISTRICT_MARKER_STEP_X` | `24` | Active GUI value | Horizontal distance between city card marker origins. |
+| `@BPV_DISTRICT_MARKER_STEP_Y` | `10` | Active GUI value | Vertical distance between marker origins. |
+| `@BPV_DISTRICT_SYMBOL_OFFSET_X` | `24` | Active GUI value | Moves the city district icon, overlays and count to the center of its marker lane. |
+| `@BPV_MAIN_DISTRICT_MARKERS_X` | `12` | Active GUI value | Left inset of the city marker grid. |
+| `@BPV_MAIN_DISTRICT_MARKERS_Y` | `170` | Active GUI value | Top of the city marker grid. |
+| `@BPV_LOWER_DISTRICT_MARKER_STEP_X` | `22` | Active GUI value | Horizontal pitch of the five markers in a lower card. |
+| `@BPV_DISTRICT_MARKER_WIDTH` | `20` | Active GUI value | Width of the visible UIOD district marker. |
+| `@BPV_LOWER_BUILDING_BUTTON_WIDTH` | `50` | Active GUI value | Width of the clickable UIOD building button. |
+| `@BPV_LOWER_DISTRICT_ICON_WIDTH` | `79` | Active GUI value | Width of the lower district icon frame. |
+| `@BPV_LOWER_DISTRICT_COUNTER_WIDTH` | `46` | Active GUI value | Width of the lower district counter. |
+| `@BPV_LOWER_ZONE_STATUS_X` | `32` | Active GUI value | Left edge of the available specialization label within the lower building frame. |
+| `@BPV_LOWER_DISTRICT_MARKERS_OFFSET_Y` | `135` | Active GUI value | Vertical distance from the lower building zone origin to the marker grid. |
 | `@BPV_DISTRICTS_HEADER_EXTRA_HEIGHT` | `22` | Active GUI value | Adds to the original 38-unit header height and window height and moves the district viewports down by the same amount. |
 | `@BPV_MAIN_DISTRICT_ZONES_TOP_Y` | `35` | Active GUI value | Y-position where city and secondary zone blocks start inside the main district card. |
 | `@BPV_MAIN_DISTRICTS_VIEWPORT_HEIGHT` | `264` | Active GUI value | Visible height of the main districts scroll viewport. |
 | `@BPV_MAIN_DISTRICT_CARD_HEIGHT` | `891` | Active GUI value | Actual height of one main district card. Recalculate when city or secondary zone height changes. |
+| `@BPV_MAIN_DISTRICT_MARKER_ROWS` | `72` | Active GUI value | Full marker rows below Y = 170. |
 | `@BPV_MAIN_DISTRICTS_SCROLL_CONTENT_HEIGHT` | `891` | Active GUI value | Full scroll-content height for the main districts scroll area. |
 | `@BPV_MAIN_TO_LOWER_DISTRICTS_GAP` | `10` | Active GUI value | Vertical gap between the main districts viewport and the lower districts viewport. |
 | `@BPV_MAIN_DISTRICT_CARD_REQUIRED_BOTTOM_PADDING` | `10` | Calculation helper | Bottom padding used when manually calculating required main district card height. |
@@ -134,12 +149,15 @@ Calculation helper     = used only by this guide when recalculating active value
 
 | Variable | Default | Kind | Meaning |
 |---|---:|---|---|
-| `@BPV_BUILDING_GRID_FRAME_EXTRA_WIDTH` | `8` | Active GUI value | Extra width added to building grid frames around city and lower district slot grids. |
-| `@BPV_CITY_ZONE_X` | `95` | Active GUI value | X-position of the primary city zone frame inside the main district card. |
+| `@BPV_BUILDING_GRID_FRAME_EXTRA_WIDTH` | `8` | Active GUI value | Extra width added to the city building grid frame. |
+| `@BPV_CITY_ZONE_X` | `143` | Active GUI value | X-position of the primary city zone frame inside the main district card. |
 | `@BPV_CITY_ZONE_BUILDING_GRID_X` | `5` | Active GUI value | X-offset where the building slot grid starts inside the primary city zone frame. |
-| `@BPV_SECONDARY_ZONES_LIST_X` | `420` | Active GUI value | X-position of the secondary zones list inside the main district card. |
-| `@BPV_SECONDARY_ZONE_ENTRY_WIDTH` | `450` | Active GUI value | Width of one secondary zone entry. |
-| `@BPV_SECONDARY_ZONE_BUILDING_GRID_X` | `136` | Active GUI value | X-offset where the building slot grid starts inside a secondary zone entry. |
+| `@BPV_SECONDARY_ZONES_LIST_X` | `468` | Active GUI value | X-position of the secondary zones list inside the main district card. |
+| `@BPV_SECONDARY_ZONE_ENTRY_BASE_WIDTH` | `402` | Active GUI value | Specialization entry width before adding the extra window width. |
+| `@BPV_SECONDARY_ZONE_BUILDINGS_RIGHT_INSET` | `2` | Active GUI value | Inset of the last building slot from the right edge. |
+| `@BPV_SECONDARY_ZONE_TITLE_X` | `34` | Active GUI value | Left edge of the specialization title. |
+| `@BPV_SECONDARY_ZONE_STATUS_X` | `50` | Active GUI value | Left edge of availability and requirement text. |
+| `@BPV_SECONDARY_ZONE_TEXT_GAP` | `2` | Active GUI value | Gap between the text field and first building slot. |
 | `@BPV_SECONDARY_ZONE_ENTRY_BOTTOM_PADDING` | `2` | Active GUI value | Bottom padding inside each secondary zone entry. |
 | `@BPV_SECONDARY_ZONE_ENTRY_VERTICAL_GAP` | `10` | Active GUI value | Vertical gap between secondary zone entries. |
 
@@ -147,21 +165,19 @@ Calculation helper     = used only by this guide when recalculating active value
 
 | Variable | Default | Kind | Meaning |
 |---|---:|---|---|
-| `@BPV_LOWER_DISTRICT_CARD_WIDTH` | `285` | Active GUI value | Width of one lower district card. |
-| `@BPV_LOWER_DISTRICT_CARD_HEIGHT` | `897` | Active GUI value | Actual height of one lower district card. Recalculate when lower district slot rows change. |
-| `@BPV_LOWER_DISTRICTS_GRID_ROW_SLOT_WIDTH` | `288` | Active GUI value | Horizontal step used by the lower districts grid for one card slot. |
+| `@BPV_LOWER_DISTRICT_CARD_HEIGHT` | `689` | Active GUI value | Actual height of one lower district card. Recalculate when lower district slot rows change. |
+| `@BPV_LOWER_DISTRICT_MARKER_ROWS` | `49` | Active GUI value | Full marker rows below Y = 190. |
 | `@BPV_LOWER_DISTRICT_CARDS_PER_ROW` | `3` | Active GUI value | Number of lower district cards placed in one row of the lower districts grid. |
-| `@BPV_LOWER_DISTRICTS_GRID_BOX_WIDTH` | `870` | Active GUI value | Width of the gridBox that contains lower district cards. |
+| `@BPV_LOWER_DISTRICT_SCROLL_ROWS` | `3` | Active GUI value | Number of lower card rows reserved for scrolling. |
+| `@BPV_LOWER_GRID_INSET` | `5` | Active GUI value | Lower grid inset and shared horizontal padding for lower card contents. |
+| `@BPV_LOWER_GRID_RIGHT_INSET` | `14` | Active GUI value | Right margin including clearance for the scrollbar. |
+| `@BPV_LOWER_CARD_GAP` | `3` | Active GUI value | Horizontal gap between cards. |
 | `@BPV_LOWER_DISTRICT_TOP_ROW_HEIGHT` | `35` | Active GUI value | Height of the top row area in a lower district card. |
 | `@BPV_LOWER_DISTRICT_HEADER_EXTRA_Y` | `20` | Active GUI value | Additional vertical offset applied to lower district card contents below the top row. |
-| `@BPV_LOWER_DISTRICT_ZONE_X` | `110` | Active GUI value | X-position of the building zone frame inside a lower district card. |
-| `@BPV_LOWER_DISTRICT_BUILDING_GRID_X` | `5` | Active GUI value | X-offset where the building slot grid starts inside a lower district zone frame. |
 | `@BPV_LOWER_DISTRICTS_VIEWPORT_HEIGHT` | `284` | Active GUI value | Visible height of the lower districts scroll viewport. The tall layout below a scaled width of 2560 uses this value minus 40. |
-| `@BPV_LOWER_DISTRICTS_GRID_ROW_HEIGHT` | `907` | Active GUI value | Height of one lower-district grid row: lower district card height plus row trailing padding. |
-| `@BPV_LOWER_DISTRICTS_SCROLL_CONTENT_HEIGHT` | `907` | Active GUI value | Full scroll-content height for the lower districts grid. |
+| `@BPV_LOWER_DISTRICTS_GRID_ROW_HEIGHT` | `699` | Active GUI value | Height of one lower-district grid row: lower district card height plus row trailing padding. |
 | `@BPV_LOWER_DISTRICT_CARD_MIN_HEIGHT` | `280` | Calculation helper | Minimum allowed lower district card height used when manually choosing the final card height. |
 | `@BPV_LOWER_DISTRICT_CARD_INNER_BOTTOM_PADDING` | `10` | Calculation helper | Inner bottom padding used when manually calculating required lower district card height. |
-| `@BPV_LOWER_DISTRICTS_CONTENT_ROWS` | `1` | Calculation helper | Number of vertical rows of lower district cards used for manual scroll-content height calculation. |
 | `@BPV_LOWER_DISTRICTS_ROW_TRAILING_PADDING` | `10` | Calculation helper | Padding after each lower district row, including the trailing padding after the last row. |
 
 ### Colony summary column
@@ -169,7 +185,7 @@ Calculation helper     = used only by this guide when recalculating active value
 | Variable | Default | Meaning |
 |---|---:|---|
 | `@BPV_VIEW_WIDTH` | 1220 | Base content width used to size the summary panels. |
-| `@BPV_VIEW_EXTRA_WIDTH` | 180 | Free space between the districts and the summary column. Added to both the base window width and the column's horizontal position. |
+| `@BPV_VIEW_EXTRA_WIDTH` | 180 | Extra width shared by the window, district areas and specialization entries. Also shifts the summary column. |
 | `@BPV_TAB_CONTENT_EXTRA_WIDTH` | 10 | Extra width of the left tab containers beyond the portrait. |
 | `@BPV_MODIFIERS_RIGHT_INSET` | 12 | Distance from the right edge of the portrait to its modifier icons. |
 | `@BPV_SUMMARY_GAP_X` | 5 | Margin on each side of the column. Panel width equals base content width minus portrait width and both margins. |
@@ -182,11 +198,11 @@ Calculation helper     = used only by this guide when recalculating active value
 | `@BPV_SUMMARY_PARENT_Y_BASE`, `@BPV_SUMMARY_PARENT_Y_MEDIUM`, `@BPV_SUMMARY_PARENT_Y_TALL` | 265, 325, 365 | Summary origin for each portrait height. Both native parent containers use these offsets. |
 | `@BPV_VIEW_HEIGHT_BASE`, `@BPV_VIEW_HEIGHT_MEDIUM`, `@BPV_VIEW_HEIGHT_TALL_WIDE` | 940, 1000, 1040 | Base heights before the districts header adjustment. Adding 22 gives 962, 1022 and 1062. The tallest window requires scaled width ≥ 2560 and height ≥ 1440. |
 
-The default window width is 1400. The district area ends at X = 890 and the summary column starts at X = 1070. Its four panels span X = 1075 to 1395 and are each 320 units wide. To adjust the free strip across a profile, change `@BPV_VIEW_EXTRA_WIDTH`.
+The 1400-unit window has a district area from X = 10 to 1070 and four 320-unit summary panels from X = 1075 to 1395. The panorama and statistics occupy the first 890 units.
 
 ### Default value map
 
-This block mirrors the current preset values in one place. Values marked as calculation helpers are documented here for manual recalculation; they are not assigned in the cleaned `.gui` file unless they are also listed above as active GUI values.
+This block uses the 48-slot reference configuration. The shipped root GUI uses the default MZBS profile described at the end of this guide. Values marked as calculation helpers are documented here for manual recalculation; they are not assigned in the cleaned `.gui` file unless they are also listed above as active GUI values.
 
 ```text
 @planet_pop_category_width = 1177
@@ -207,13 +223,31 @@ This block mirrors the current preset values in one place. Values marked as calc
 @BPV_SECONDARY_ZONE_ENTRY_COUNT = 2
 @BPV_SECONDARY_ZONE_BUILDING_SLOT_COLUMNS = 6
 @BPV_SECONDARY_ZONE_BUILDING_SLOT_ROWS = 8
-@BPV_LOWER_DISTRICT_BUILDING_SLOT_COLUMNS = 3
-@BPV_LOWER_DISTRICT_BUILDING_SLOT_ROWS = 16
+@BPV_LOWER_DISTRICT_BUILDING_SLOT_COLUMNS = 4
+@BPV_LOWER_DISTRICT_BUILDING_SLOT_ROWS = 12
 @BPV_LOWER_DISTRICT_CARDS_PER_ROW = 3
+@BPV_LOWER_DISTRICT_SCROLL_ROWS = 3
+@BPV_LOWER_GRID_INSET = 5
+@BPV_LOWER_GRID_RIGHT_INSET = 14
+@BPV_LOWER_CARD_GAP = 3
 
 @BPV_BUILDING_GRID_FRAME_EXTRA_WIDTH = 8
 @BPV_DISTRICTS_AREA_BASE_WIDTH = 570
 @BPV_DISTRICTS_AREA_EXTRA_WIDTH = 310
+@BPV_DISTRICTS_LEFT_INSET = 10
+@BPV_DISTRICT_MARKER_COLUMNS = 5
+@BPV_DISTRICT_MARKER_STEP_X = 24
+@BPV_DISTRICT_MARKER_STEP_Y = 10
+@BPV_DISTRICT_SYMBOL_OFFSET_X = 24
+@BPV_MAIN_DISTRICT_MARKERS_X = 12
+@BPV_MAIN_DISTRICT_MARKERS_Y = 170
+@BPV_LOWER_DISTRICT_MARKER_STEP_X = 22
+@BPV_DISTRICT_MARKER_WIDTH = 20
+@BPV_LOWER_BUILDING_BUTTON_WIDTH = 50
+@BPV_LOWER_DISTRICT_ICON_WIDTH = 79
+@BPV_LOWER_DISTRICT_COUNTER_WIDTH = 46
+@BPV_LOWER_ZONE_STATUS_X = 32
+@BPV_LOWER_DISTRICT_MARKERS_OFFSET_Y = 135
 @BPV_DISTRICTS_HEADER_EXTRA_HEIGHT = 22
 
 @BPV_MAIN_DISTRICT_ZONES_TOP_Y = 35
@@ -222,29 +256,27 @@ This block mirrors the current preset values in one place. Values marked as calc
 @BPV_MAIN_DISTRICT_CARD_MIN_HEIGHT = 264                  # calculation helper
 @BPV_MAIN_DISTRICTS_VIEWPORT_HEIGHT = 264
 @BPV_MAIN_DISTRICT_CARD_HEIGHT = 891
+@BPV_MAIN_DISTRICT_MARKER_ROWS = 72
 @BPV_MAIN_DISTRICTS_SCROLL_CONTENT_HEIGHT = 891
 
-@BPV_CITY_ZONE_X = 95
+@BPV_CITY_ZONE_X = 143
 @BPV_CITY_ZONE_BUILDING_GRID_X = 5
-@BPV_SECONDARY_ZONES_LIST_X = 420
-@BPV_SECONDARY_ZONE_ENTRY_WIDTH = 450
-@BPV_SECONDARY_ZONE_BUILDING_GRID_X = 136
+@BPV_SECONDARY_ZONES_LIST_X = 468
+@BPV_SECONDARY_ZONE_ENTRY_BASE_WIDTH = 402
+@BPV_SECONDARY_ZONE_BUILDINGS_RIGHT_INSET = 2
+@BPV_SECONDARY_ZONE_TITLE_X = 34
+@BPV_SECONDARY_ZONE_STATUS_X = 50
+@BPV_SECONDARY_ZONE_TEXT_GAP = 2
 @BPV_SECONDARY_ZONE_ENTRY_BOTTOM_PADDING = 2
 @BPV_SECONDARY_ZONE_ENTRY_VERTICAL_GAP = 10
 
-@BPV_LOWER_DISTRICT_CARD_WIDTH = 285
-@BPV_LOWER_DISTRICT_CARD_HEIGHT = 897
-@BPV_LOWER_DISTRICTS_GRID_ROW_SLOT_WIDTH = 288
-@BPV_LOWER_DISTRICTS_GRID_BOX_WIDTH = 870
+@BPV_LOWER_DISTRICT_CARD_HEIGHT = 689
+@BPV_LOWER_DISTRICT_MARKER_ROWS = 49
 @BPV_LOWER_DISTRICT_TOP_ROW_HEIGHT = 35
 @BPV_LOWER_DISTRICT_HEADER_EXTRA_Y = 20
-@BPV_LOWER_DISTRICT_ZONE_X = 110
-@BPV_LOWER_DISTRICT_BUILDING_GRID_X = 5
 @BPV_LOWER_DISTRICTS_VIEWPORT_HEIGHT = 284
-@BPV_LOWER_DISTRICTS_CONTENT_ROWS = 1                     # calculation helper
 @BPV_LOWER_DISTRICTS_ROW_TRAILING_PADDING = 10            # calculation helper
-@BPV_LOWER_DISTRICTS_GRID_ROW_HEIGHT = 907
-@BPV_LOWER_DISTRICTS_SCROLL_CONTENT_HEIGHT = 907
+@BPV_LOWER_DISTRICTS_GRID_ROW_HEIGHT = 699
 
 @BPV_VIEW_WIDTH = 1220
 @BPV_VIEW_EXTRA_WIDTH = 180
@@ -268,14 +300,14 @@ This block mirrors the current preset values in one place. Values marked as calc
 @BPV_VIEW_HEIGHT_TALL_WIDE = 1040
 ```
 
-## Current default preset
+## 48-slot reference profile
 
-The current preset is configured around 48 visible building slots per zone group:
+The original CZRM reference configuration reserves 48 visible building slots per zone group:
 
 ```text
 City zone:       6 columns x 8 rows  = 48 slots
 Secondary zone:  6 columns x 8 rows  = 48 slots per secondary zone entry
-Lower district:  3 columns x 16 rows = 48 slots per lower district card
+Lower district:  4 columns x 12 rows = 48 slots per lower district card
 ```
 
 Current secondary zone entries inside the main district card:
@@ -288,10 +320,10 @@ Current lower district card layout:
 
 ```text
 3 lower district cards per row
-1 lower district row in the scroll content
+3 reserved card rows in the scroll content (9 district types)
 ```
 
-These are not hard product limits. They are just the values used by the default preset. If you change them, recalculate the dependent values listed below.
+These values describe the 48-slot reference profile. When changing the slot counts, recalculate the dependent geometry below.
 
 ## Layout safety rule: scale only vertically
 
@@ -302,7 +334,7 @@ Keep these column counts fixed unless you are intentionally redesigning the full
 ```text
 @BPV_CITY_ZONE_BUILDING_SLOT_COLUMNS = 6
 @BPV_SECONDARY_ZONE_BUILDING_SLOT_COLUMNS = 6
-@BPV_LOWER_DISTRICT_BUILDING_SLOT_COLUMNS = 3
+@BPV_LOWER_DISTRICT_BUILDING_SLOT_COLUMNS = 4
 ```
 
 To show more slots, increase the row values:
@@ -324,9 +356,9 @@ Examples:
 48 city slots with 6 fixed columns = 8 rows
 120 city slots with 6 fixed columns = 20 rows
 
-3 lower district slots with 3 fixed columns = 1 row
-12 lower district slots with 3 fixed columns = 4 rows
-48 lower district slots with 3 fixed columns = 16 rows
+3 lower district slots with 4 fixed columns = 1 row
+12 lower district slots with 4 fixed columns = 3 rows
+48 lower district slots with 4 fixed columns = 12 rows
 ```
 
 ## Configuration presets
@@ -335,7 +367,7 @@ These presets are complete calculation examples for common target values. They k
 
 The `*_TARGET_COUNT` values are calculation helpers for this guide. The game UI uses the active row and column values in `zz_bpv_planet_view.gui`.
 
-The copy blocks below include the row values and dependent heights for each preset. They repeat the fixed column values so the full grid shape is visible. If your setup has more lower district cards than fit in one lower district row, also recalculate `@BPV_LOWER_DISTRICTS_SCROLL_CONTENT_HEIGHT` using the lower district guide below.
+The copy blocks below include the row values and dependent heights for each preset. They repeat the fixed column values so the full grid shape is visible. The lower grid wraps every three cards. Its scrollable height follows the row reserve and the row height of the preset.
 
 These presets use the current visual spacing values:
 
@@ -368,7 +400,7 @@ Calculated row values with fixed columns:
 ```text
 City zone:       6 fixed columns, 6 target slots  = 1 row
 Secondary zone:  6 fixed columns, 3 target slots  = 1 row with unused horizontal capacity
-Lower district:  3 fixed columns, 3 target slots  = 1 row
+Lower district:  4 fixed columns, 3 target slots  = 1 row
 ```
 
 Derived values:
@@ -383,7 +415,7 @@ Main scroll-content height:      264 + 0 = 264
 Lower card building requirement: 35 + 20 + 1 * 52 + 10 = 117
 Lower district card height:      280
 Lower grid row height:           280 + 10 = 290
-Lower scroll-content height:     1 row * 290 = 290
+Lower grid extent:               reserved card rows * 290
 ```
 
 Values to copy into `zz_bpv_planet_view.gui`:
@@ -396,17 +428,19 @@ Values to copy into `zz_bpv_planet_view.gui`:
 @BPV_SECONDARY_ZONE_BUILDING_SLOT_COLUMNS = 6
 @BPV_SECONDARY_ZONE_BUILDING_SLOT_ROWS = 1
 
-@BPV_LOWER_DISTRICT_BUILDING_SLOT_COLUMNS = 3
+@BPV_LOWER_DISTRICT_BUILDING_SLOT_COLUMNS = 4
 @BPV_LOWER_DISTRICT_BUILDING_SLOT_ROWS = 1
 @BPV_LOWER_DISTRICT_CARDS_PER_ROW = 3
+@BPV_LOWER_DISTRICT_SCROLL_ROWS = 3
 
 @BPV_MAIN_DISTRICTS_VIEWPORT_HEIGHT = 264
 @BPV_MAIN_DISTRICT_CARD_HEIGHT = 264
+@BPV_MAIN_DISTRICT_MARKER_ROWS = 9
 @BPV_MAIN_DISTRICTS_SCROLL_CONTENT_HEIGHT = 264
 
 @BPV_LOWER_DISTRICT_CARD_HEIGHT = 280
+@BPV_LOWER_DISTRICT_MARKER_ROWS = 9
 @BPV_LOWER_DISTRICTS_GRID_ROW_HEIGHT = 290
-@BPV_LOWER_DISTRICTS_SCROLL_CONTENT_HEIGHT = 290
 ```
 
 ### Expanded preset
@@ -427,7 +461,7 @@ Calculated row values with fixed columns:
 ```text
 City zone:       6 fixed columns, 48 target slots = 8 rows
 Secondary zone:  6 fixed columns, 12 target slots = 2 rows
-Lower district:  3 fixed columns, 12 target slots = 4 rows
+Lower district:  4 fixed columns, 12 target slots = 3 rows
 ```
 
 Derived values:
@@ -439,10 +473,10 @@ City zone required height:       35 + 10 + 8 * 52 = 461
 Main district card height:       1195
 Main scroll-content height:      1195 + 0 = 1195
 
-Lower card building requirement: 35 + 20 + 4 * 52 + 10 = 273
+Lower card building requirement: 35 + 20 + 3 * 52 + 10 = 221
 Lower district card height:      280
 Lower grid row height:           280 + 10 = 290
-Lower scroll-content height:     1 row * 290 = 290
+Lower grid extent:               reserved card rows * 290
 ```
 
 Values to copy into `zz_bpv_planet_view.gui`:
@@ -455,17 +489,19 @@ Values to copy into `zz_bpv_planet_view.gui`:
 @BPV_SECONDARY_ZONE_BUILDING_SLOT_COLUMNS = 6
 @BPV_SECONDARY_ZONE_BUILDING_SLOT_ROWS = 2
 
-@BPV_LOWER_DISTRICT_BUILDING_SLOT_COLUMNS = 3
-@BPV_LOWER_DISTRICT_BUILDING_SLOT_ROWS = 4
+@BPV_LOWER_DISTRICT_BUILDING_SLOT_COLUMNS = 4
+@BPV_LOWER_DISTRICT_BUILDING_SLOT_ROWS = 3
 @BPV_LOWER_DISTRICT_CARDS_PER_ROW = 3
+@BPV_LOWER_DISTRICT_SCROLL_ROWS = 3
 
 @BPV_MAIN_DISTRICTS_VIEWPORT_HEIGHT = 264
 @BPV_MAIN_DISTRICT_CARD_HEIGHT = 1195
+@BPV_MAIN_DISTRICT_MARKER_ROWS = 102
 @BPV_MAIN_DISTRICTS_SCROLL_CONTENT_HEIGHT = 1195
 
 @BPV_LOWER_DISTRICT_CARD_HEIGHT = 280
+@BPV_LOWER_DISTRICT_MARKER_ROWS = 9
 @BPV_LOWER_DISTRICTS_GRID_ROW_HEIGHT = 290
-@BPV_LOWER_DISTRICTS_SCROLL_CONTENT_HEIGHT = 290
 ```
 
 ### Huge preset
@@ -486,7 +522,7 @@ Calculated row values with fixed columns:
 ```text
 City zone:       6 fixed columns, 120 target slots = 20 rows
 Secondary zone:  6 fixed columns, 18 target slots  = 3 rows
-Lower district:  3 fixed columns, 48 target slots  = 16 rows
+Lower district:  4 fixed columns, 48 target slots  = 12 rows
 ```
 
 Derived values:
@@ -498,10 +534,10 @@ City zone required height:       35 + 10 + 20 * 52 = 1085
 Main district card height:       5075
 Main scroll-content height:      5075 + 0 = 5075
 
-Lower card building requirement: 35 + 20 + 16 * 52 + 10 = 897
-Lower district card height:      897
-Lower grid row height:           897 + 10 = 907
-Lower scroll-content height:     1 row * 907 = 907
+Lower card building requirement: 35 + 20 + 12 * 52 + 10 = 689
+Lower district card height:      689
+Lower grid row height:           689 + 10 = 699
+Lower grid extent:               reserved card rows * 699
 ```
 
 Values to copy into `zz_bpv_planet_view.gui`:
@@ -514,17 +550,19 @@ Values to copy into `zz_bpv_planet_view.gui`:
 @BPV_SECONDARY_ZONE_BUILDING_SLOT_COLUMNS = 6
 @BPV_SECONDARY_ZONE_BUILDING_SLOT_ROWS = 3
 
-@BPV_LOWER_DISTRICT_BUILDING_SLOT_COLUMNS = 3
-@BPV_LOWER_DISTRICT_BUILDING_SLOT_ROWS = 16
+@BPV_LOWER_DISTRICT_BUILDING_SLOT_COLUMNS = 4
+@BPV_LOWER_DISTRICT_BUILDING_SLOT_ROWS = 12
 @BPV_LOWER_DISTRICT_CARDS_PER_ROW = 3
+@BPV_LOWER_DISTRICT_SCROLL_ROWS = 3
 
 @BPV_MAIN_DISTRICTS_VIEWPORT_HEIGHT = 264
 @BPV_MAIN_DISTRICT_CARD_HEIGHT = 5075
+@BPV_MAIN_DISTRICT_MARKER_ROWS = 490
 @BPV_MAIN_DISTRICTS_SCROLL_CONTENT_HEIGHT = 5075
 
-@BPV_LOWER_DISTRICT_CARD_HEIGHT = 897
-@BPV_LOWER_DISTRICTS_GRID_ROW_HEIGHT = 907
-@BPV_LOWER_DISTRICTS_SCROLL_CONTENT_HEIGHT = 907
+@BPV_LOWER_DISTRICT_CARD_HEIGHT = 689
+@BPV_LOWER_DISTRICT_MARKER_ROWS = 49
+@BPV_LOWER_DISTRICTS_GRID_ROW_HEIGHT = 699
 ```
 
 ## Configuration workflow
@@ -536,7 +574,7 @@ When changing the layout, use this order:
 3. Keep the safe column counts fixed unless you are redesigning the horizontal UI.
 4. Calculate how many rows each zone needs.
 5. Update the active row values and secondary zone entry count in `zz_bpv_planet_view.gui`.
-6. Recalculate the dependent card heights and scroll-content heights.
+6. Recalculate the card heights, marker row counts, main scroll-content height and lower row pitch.
 7. Test the layout in game at the target resolutions and UI scales.
 
 The `.gui` file supports simple arithmetic, but it does not provide a practical way to express every required layout decision. Values that depend on manual row counting, largest-required-height selection, or incomplete final rows must be recalculated by hand.
@@ -573,7 +611,7 @@ These column values are active GUI values, but they are also layout-safe constan
 ```text
 @BPV_CITY_ZONE_BUILDING_SLOT_COLUMNS = 6
 @BPV_SECONDARY_ZONE_BUILDING_SLOT_COLUMNS = 6
-@BPV_LOWER_DISTRICT_BUILDING_SLOT_COLUMNS = 3
+@BPV_LOWER_DISTRICT_BUILDING_SLOT_COLUMNS = 4
 ```
 
 Do not increase them for normal configuration. Increase row values instead.
@@ -595,7 +633,7 @@ Current examples:
 ```text
 City zone grid width:       6 * 52 = 312
 Secondary zone grid width:  6 * 52 = 312
-Lower district grid width:  3 * 52 = 156
+Lower district grid width:  4 * 52 = 208
 ```
 
 ### Building grid height
@@ -611,7 +649,7 @@ Current examples:
 ```text
 City zone grid height:       8 * 52 = 416
 Secondary zone grid height:  8 * 52 = 416
-Lower district grid height: 16 * 52 = 832
+Lower district grid height: 12 * 52 = 624
 ```
 
 ### How to calculate row count from slot count
@@ -628,7 +666,7 @@ Examples:
 48 slots / 6 columns = 8 rows
 49 slots / 6 columns = 8 full rows plus 1 remaining slot, so use 9 rows
 50 slots / 6 columns = 8 full rows plus 2 remaining slots, so use 9 rows
-48 slots / 3 columns = 16 rows
+48 slots / 4 columns = 12 rows
 ```
 
 ### Secondary zone entry height
@@ -648,7 +686,7 @@ Current value:
 This value is currently used directly in `zone_entry` as:
 
 ```text
-size = { width = @BPV_SECONDARY_ZONE_ENTRY_WIDTH height = @[ BPV_SECONDARY_ZONE_BUILDING_SLOT_ROWS * BPV_BUILDING_SLOT_SIZE + BPV_SECONDARY_ZONE_ENTRY_BOTTOM_PADDING ] }
+size = { width = @[ BPV_SECONDARY_ZONE_ENTRY_BASE_WIDTH + BPV_VIEW_EXTRA_WIDTH ] height = @[ BPV_SECONDARY_ZONE_BUILDING_SLOT_ROWS * BPV_BUILDING_SLOT_SIZE + BPV_SECONDARY_ZONE_ENTRY_BOTTOM_PADDING ] }
 ```
 
 ### Secondary zones list height inside the main district card
@@ -709,6 +747,7 @@ Then update:
 
 ```text
 @BPV_MAIN_DISTRICT_CARD_HEIGHT
+@BPV_MAIN_DISTRICT_MARKER_ROWS
 ```
 
 ### Main districts scroll-content height
@@ -761,17 +800,20 @@ lower district top row + header offset + lower building grid height + inner bott
 Current values:
 
 ```text
-minimum lower card height: 280
-building grid requirement: 35 + 20 + 16 * 52 + 10 = 897
+minimum lower card height: 190 + 9 marker rows * 10 = 280
+building grid requirement: 35 + 20 + 12 * 52 + 10 = 689
 
-lower district card height: 897
+lower district card height: 689
 ```
 
 Then update:
 
 ```text
 @BPV_LOWER_DISTRICT_CARD_HEIGHT
+@BPV_LOWER_DISTRICT_MARKER_ROWS
 ```
+
+The lower card has a 114-unit information column and a right-anchored 216-unit building frame. The shared 5-unit inset separates them and sets the edge margins. The four building buttons start at X = 129, 181, 233 and 285. Five markers at pitch 22 are centered with the icon and counter at X = 62. Each card uses five markers per row. Set `@BPV_LOWER_DISTRICT_MARKER_ROWS` to `floor((lower card height − 190) / 10)`. The same formula uses Y = 170 for `@BPV_MAIN_DISTRICT_MARKER_ROWS`. Card widths share the 1060-unit district area. After subtracting the 5-unit left inset, 14-unit right reserve and two 3-unit gaps, each lower card is 345 units wide.
 
 ### Lower district grid row height
 
@@ -780,7 +822,7 @@ One lower district grid row is the lower district card plus trailing row padding
 Current value:
 
 ```text
-897 + 10 = 907
+689 + 10 = 699
 ```
 
 Then update:
@@ -791,34 +833,12 @@ Then update:
 
 ### Lower districts scroll-content height
 
-First decide how many lower district cards you need to show.
-
-Then divide that number by the number of cards per row.
-
-If the result is exact, use that number of rows.
-
-If there is anything left over, add one more row.
-
-Examples with 3 cards per row:
+The native `districts_grid_window` owns the scrollbar and contains `districts_grid_box` directly. The grid starts 5 units below the viewport edge. All profiles reserve three rows for up to nine types. For a larger set, increase `@BPV_LOWER_DISTRICT_SCROLL_ROWS` to at least the number of rows required on the busiest planet. A smaller set can leave empty space below the last card.
 
 ```text
-1 to 3 lower district cards = 1 row
-4 to 6 lower district cards = 2 rows
-7 to 9 lower district cards = 3 rows
-```
-
-Then multiply the number of rows by the lower district grid row height.
-
-Current value:
-
-```text
-1 row * 907 = 907
-```
-
-Then update:
-
-```text
-@BPV_LOWER_DISTRICTS_SCROLL_CONTENT_HEIGHT
+number of card rows = ceil(displayed district types / cards per row)
+row pitch = lower district card height + trailing padding
+grid content height = BPV_LOWER_DISTRICT_SCROLL_ROWS * row pitch
 ```
 
 ### Lower districts viewport height
@@ -873,6 +893,7 @@ Recheck:
 
 ```text
 @BPV_MAIN_DISTRICT_CARD_HEIGHT
+@BPV_MAIN_DISTRICT_MARKER_ROWS
 @BPV_MAIN_DISTRICTS_SCROLL_CONTENT_HEIGHT
 ```
 
@@ -882,6 +903,7 @@ Recheck:
 
 ```text
 @BPV_MAIN_DISTRICT_CARD_HEIGHT
+@BPV_MAIN_DISTRICT_MARKER_ROWS
 @BPV_MAIN_DISTRICTS_SCROLL_CONTENT_HEIGHT
 ```
 
@@ -891,6 +913,7 @@ Recheck:
 
 ```text
 @BPV_MAIN_DISTRICT_CARD_HEIGHT
+@BPV_MAIN_DISTRICT_MARKER_ROWS
 @BPV_MAIN_DISTRICTS_SCROLL_CONTENT_HEIGHT
 ```
 
@@ -900,8 +923,8 @@ Recheck:
 
 ```text
 @BPV_LOWER_DISTRICT_CARD_HEIGHT
+@BPV_LOWER_DISTRICT_MARKER_ROWS
 @BPV_LOWER_DISTRICTS_GRID_ROW_HEIGHT
-@BPV_LOWER_DISTRICTS_SCROLL_CONTENT_HEIGHT
 ```
 
 ### If you change any column count
@@ -914,15 +937,7 @@ Normal presets should not change column counts.
 
 ### If you change lower district cards per row
 
-Recheck:
-
-```text
-@BPV_LOWER_DISTRICTS_GRID_ROW_SLOT_WIDTH
-@BPV_LOWER_DISTRICTS_GRID_BOX_WIDTH
-@BPV_LOWER_DISTRICTS_SCROLL_CONTENT_HEIGHT
-```
-
-Also make sure the full row width fits inside the lower districts area.
+Card width and pitch follow the available width, the side insets and `@BPV_LOWER_CARD_GAP`. Check that the row still fits the marker lane and lower building grid in every card. The shipped profiles use three cards per row.
 
 ### If you change visual padding or viewport spacing
 
@@ -930,10 +945,11 @@ Recheck:
 
 ```text
 @BPV_MAIN_DISTRICT_CARD_HEIGHT
+@BPV_MAIN_DISTRICT_MARKER_ROWS
 @BPV_MAIN_DISTRICTS_SCROLL_CONTENT_HEIGHT
 @BPV_LOWER_DISTRICT_CARD_HEIGHT
+@BPV_LOWER_DISTRICT_MARKER_ROWS
 @BPV_LOWER_DISTRICTS_GRID_ROW_HEIGHT
-@BPV_LOWER_DISTRICTS_SCROLL_CONTENT_HEIGHT
 ```
 
 If you change `@BPV_MAIN_DISTRICTS_VIEWPORT_HEIGHT` or `@BPV_MAIN_TO_LOWER_DISTRICTS_GAP`, also verify the lower scroll window start position:
@@ -998,7 +1014,7 @@ Then repeat the testing checklist above.
 
 Version `1.1.0` adds a generated visual preset pack for **PIF - More Secondary Zones and Building Slots**.
 
-The root profile reserves space for two secondary zones. The selected visual preset goes in this file:
+The root profile uses the five-specialization MZBS default. The selected visual preset goes in this file:
 
 ```text
 interface/zz_bpv_planet_view.gui
@@ -1030,12 +1046,13 @@ Default calculated values:
 @BPV_CITY_ZONE_BUILDING_SLOT_ROWS = 4
 @BPV_SECONDARY_ZONE_ENTRY_COUNT = 5
 @BPV_SECONDARY_ZONE_BUILDING_SLOT_ROWS = 2
-@BPV_LOWER_DISTRICT_BUILDING_SLOT_ROWS = 8
+@BPV_LOWER_DISTRICT_BUILDING_SLOT_ROWS = 6
 @BPV_MAIN_DISTRICT_CARD_HEIGHT = 615
+@BPV_MAIN_DISTRICT_MARKER_ROWS = 44
 @BPV_MAIN_DISTRICTS_SCROLL_CONTENT_HEIGHT = 615
-@BPV_LOWER_DISTRICT_CARD_HEIGHT = 481
-@BPV_LOWER_DISTRICTS_GRID_ROW_HEIGHT = 491
-@BPV_LOWER_DISTRICTS_SCROLL_CONTENT_HEIGHT = 491
+@BPV_LOWER_DISTRICT_CARD_HEIGHT = 377
+@BPV_LOWER_DISTRICT_MARKER_ROWS = 18
+@BPV_LOWER_DISTRICTS_GRID_ROW_HEIGHT = 387
 ```
 
 See `PIF_PRESET_INDEX.md` for the full list of 500 generated presets and the exact calculated values.

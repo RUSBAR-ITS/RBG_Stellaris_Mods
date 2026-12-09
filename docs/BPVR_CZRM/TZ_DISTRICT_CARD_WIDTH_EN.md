@@ -10,7 +10,7 @@
 
 ## Bounds
 
-Design proposal based on CZRM 1.1.4. All dimensions are GUI units before scaling. Widen the three elements marked in red — the Districts and Buildings header, city district card and lower scroll area. They will run from X = 10 to X = 1070, increasing in width from 880 to 1060. The right panels start at X = 1075, leaving a gap of 5. The panorama and statistics bar span X = 0 to 890. Preserve their positions and internal layouts, window height and bottom tabs. Keep the header grid of 50 columns of five indicators and retain the counter's right anchor. [Current GUI](../../BPVR_CZRM/interface/zz_bpv_planet_view.gui)
+Approved specification for CZRM 1.1.5, based on version 1.1.4. All dimensions are GUI units before scaling. Widen the three elements marked in red — the Districts and Buildings header, city district card and lower scroll area. They will run from X = 10 to X = 1070, increasing in width from 880 to 1060. The right panels start at X = 1075, leaving a gap of 5. The panorama and statistics bar span X = 0 to 890. Preserve their positions and internal layouts, window height and bottom tabs. Keep the header grid of 50 columns of five indicators and retain the counter's right anchor. [Current GUI](../../BPVR_CZRM/interface/zz_bpv_planet_view.gui)
 
 ## City district
 

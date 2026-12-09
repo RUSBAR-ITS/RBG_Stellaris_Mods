@@ -35,9 +35,10 @@
 @BPV_SECONDARY_ZONE_BUILDING_SLOT_COLUMNS = 6
 @BPV_SECONDARY_ZONE_BUILDING_SLOT_ROWS = 4
 
-@BPV_LOWER_DISTRICT_BUILDING_SLOT_COLUMNS = 3
-@BPV_LOWER_DISTRICT_BUILDING_SLOT_ROWS = 6
+@BPV_LOWER_DISTRICT_BUILDING_SLOT_COLUMNS = 4
+@BPV_LOWER_DISTRICT_BUILDING_SLOT_ROWS = 5
 @BPV_LOWER_DISTRICT_CARDS_PER_ROW = 3
+@BPV_LOWER_DISTRICT_SCROLL_ROWS = 3 # Reserve one scroll row per three displayed district types.
 
 # ------------------------------------------------------------
 # District area geometry
@@ -45,17 +46,28 @@
 
 @BPV_DISTRICTS_AREA_BASE_WIDTH = 570
 @BPV_DISTRICTS_AREA_EXTRA_WIDTH = 310
+@BPV_DISTRICTS_LEFT_INSET = 10
+
+@BPV_DISTRICT_MARKER_COLUMNS = 5
+@BPV_DISTRICT_SYMBOL_OFFSET_X = 24 # Center the symbols over the wider marker lane.
+@BPV_DISTRICT_MARKER_STEP_X = 24
+@BPV_DISTRICT_MARKER_STEP_Y = 10
+@BPV_MAIN_DISTRICT_MARKERS_X = 12
+@BPV_MAIN_DISTRICT_MARKERS_Y = 170
+@BPV_LOWER_DISTRICT_MARKER_STEP_X = 22
+@BPV_DISTRICT_MARKER_WIDTH = 20 # UIOD rectangle_district_grid_box_entry.
+@BPV_LOWER_DISTRICT_MARKERS_OFFSET_Y = 135 # Below the lower card header.
 
 @BPV_DISTRICTS_HEADER_EXTRA_HEIGHT = 22 # Extra space below the original 38-unit header.
 @BPV_MAIN_DISTRICT_ZONES_TOP_Y = 35
 @BPV_MAIN_DISTRICTS_VIEWPORT_HEIGHT = 264
 @BPV_MAIN_DISTRICT_CARD_HEIGHT = 877 # Derived from city and secondary zone heights.
+@BPV_MAIN_DISTRICT_MARKER_ROWS = 70 # Full marker rows below the district count.
 @BPV_MAIN_DISTRICTS_SCROLL_CONTENT_HEIGHT = 877 # Main card height plus trailing scroll padding.
 
 @BPV_MAIN_TO_LOWER_DISTRICTS_GAP = 10
 @BPV_LOWER_DISTRICTS_VIEWPORT_HEIGHT = 284 # Largest tested value that does not clip in the current layout.
-@BPV_LOWER_DISTRICTS_GRID_ROW_HEIGHT = 387 # Lower card height plus row trailing padding.
-@BPV_LOWER_DISTRICTS_SCROLL_CONTENT_HEIGHT = 387 # One lower district row in the current preset.
+@BPV_LOWER_DISTRICTS_GRID_ROW_HEIGHT = 335 # Lower card height plus row trailing padding.
 
 # ------------------------------------------------------------
 # Main / secondary zone geometry
@@ -63,12 +75,15 @@
 
 @BPV_BUILDING_GRID_FRAME_EXTRA_WIDTH = 8
 
-@BPV_CITY_ZONE_X = 95
+@BPV_CITY_ZONE_X = 143
 @BPV_CITY_ZONE_BUILDING_GRID_X = 5
 
-@BPV_SECONDARY_ZONES_LIST_X = 420
-@BPV_SECONDARY_ZONE_ENTRY_WIDTH = 450
-@BPV_SECONDARY_ZONE_BUILDING_GRID_X = 136
+@BPV_SECONDARY_ZONES_LIST_X = 468
+@BPV_SECONDARY_ZONE_ENTRY_BASE_WIDTH = 402 # The extra window width is added to this.
+@BPV_SECONDARY_ZONE_BUILDINGS_RIGHT_INSET = 2
+@BPV_SECONDARY_ZONE_TITLE_X = 34
+@BPV_SECONDARY_ZONE_STATUS_X = 50
+@BPV_SECONDARY_ZONE_TEXT_GAP = 2
 @BPV_SECONDARY_ZONE_ENTRY_BOTTOM_PADDING = 2
 @BPV_SECONDARY_ZONE_ENTRY_VERTICAL_GAP = 10
 
@@ -76,21 +91,24 @@
 # Lower district card geometry
 # ------------------------------------------------------------
 
-@BPV_LOWER_DISTRICT_CARD_WIDTH = 285
-@BPV_LOWER_DISTRICT_CARD_HEIGHT = 377 # Derived from lower building grid height.
-@BPV_LOWER_DISTRICTS_GRID_ROW_SLOT_WIDTH = 288
-@BPV_LOWER_DISTRICTS_GRID_BOX_WIDTH = 870
+@BPV_LOWER_GRID_INSET = 5
+@BPV_LOWER_GRID_RIGHT_INSET = 14 # Includes scrollbar clearance.
+@BPV_LOWER_CARD_GAP = 3
+@BPV_LOWER_DISTRICT_CARD_HEIGHT = 325 # Fits the building grid and at least nine marker rows.
+@BPV_LOWER_DISTRICT_MARKER_ROWS = 13 # Full marker rows below the district count.
 
 @BPV_LOWER_DISTRICT_TOP_ROW_HEIGHT = 35
 @BPV_LOWER_DISTRICT_HEADER_EXTRA_Y = 20
-@BPV_LOWER_DISTRICT_ZONE_X = 110
-@BPV_LOWER_DISTRICT_BUILDING_GRID_X = 5
+@BPV_LOWER_BUILDING_BUTTON_WIDTH = 50 # UIOD planet_building_entry/open_building_button.
+@BPV_LOWER_DISTRICT_ICON_WIDTH = 79
+@BPV_LOWER_DISTRICT_COUNTER_WIDTH = 46
+@BPV_LOWER_ZONE_STATUS_X = 32
 
 # ------------------------------------------------------------
 # Colony summary column
 # ------------------------------------------------------------
 
-@BPV_VIEW_WIDTH = 1220 # Content width before adding the space between districts and the summary column.
+@BPV_VIEW_WIDTH = 1220 # Base content width before widening the district area.
 @BPV_VIEW_EXTRA_WIDTH = 180
 @BPV_TAB_CONTENT_EXTRA_WIDTH = 10 # Tab container extends past the right edge of the portrait.
 @BPV_MODIFIERS_RIGHT_INSET = 12
@@ -1576,11 +1594,11 @@ guiTypes = {
 			}
 			containerWindowType = {
 				name = "colonizable_planet_window"
-				size = { width = @[ planet_portrait_window_width + BPV_TAB_CONTENT_EXTRA_WIDTH ] height = 100% }
+				size = { width = 100% height = 100% }
 				containerWindowType = {
 					name = "districts_header_bg"
-					size = { width = -10 height = @[ 38 + BPV_DISTRICTS_HEADER_EXTRA_HEIGHT ] }
-					position = { x = 10 y = 59 }
+					size = { width = @[ BPV_DISTRICTS_AREA_BASE_WIDTH + BPV_DISTRICTS_AREA_EXTRA_WIDTH + BPV_VIEW_EXTRA_WIDTH ] height = @[ 38 + BPV_DISTRICTS_HEADER_EXTRA_HEIGHT ] }
+					position = { x = @BPV_DISTRICTS_LEFT_INSET y = 59 }
 					background = {
 						name = "districts_header_bg"
 						spriteType = "GFX_dark_area"
@@ -1661,8 +1679,8 @@ guiTypes = {
 				# BPV districts area: both district scroll panes live in this local coordinate space.
 				containerWindowType = {
 					name = "bpv_districts_area"
-					size = { width = @[ BPV_DISTRICTS_AREA_BASE_WIDTH + BPV_DISTRICTS_AREA_EXTRA_WIDTH ] height = -10 }
-					position = { x = 10 y = @[ 107 + BPV_DISTRICTS_HEADER_EXTRA_HEIGHT ] }
+					size = { width = @[ BPV_DISTRICTS_AREA_BASE_WIDTH + BPV_DISTRICTS_AREA_EXTRA_WIDTH + BPV_VIEW_EXTRA_WIDTH ] height = -10 }
+					position = { x = @BPV_DISTRICTS_LEFT_INSET y = @[ 107 + BPV_DISTRICTS_HEADER_EXTRA_HEIGHT ] }
 					background = {
 						name = "bpv_districts_area_background"
 						spriteType = "GFX_invisible"
@@ -1670,7 +1688,7 @@ guiTypes = {
 
 					containerWindowType = {
 						name = "districts_container"
-						size = { width = @[ BPV_DISTRICTS_AREA_BASE_WIDTH + BPV_DISTRICTS_AREA_EXTRA_WIDTH ] height = @BPV_MAIN_DISTRICTS_VIEWPORT_HEIGHT }
+						size = { width = @[ BPV_DISTRICTS_AREA_BASE_WIDTH + BPV_DISTRICTS_AREA_EXTRA_WIDTH + BPV_VIEW_EXTRA_WIDTH ] height = @BPV_MAIN_DISTRICTS_VIEWPORT_HEIGHT }
 						position = { x = 0 y = 0 }
 						
 						background = {
@@ -1685,7 +1703,7 @@ guiTypes = {
 						### Districts Container Window
 						containerWindowType = {
 							name = "districts_window"
-							size = { width = @[ BPV_DISTRICTS_AREA_BASE_WIDTH + BPV_DISTRICTS_AREA_EXTRA_WIDTH ] height = @BPV_MAIN_DISTRICTS_SCROLL_CONTENT_HEIGHT }
+							size = { width = @[ BPV_DISTRICTS_AREA_BASE_WIDTH + BPV_DISTRICTS_AREA_EXTRA_WIDTH + BPV_VIEW_EXTRA_WIDTH ] height = @BPV_MAIN_DISTRICTS_SCROLL_CONTENT_HEIGHT }
 							position = { x = 0 y = 0 }
 							background = {
 								name = "districts_window_background"
@@ -1697,9 +1715,9 @@ guiTypes = {
 							gridBoxType = {
 								name = "main_districts_grid_box"
 								position = { x = 0 y = 0 }
-								size = { width = @[ BPV_DISTRICTS_AREA_BASE_WIDTH + BPV_DISTRICTS_AREA_EXTRA_WIDTH ] height = @BPV_MAIN_DISTRICTS_SCROLL_CONTENT_HEIGHT }
+								size = { width = @[ BPV_DISTRICTS_AREA_BASE_WIDTH + BPV_DISTRICTS_AREA_EXTRA_WIDTH + BPV_VIEW_EXTRA_WIDTH ] height = @BPV_MAIN_DISTRICTS_SCROLL_CONTENT_HEIGHT }
 								format = "UPPER_LEFT"
-								slotSize = { width = @[ BPV_DISTRICTS_AREA_BASE_WIDTH + BPV_DISTRICTS_AREA_EXTRA_WIDTH ] height = @BPV_MAIN_DISTRICT_CARD_HEIGHT }
+								slotSize = { width = @[ BPV_DISTRICTS_AREA_BASE_WIDTH + BPV_DISTRICTS_AREA_EXTRA_WIDTH + BPV_VIEW_EXTRA_WIDTH ] height = @BPV_MAIN_DISTRICT_CARD_HEIGHT }
 								add_horizontal = yes
 								max_slots_horizontal = 1
 								max_slots_vertical = 3
@@ -1709,12 +1727,12 @@ guiTypes = {
 
 					containerWindowType = {
 						name = "districts_grid_window"
-						size = { width = @[ BPV_DISTRICTS_AREA_BASE_WIDTH + BPV_DISTRICTS_AREA_EXTRA_WIDTH ] height = @BPV_LOWER_DISTRICTS_VIEWPORT_HEIGHT }
+						size = { width = @[ BPV_DISTRICTS_AREA_BASE_WIDTH + BPV_DISTRICTS_AREA_EXTRA_WIDTH + BPV_VIEW_EXTRA_WIDTH ] height = @BPV_LOWER_DISTRICTS_VIEWPORT_HEIGHT }
 						# The tall portrait also appears in narrow windows whose root is 40 units shorter.
 						if_scaled_resolution = {
 							min_height = 1440
 							max_width = 2559
-							size = { width = @[ BPV_DISTRICTS_AREA_BASE_WIDTH + BPV_DISTRICTS_AREA_EXTRA_WIDTH ] height = @[ BPV_LOWER_DISTRICTS_VIEWPORT_HEIGHT - 40 ] }
+							size = { width = @[ BPV_DISTRICTS_AREA_BASE_WIDTH + BPV_DISTRICTS_AREA_EXTRA_WIDTH + BPV_VIEW_EXTRA_WIDTH ] height = @[ BPV_LOWER_DISTRICTS_VIEWPORT_HEIGHT - 40 ] }
 						}
 						position = { x = 0 y = @[ BPV_MAIN_DISTRICTS_VIEWPORT_HEIGHT + BPV_MAIN_TO_LOWER_DISTRICTS_GAP ] }
 						verticalScrollbar = "right_vertical_slider_thick"
@@ -1723,13 +1741,12 @@ guiTypes = {
 							name = "districts_window_background"
 							spriteType = "GFX_dark_area_cut"
 						}
-						# Districts Buttons
 						gridBoxType = {
 							name = "districts_grid_box"
-							position = { x = 5 y = 5 }
-							size = { width = @BPV_LOWER_DISTRICTS_GRID_BOX_WIDTH height = @BPV_LOWER_DISTRICTS_SCROLL_CONTENT_HEIGHT }
+							position = { x = @BPV_LOWER_GRID_INSET y = @BPV_LOWER_GRID_INSET }
+							size = { width = @[ BPV_DISTRICTS_AREA_BASE_WIDTH + BPV_DISTRICTS_AREA_EXTRA_WIDTH + BPV_VIEW_EXTRA_WIDTH - BPV_LOWER_GRID_INSET - BPV_LOWER_GRID_RIGHT_INSET + BPV_LOWER_CARD_GAP ] height = @[ BPV_LOWER_DISTRICT_SCROLL_ROWS * BPV_LOWER_DISTRICTS_GRID_ROW_HEIGHT ] }
 							format = "UPPER_LEFT"
-							slotSize = { width = @BPV_LOWER_DISTRICTS_GRID_ROW_SLOT_WIDTH height = @BPV_LOWER_DISTRICTS_GRID_ROW_HEIGHT }
+							slotSize = { width = @[ ( BPV_DISTRICTS_AREA_BASE_WIDTH + BPV_DISTRICTS_AREA_EXTRA_WIDTH + BPV_VIEW_EXTRA_WIDTH - BPV_LOWER_GRID_INSET - BPV_LOWER_GRID_RIGHT_INSET + BPV_LOWER_CARD_GAP ) / BPV_LOWER_DISTRICT_CARDS_PER_ROW ] height = @BPV_LOWER_DISTRICTS_GRID_ROW_HEIGHT }
 							add_horizontal = yes
 							max_slots_horizontal = @BPV_LOWER_DISTRICT_CARDS_PER_ROW
 						}
@@ -1738,8 +1755,8 @@ guiTypes = {
 				containerWindowType = {
 					name = "planet_desc_window"
 					size = { width = 300 height = 178 }
-					position = { x = -10 y = 107 }
-					orientation = upper_right
+					position = { x = @planet_portrait_window_width y = 107 }
+					orientation = upper_left
 					origo = upper_right
 					background = {
 						name = "output_background"
@@ -5278,7 +5295,7 @@ guiTypes = {
 	# 1 width
 	containerWindowType = {
 		name = "planet_district_entry_width_1"
-		size = { width = @BPV_LOWER_DISTRICT_CARD_WIDTH height = @BPV_LOWER_DISTRICT_CARD_HEIGHT }
+		size = { width = @[ ( BPV_DISTRICTS_AREA_BASE_WIDTH + BPV_DISTRICTS_AREA_EXTRA_WIDTH + BPV_VIEW_EXTRA_WIDTH - BPV_LOWER_GRID_INSET - BPV_LOWER_GRID_RIGHT_INSET + BPV_LOWER_CARD_GAP ) / BPV_LOWER_DISTRICT_CARDS_PER_ROW - BPV_LOWER_CARD_GAP ] height = @BPV_LOWER_DISTRICT_CARD_HEIGHT }
 		background = {
 			name = "districts_window_background"
 			spriteType = "GFX_dark_area"
@@ -5287,12 +5304,12 @@ guiTypes = {
 		buttonType = {
 			name = "selection_highlight"
 			spriteType = "GFX_glow_tile_orange_no_padding"
-			size = { x = @BPV_LOWER_DISTRICT_CARD_WIDTH y = @BPV_LOWER_DISTRICT_CARD_HEIGHT }
+			size = { x = @[ ( BPV_DISTRICTS_AREA_BASE_WIDTH + BPV_DISTRICTS_AREA_EXTRA_WIDTH + BPV_VIEW_EXTRA_WIDTH - BPV_LOWER_GRID_INSET - BPV_LOWER_GRID_RIGHT_INSET + BPV_LOWER_CARD_GAP ) / BPV_LOWER_DISTRICT_CARDS_PER_ROW - BPV_LOWER_CARD_GAP ] y = @BPV_LOWER_DISTRICT_CARD_HEIGHT }
 			alwaysTransparent = yes
 		}
 		buttonType = {
 			name = "district_button"
-			size = { x = @BPV_LOWER_DISTRICT_CARD_WIDTH y = @BPV_LOWER_DISTRICT_CARD_HEIGHT }
+			size = { x = @[ ( BPV_DISTRICTS_AREA_BASE_WIDTH + BPV_DISTRICTS_AREA_EXTRA_WIDTH + BPV_VIEW_EXTRA_WIDTH - BPV_LOWER_GRID_INSET - BPV_LOWER_GRID_RIGHT_INSET + BPV_LOWER_CARD_GAP ) / BPV_LOWER_DISTRICT_CARDS_PER_ROW - BPV_LOWER_CARD_GAP ] y = @BPV_LOWER_DISTRICT_CARD_HEIGHT }
 			quadTextureSprite = "GFX_district_hover"
 			clicksound = "menu_slide_open"
 		}
@@ -5335,37 +5352,43 @@ guiTypes = {
 			pdx_tooltip = "BUILD_DISTRICT"
 			clicksound = "ui_queuing_district"
 		}
+		# Center the district symbols in the space left of the right-anchored building frame.
 		buttonType = {
 			name = "district_icon_frame"
 			quadTextureSprite = "GFX_tiles_frame_extra_light"
-			position = { x = 15 y = @[ BPV_LOWER_DISTRICT_TOP_ROW_HEIGHT + 5 + BPV_LOWER_DISTRICT_HEADER_EXTRA_Y ] }
-			size = { x = 79 y = 79 }
+			orientation = center_up
+			position = { x = @[ 0 - ( ( BPV_LOWER_DISTRICT_BUILDING_SLOT_COLUMNS - 1 ) * BPV_BUILDING_SLOT_SIZE + BPV_LOWER_BUILDING_BUTTON_WIDTH + 3 * BPV_LOWER_GRID_INSET + BPV_LOWER_DISTRICT_ICON_WIDTH ) / 2 ] y = @[ BPV_LOWER_DISTRICT_TOP_ROW_HEIGHT + 5 + BPV_LOWER_DISTRICT_HEADER_EXTRA_Y ] }
+			size = { x = @BPV_LOWER_DISTRICT_ICON_WIDTH y = 79 }
 			alwaysTransparent = yes
 		}
 		iconType = {
 			name = "district_icon"
 			spriteType = "GFX_district_unknown"
-			position = { x = 16 y = @[ BPV_LOWER_DISTRICT_TOP_ROW_HEIGHT + 6 + BPV_LOWER_DISTRICT_HEADER_EXTRA_Y ] }
+			orientation = center_up
+			position = { x = @[ 1 - ( ( BPV_LOWER_DISTRICT_BUILDING_SLOT_COLUMNS - 1 ) * BPV_BUILDING_SLOT_SIZE + BPV_LOWER_BUILDING_BUTTON_WIDTH + 3 * BPV_LOWER_GRID_INSET + BPV_LOWER_DISTRICT_ICON_WIDTH ) / 2 ] y = @[ BPV_LOWER_DISTRICT_TOP_ROW_HEIGHT + 6 + BPV_LOWER_DISTRICT_HEADER_EXTRA_Y ] }
 			alwaysTransparent = yes
 		}
 		iconType = {
 			name = "district_overlay_icon"
 			spriteType = "GFX_resource_energy_large"
-			position = { x = 65 y = @[ BPV_LOWER_DISTRICT_TOP_ROW_HEIGHT + 5 + BPV_LOWER_DISTRICT_HEADER_EXTRA_Y ] }
+			orientation = center_up
+			position = { x = @[ 50 - ( ( BPV_LOWER_DISTRICT_BUILDING_SLOT_COLUMNS - 1 ) * BPV_BUILDING_SLOT_SIZE + BPV_LOWER_BUILDING_BUTTON_WIDTH + 3 * BPV_LOWER_GRID_INSET + BPV_LOWER_DISTRICT_ICON_WIDTH ) / 2 ] y = @[ BPV_LOWER_DISTRICT_TOP_ROW_HEIGHT + 5 + BPV_LOWER_DISTRICT_HEADER_EXTRA_Y ] }
 			alwaysTransparent = yes
 		}
 		iconType = {
 			name = "progressbar"
 			spriteType = "GFX_district_progressbar"
-			position = { x = 16 y = @[ BPV_LOWER_DISTRICT_TOP_ROW_HEIGHT + 82 + BPV_LOWER_DISTRICT_HEADER_EXTRA_Y ] }
+			orientation = center_up
+			position = { x = @[ 1 - ( ( BPV_LOWER_DISTRICT_BUILDING_SLOT_COLUMNS - 1 ) * BPV_BUILDING_SLOT_SIZE + BPV_LOWER_BUILDING_BUTTON_WIDTH + 3 * BPV_LOWER_GRID_INSET + BPV_LOWER_DISTRICT_ICON_WIDTH ) / 2 ] y = @[ BPV_LOWER_DISTRICT_TOP_ROW_HEIGHT + 82 + BPV_LOWER_DISTRICT_HEADER_EXTRA_Y ] }
 			alwaysTransparent = yes
 		}
 		instantTextBoxType = {
 			name = "not_surveyed"
 			font = "font_header_20"
 			text = "UNKNOWN_SHORT"
-			position = { x = 8 y = @[ BPV_LOWER_DISTRICT_TOP_ROW_HEIGHT + 100 + BPV_LOWER_DISTRICT_HEADER_EXTRA_Y ] }
-			maxWidth = 79
+			orientation = center_up
+			position = { x = @[ 0 - ( ( BPV_LOWER_DISTRICT_BUILDING_SLOT_COLUMNS - 1 ) * BPV_BUILDING_SLOT_SIZE + BPV_LOWER_BUILDING_BUTTON_WIDTH + 3 * BPV_LOWER_GRID_INSET + BPV_LOWER_DISTRICT_ICON_WIDTH ) / 2 ] y = @[ BPV_LOWER_DISTRICT_TOP_ROW_HEIGHT + 100 + BPV_LOWER_DISTRICT_HEADER_EXTRA_Y ] }
+			maxWidth = @BPV_LOWER_DISTRICT_ICON_WIDTH
 			maxHeight = 20
 			fixedSize = yes
 			format = center
@@ -5374,24 +5397,26 @@ guiTypes = {
 		}
 		containerWindowType = {
 			name = "district_box"
-			size = { width = -5 height = 28 }
-			position = { x = 20 y = @[ BPV_LOWER_DISTRICT_TOP_ROW_HEIGHT + 135 + BPV_LOWER_DISTRICT_HEADER_EXTRA_Y ] }
+			size = { width = @[ BPV_DISTRICT_MARKER_COLUMNS * BPV_LOWER_DISTRICT_MARKER_STEP_X ] height = @[ BPV_LOWER_DISTRICT_CARD_HEIGHT - ( BPV_LOWER_DISTRICT_TOP_ROW_HEIGHT + BPV_LOWER_DISTRICT_HEADER_EXTRA_Y + BPV_LOWER_DISTRICT_MARKERS_OFFSET_Y ) ] }
+			orientation = center_up
+			position = { x = @[ 0 - ( ( BPV_LOWER_DISTRICT_BUILDING_SLOT_COLUMNS - 1 ) * BPV_BUILDING_SLOT_SIZE + BPV_LOWER_BUILDING_BUTTON_WIDTH + 3 * BPV_LOWER_GRID_INSET + ( BPV_DISTRICT_MARKER_COLUMNS - 1 ) * BPV_LOWER_DISTRICT_MARKER_STEP_X + BPV_DISTRICT_MARKER_WIDTH ) / 2 ] y = @[ BPV_LOWER_DISTRICT_TOP_ROW_HEIGHT + BPV_LOWER_DISTRICT_HEADER_EXTRA_Y + BPV_LOWER_DISTRICT_MARKERS_OFFSET_Y ] }
 			gridBoxType = {
 				name = "district_box_grid"
 				position = { x = 0 y = 0 }
-				size = { width = -10 height = 45 }
+				size = { width = 100% height = 100% }
 				format = "UPPER_LEFT"
-				slotSize = { width = 24 height = 10 }
-				max_slots_horizontal = 3
-				max_slots_vertical = 8
+				slotSize = { width = @BPV_LOWER_DISTRICT_MARKER_STEP_X height = @BPV_DISTRICT_MARKER_STEP_Y }
+				max_slots_horizontal = @BPV_DISTRICT_MARKER_COLUMNS
+				max_slots_vertical = @BPV_LOWER_DISTRICT_MARKER_ROWS
 				add_horizontal = yes
 			}
 		}
 		# District cap number box shown by the game when the cube display overflows.
 		containerWindowType = {
 			name = "planet_district_cap_container"
-			size = { width = 46 height = 28 }
-			position = { x = 30 y = @[ BPV_LOWER_DISTRICT_TOP_ROW_HEIGHT + 95 + BPV_LOWER_DISTRICT_HEADER_EXTRA_Y ] }
+			size = { width = @BPV_LOWER_DISTRICT_COUNTER_WIDTH height = 28 }
+			orientation = center_up
+			position = { x = @[ 0 - ( ( BPV_LOWER_DISTRICT_BUILDING_SLOT_COLUMNS - 1 ) * BPV_BUILDING_SLOT_SIZE + BPV_LOWER_BUILDING_BUTTON_WIDTH + 3 * BPV_LOWER_GRID_INSET + BPV_LOWER_DISTRICT_COUNTER_WIDTH ) / 2 ] y = @[ BPV_LOWER_DISTRICT_TOP_ROW_HEIGHT + 95 + BPV_LOWER_DISTRICT_HEADER_EXTRA_Y ] }
 			iconType = {
 				name = "cap_background"
 				spriteType = "GFX_district_any_big"
@@ -5403,7 +5428,7 @@ guiTypes = {
 				font = "font_text_14"
 				text = "10"
 				position = { x = 0 y = 0 }
-				maxWidth = 46
+				maxWidth = @BPV_LOWER_DISTRICT_COUNTER_WIDTH
 				maxHeight = 28
 				fixedSize = yes
 				format = center
@@ -5413,8 +5438,10 @@ guiTypes = {
 		# Zone
 		containerWindowType = {
 			name = "zone"
-			size = { width = @[ BPV_LOWER_DISTRICT_BUILDING_SLOT_COLUMNS * BPV_BUILDING_SLOT_SIZE + BPV_BUILDING_GRID_FRAME_EXTRA_WIDTH ] height = @[ BPV_LOWER_DISTRICT_BUILDING_SLOT_ROWS * BPV_BUILDING_SLOT_SIZE ] }
-			position = { x = @BPV_LOWER_DISTRICT_ZONE_X y = @[ BPV_LOWER_DISTRICT_TOP_ROW_HEIGHT + BPV_LOWER_DISTRICT_HEADER_EXTRA_Y ] }
+			size = { width = @[ ( BPV_LOWER_DISTRICT_BUILDING_SLOT_COLUMNS - 1 ) * BPV_BUILDING_SLOT_SIZE + BPV_LOWER_BUILDING_BUTTON_WIDTH + 2 * BPV_LOWER_GRID_INSET ] height = @[ BPV_LOWER_DISTRICT_BUILDING_SLOT_ROWS * BPV_BUILDING_SLOT_SIZE ] }
+			orientation = upper_right
+			origo = upper_right
+			position = { x = @[ 0 - BPV_LOWER_GRID_INSET ] y = @[ BPV_LOWER_DISTRICT_TOP_ROW_HEIGHT + BPV_LOWER_DISTRICT_HEADER_EXTRA_Y ] }
 			clipping = no
 			background = {
 				name = "zone"
@@ -5424,7 +5451,7 @@ guiTypes = {
 			buttonType = {
 				name = "zone_info_button"
 				position = { x = 0 y = 0 }
-				size = { x = @[ BPV_LOWER_DISTRICT_BUILDING_SLOT_COLUMNS * BPV_BUILDING_SLOT_SIZE + BPV_BUILDING_GRID_FRAME_EXTRA_WIDTH ] y = @[ BPV_LOWER_DISTRICT_BUILDING_SLOT_ROWS * BPV_BUILDING_SLOT_SIZE ] }
+				size = { x = @[ ( BPV_LOWER_DISTRICT_BUILDING_SLOT_COLUMNS - 1 ) * BPV_BUILDING_SLOT_SIZE + BPV_LOWER_BUILDING_BUTTON_WIDTH + 2 * BPV_LOWER_GRID_INSET ] y = @[ BPV_LOWER_DISTRICT_BUILDING_SLOT_ROWS * BPV_BUILDING_SLOT_SIZE ] }
 				quadTextureSprite = "GFX_district_hover"
 				clicksound = "menu_slide_open"
 			}
@@ -5432,13 +5459,13 @@ guiTypes = {
 				name = "selection_highlight"
 				spriteType = "GFX_glow_tile_orange_no_padding"
 				position = { x = 0 y = 0 }
-				size = { x = @[ BPV_LOWER_DISTRICT_BUILDING_SLOT_COLUMNS * BPV_BUILDING_SLOT_SIZE + BPV_BUILDING_GRID_FRAME_EXTRA_WIDTH ] y = @[ BPV_LOWER_DISTRICT_BUILDING_SLOT_ROWS * BPV_BUILDING_SLOT_SIZE ] }
+				size = { x = @[ ( BPV_LOWER_DISTRICT_BUILDING_SLOT_COLUMNS - 1 ) * BPV_BUILDING_SLOT_SIZE + BPV_LOWER_BUILDING_BUTTON_WIDTH + 2 * BPV_LOWER_GRID_INSET ] y = @[ BPV_LOWER_DISTRICT_BUILDING_SLOT_ROWS * BPV_BUILDING_SLOT_SIZE ] }
 				alwaysTransparent = yes
 			}
 			# Buildings
 			gridBoxType = {
 				name = "buildings_box"
-				position = { x = @BPV_LOWER_DISTRICT_BUILDING_GRID_X y = 0 }
+				position = { x = @BPV_LOWER_GRID_INSET y = 0 }
 				size = { width = @[ BPV_LOWER_DISTRICT_BUILDING_SLOT_COLUMNS * BPV_BUILDING_SLOT_SIZE ] height = @[ BPV_LOWER_DISTRICT_BUILDING_SLOT_ROWS * BPV_BUILDING_SLOT_SIZE ] }
 				format = "UPPER_LEFT"
 				slotSize = { width = @BPV_BUILDING_SLOT_SIZE height = @BPV_BUILDING_SLOT_SIZE }
@@ -5449,7 +5476,7 @@ guiTypes = {
 			iconType = {
 				name = "progressbar"
 				spriteType = "GFX_zone_smaller_progressbar"
-				position = { x = 5 y = 52 }
+				position = { x = @BPV_LOWER_GRID_INSET y = 52 }
 				alwaysTransparent = yes
 			}
 			buttonType = {
@@ -5462,8 +5489,8 @@ guiTypes = {
 				name = "zone_available"
 				font = "font_text_14"
 				text = "zone_available"
-				position = { x = 32 y = -8 }
-				maxWidth = 125
+				position = { x = @BPV_LOWER_ZONE_STATUS_X y = -8 }
+				maxWidth = @[ ( BPV_LOWER_DISTRICT_BUILDING_SLOT_COLUMNS - 1 ) * BPV_BUILDING_SLOT_SIZE + BPV_LOWER_BUILDING_BUTTON_WIDTH + BPV_LOWER_GRID_INSET - BPV_LOWER_ZONE_STATUS_X ]
 				maxHeight = 77
 				fixedSize = yes
 				format = center
@@ -5474,8 +5501,8 @@ guiTypes = {
 				name = "zone_unavailable"
 				font = "font_text_14"
 				text = ""
-				position = { x = 0 y = 0 }
-				maxWidth = 165
+				position = { x = @BPV_LOWER_GRID_INSET y = 0 }
+				maxWidth = @[ ( BPV_LOWER_DISTRICT_BUILDING_SLOT_COLUMNS - 1 ) * BPV_BUILDING_SLOT_SIZE + BPV_LOWER_BUILDING_BUTTON_WIDTH ]
 				maxHeight = 77
 				fixedSize = yes
 				format = center
@@ -5487,7 +5514,7 @@ guiTypes = {
 	# 2 width
 	containerWindowType = {
 		name = "planet_district_entry_width_2"
-		size = { width = @[ BPV_DISTRICTS_AREA_BASE_WIDTH + BPV_DISTRICTS_AREA_EXTRA_WIDTH ] height = @BPV_MAIN_DISTRICT_CARD_HEIGHT }
+		size = { width = @[ BPV_DISTRICTS_AREA_BASE_WIDTH + BPV_DISTRICTS_AREA_EXTRA_WIDTH + BPV_VIEW_EXTRA_WIDTH ] height = @BPV_MAIN_DISTRICT_CARD_HEIGHT }
 
 		background = {
 			name = "districts_window_background"
@@ -5497,12 +5524,12 @@ guiTypes = {
 		buttonType = {
 			name = "selection_highlight"
 			spriteType = "GFX_glow_tile_orange_no_padding"
-			size = { x = @[ BPV_DISTRICTS_AREA_BASE_WIDTH + BPV_DISTRICTS_AREA_EXTRA_WIDTH ] y = @BPV_MAIN_DISTRICT_CARD_HEIGHT }
+			size = { x = @[ BPV_DISTRICTS_AREA_BASE_WIDTH + BPV_DISTRICTS_AREA_EXTRA_WIDTH + BPV_VIEW_EXTRA_WIDTH ] y = @BPV_MAIN_DISTRICT_CARD_HEIGHT }
 			alwaysTransparent = yes
 		}
 		buttonType = {
 			name = "district_button"
-			size = { x = @[ BPV_DISTRICTS_AREA_BASE_WIDTH + BPV_DISTRICTS_AREA_EXTRA_WIDTH ] y = @BPV_MAIN_DISTRICT_CARD_HEIGHT }
+			size = { x = @[ BPV_DISTRICTS_AREA_BASE_WIDTH + BPV_DISTRICTS_AREA_EXTRA_WIDTH + BPV_VIEW_EXTRA_WIDTH ] y = @BPV_MAIN_DISTRICT_CARD_HEIGHT }
 			quadTextureSprite = "GFX_district_hover"
 			clicksound = "menu_slide_open"
 		}
@@ -5548,33 +5575,33 @@ guiTypes = {
 		buttonType = {
 			name = "district_icon_frame"
 			quadTextureSprite = "GFX_tiles_frame_extra_light"
-			position = { x = 8 y = 48 }
+			position = { x = @[ 8 + BPV_DISTRICT_SYMBOL_OFFSET_X ] y = 48 }
 			size = { x = 79 y = 79 }
 			alwaysTransparent = yes
 		}
 		iconType = {
 			name = "district_icon"
 			spriteType = "GFX_district_unknown"
-			position = { x = 9 y = 49 }
+			position = { x = @[ 9 + BPV_DISTRICT_SYMBOL_OFFSET_X ] y = 49 }
 			alwaysTransparent = yes
 		}
 		iconType = {
 			name = "district_overlay_icon"
 			spriteType = "GFX_resource_energy_large"
-			position = { x = 56 y = 49 }
+			position = { x = @[ 56 + BPV_DISTRICT_SYMBOL_OFFSET_X ] y = 49 }
 			alwaysTransparent = yes
 		}
 		iconType = {
 			name = "progressbar"
 			spriteType = "GFX_district_progressbar"
-			position = { x = 9 y = 117 }
+			position = { x = @[ 9 + BPV_DISTRICT_SYMBOL_OFFSET_X ] y = 117 }
 			alwaysTransparent = yes
 		}
 		instantTextBoxType = {
 			name = "not_surveyed"
 			font = "font_header_20"
 			text = "UNKNOWN_SHORT"
-			position = { x = 8 y = 135 }
+			position = { x = @[ 8 + BPV_DISTRICT_SYMBOL_OFFSET_X ] y = 135 }
 			maxWidth = 79
 			maxHeight = 20
 			fixedSize = yes
@@ -5584,23 +5611,24 @@ guiTypes = {
 		}
 		containerWindowType = {
 			name = "district_box"
-			size = { width = -5 height = 28 }
-			position = { x = 12 y = 170 }
+			size = { width = @[ BPV_DISTRICT_MARKER_COLUMNS * BPV_DISTRICT_MARKER_STEP_X ] height = @[ BPV_MAIN_DISTRICT_CARD_HEIGHT - ( BPV_MAIN_DISTRICT_MARKERS_Y ) ] }
+			position = { x = @BPV_MAIN_DISTRICT_MARKERS_X y = @BPV_MAIN_DISTRICT_MARKERS_Y }
 			gridBoxType = {
 				name = "district_box_grid"
 				position = { x = 0 y = 0 }
-				size = { width = -10 height = 45 }
+				size = { width = 100% height = 100% }
 				format = "UPPER_LEFT"
-				slotSize = { width = 24 height = 10 }
-				max_slots_horizontal = 3
-					add_horizontal = yes
+				slotSize = { width = @BPV_DISTRICT_MARKER_STEP_X height = @BPV_DISTRICT_MARKER_STEP_Y }
+				max_slots_horizontal = @BPV_DISTRICT_MARKER_COLUMNS
+				max_slots_vertical = @BPV_MAIN_DISTRICT_MARKER_ROWS
+				add_horizontal = yes
 			}
 		}
 		# District cap number box shown by the game when the cube display overflows.
 		containerWindowType = {
 			name = "planet_district_cap_container"
 			size = { width = 46 height = 28 }
-			position = { x = 22 y = 135 }
+			position = { x = @[ 22 + BPV_DISTRICT_SYMBOL_OFFSET_X ] y = 135 }
 			iconType = {
 				name = "cap_background"
 				spriteType = "GFX_district_any_big"
@@ -5701,9 +5729,9 @@ guiTypes = {
 		gridBoxType = {
 			name = "zones_grid_box"
 			position = { x = @BPV_SECONDARY_ZONES_LIST_X y = @BPV_MAIN_DISTRICT_ZONES_TOP_Y }
-			size = { width = @BPV_SECONDARY_ZONE_ENTRY_WIDTH height = @[ BPV_SECONDARY_ZONE_ENTRY_COUNT * ( BPV_SECONDARY_ZONE_BUILDING_SLOT_ROWS * BPV_BUILDING_SLOT_SIZE + BPV_SECONDARY_ZONE_ENTRY_BOTTOM_PADDING + BPV_SECONDARY_ZONE_ENTRY_VERTICAL_GAP ) - BPV_SECONDARY_ZONE_ENTRY_VERTICAL_GAP ] }
+			size = { width = @[ BPV_SECONDARY_ZONE_ENTRY_BASE_WIDTH + BPV_VIEW_EXTRA_WIDTH ] height = @[ BPV_SECONDARY_ZONE_ENTRY_COUNT * ( BPV_SECONDARY_ZONE_BUILDING_SLOT_ROWS * BPV_BUILDING_SLOT_SIZE + BPV_SECONDARY_ZONE_ENTRY_BOTTOM_PADDING + BPV_SECONDARY_ZONE_ENTRY_VERTICAL_GAP ) - BPV_SECONDARY_ZONE_ENTRY_VERTICAL_GAP ] }
 			format = "UPPER_LEFT"
-			slotSize = { width = @BPV_SECONDARY_ZONE_ENTRY_WIDTH height = @[ BPV_SECONDARY_ZONE_BUILDING_SLOT_ROWS * BPV_BUILDING_SLOT_SIZE + BPV_SECONDARY_ZONE_ENTRY_BOTTOM_PADDING + BPV_SECONDARY_ZONE_ENTRY_VERTICAL_GAP ] }
+			slotSize = { width = @[ BPV_SECONDARY_ZONE_ENTRY_BASE_WIDTH + BPV_VIEW_EXTRA_WIDTH ] height = @[ BPV_SECONDARY_ZONE_BUILDING_SLOT_ROWS * BPV_BUILDING_SLOT_SIZE + BPV_SECONDARY_ZONE_ENTRY_BOTTOM_PADDING + BPV_SECONDARY_ZONE_ENTRY_VERTICAL_GAP ] }
 			add_horizontal = yes
 			max_slots_horizontal = 1
 			max_slots_vertical = @BPV_SECONDARY_ZONE_ENTRY_COUNT
@@ -5714,7 +5742,7 @@ guiTypes = {
 	containerWindowType = {
 		name = "zone_entry"
 		position = { x = 0 y = 0 }
-		size = { width = @BPV_SECONDARY_ZONE_ENTRY_WIDTH height = @[ BPV_SECONDARY_ZONE_BUILDING_SLOT_ROWS * BPV_BUILDING_SLOT_SIZE + BPV_SECONDARY_ZONE_ENTRY_BOTTOM_PADDING ] }
+		size = { width = @[ BPV_SECONDARY_ZONE_ENTRY_BASE_WIDTH + BPV_VIEW_EXTRA_WIDTH ] height = @[ BPV_SECONDARY_ZONE_BUILDING_SLOT_ROWS * BPV_BUILDING_SLOT_SIZE + BPV_SECONDARY_ZONE_ENTRY_BOTTOM_PADDING ] }
 		background = {
 			name = "background"
 			spriteType = "GFX_dark_area"
@@ -5723,7 +5751,7 @@ guiTypes = {
 		buttonType = {
 			name = "zone_info_button"
 			position = { x = 0 y = 0 }
-			size = { x = @BPV_SECONDARY_ZONE_ENTRY_WIDTH y = @[ BPV_SECONDARY_ZONE_BUILDING_SLOT_ROWS * BPV_BUILDING_SLOT_SIZE + BPV_SECONDARY_ZONE_ENTRY_BOTTOM_PADDING ] }
+			size = { x = @[ BPV_SECONDARY_ZONE_ENTRY_BASE_WIDTH + BPV_VIEW_EXTRA_WIDTH ] y = @[ BPV_SECONDARY_ZONE_BUILDING_SLOT_ROWS * BPV_BUILDING_SLOT_SIZE + BPV_SECONDARY_ZONE_ENTRY_BOTTOM_PADDING ] }
 			quadTextureSprite = "GFX_district_hover"
 			clicksound = "menu_slide_open"
 		}
@@ -5731,15 +5759,15 @@ guiTypes = {
 			name = "selection_highlight"
 			spriteType = "GFX_glow_tile_orange_no_padding"
 			position = { x = 0 y = 0 }
-			size = { x = @BPV_SECONDARY_ZONE_ENTRY_WIDTH y = @[ BPV_SECONDARY_ZONE_BUILDING_SLOT_ROWS * BPV_BUILDING_SLOT_SIZE + BPV_SECONDARY_ZONE_ENTRY_BOTTOM_PADDING ] }
+			size = { x = @[ BPV_SECONDARY_ZONE_ENTRY_BASE_WIDTH + BPV_VIEW_EXTRA_WIDTH ] y = @[ BPV_SECONDARY_ZONE_BUILDING_SLOT_ROWS * BPV_BUILDING_SLOT_SIZE + BPV_SECONDARY_ZONE_ENTRY_BOTTOM_PADDING ] }
 			alwaysTransparent = yes
 		}
 		instantTextBoxType = {
 			name = "zone_title"
 			font = "font_text_14"
 			text = "zone_early_industry"
-			position = { x = 34 y = 0 }
-			maxWidth = 100
+			position = { x = @BPV_SECONDARY_ZONE_TITLE_X y = 0 }
+			maxWidth = @[ BPV_SECONDARY_ZONE_ENTRY_BASE_WIDTH + BPV_VIEW_EXTRA_WIDTH - BPV_SECONDARY_ZONE_BUILDINGS_RIGHT_INSET - BPV_SECONDARY_ZONE_BUILDING_SLOT_COLUMNS * BPV_BUILDING_SLOT_SIZE - BPV_SECONDARY_ZONE_TITLE_X - BPV_SECONDARY_ZONE_TEXT_GAP ]
 			maxHeight = 50
 			fixedSize = yes
 			format = left
@@ -5756,7 +5784,7 @@ guiTypes = {
 		# Buildings
 		gridBoxType = {
 			name = "buildings_box"
-			position = { x = @BPV_SECONDARY_ZONE_BUILDING_GRID_X y = 0 }
+			position = { x = @[ BPV_SECONDARY_ZONE_ENTRY_BASE_WIDTH + BPV_VIEW_EXTRA_WIDTH - BPV_SECONDARY_ZONE_BUILDINGS_RIGHT_INSET - BPV_SECONDARY_ZONE_BUILDING_SLOT_COLUMNS * BPV_BUILDING_SLOT_SIZE ] y = 0 }
 			size = { width = @[ BPV_SECONDARY_ZONE_BUILDING_SLOT_COLUMNS * BPV_BUILDING_SLOT_SIZE ] height = @[ BPV_SECONDARY_ZONE_BUILDING_SLOT_ROWS * BPV_BUILDING_SLOT_SIZE ] }
 			format = "UPPER_LEFT"
 			slotSize = { width = @BPV_BUILDING_SLOT_SIZE height = @BPV_BUILDING_SLOT_SIZE }
@@ -5774,8 +5802,8 @@ guiTypes = {
 			name = "zone_available"
 			font = "font_text_14"
 			text = "zone_available"
-			position = { x = 50 y = 0 }
-			maxWidth = 220
+			position = { x = @BPV_SECONDARY_ZONE_STATUS_X y = 0 }
+			maxWidth = @[ BPV_SECONDARY_ZONE_ENTRY_BASE_WIDTH + BPV_VIEW_EXTRA_WIDTH - BPV_SECONDARY_ZONE_BUILDINGS_RIGHT_INSET - BPV_SECONDARY_ZONE_BUILDING_SLOT_COLUMNS * BPV_BUILDING_SLOT_SIZE - BPV_SECONDARY_ZONE_STATUS_X - BPV_SECONDARY_ZONE_TEXT_GAP ]
 			maxHeight = 50
 			fixedSize = yes
 			format = center
@@ -5786,8 +5814,8 @@ guiTypes = {
 			name = "zone_unavailable"
 			font = "font_text_14"
 			text = ""
-			position = { x = 50 y = 0 }
-			maxWidth = 220
+			position = { x = @BPV_SECONDARY_ZONE_STATUS_X y = 0 }
+			maxWidth = @[ BPV_SECONDARY_ZONE_ENTRY_BASE_WIDTH + BPV_VIEW_EXTRA_WIDTH - BPV_SECONDARY_ZONE_BUILDINGS_RIGHT_INSET - BPV_SECONDARY_ZONE_BUILDING_SLOT_COLUMNS * BPV_BUILDING_SLOT_SIZE - BPV_SECONDARY_ZONE_STATUS_X - BPV_SECONDARY_ZONE_TEXT_GAP ]
 			maxHeight = 50
 			fixedSize = yes
 			format = center
