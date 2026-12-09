@@ -8,13 +8,13 @@
 
 ## Porting baseline
 
-Draft specification. The working baseline is `BPVR_CZRM` 1.1.0. The target is Stellaris v4.6.1 with UI Overhaul Dynamic. For each upstream Double Row change, identify its purpose and the corresponding CZRM widget. Express geometry changes through the existing `@BPV_…` settings. [CZRM layout](../../BPVR_CZRM/interface/zz_bpv_planet_view.gui)
+Approved for version 1.1.1. The working baseline is `BPVR_CZRM` 1.1.0. The target is Stellaris v4.6.1 with UI Overhaul Dynamic. For each upstream Double Row change, identify its purpose and the corresponding CZRM widget. Express geometry changes through the existing `@BPV_…` settings. [CZRM layout](../../BPVR_CZRM/interface/zz_bpv_planet_view.gui)
 
 The author published a separate Double Row release for 4.3. Its relationship to the exact revision used to create CZRM still needs verification. Until the old GUI is available, differences between CZRM and current Double Row describe the two implementations. Establish their origin from the old source, current game UI and CZRM documentation. [Double Row for 4.3](https://steamcommunity.com/sharedfiles/filedetails/?id=3750735525) · [Current Double Row](https://steamcommunity.com/sharedfiles/filedetails/?id=3556222090)
 
 ## Planet View changes
 
-| CZRM area | Proposed change |
+| CZRM area | Agreed change |
 |---|---|
 | Arkship and planet actions | Port the related portrait, tab, arkship controls, decision progress and ideology widgets with their native names and bindings. |
 | Population details | Update the current and wanted faction fields for 4.6. Adapt the surrounding row offsets to the statistics CZRM already displays. |

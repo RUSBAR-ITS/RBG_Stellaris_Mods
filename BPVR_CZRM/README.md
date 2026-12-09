@@ -14,8 +14,7 @@ This mod changes the **interface layout only**. It gives Planet View enough UI s
   - [District area geometry](#district-area-geometry)
   - [Main city zone and secondary zone geometry](#main-city-zone-and-secondary-zone-geometry)
   - [Lower district card geometry](#lower-district-card-geometry)
-  - [Planetary resources geometry](#planetary-resources-geometry)
-  - [Build queue geometry](#build-queue-geometry)
+  - [Colony summary column](#colony-summary-column)
   - [Default value map](#default-value-map)
 - [Current default preset](#current-default-preset)
 - [Layout safety rule: scale only vertically](#layout-safety-rule-scale-only-vertically)
@@ -26,6 +25,7 @@ This mod changes the **interface layout only**. It gives Planet View enough UI s
 - [Configuration workflow](#configuration-workflow)
 - [Active user-tuned grid values](#active-user-tuned-grid-values)
 - [Manual calculation guide](#manual-calculation-guide)
+  - [Construction queue height](#construction-queue-height)
 - [What to recalculate when changing common values](#what-to-recalculate-when-changing-common-values)
 - [Testing checklist](#testing-checklist)
 - [PIF gameplay preset compatibility](#pif-gameplay-preset-compatibility)
@@ -35,8 +35,8 @@ This mod changes the **interface layout only**. It gives Planet View enough UI s
 
 Required:
 
-1. Stellaris `4.3.*`
-2. UI Overhaul Dynamic for Stellaris `4.3.*`
+1. Stellaris `v4.6.1`
+2. UI Overhaul Dynamic for Stellaris 4.6
 3. This mod loaded after UI Overhaul Dynamic
 
 Recommended load order:
@@ -92,9 +92,9 @@ Calculation helper     = used only by this guide when recalculating active value
 |---|---:|---|---|
 | `@planet_pop_category_width` | `1177` | Active GUI value | Width of a population category entry in the population tab. |
 | `@planet_sidebar_width` | `450` | Active GUI value | Width of right-side Planet View panels and sidebar windows. |
-| `@planet_sidebar_list_height` | `830` | Active GUI value | Base height of scroll lists inside Planet View sidebars. |
+| `@planet_sidebar_list_height` | `870` | Active GUI value | Base height of scroll lists inside Planet View sidebars. |
 | `@planet_portrait_window_width` | `890` | Active GUI value | Width of the planet portrait window. |
-| `@planet_portrait_window_height_900` | `236` | Active GUI value | Planet portrait window height for the base 900px Planet View layout. |
+| `@planet_portrait_window_height_900` | `276` | Active GUI value | Planet portrait window height for the base Planet View layout. |
 | `@planet_portrait_window_height_1200` | `336` | Active GUI value | Planet portrait window height for scaled layouts with `min_height = 1200`. |
 | `@planet_portrait_window_height_1440` | `376` | Active GUI value | Planet portrait window height for scaled layouts with `min_height = 1440`. |
 
@@ -120,6 +120,7 @@ Calculation helper     = used only by this guide when recalculating active value
 |---|---:|---|---|
 | `@BPV_DISTRICTS_AREA_BASE_WIDTH` | `570` | Active GUI value | Base UIOD districts area width before BPV extra width is added. |
 | `@BPV_DISTRICTS_AREA_EXTRA_WIDTH` | `310` | Active GUI value | Extra width added to the BPV districts area and main district cards over the base width. |
+| `@BPV_DISTRICTS_HEADER_EXTRA_HEIGHT` | `22` | Active GUI value | Adds to the original 38-unit header height and window height and moves the district viewports down by the same amount. |
 | `@BPV_MAIN_DISTRICT_ZONES_TOP_Y` | `35` | Active GUI value | Y-position where city and secondary zone blocks start inside the main district card. |
 | `@BPV_MAIN_DISTRICTS_VIEWPORT_HEIGHT` | `264` | Active GUI value | Visible height of the main districts scroll viewport. |
 | `@BPV_MAIN_DISTRICT_CARD_HEIGHT` | `891` | Active GUI value | Actual height of one main district card. Recalculate when city or secondary zone height changes. |
@@ -155,7 +156,7 @@ Calculation helper     = used only by this guide when recalculating active value
 | `@BPV_LOWER_DISTRICT_HEADER_EXTRA_Y` | `20` | Active GUI value | Additional vertical offset applied to lower district card contents below the top row. |
 | `@BPV_LOWER_DISTRICT_ZONE_X` | `110` | Active GUI value | X-position of the building zone frame inside a lower district card. |
 | `@BPV_LOWER_DISTRICT_BUILDING_GRID_X` | `5` | Active GUI value | X-offset where the building slot grid starts inside a lower district zone frame. |
-| `@BPV_LOWER_DISTRICTS_VIEWPORT_HEIGHT` | `284` | Active GUI value | Visible height of the lower districts scroll viewport. Current preset uses 284 because 285+ clips in the tested layout. |
+| `@BPV_LOWER_DISTRICTS_VIEWPORT_HEIGHT` | `284` | Active GUI value | Visible height of the lower districts scroll viewport. The tall layout below a scaled width of 2560 uses this value minus 40. |
 | `@BPV_LOWER_DISTRICTS_GRID_ROW_HEIGHT` | `907` | Active GUI value | Height of one lower-district grid row: lower district card height plus row trailing padding. |
 | `@BPV_LOWER_DISTRICTS_SCROLL_CONTENT_HEIGHT` | `907` | Active GUI value | Full scroll-content height for the lower districts grid. |
 | `@BPV_LOWER_DISTRICT_CARD_MIN_HEIGHT` | `280` | Calculation helper | Minimum allowed lower district card height used when manually choosing the final card height. |
@@ -163,30 +164,25 @@ Calculation helper     = used only by this guide when recalculating active value
 | `@BPV_LOWER_DISTRICTS_CONTENT_ROWS` | `1` | Calculation helper | Number of vertical rows of lower district cards used for manual scroll-content height calculation. |
 | `@BPV_LOWER_DISTRICTS_ROW_TRAILING_PADDING` | `10` | Calculation helper | Padding after each lower district row, including the trailing padding after the last row. |
 
-### Planetary resources geometry
+### Colony summary column
 
-| Variable | Default | Kind | Meaning |
-|---|---:|---|---|
-| `@BPV_PLANETARY_RESOURCES_BASE_X` | `-10` | Active GUI value | Base X-position of the planetary resources block before BPV offsets. |
-| `@BPV_PLANETARY_RESOURCES_OFFSET_X` | `315` | Active GUI value | Horizontal offset applied to the planetary resources block from its original UIOD position. |
-| `@BPV_PLANETARY_RESOURCES_BASE_Y_900` | `247` | Active GUI value | Base Y-position of the planetary resources block in the base scaled-height layout before BPV offsets. |
-| `@BPV_PLANETARY_RESOURCES_BASE_Y_1200` | `147` | Active GUI value | Base Y-position of the planetary resources block for `min_height = 1200` before BPV offsets. |
-| `@BPV_PLANETARY_RESOURCES_BASE_Y_1440` | `107` | Active GUI value | Base Y-position of the planetary resources block for `min_height = 1440` before BPV offsets. |
-| `@BPV_PLANETARY_RESOURCES_OFFSET_Y` | `-190` | Active GUI value | Vertical offset applied to the planetary resources block from its original UIOD position. |
-| `@BPV_PLANETARY_RESOURCES_WIDTH` | `300` | Active GUI value | Width of the planetary resources block. |
-| `@BPV_PLANETARY_RESOURCES_HEIGHT` | `178` | Active GUI value | Height of the planetary resources block. |
+| Variable | Default | Meaning |
+|---|---:|---|
+| `@BPV_VIEW_WIDTH` | 1220 | Base content width used to size the summary panels. |
+| `@BPV_VIEW_EXTRA_WIDTH` | 180 | Free space between the districts and the summary column. Added to both the base window width and the column's horizontal position. |
+| `@BPV_TAB_CONTENT_EXTRA_WIDTH` | 10 | Extra width of the left tab containers beyond the portrait. |
+| `@BPV_MODIFIERS_RIGHT_INSET` | 12 | Distance from the right edge of the portrait to its modifier icons. |
+| `@BPV_SUMMARY_GAP_X` | 5 | Margin on each side of the column. Panel width equals base content width minus portrait width and both margins. |
+| `@BPV_SUMMARY_GAP_Y` | 10 | Gap between the four blocks and margin above the first and below the last block. |
+| `@BPV_HEADER_ACTIONS_Y`, `@BPV_HEADER_ACTIONS_HEIGHT` | 4, 38 | Top and height of the window controls above the column. |
+| `@BPV_COLONY_SUMMARY_HEIGHT`, `@BPV_COLONY_DETAILS_TEXT_WIDTH` | 177, 190 | Colony summary height and width of the four colony detail text fields. |
+| `@BPV_DESIGNATION_HEIGHT` | 40 | Height of the designation row and its button. |
+| `@BPV_PLANETARY_RESOURCES_HEIGHT` | 178 | Combined production and deficit panel height. |
+| `@BPV_QUEUE_HEADER_HEIGHT`, `@BPV_QUEUE_LIST_PAD_Y` | 40, 4 | Queue header height and vertical inset at each end of its list. |
+| `@BPV_SUMMARY_PARENT_Y_BASE`, `@BPV_SUMMARY_PARENT_Y_MEDIUM`, `@BPV_SUMMARY_PARENT_Y_TALL` | 265, 325, 365 | Summary origin for each portrait height. Both native parent containers use these offsets. |
+| `@BPV_VIEW_HEIGHT_BASE`, `@BPV_VIEW_HEIGHT_MEDIUM`, `@BPV_VIEW_HEIGHT_TALL_WIDE` | 940, 1000, 1040 | Base heights before the districts header adjustment. Adding 22 gives 962, 1022 and 1062. The tallest window requires scaled width ≥ 2560 and height ≥ 1440. |
 
-### Build queue geometry
-
-| Variable | Default | Kind | Meaning |
-|---|---:|---|---|
-| `@BPV_BUILD_QUEUE_WINDOW_BASE_Y` | `236` | Active GUI value | Base Y-position of the build queue window before BPV vertical shift. |
-| `@BPV_BUILD_QUEUE_Y_SHIFT` | `185` | Active GUI value | Moves the build queue window down from its base Y-position. |
-| `@BPV_BUILD_QUEUE_LIST_WIDTH` | `300` | Active GUI value | Width of the internal build queue list. |
-| `@BPV_BUILD_QUEUE_LIST_BASE_HEIGHT_900` | `558` | Active GUI value | Base height of the internal build queue list in the base scaled-height layout before BPV height reduction. |
-| `@BPV_BUILD_QUEUE_LIST_BASE_HEIGHT_1200` | `658` | Active GUI value | Base height of the internal build queue list for `min_height = 1200` before BPV height reduction. |
-| `@BPV_BUILD_QUEUE_LIST_BASE_HEIGHT_1440` | `698` | Active GUI value | Base height of the internal build queue list for `min_height = 1440` before BPV height reduction. |
-| `@BPV_BUILD_QUEUE_LIST_HEIGHT_REDUCTION` | `185` | Active GUI value | Reduces the internal build queue list height after the window is shifted down. |
+The default window width is 1400. The district area ends at X = 890 and the summary column starts at X = 1070. Its four panels span X = 1075 to 1395 and are each 320 units wide. To adjust the free strip across a profile, change `@BPV_VIEW_EXTRA_WIDTH`.
 
 ### Default value map
 
@@ -195,9 +191,9 @@ This block mirrors the current preset values in one place. Values marked as calc
 ```text
 @planet_pop_category_width = 1177
 @planet_sidebar_width = 450
-@planet_sidebar_list_height = 830
+@planet_sidebar_list_height = 870
 @planet_portrait_window_width = 890
-@planet_portrait_window_height_900 = 236
+@planet_portrait_window_height_900 = 276
 @planet_portrait_window_height_1200 = 336
 @planet_portrait_window_height_1440 = 376
 
@@ -218,6 +214,7 @@ This block mirrors the current preset values in one place. Values marked as calc
 @BPV_BUILDING_GRID_FRAME_EXTRA_WIDTH = 8
 @BPV_DISTRICTS_AREA_BASE_WIDTH = 570
 @BPV_DISTRICTS_AREA_EXTRA_WIDTH = 310
+@BPV_DISTRICTS_HEADER_EXTRA_HEIGHT = 22
 
 @BPV_MAIN_DISTRICT_ZONES_TOP_Y = 35
 @BPV_MAIN_DISTRICT_CARD_REQUIRED_BOTTOM_PADDING = 10      # calculation helper
@@ -249,22 +246,26 @@ This block mirrors the current preset values in one place. Values marked as calc
 @BPV_LOWER_DISTRICTS_GRID_ROW_HEIGHT = 907
 @BPV_LOWER_DISTRICTS_SCROLL_CONTENT_HEIGHT = 907
 
-@BPV_PLANETARY_RESOURCES_BASE_X = -10
-@BPV_PLANETARY_RESOURCES_OFFSET_X = 315
-@BPV_PLANETARY_RESOURCES_BASE_Y_900 = 247
-@BPV_PLANETARY_RESOURCES_BASE_Y_1200 = 147
-@BPV_PLANETARY_RESOURCES_BASE_Y_1440 = 107
-@BPV_PLANETARY_RESOURCES_OFFSET_Y = -190
-@BPV_PLANETARY_RESOURCES_WIDTH = 300
+@BPV_VIEW_WIDTH = 1220
+@BPV_VIEW_EXTRA_WIDTH = 180
+@BPV_TAB_CONTENT_EXTRA_WIDTH = 10
+@BPV_MODIFIERS_RIGHT_INSET = 12
+@BPV_SUMMARY_GAP_X = 5
+@BPV_SUMMARY_GAP_Y = 10
+@BPV_HEADER_ACTIONS_Y = 4
+@BPV_HEADER_ACTIONS_HEIGHT = 38
+@BPV_COLONY_SUMMARY_HEIGHT = 177
+@BPV_COLONY_DETAILS_TEXT_WIDTH = 190
+@BPV_DESIGNATION_HEIGHT = 40
 @BPV_PLANETARY_RESOURCES_HEIGHT = 178
-
-@BPV_BUILD_QUEUE_WINDOW_BASE_Y = 236
-@BPV_BUILD_QUEUE_Y_SHIFT = 185
-@BPV_BUILD_QUEUE_LIST_WIDTH = 300
-@BPV_BUILD_QUEUE_LIST_BASE_HEIGHT_900 = 558
-@BPV_BUILD_QUEUE_LIST_BASE_HEIGHT_1200 = 658
-@BPV_BUILD_QUEUE_LIST_BASE_HEIGHT_1440 = 698
-@BPV_BUILD_QUEUE_LIST_HEIGHT_REDUCTION = 185
+@BPV_QUEUE_HEADER_HEIGHT = 40
+@BPV_QUEUE_LIST_PAD_Y = 4
+@BPV_SUMMARY_PARENT_Y_BASE = 265
+@BPV_SUMMARY_PARENT_Y_MEDIUM = 325
+@BPV_SUMMARY_PARENT_Y_TALL = 365
+@BPV_VIEW_HEIGHT_BASE = 940
+@BPV_VIEW_HEIGHT_MEDIUM = 1000
+@BPV_VIEW_HEIGHT_TALL_WIDE = 1040
 ```
 
 ## Current default preset
@@ -828,7 +829,7 @@ Current value:
 @BPV_LOWER_DISTRICTS_VIEWPORT_HEIGHT = 284
 ```
 
-This value was chosen by in-game layout testing. In the current layout, 285 and above starts clipping. Treat it as a tested viewport value, not as a purely derived formula.
+The 284-unit setting comes from earlier in-game testing. The viewport uses 244 when scaled height is at least 1440 and scaled width is below 2560. With the 22-unit header increase, the window in this layout is 1022 units tall.
 
 ### Current visual spacing values
 
@@ -850,29 +851,15 @@ Current calculation-helper padding values:
 @BPV_LOWER_DISTRICTS_ROW_TRAILING_PADDING = 10
 ```
 
-### Build queue after vertical movement
+### Construction queue height
 
-The build queue window is moved down by:
+The queue starts below the resource panel. With the default settings, the top edge is at 477 and the bottom edge is 10 units above the window bottom. The header uses 40 units and the list has a 4-unit inset at each end.
 
-```text
-@BPV_BUILD_QUEUE_Y_SHIFT = 185
-```
-
-The inner list height is reduced separately by:
-
-```text
-@BPV_BUILD_QUEUE_LIST_HEIGHT_REDUCTION = 185
-```
-
-Current calculated list heights:
-
-```text
-Base 900 layout:      558 - 185 = 373
-min_height 1200:      658 - 185 = 473
-min_height 1440:      698 - 185 = 513
-```
-
-These values are kept as separate parameters so a future preset can move the window and resize the list independently.
+| Window height | Queue panel height | List height |
+|---:|---:|---:|
+| 962 | 475 | 427 |
+| 1022 | 535 | 487 |
+| 1062 | 575 | 527 |
 
 ## What to recalculate when changing common values
 
@@ -1011,7 +998,7 @@ Then repeat the testing checklist above.
 
 Version `1.1.0` adds a generated visual preset pack for **PIF - More Secondary Zones and Building Slots**.
 
-The active root file remains unchanged:
+The root profile reserves space for two secondary zones. The selected visual preset goes in this file:
 
 ```text
 interface/zz_bpv_planet_view.gui

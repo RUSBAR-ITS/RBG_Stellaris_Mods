@@ -16,9 +16,9 @@
 
 @planet_pop_category_width = 1177
 @planet_sidebar_width = 450
-@planet_sidebar_list_height = 830
+@planet_sidebar_list_height = 870
 @planet_portrait_window_width = 890
-@planet_portrait_window_height_900 = 236
+@planet_portrait_window_height_900 = 276
 @planet_portrait_window_height_1200 = 336
 @planet_portrait_window_height_1440 = 376
 
@@ -46,6 +46,7 @@
 @BPV_DISTRICTS_AREA_BASE_WIDTH = 570
 @BPV_DISTRICTS_AREA_EXTRA_WIDTH = 310
 
+@BPV_DISTRICTS_HEADER_EXTRA_HEIGHT = 22 # Extra space below the original 38-unit header.
 @BPV_MAIN_DISTRICT_ZONES_TOP_Y = 35
 @BPV_MAIN_DISTRICTS_VIEWPORT_HEIGHT = 264
 @BPV_MAIN_DISTRICT_CARD_HEIGHT = 461 # Derived from city and secondary zone heights.
@@ -86,29 +87,32 @@
 @BPV_LOWER_DISTRICT_BUILDING_GRID_X = 5
 
 # ------------------------------------------------------------
-# Planetary resources geometry
+# Colony summary column
 # ------------------------------------------------------------
 
-@BPV_PLANETARY_RESOURCES_BASE_X = -10
-@BPV_PLANETARY_RESOURCES_OFFSET_X = 315
-@BPV_PLANETARY_RESOURCES_BASE_Y_900 = 247
-@BPV_PLANETARY_RESOURCES_BASE_Y_1200 = 147
-@BPV_PLANETARY_RESOURCES_BASE_Y_1440 = 107
-@BPV_PLANETARY_RESOURCES_OFFSET_Y = -190
-@BPV_PLANETARY_RESOURCES_WIDTH = 300
+@BPV_VIEW_WIDTH = 1220 # Content width before adding the space between districts and the summary column.
+@BPV_VIEW_EXTRA_WIDTH = 180
+@BPV_TAB_CONTENT_EXTRA_WIDTH = 10 # Tab container extends past the right edge of the portrait.
+@BPV_MODIFIERS_RIGHT_INSET = 12
+@BPV_SUMMARY_GAP_X = 5
+@BPV_SUMMARY_GAP_Y = 10
+
+@BPV_HEADER_ACTIONS_Y = 4
+@BPV_HEADER_ACTIONS_HEIGHT = 38
+@BPV_COLONY_SUMMARY_HEIGHT = 177
+@BPV_COLONY_DETAILS_TEXT_WIDTH = 190
+@BPV_DESIGNATION_HEIGHT = 40
 @BPV_PLANETARY_RESOURCES_HEIGHT = 178
+@BPV_QUEUE_HEADER_HEIGHT = 40
+@BPV_QUEUE_LIST_PAD_Y = 4
 
-# ------------------------------------------------------------
-# Build queue geometry
-# ------------------------------------------------------------
-
-@BPV_BUILD_QUEUE_WINDOW_BASE_Y = 236
-@BPV_BUILD_QUEUE_Y_SHIFT = 185
-@BPV_BUILD_QUEUE_LIST_WIDTH = 300
-@BPV_BUILD_QUEUE_LIST_BASE_HEIGHT_900 = 558
-@BPV_BUILD_QUEUE_LIST_BASE_HEIGHT_1200 = 658
-@BPV_BUILD_QUEUE_LIST_BASE_HEIGHT_1440 = 698
-@BPV_BUILD_QUEUE_LIST_HEIGHT_REDUCTION = 185
+# Summary origin in the planet window for each portrait height.
+@BPV_SUMMARY_PARENT_Y_BASE = 265
+@BPV_SUMMARY_PARENT_Y_MEDIUM = 325
+@BPV_SUMMARY_PARENT_Y_TALL = 365
+@BPV_VIEW_HEIGHT_BASE = 940
+@BPV_VIEW_HEIGHT_MEDIUM = 1000
+@BPV_VIEW_HEIGHT_TALL_WIDE = 1040
 
 # ============================================================
 # GUI TYPES
@@ -119,22 +123,23 @@ guiTypes = {
 	
 	containerWindowType = {
 		name = "planet_view"
-		size = { width = 1220 height = 900 }
+		size = { width = @[ BPV_VIEW_WIDTH + BPV_VIEW_EXTRA_WIDTH ] height = @[ BPV_VIEW_HEIGHT_BASE + BPV_DISTRICTS_HEADER_EXTRA_HEIGHT ] }
+		position = { x = 35 y = 60 }
 		if_scaled_resolution = {
 			min_height = 1200
-			size = { width = 1220 height = 1000 }
+			size = { width = @[ BPV_VIEW_WIDTH + BPV_VIEW_EXTRA_WIDTH ] height = @[ BPV_VIEW_HEIGHT_MEDIUM + BPV_DISTRICTS_HEADER_EXTRA_HEIGHT ] }
 		}
-		if_scaled_resolution = {
-			min_height = 1440
-			size = { width = 1220 height = 1040 }
-		}
-		position = { x = 35 y = -91 }
 		if_scaled_resolution = {
 			min_width = 2560
-			position = { x = 55 y = -91 }
+			position = { x = 55 y = 60 }
+			if_scaled_resolution = {
+				min_height = 1440
+				size = { width = @[ BPV_VIEW_WIDTH + BPV_VIEW_EXTRA_WIDTH ] height = @[ BPV_VIEW_HEIGHT_TALL_WIDE + BPV_DISTRICTS_HEADER_EXTRA_HEIGHT ] }
+				position = { x = 55 y = @[ BPV_DISTRICTS_HEADER_EXTRA_HEIGHT - 91 ] }
+				orientation = lower_left
+				origo = lower_left
+			}
 		}
-		orientation = lower_left
-		origo = lower_left
 		moveable = yes
 		clipping = no
 		background = {
@@ -172,33 +177,23 @@ guiTypes = {
 			containerWindowType = {
 				name = "portrait"
 				position = { x = 0 y = 0 }
-				size = { width = 800 height = 100%% }
+				size = { width = @planet_portrait_window_width height = 100%% }
 				orientation = upper_right
 				origo = upper_right
 				clipping = yes
 				buttonType = {
 					name = "portrait"
 					spriteType = "GFX_portrait_planet"
-					position = { x = 0 y = -144 } # Used to Move Planet Background
+					position = { x = 0 y = -120 } # Used to Move Planet Background
 					if_scaled_resolution = {
 						min_height = 1200
-						position = { x = 0 y = -65 }
+						position = { x = 0 y = -110 }
 					}
 					if_scaled_resolution = {
 						min_height = 1440
-						position = { x = 0 y = -25 }
+						position = { x = 0 y = -70 }
 					}
-					scale = 1.0
-					alwaysTransparent = yes
-				}
-			}
-			containerWindowType = {
-				name = "planet_view_gradient"
-				position = { x = 0 y = 0 }
-				size = { width = 415 height = 100%% }
-				background = {
-					name = "leader_background"
-					spriteType = "GFX_ui_planet_view_gradient"
+					scale = 1.112
 					alwaysTransparent = yes
 				}
 			}
@@ -210,8 +205,8 @@ guiTypes = {
 				iconType = {
 					name = "stripes_1"
 					spriteType = "GFX_planetview_big_stripes"
-					position = { x = 0 y = 61 }
-					orientation = center_up
+					position = { x = 0 y = -381 }
+					orientation = center_down
 					centerPosition = yes
 					scale = 1.05
 					alwaysTransparent = yes
@@ -219,7 +214,7 @@ guiTypes = {
 				iconType = {
 					name = "stripes_2"
 					spriteType = "GFX_planetview_big_stripes"
-					position = { x = 0 y = -61 }
+					position = { x = 0 y = -127 }
 					orientation = center_down
 					centerPosition = yes
 					scale = 1.05
@@ -269,6 +264,47 @@ guiTypes = {
 				position = { x = 3 y = -10 }
 			}
 		}
+		containerWindowType = {
+			name = "arkship_portrait_window"
+			size = { width = @planet_portrait_window_width height = 100%% }
+			position = { x = 0 y = 0 }
+			clipping = no
+			background = {
+				name = "arkship_portrait_window"
+				spriteType = "GFX_invisible"
+				alwaysTransparent = yes
+			}
+			containerWindowType = {
+				name = "arkship_blueprint_background"
+				size = { width = 850 height = 630 }
+				position = { x = 0 y = 115 }
+				background = {
+					name = "blueprint"
+					spriteType = "GFX_arkship_blueprint_background"
+					alwaysTransparent = yes
+				}
+			}
+			iconType = {
+				name = "arkship_header_background"
+				spriteType = "GFX_arkship_planetview_header_civilian"
+				position = { x = 0 y = 0 }
+				alwaysTransparent = yes
+			}
+			containerWindowType = {
+				name = "planet_top_bar"
+				position = { x = 0 y = -10 }
+				background = {
+					name = "planet_top_bar"
+					spriteType = "GFX_arkship_banner"
+					alwaysTransparent = yes
+				}
+			}
+			buttonType = {
+				name = "flag"
+				quadTextureSprite = "GFX_empire_flag_64"
+				position = { x = 3 y = -10 }
+			}
+		}
 		# Header
 		buttonType = {
 			name = "colony_rename_button"
@@ -290,10 +326,17 @@ guiTypes = {
 			alwaysTransparent = yes
 		}
 		# Header Buttons
+		buttonType = {
+			name = "arkship_focus_on"
+			position = { x = -239 y = 4 }
+			orientation = upper_right
+			quadTextureSprite = "GFX_button_open_fleet_arkship"
+			pdx_tooltip = "FOCUS_ON_FLEET"
+		}
 		containerWindowType = {
 			name = "header_actions"
-			position = { x = -4 y = 4 }
-			size = { width = 249 height = 38 }
+			position = { x = -4 y = @BPV_HEADER_ACTIONS_Y }
+			size = { width = 249 height = @BPV_HEADER_ACTIONS_HEIGHT }
 			orientation = upper_right
 			origo = upper_right
 			background = {
@@ -435,7 +478,7 @@ guiTypes = {
 		containerWindowType = {
 			name = "colonize_button_container"
 			size = { width = 151 height = 43 }
-			position = { x = 10 y = 180 }
+			position = { x = 10 y = 220 }
 			if_scaled_resolution = {
 				min_height = 1200
 				position = { x = 10 y = 280 }
@@ -490,16 +533,482 @@ guiTypes = {
 		}
 		#<-------------------------- GOVERNOR --------------------------->
 		containerWindowType = {
+			name = "arkship_elements"
+			size = { width = @planet_portrait_window_width height = 100% }
+			position = { x = 0 y = 0 }
+			clipping = no
+			background = {
+				name = "arkship_elements"
+				spriteType = "GFX_invisible"
+				alwaysTransparent = yes
+			}
+			iconType = {
+				name = "arkship_stage_icon"
+				spriteType = "GFX_arkship_blueprint_civilian_tier_1"
+				position = { x = 0 y = 424 }
+				orientation = center_up
+				centerPosition = yes
+				scale = 1
+			}
+			containerWindowType = {
+				name = "arkship_header_info"
+				position = { x = 30 y = 58 }
+				instantTextBoxType = {
+					name = "arkship_level"
+					font = "font_header_20"
+					text = "ARKSHIP_CONTROLS_SHIP_SIZE"
+					position = { x = 0 y = 0 }
+					maxWidth = 500
+					maxHeight = 30
+					fixedSize = yes
+					format = left
+					vertical_alignment = center
+				}
+				instantTextBoxType = {
+					name = "hull_points"
+					font = "font_text_14"
+					text = "100%"
+					position = { x = 0 y = 30 }
+					maxWidth = 65
+					maxHeight = 24
+					fixedSize = yes
+					format = left
+					vertical_alignment = center
+				}
+				instantTextBoxType = {
+					name = "armor_points"
+					font = "font_text_14"
+					text = "100%"
+					position = { x = 70 y = 30 }
+					maxWidth = 65
+					maxHeight = 24
+					fixedSize = yes
+					format = left
+					vertical_alignment = center
+				}
+				instantTextBoxType = {
+					name = "shield_points"
+					font = "font_text_14"
+					text = "100%"
+					position = { x = 140 y = 30 }
+					maxWidth = 65
+					maxHeight = 24
+					fixedSize = yes
+					format = left
+					vertical_alignment = center
+				}
+				containerWindowType = {
+					name = "arkship_pops"
+					size = { width = 70 height = 32 }
+					position = { x = 210 y = 26 }
+					background = {
+						name = "arkship_pops"
+						spriteType = "GFX_invisible"
+					}
+					iconType = {
+						name = "arkship_pops_icon"
+						spriteType = "GFX_pop"
+						position = { x = 0 y = 0 }
+						tooltip_mode_enabled = yes
+					}
+					instantTextBoxType = {
+						name = "arkship_pops_amount"
+						font = "font_text_14"
+						text = "12"
+						position = { x = 25 y = 0 }
+						maxWidth = 45
+						maxHeight = 32
+						fixedSize = yes
+						format = left
+						vertical_alignment = center
+					}
+				}
+				containerWindowType = {
+					name = "arkship_cloaking_values"
+					position = { x = 280 y = 32 }
+					iconType = {
+						name = "arkship_cloaking_detection"
+						spriteType = "GFX_cloaking_detection_icon"
+					}
+					iconType = {
+						name = "arkship_cloaking_level"
+						spriteType = "GFX_cloaking_level_0"
+						position = { x = 20 y = 0 }
+					}
+				}
+			}
+			buttonType = {
+				name = "arkship_inspect_ship"
+				quadTextureSprite = "GFX_tiling_button_standard_seethrough"
+				position = { x = 743 y = 7 }
+				size = { x = 140 y = 52 }
+				buttonFont = "font_text_14"
+				clicksound = "tab_click"
+				buttonText = "SETTLE_DETAILS_TITLE"
+			}
+			buttonType = {
+				name = "arkship_upgrade"
+				quadTextureSprite = "GFX_tiling_button_standard_seethrough"
+				position = { x = 743 y = 64 }
+				size = { x = 140 y = 52 }
+				buttonFont = "font_text_14"
+				clicksound = "tab_click"
+				buttonText = "STARBASE_UPGRADE"
+			}
+			containerWindowType = {
+				name = "systems_header_container"
+				position = { x = 10 y = 199 } # Modified by BPVR
+				size = { width = 240 height = 38 } # Modified by BPVR
+				background = {
+					name = "systems_header_bg"
+					spriteType = "GFX_black_box_planet_view"
+				}
+				instantTextBoxType = {
+					name = "systems_header"
+					font = "font_text_16"
+					text = "SYSTEMS"
+					position = { x = 0 y = 0 }
+					maxWidth = 240 # Modified by BPVR
+					maxHeight = 38
+					fixedSize = yes
+					format = center
+					vertical_alignment = center
+				}
+			}
+			gridBoxType = {
+				name = "arkship_buildings_grid"
+				position = { x = 10 y = 240 } # Modified by BPVR
+				size = { width = 120 height = 180 }
+				format = "UPPER_LEFT"
+				slotSize = { width = 60 height = 60 }
+				add_horizontal = yes
+				max_slots_horizontal = 4 # Modified by BPVR
+			}
+			containerWindowType = {
+				name = "modules_header_container"
+				position = { x = 650 y = 199 } # Modified by BPVR
+				size = { width = 240 height = 38 } # Modified by BPVR
+				background = {
+					name = "modules_header_bg"
+					spriteType = "GFX_black_box_planet_view"
+				}
+				instantTextBoxType = {
+					name = "modules_header"
+					font = "font_text_16"
+					text = "STARBASE_MODULES"
+					position = { x = 0 y = 0 }
+					maxWidth = 240 # Modified by BPVR
+					maxHeight = 38
+					fixedSize = yes
+					format = center
+					vertical_alignment = center
+				}
+			}
+			gridBoxType = {
+				name = "arkship_modules_grid"
+				position = { x = 650 y = 240 } # Modified by BPVR
+				size = { width = 120 height = 180 }
+				format = "UPPER_LEFT"
+				slotSize = { width = 58 height = 58 }
+				add_horizontal = yes
+				max_slots_horizontal = 4 # Modified by BPVR
+			}
+			containerWindowType = {
+				name = "spinal_header_container"
+				position = { x = 380 y = 199 } # Modified by BPVR
+				size = { width = 136 height = 38 }
+				background = {
+					name = "spinal_header_bg"
+					spriteType = "GFX_black_box_planet_view"
+				}
+				instantTextBoxType = {
+					name = "spinal_mount_header"
+					font = "font_text_16"
+					text = "ARKSHIP_SPINAL_MOUNT"
+					position = { x = 0 y = 0 }
+					maxWidth = 136
+					maxHeight = 38
+					fixedSize = yes
+					format = center
+					vertical_alignment = center
+				}
+			}
+			gridBoxType = {
+				name = "arkship_spinal_mount_grid"
+				position = { x = 420 y = 240 } # Modified by BPVR
+				size = { width = 60 height = 60 }
+				format = "UPPER_LEFT"
+				slotSize = { width = 58 height = 58 }
+				add_horizontal = yes
+				max_slots_horizontal = 4 # Modified by BPVR
+			}
+			containerWindowType = {
+				name = "view_contract_header_container"
+				position = { x = 640 y = 605 } # Modified by BPVR
+				size = { width = 220 height = 38 }
+				background = {
+					name = "view_contract_header_bg"
+					spriteType = "GFX_black_box_planet_view"
+				}
+				instantTextBoxType = {
+					name = "view_contract_header"
+					font = "font_text_16"
+					text = "ARKSHIP_CONTROLS_VIEW_CONTRACT_HEADER"
+					position = { x = 0 y = 0 }
+					maxWidth = 220
+					maxHeight = 38
+					fixedSize = yes
+					format = center
+					vertical_alignment = center
+					text_color_code = "H"
+				}
+			}
+			buttonType = {
+				name = "view_contract"
+				size = { x = 170 y = 42 }
+				position = { x = 665 y = 655 } # Modified by BPVR
+				quadTextureSprite = "GFX_tiling_button_standard_seethrough"
+				buttonFont = "font_text_14"
+				clicksound = "tab_click"
+				buttonText = "ARKSHIP_CONTROLS_VIEW_CONTRACT"
+			}
+			containerWindowType = {
+				name = "lower_systems_header_container"
+				position = { x = 325 y = 530 } # Modified by BPVR
+				size = { width = 240 height = 38 } # Modified by BPVR
+				background = {
+					name = "lower_systems_header_bg"
+					spriteType = "GFX_black_box_planet_view"
+				}
+				instantTextBoxType = {
+					name = "lower_systems_header"
+					font = "font_text_16"
+					text = "SYSTEMS"
+					position = { x = 0 y = 0 }
+					maxWidth = 240 # Modified by BPVR
+					maxHeight = 38
+					fixedSize = yes
+					format = center
+					vertical_alignment = center
+				}
+			}
+			gridBoxType = {
+				name = "arkship_lower_buildings_grid"
+				position = { x = 326 y = 570 } # Modified by BPVR
+				size = { width = 240 height = 60 }
+				format = "UPPER_LEFT"
+				slotSize = { width = 60 height = 60 }
+				add_horizontal = yes
+				max_slots_horizontal = 4
+			}
+			# Arkship Fleet UI
+			containerWindowType = {
+				name = "fleet_status_container"
+				position = { x = 30 y = 605 } # Modified by BPVR
+				size = { width = 220 height = 38 }
+				background = {
+					name = "fleet_status_bg"
+					spriteType = "GFX_black_box_planet_view"
+				}
+				instantTextBoxType = {
+					name = "fleet_status"
+					font = "font_text_16"
+					text = "STATUS"
+					position = { x = 0 y = 0 }
+					maxWidth = 220
+					maxHeight = 38
+					fixedSize = yes
+					format = center
+					vertical_alignment = center
+					text_color_code = "H"
+				}
+			}
+			instantTextBoxType = {
+				name = "arkship_orders_text"
+				font = "font_text_14"
+				text = "ORDERS"
+				position = { x = 35 y = 655 } # Modified by BPVR
+				maxWidth = 210
+				maxHeight = 32
+				fixedSize = yes
+				format = left
+				vertical_alignment = center
+			}
+			instantTextBoxType = {
+				name = "arkship_activity_text"
+				font = "font_text_14"
+				text = "ACTIVITY"
+				position = { x = 35 y = 667 }
+				maxWidth = 210
+				maxHeight = 64
+				fixedSize = yes
+				format = left
+			}
+			containerWindowType = {
+				name = "arkship_right_panel"
+				size = { width = 310 height = 651 }
+				position = { x = 10 y = 48 }
+				orientation = upper_right
+				background = {
+					name = "control_bg"
+					spriteType = "GFX_dark_area_cut"
+				}
+				containerWindowType = {
+					name = "arkship_controls_title_background"
+					size = { width = 100% height = 40 }
+					position = { x = 0 y = 0 }
+					background = {
+						name = "background"
+						spriteType = "GFX_dark_area_cut_light"
+					}
+					instantTextBoxType = {
+						name = "ARKSHIP_CONTROLS"
+						font = "font_text_18"
+						text = "ARKSHIP_CONTROLS_CONTROLS"
+						position = { x = 10 y = 0 }
+						maxWidth = 280
+						maxHeight = 40
+						fixedSize = yes
+						vertical_alignment = center
+						text_color_code = "E"
+						alwaysTransparent = yes
+					}
+				}
+				containerWindowType = {
+					name = "arkship_governor_window"
+					position = { x = 0 y = 40 }
+					size = { width = 310 height = 256 }
+					clipping = yes
+					background = {
+						name = "background"
+						spriteType = "GFX_invisible"
+					}
+				}
+				containerWindowType = {
+					name = "arkship_leader_portrait_container"
+					position = { x = 0 y = 296 }
+					size = { width = 310 height = 256 }
+					clipping = yes
+					background = {
+						name = "background"
+						spriteType = "GFX_invisible"
+					}
+				}
+				containerWindowType = {
+					name = "modifiers_info"
+					position = { x = 0 y = 0 }
+					size = { width = 100% height = 94 }
+					orientation = center_down
+					origo = center_down
+					background = {
+						name = "modifiers_info"
+						spriteType = "GFX_darker_green_frame_area"
+						alwaysTransparent = yes
+					}
+					gridBoxType = {
+						name = "modifiers_grid"
+						position = { x = 18 y = 12 }
+						size = { width = -10 height = -10 }
+						format = "UPPER_LEFT"
+						slotSize = { width = 94 height = 30 }
+						add_horizontal = yes
+						max_slots_horizontal = 3
+					}
+					buttonType = {
+						name = "arkship_build_armies"
+						size = { x = 140 y = 32 }
+						position = { x = 10 y = -42 }
+						orientation = lower_left
+						quadTextureSprite = "GFX_tiling_button_standard_seethrough"
+						buttonFont = "font_text_14"
+						clicksound = "tab_click"
+						buttonText = "PLANET_VIEW_RECRUIT"
+						borderSize = { x = 2 y = 0 }
+						multiline = yes
+					}
+					buttonType = {
+						name = "arkship_build_ships"
+						size = { x = 140 y = 32 }
+						position = { x = -150 y = -42 }
+						orientation = lower_right
+						quadTextureSprite = "GFX_tiling_button_standard_seethrough"
+						buttonFont = "font_text_14"
+						clicksound = "tab_click"
+						buttonText = "PV_SHIPYARD"
+						borderSize = { x = 2 y = 0 }
+						multiline = yes
+					}
+				}
+			}
+			containerWindowType = {
+				name = "arkship_build_queue_info"
+				size = { width = 310 height = -10 }
+				position = { x = 10 y = 709 }
+				orientation = upper_right
+				background = {
+					name = "build_queue_background"
+					spriteType = "GFX_tiles_dark_area_cut_8"
+				}
+				containerWindowType = {
+					name = "holdings_build_queue_title_background"
+					size = { width = 100% height = 40 }
+					position = { x = 0 y = 0 }
+					background = {
+						name = "background"
+						spriteType = "GFX_dark_area_cut_light"
+					}
+					instantTextBoxType = {
+						name = "header"
+						font = "font_text_18"
+						text = "QUEUE"
+						position = { x = 10 y = 0 }
+						maxWidth = 280
+						maxHeight = 40
+						fixedSize = yes
+						vertical_alignment = center
+						text_color_code = "E"
+						alwaysTransparent = yes
+					}
+				}
+				containerWindowType = {
+					name = "build_queue_subwindow"
+					size = { width = 310 height = -10 }
+					position = { x = 0 y = 40 }
+					background = {
+						name = "build_queue_background"
+						spriteType = "GFX_invisible"
+					}
+					smoothListBoxType = {
+						name = "arkship_build_queue_list"
+						position = { x = 5 y = 4 }
+						size = { x = 300 y = 172 }
+						if_scaled_resolution = {
+							min_height = 1200
+							size = { x = 300 y = 232 }
+						}
+						if_scaled_resolution = {
+							min_width = 2560
+							min_height = 1440
+							size = { x = 300 y = 272 }
+						}
+						borderSize = { x = 0 y = 0 }
+						scrollbarType = "standardlistbox_slider_thick"
+					}
+				}
+			}
+			# End Fleet UI
+		}
+		containerWindowType = {
 			name = "governor_window"
-			size = { width = 350 height = 175 }
-			position = { x = 1 y = 60 }
+			size = { width = 350 height = 225 }
+			position = { x = 1 y = 50 }
 			if_scaled_resolution = {
 				min_height = 1200
-				size = { width = 350 height = 275 }
+				size = { width = 350 height = 285 }
 			}
 			if_scaled_resolution = {
 				min_height = 1440
-				size = { width = 350 height = 315 }
+				size = { width = 350 height = 325 }
 			}
 			clipping = yes
 			background = {
@@ -511,7 +1020,7 @@ guiTypes = {
 		containerWindowType = {
 			name = "sector_governor_window"
 			size = { width = 250 height = 125 }
-			position = { x = 1 y = 110 }
+			position = { x = 1 y = 150 }
 			if_scaled_resolution = {
 				min_height = 1200
 				position = { x = 1 y = 210 }
@@ -531,8 +1040,8 @@ guiTypes = {
 		containerWindowType = {
 			name = "planet_devastation"
 			size = { width = 200 height = 40 }
-			position = { x = -330 y = 0 }
-			orientation = upper_right
+			position = { x = @planet_portrait_window_width y = 0 }
+			orientation = upper_left
 			origo = upper_right
 			background = {
 				name = "background"
@@ -577,16 +1086,16 @@ guiTypes = {
 		containerWindowType = {
 			name = "modifiers"
 			size = { width = 500 height = 60 }
-			position = { x = -342 y = 180 }
+			position = { x = @[ planet_portrait_window_width - BPV_MODIFIERS_RIGHT_INSET ] y = 220 }
 			if_scaled_resolution = {
 				min_height = 1200
-				position = { x = -342 y = 280 }
+				position = { x = @[ planet_portrait_window_width - BPV_MODIFIERS_RIGHT_INSET ] y = 280 }
 			}
 			if_scaled_resolution = {
 				min_height = 1440
-				position = { x = -342 y = 320 }
+				position = { x = @[ planet_portrait_window_width - BPV_MODIFIERS_RIGHT_INSET ] y = 320 }
 			}
-			orientation = upper_right
+			orientation = upper_left
 			origo = upper_right
 			overlappingElementsBoxType = {
 				name = "modifiers"
@@ -599,7 +1108,7 @@ guiTypes = {
 		# Actions & Planet Info
 		containerWindowType = {
 			name = "planet_actions_window"
-			position = { x = 0 y = 235 }
+			position = { x = 0 y = 275 }
 			if_scaled_resolution = {
 				min_height = 1200
 				position = { x = 0 y = 335 }
@@ -608,7 +1117,7 @@ guiTypes = {
 				min_height = 1440
 				position = { x = 0 y = 375 }
 			}
-			size = { width = -330 height = 40 }
+			size = { width = @planet_portrait_window_width height = 40 }
 			clipping = no
 			background = {
 				name = "planet_actions_window"
@@ -655,6 +1164,43 @@ guiTypes = {
 				}
 			}
 			# Planet Pops
+			containerWindowType = {
+				name = "decision_progress_window"
+				size = { width = 222 height = 107 }
+				position = { x = 0 y = -120 }
+				orientation = center_up
+				origo = center_up
+				background = {
+					name = "decision_progress_bg"
+					spriteType = "GFX_dark_green_area_framed_cut"
+					#alwaysTransparent = yes
+				}
+				instantTextBoxType = {
+					name = "decision_progress_label"
+					font = "font_header_20"
+					text = "DECISION_PROGRESS"
+					position = { x = -100 y = 10 }
+					orientation = center_up
+					maxWidth = 200
+					maxHeight = 24
+					fixedSize = yes
+					format = center
+					vertical_alignment = center
+				}
+				buttonType = {
+					name = "cancel_decisions_button"
+					position = { x = 41 y = 30 }
+					spriteType = "GFX_standard_button_dark_116_34"
+					buttonFont = "font_text_14"
+					buttonText = "CANCEL"
+					oversound = "mouse_over"
+				}
+				iconType = {
+					name = "decision_progress"
+					spriteType = "GFX_colonization_progressbar"
+					position = { x = 14 y = 84 }
+				}
+			}
 			containerWindowType = {
 				name = "planet_pops"
 				size = { width = 87 height = 40 }
@@ -868,7 +1414,7 @@ guiTypes = {
 					}
 					iconType = {
 						name = "planet_unemployed_icon"
-						spriteType = "GFX_unemployed"
+						spriteType = "GFX_civilian"
 						position = { x = 20 y = 0 }
 						orientation = center_left
 						centerPosition = yes
@@ -895,24 +1441,43 @@ guiTypes = {
 					}
 				}
 			}
+			containerWindowType = {
+				name = "ideology_window"
+				position = { x = 685 y = 0 }
+				size = { width = 154 height = 50 }
+				clipping = no
+				iconType = {
+					name = "ideology_separator"
+					spriteType = "GFX_planet_info_separator"
+					position = { x = 0 y = 5 }
+				}
+				overlappingElementsBoxType = {
+					name = "ideology_flags"
+					position = { x = 8 y = -4 }
+					size = { x = 150 y = 40 }
+					spacing = 2.0
+					format = left
+					first_on_top = yes
+				}
+			}
 		}
 		### Planet Summary Content
 		containerWindowType = {
 			name = "summary_window"
-			size = { width = -320 height = 100%% }
-			position = { x = 0 y = 225 }
+			size = { width = @[ planet_portrait_window_width + BPV_TAB_CONTENT_EXTRA_WIDTH + BPV_VIEW_EXTRA_WIDTH ] height = 100%% }
+			position = { x = 0 y = @BPV_SUMMARY_PARENT_Y_BASE }
 			if_scaled_resolution = {
 				min_height = 1200
-				position = { x = 0 y = 325 }
+				position = { x = 0 y = @BPV_SUMMARY_PARENT_Y_MEDIUM }
 			}
 			if_scaled_resolution = {
 				min_height = 1440
-				position = { x = 0 y = 365 }
+				position = { x = 0 y = @BPV_SUMMARY_PARENT_Y_TALL }
 			}
 			containerWindowType = {
 				name = "uncolonizable_planet_window"
 				position = { x = 0 y = 45 }
-				size = { width = 100% height = 100%% }
+				size = { width = @[ planet_portrait_window_width + BPV_TAB_CONTENT_EXTRA_WIDTH ] height = 100%% }
 				containerWindowType = {
 					name = "planet_desc_header_bg"
 					size = { width = -10 height = 38 }
@@ -1011,10 +1576,10 @@ guiTypes = {
 			}
 			containerWindowType = {
 				name = "colonizable_planet_window"
-				size = { width = 100% height = 100% }
+				size = { width = @[ planet_portrait_window_width + BPV_TAB_CONTENT_EXTRA_WIDTH ] height = 100% }
 				containerWindowType = {
 					name = "districts_header_bg"
-					size = { width = -10 height = 38 }
+					size = { width = -10 height = @[ 38 + BPV_DISTRICTS_HEADER_EXTRA_HEIGHT ] }
 					position = { x = 10 y = 59 }
 					background = {
 						name = "districts_header_bg"
@@ -1024,7 +1589,7 @@ guiTypes = {
 					containerWindowType = {
 						name = "districts_title"
 						size = { width = 274 height = 38 }
-						position = { x = 0 y = 0 }
+						position = { x = 0 y = @[ BPV_DISTRICTS_HEADER_EXTRA_HEIGHT / 2 ] }
 						iconType = {
 							name = "title_hex"
 							quadTextureSprite = "GFX_small_hex_bg"
@@ -1045,7 +1610,7 @@ guiTypes = {
 							font = "font_header_20"
 							text = "DISTRICTS_AND_BUILDINGS_TITLE"
 							position = { x = 30 y = 0 }
-							maxWidth = 300
+							maxWidth = 244
 							maxHeight = 38
 							fixedSize = yes
 							format = left
@@ -1056,17 +1621,18 @@ guiTypes = {
 					# Available District Cubes Container
 					containerWindowType = {
 						name = "available_districts_window"
-						size = { width = 300 height = 38 }
+						size = { width = 520 height = @[ 38 + BPV_DISTRICTS_HEADER_EXTRA_HEIGHT ] }
 						position = { x = -60 y = 0 }
 						orientation = upper_right
 						origo = upper_right
 						gridBoxType = {
 							name = "available_districts_grid_box"
-							position = { x = 0 y = 5 }
-							size = { width = -20 height = 38 }
+							position = { x = 0 y = @[ (38 + BPV_DISTRICTS_HEADER_EXTRA_HEIGHT - 50) / 2 ] }
+							# UIOD offsets each 8-unit marker 22 units to the right of its slot.
+							size = { width = -20 height = 50 }
 							slotSize = { width = 10 height = 10 }
-							max_slots_horizontal = 30
-							max_slots_vertical = 3
+							max_slots_horizontal = 50
+							max_slots_vertical = 5
 							add_horizontal = no
 							format = "UPPER_RIGHT"
 						}
@@ -1075,7 +1641,7 @@ guiTypes = {
 					containerWindowType = {
 						name = "planet_num_districts"
 						size = { width = 50 height = 38 }
-						position = { x = 0 y = 0 }
+						position = { x = 0 y = @[ BPV_DISTRICTS_HEADER_EXTRA_HEIGHT / 2 ] }
 						orientation = upper_right
 						origo = upper_right
 						instantTextBoxType = {
@@ -1096,7 +1662,7 @@ guiTypes = {
 				containerWindowType = {
 					name = "bpv_districts_area"
 					size = { width = @[ BPV_DISTRICTS_AREA_BASE_WIDTH + BPV_DISTRICTS_AREA_EXTRA_WIDTH ] height = -10 }
-					position = { x = 10 y = 107 }
+					position = { x = 10 y = @[ 107 + BPV_DISTRICTS_HEADER_EXTRA_HEIGHT ] }
 					background = {
 						name = "bpv_districts_area_background"
 						spriteType = "GFX_invisible"
@@ -1144,6 +1710,12 @@ guiTypes = {
 					containerWindowType = {
 						name = "districts_grid_window"
 						size = { width = @[ BPV_DISTRICTS_AREA_BASE_WIDTH + BPV_DISTRICTS_AREA_EXTRA_WIDTH ] height = @BPV_LOWER_DISTRICTS_VIEWPORT_HEIGHT }
+						# The tall portrait also appears in narrow windows whose root is 40 units shorter.
+						if_scaled_resolution = {
+							min_height = 1440
+							max_width = 2559
+							size = { width = @[ BPV_DISTRICTS_AREA_BASE_WIDTH + BPV_DISTRICTS_AREA_EXTRA_WIDTH ] height = @[ BPV_LOWER_DISTRICTS_VIEWPORT_HEIGHT - 40 ] }
+						}
 						position = { x = 0 y = @[ BPV_MAIN_DISTRICTS_VIEWPORT_HEIGHT + BPV_MAIN_TO_LOWER_DISTRICTS_GAP ] }
 						verticalScrollbar = "right_vertical_slider_thick"
 						smooth_scrolling = yes
@@ -1205,8 +1777,8 @@ guiTypes = {
 				containerWindowType = {
 					name = "planet_primitives_window"
 					size = { width = 295 height = 178 }
-					position = { x = -10 y = 107 }
-					orientation = upper_right
+					position = { x = @planet_portrait_window_width y = 107 }
+					orientation = upper_left
 					origo = upper_right
 					background = {
 						name = "output_background"
@@ -1228,29 +1800,28 @@ guiTypes = {
 				# Planetary Resources
 				containerWindowType = {
 					name = "planetary_resources"
-					size = { width = @BPV_PLANETARY_RESOURCES_WIDTH height = @BPV_PLANETARY_RESOURCES_HEIGHT }
+					size = { width = @[ BPV_VIEW_WIDTH - planet_portrait_window_width - 2 * BPV_SUMMARY_GAP_X ] height = @BPV_PLANETARY_RESOURCES_HEIGHT }
 
-					position = { x = @[ BPV_PLANETARY_RESOURCES_BASE_X + BPV_PLANETARY_RESOURCES_OFFSET_X ] y = @[ BPV_PLANETARY_RESOURCES_BASE_Y_900 + BPV_PLANETARY_RESOURCES_OFFSET_Y ] }
+					position = { x = @[ planet_portrait_window_width + BPV_VIEW_EXTRA_WIDTH + BPV_SUMMARY_GAP_X ] y = @[ BPV_HEADER_ACTIONS_Y + BPV_HEADER_ACTIONS_HEIGHT + BPV_COLONY_SUMMARY_HEIGHT + BPV_DESIGNATION_HEIGHT + 3 * BPV_SUMMARY_GAP_Y - BPV_SUMMARY_PARENT_Y_BASE ] }
 					
 					if_scaled_resolution = {
 						min_height = 1200
-						position = { x = @[ BPV_PLANETARY_RESOURCES_BASE_X + BPV_PLANETARY_RESOURCES_OFFSET_X ] y = @[ BPV_PLANETARY_RESOURCES_BASE_Y_1200 + BPV_PLANETARY_RESOURCES_OFFSET_Y ] }
+						position = { x = @[ planet_portrait_window_width + BPV_VIEW_EXTRA_WIDTH + BPV_SUMMARY_GAP_X ] y = @[ BPV_HEADER_ACTIONS_Y + BPV_HEADER_ACTIONS_HEIGHT + BPV_COLONY_SUMMARY_HEIGHT + BPV_DESIGNATION_HEIGHT + 3 * BPV_SUMMARY_GAP_Y - BPV_SUMMARY_PARENT_Y_MEDIUM ] }
 					}
 					if_scaled_resolution = {
 						min_height = 1440
-						position = { x = @[ BPV_PLANETARY_RESOURCES_BASE_X + BPV_PLANETARY_RESOURCES_OFFSET_X ] y = @[ BPV_PLANETARY_RESOURCES_BASE_Y_1440 + BPV_PLANETARY_RESOURCES_OFFSET_Y ] }
+						position = { x = @[ planet_portrait_window_width + BPV_VIEW_EXTRA_WIDTH + BPV_SUMMARY_GAP_X ] y = @[ BPV_HEADER_ACTIONS_Y + BPV_HEADER_ACTIONS_HEIGHT + BPV_COLONY_SUMMARY_HEIGHT + BPV_DESIGNATION_HEIGHT + 3 * BPV_SUMMARY_GAP_Y - BPV_SUMMARY_PARENT_Y_TALL ] }
 					}
 
-					orientation = upper_right
-					origo = upper_right
+					orientation = upper_left
 					background = {
 						name = "output_background"
 						spriteType = "GFX_dark_area_cut"
 					}
 					containerWindowType = {
 						name = "planet_production_title"
-						size = { width = -5 height = 30 }
-						position = { x = 5 y = 5 }
+						size = { width = @[ BPV_VIEW_WIDTH - planet_portrait_window_width - 4 * BPV_SUMMARY_GAP_X ] height = 30 }
+						position = { x = @BPV_SUMMARY_GAP_X y = 5 }
 						clipping = no
 						background = {
 							name = "background"
@@ -1269,8 +1840,8 @@ guiTypes = {
 							name = "planetary_production_output_title"
 							font = "font_text_14"
 							text = "PLANETARY_PRODUCTION"
-							position = { x = 10 y = 0 }
-							maxWidth = 270
+							position = { x = @[ 2 * BPV_SUMMARY_GAP_X ] y = 0 }
+							maxWidth = @[ BPV_VIEW_WIDTH - planet_portrait_window_width - 8 * BPV_SUMMARY_GAP_X ]
 							maxHeight = 30
 							fixedSize = yes
 							format = center
@@ -1282,8 +1853,8 @@ guiTypes = {
 						name = "planetary_production_output_amount"
 						font = "font_text_14"
 						text = "" # produced resources set in code
-						position = { x = 10 y = 36 }
-						maxWidth = 280
+						position = { x = @[ 2 * BPV_SUMMARY_GAP_X ] y = 36 }
+						maxWidth = @[ BPV_VIEW_WIDTH - planet_portrait_window_width - 6 * BPV_SUMMARY_GAP_X ]
 						maxHeight = 64
 						fixedSize = yes
 						format = center
@@ -1293,8 +1864,8 @@ guiTypes = {
 					}
 					containerWindowType = {
 						name = "planet_deficit_title"
-						size = { width = -5 height = 30 }
-						position = { x = 5 y = 105 }
+						size = { width = @[ BPV_VIEW_WIDTH - planet_portrait_window_width - 4 * BPV_SUMMARY_GAP_X ] height = 30 }
+						position = { x = @BPV_SUMMARY_GAP_X y = 105 }
 						clipping = no
 						background = {
 							name = "background"
@@ -1313,8 +1884,8 @@ guiTypes = {
 							name = "planetary_consumption_output_title"
 							font = "font_text_14"
 							text = "PLANETARY_DEFICIT"
-							position = { x = 10 y = 0 }
-							maxWidth = 270
+							position = { x = @[ 2 * BPV_SUMMARY_GAP_X ] y = 0 }
+							maxWidth = @[ BPV_VIEW_WIDTH - planet_portrait_window_width - 8 * BPV_SUMMARY_GAP_X ]
 							maxHeight = 30
 							fixedSize = yes
 							format = center
@@ -1326,8 +1897,8 @@ guiTypes = {
 						name = "planetary_consumption_output_amount"
 						font = "font_text_14"
 						text = "" # consumed resources set in code
-						position = { x = 10 y = 136 }
-						maxWidth = 280
+						position = { x = @[ 2 * BPV_SUMMARY_GAP_X ] y = 136 }
+						maxWidth = @[ BPV_VIEW_WIDTH - planet_portrait_window_width - 6 * BPV_SUMMARY_GAP_X ]
 						maxHeight = 36
 						fixedSize = yes
 						format = center
@@ -1339,24 +1910,25 @@ guiTypes = {
 			}
 			containerWindowType = {
 				name = "summary_side_window"
-				size = { width = 320 height = 100%% }
-				position = { x = 0 y = -177 }
+				size = { width = @[ BPV_VIEW_WIDTH - planet_portrait_window_width - 2 * BPV_SUMMARY_GAP_X ] height = 100%% }
+				position = { x = @[ planet_portrait_window_width + BPV_VIEW_EXTRA_WIDTH + BPV_SUMMARY_GAP_X ] y = @[ BPV_HEADER_ACTIONS_Y + BPV_HEADER_ACTIONS_HEIGHT + BPV_SUMMARY_GAP_Y - BPV_SUMMARY_PARENT_Y_BASE ] }
 				if_scaled_resolution = {
 					min_height = 1200
-					position = { x = 0 y = -277 }
+					position = { x = @[ planet_portrait_window_width + BPV_VIEW_EXTRA_WIDTH + BPV_SUMMARY_GAP_X ] y = @[ BPV_HEADER_ACTIONS_Y + BPV_HEADER_ACTIONS_HEIGHT + BPV_SUMMARY_GAP_Y - BPV_SUMMARY_PARENT_Y_MEDIUM ] }
 				}
 				if_scaled_resolution = {
 					min_height = 1440
-					position = { x = 0 y = -317 }
+					position = { x = @[ planet_portrait_window_width + BPV_VIEW_EXTRA_WIDTH + BPV_SUMMARY_GAP_X ] y = @[ BPV_HEADER_ACTIONS_Y + BPV_HEADER_ACTIONS_HEIGHT + BPV_SUMMARY_GAP_Y - BPV_SUMMARY_PARENT_Y_TALL ] }
 				}
-				orientation = upper_right
+				orientation = upper_left
 				background = {
 					name = "summary_side_window"
 					spriteType = "GFX_invisible"
+					alwaysTransparent = yes
 				}
 				containerWindowType = {
 					name = "planet_summary"
-					size = { width = 310 height = 177 }
+					size = { width = 100% height = @BPV_COLONY_SUMMARY_HEIGHT }
 					position = { x = 0 y = 0 }
 					background = {
 						name = "background"
@@ -1387,7 +1959,7 @@ guiTypes = {
 						font = "font_text_14"
 						text = "Type World"
 						position = { x = 10 y = 36 }
-						maxWidth = 190
+						maxWidth = @BPV_COLONY_DETAILS_TEXT_WIDTH
 						maxHeight = 16
 						fixedSize = yes
 						vertical_alignment = center
@@ -1399,7 +1971,7 @@ guiTypes = {
 						font = "font_text_14"
 						text = "Habitability: XXX%"
 						position = { x = 10 y = 54 }
-						maxWidth = 190
+						maxWidth = @BPV_COLONY_DETAILS_TEXT_WIDTH
 						maxHeight = 16
 						fixedSize = yes
 						vertical_alignment = center
@@ -1410,7 +1982,7 @@ guiTypes = {
 						font = "font_text_14"
 						text = "Colonized: 01.01.22XX"
 						position = { x = 10 y = 72 }
-						maxWidth = 190
+						maxWidth = @BPV_COLONY_DETAILS_TEXT_WIDTH
 						maxHeight = 16
 						fixedSize = yes
 						vertical_alignment = center
@@ -1421,7 +1993,7 @@ guiTypes = {
 						font = "font_text_14"
 						text = "Size: XX"
 						position = { x = 10 y = 90 }
-						maxWidth = 190
+						maxWidth = @BPV_COLONY_DETAILS_TEXT_WIDTH
 						maxHeight = 16
 						fixedSize = yes
 						vertical_alignment = center
@@ -1471,13 +2043,18 @@ guiTypes = {
 				}
 				containerWindowType = {
 					name = "designation_button_container"
-					position = { x = 0 y = 186 }
-					size = { width = 310 height = 40 }
+					position = { x = 0 y = @[ BPV_COLONY_SUMMARY_HEIGHT + BPV_SUMMARY_GAP_Y ] }
+					size = { width = 100% height = @BPV_DESIGNATION_HEIGHT }
+					background = {
+						name = "bpv_designation_background"
+						spriteType = "GFX_tiles_dark_area_cut_8"
+						alwaysTransparent = yes
+					}
 					buttonType = {
 						position = { x = 0 y = 0 }
 						name = "designation_button"
 						quadTextureSprite = "GFX_button_dark_job"
-						size = { x = 310 y = 40 }
+						size = { x = @[ BPV_VIEW_WIDTH - planet_portrait_window_width - 2 * BPV_SUMMARY_GAP_X ] y = @BPV_DESIGNATION_HEIGHT }
 					}
 					iconType = {
 						name = "designation_icon"
@@ -1492,8 +2069,8 @@ guiTypes = {
 						font = "font_text_14"
 						text = "designation type"
 						position = { x = 40 y = 0 }
-						maxWidth = 230
-						maxHeight = 40
+						maxWidth = @[ BPV_VIEW_WIDTH - planet_portrait_window_width - 2 * BPV_SUMMARY_GAP_X - 80 ]
+						maxHeight = @BPV_DESIGNATION_HEIGHT
 						fixedSize = yes
 						format = left
 						vertical_alignment = center
@@ -1509,15 +2086,15 @@ guiTypes = {
 				}
 				containerWindowType = {
 					name = "summary_build_queue_window"
-					size = { width = 310 height = -10 }
-					position = { x = 0 y = @[ BPV_BUILD_QUEUE_WINDOW_BASE_Y + BPV_BUILD_QUEUE_Y_SHIFT ] }
+					size = { width = 100% height = @[ 0 - BPV_SUMMARY_GAP_Y ] }
+					position = { x = 0 y = @[ BPV_COLONY_SUMMARY_HEIGHT + BPV_DESIGNATION_HEIGHT + BPV_PLANETARY_RESOURCES_HEIGHT + 3 * BPV_SUMMARY_GAP_Y ] }
 					background = {
 						name = "build_queue_background"
 						spriteType = "GFX_tiles_dark_area_cut_8"
 					}
 					containerWindowType = {
 						name = "summary_build_queue_header_window"
-						size = { width = 100% height = 40 }
+						size = { width = 100% height = @BPV_QUEUE_HEADER_HEIGHT }
 						position = { x = 0 y = 0 }
 						background = {
 							name = "background"
@@ -1527,9 +2104,9 @@ guiTypes = {
 							name = "header"
 							font = "font_text_18"
 							text = "QUEUE"
-							position = { x = 10 y = 0 }
-							maxWidth = 280
-							maxHeight = 40
+							position = { x = @[ 2 * BPV_SUMMARY_GAP_X ] y = 0 }
+							maxWidth = @[ BPV_VIEW_WIDTH - planet_portrait_window_width - 6 * BPV_SUMMARY_GAP_X ]
+							maxHeight = @BPV_QUEUE_HEADER_HEIGHT
 							fixedSize = yes
 							vertical_alignment = center
 							text_color_code = "E"
@@ -1538,23 +2115,24 @@ guiTypes = {
 					}
 					containerWindowType = {
 						name = "build_queue_subwindow"
-						size = { width = 310 height = -10 }
-						position = { x = 0 y = 40 }
+						size = { width = 100% height = 100%% }
+						position = { x = 0 y = @BPV_QUEUE_HEADER_HEIGHT }
 						background = {
 							name = "build_queue_background"
 							spriteType = "GFX_invisible"
 						}
 						smoothListBoxType = {
 							name = "build_queue"
-							position = { x = 5 y = 4 }
-							size = { x = @BPV_BUILD_QUEUE_LIST_WIDTH y = @[ BPV_BUILD_QUEUE_LIST_BASE_HEIGHT_900 - BPV_BUILD_QUEUE_LIST_HEIGHT_REDUCTION ] }
+							position = { x = @BPV_SUMMARY_GAP_X y = @BPV_QUEUE_LIST_PAD_Y }
+							size = { x = @[ BPV_VIEW_WIDTH - planet_portrait_window_width - 4 * BPV_SUMMARY_GAP_X ] y = @[ BPV_VIEW_HEIGHT_BASE + BPV_DISTRICTS_HEADER_EXTRA_HEIGHT - BPV_HEADER_ACTIONS_Y - BPV_HEADER_ACTIONS_HEIGHT - BPV_COLONY_SUMMARY_HEIGHT - BPV_DESIGNATION_HEIGHT - BPV_PLANETARY_RESOURCES_HEIGHT - 5 * BPV_SUMMARY_GAP_Y - BPV_QUEUE_HEADER_HEIGHT - 2 * BPV_QUEUE_LIST_PAD_Y ] }
 							if_scaled_resolution = {
 								min_height = 1200
-								size = { x = @BPV_BUILD_QUEUE_LIST_WIDTH y = @[ BPV_BUILD_QUEUE_LIST_BASE_HEIGHT_1200 - BPV_BUILD_QUEUE_LIST_HEIGHT_REDUCTION ] }
+								size = { x = @[ BPV_VIEW_WIDTH - planet_portrait_window_width - 4 * BPV_SUMMARY_GAP_X ] y = @[ BPV_VIEW_HEIGHT_MEDIUM + BPV_DISTRICTS_HEADER_EXTRA_HEIGHT - BPV_HEADER_ACTIONS_Y - BPV_HEADER_ACTIONS_HEIGHT - BPV_COLONY_SUMMARY_HEIGHT - BPV_DESIGNATION_HEIGHT - BPV_PLANETARY_RESOURCES_HEIGHT - 5 * BPV_SUMMARY_GAP_Y - BPV_QUEUE_HEADER_HEIGHT - 2 * BPV_QUEUE_LIST_PAD_Y ] }
 							}
 							if_scaled_resolution = {
+								min_width = 2560
 								min_height = 1440
-								size = { x = @BPV_BUILD_QUEUE_LIST_WIDTH y = @[ BPV_BUILD_QUEUE_LIST_BASE_HEIGHT_1440 - BPV_BUILD_QUEUE_LIST_HEIGHT_REDUCTION ] }
+								size = { x = @[ BPV_VIEW_WIDTH - planet_portrait_window_width - 4 * BPV_SUMMARY_GAP_X ] y = @[ BPV_VIEW_HEIGHT_TALL_WIDE + BPV_DISTRICTS_HEADER_EXTRA_HEIGHT - BPV_HEADER_ACTIONS_Y - BPV_HEADER_ACTIONS_HEIGHT - BPV_COLONY_SUMMARY_HEIGHT - BPV_DESIGNATION_HEIGHT - BPV_PLANETARY_RESOURCES_HEIGHT - 5 * BPV_SUMMARY_GAP_Y - BPV_QUEUE_HEADER_HEIGHT - 2 * BPV_QUEUE_LIST_PAD_Y ] }
 							}
 							borderSize = { x = 0 y = 0 }
 							scrollbarType = "standardlistbox_slider_thick"
@@ -1566,8 +2144,8 @@ guiTypes = {
 		#<--------------------- Management Screen --------------------------->
 		containerWindowType = {
 			name = "management_window"
-			size = { width = -320 height = 100%% }
-			position = { x = 0 y = 284 }
+			size = { width = @[ planet_portrait_window_width + BPV_TAB_CONTENT_EXTRA_WIDTH ] height = 100%% }
+			position = { x = 0 y = 324 }
 			if_scaled_resolution = {
 				min_height = 1200
 				position = { x = 0 y = 384 }
@@ -1775,7 +2353,7 @@ guiTypes = {
 			containerWindowType = {
 				name = "management_side_window"
 				size = { width = 320 height = 100%% }
-				position = { x = 0 y = -236 }
+				position = { x = 0 y = -276 }
 				if_scaled_resolution = {
 					min_height = 1200
 					position = { x = 0 y = -336 }
@@ -2125,8 +2703,8 @@ guiTypes = {
 		#<----------------------------- Population Screen -------------------------------->
 		containerWindowType = {
 			name = "population_window"
-			size = { width = -320 height = 100%% }
-			position = { x = 0 y = 225 }
+			size = { width = @[ planet_portrait_window_width + BPV_TAB_CONTENT_EXTRA_WIDTH ] height = 100%% }
+			position = { x = 0 y = 265 }
 			if_scaled_resolution = {
 				min_height = 1200
 				position = { x = 0 y = 325 }
@@ -2231,16 +2809,16 @@ guiTypes = {
 			}
 			containerWindowType = {
 				name = "strata_summary_side_window"
-				size = { width = 320 height = 270 }
-				position = { x = 0 y = -177 }
+				size = { width = 320 height = 314 }
+				position = { x = 0 y = -217 }
 				if_scaled_resolution = {
 					min_height = 1200
-					size = { width = 320 height = 370 }
+					size = { width = 320 height = 374 }
 					position = { x = 0 y = -277 }
 				}
 				if_scaled_resolution = {
 					min_height = 1440
-					size = { width = 320 height = 410 }
+					size = { width = 320 height = 414 }
 					position = { x = 0 y = -317 }
 				}
 				orientation = upper_right
@@ -2318,14 +2896,14 @@ guiTypes = {
 						smoothListboxType = {
 							name = "strata_list"
 							position = { x = 137 y = 0 }
-							size = { x = 160 y = 210 }
+							size = { x = 160 y = 254 }
 							if_scaled_resolution = {
 								min_height = 1200
-								size = { x = 160 y = 310 }
+								size = { x = 160 y = 314 }
 							}
 							if_scaled_resolution = {
 								min_height = 1440
-								size = { x = 160 y = 350 }
+								size = { x = 160 y = 354 }
 							}
 							scrollbarType = "standardlistbox_slider_thick"
 						}
@@ -2333,11 +2911,16 @@ guiTypes = {
 				}
 			}
 		}
+		containerWindowType = {
+			name = "arkship_window"
+			size = { width = 500 height = 400 }
+			position = { x = 0 y = 200 }
+		}
 		# Armies -------------------- COMBAT SCREEN ------------------------->
 		containerWindowType = {
 			name = "armies_window"
-			size = { width = -320 height = 100%% }
-			position = { x = 0 y = 225 }
+			size = { width = @[ planet_portrait_window_width + BPV_TAB_CONTENT_EXTRA_WIDTH ] height = 100%% }
+			position = { x = 0 y = 265 }
 			if_scaled_resolution = {
 				min_height = 1200
 				position = { x = 0 y = 325 }
@@ -2622,7 +3205,7 @@ guiTypes = {
 				containerWindowType = {
 					name = "combat_side_window"
 					size = { width = 320 height = 100%% }
-					position = { x = 0 y = -177 }
+					position = { x = 0 y = -217 }
 					if_scaled_resolution = {
 						min_height = 1200
 						position = { x = 0 y = -277 }
@@ -3002,7 +3585,7 @@ guiTypes = {
 				containerWindowType = {
 					name = "defenses_side_window"
 					size = { width = 320 height = 100%% }
-					position = { x = 0 y = -177 }
+					position = { x = 0 y = -217 }
 					if_scaled_resolution = {
 						min_height = 1200
 						position = { x = 0 y = -277 }
@@ -3097,12 +3680,13 @@ guiTypes = {
 							smoothListBoxType = {
 								name = "build_queue"
 								position = { x = 5 y = 4 }
-								size = { x = 300 y = 485 }
+								size = { x = 300 y = 525 }
 								if_scaled_resolution = {
 									min_height = 1200
 									size = { x = 300 y = 585 }
 								}
 								if_scaled_resolution = {
+									min_width = 2560
 									min_height = 1440
 									size = { x = 300 y = 625 }
 								}
@@ -3117,8 +3701,8 @@ guiTypes = {
 		# Holdings tab / Corporate tab -------------------- HOLDINGS SCREEN ------------------------->
 		containerWindowType = {
 			name = "corporate_window"
-			size = { width = -320 height = 100%% }
-			position = { x = 0 y = 225 }
+			size = { width = @[ planet_portrait_window_width + BPV_TAB_CONTENT_EXTRA_WIDTH ] height = 100%% }
+			position = { x = 0 y = 265 }
 			if_scaled_resolution = {
 				min_height = 1200
 				position = { x = 0 y = 325 }
@@ -3181,7 +3765,7 @@ guiTypes = {
 			containerWindowType = {
 				name = "corporate_side_window"
 				size = { width = 320 height = 100%% }
-				position = { x = 0 y = -177 }
+				position = { x = 0 y = -217 }
 				if_scaled_resolution = {
 					min_height = 1200
 					position = { x = 0 y = -277 }
@@ -3327,12 +3911,13 @@ guiTypes = {
 						smoothListBoxType = {
 							name = "build_queue"
 							position = { x = 5 y = 4 }
-							size = { x = 300 y = 558 }
+							size = { x = 300 y = 598 }
 							if_scaled_resolution = {
 								min_height = 1200
 								size = { x = 300 y = 658 }
 							}
 							if_scaled_resolution = {
+								min_width = 2560
 								min_height = 1440
 								size = { x = 300 y = 698 }
 							}
@@ -3437,6 +4022,34 @@ guiTypes = {
 			shortcut = "c"
 			oversound = "no_sound"
 			pdx_tooltip = "POPULATION_BUTTON"
+		}
+		buttonType = {
+			name = "arkship_tab"
+			quadTextureSprite = "GFX_ui_tab_2_long_inactive"
+			position = { x = 505 y = 0 }
+			orientation = lower_left
+			buttonFont = "font_text_16"
+			buttonText = "ARKSHIP_CONTROLS"
+			borderSize = { x = 20 y = 0 }
+			multiline = yes
+			clicksound = "tab_click"
+			shortcut = "v"
+			oversound = "no_sound"
+			pdx_tooltip = "ARKSHIP_CONTROLS_BUTTON"
+		}
+		buttonType = {
+			name = "arkship_tab_active"
+			quadTextureSprite = "GFX_ui_tab_2_long_active"
+			position = { x = 505 y = 0 }
+			orientation = lower_left
+			buttonFont = "font_text_16"
+			buttonText = "ARKSHIP_CONTROLS"
+			borderSize = { x = 20 y = 0 }
+			multiline = yes
+			clicksound = "tab_click"
+			shortcut = "v"
+			oversound = "no_sound"
+			pdx_tooltip = "ARKSHIP_CONTROLS_BUTTON"
 		}
 		# Ground Combat Tab
 		buttonType = {
@@ -3854,6 +4467,7 @@ guiTypes = {
 						size = { x = @[ planet_sidebar_width - 20 ] y = 705 }
 					}
 					if_scaled_resolution = {
+						min_width = 2560
 						min_height = 1440
 						size = { x = @[ planet_sidebar_width - 20 ] y = 745 }
 					}
@@ -4043,7 +4657,7 @@ guiTypes = {
 						name = "species_rights"
 						font = "font_text_14"
 						text = "species rights go here"
-						position = { x = 20 y = 656 }
+						position = { x = 20 y = 696 }
 						maxWidth = 395
 						maxHeight = 128
 						if_scaled_resolution = {
@@ -4081,9 +4695,10 @@ guiTypes = {
 						shortcut = "T"
 					}
 				}
+				@BPV_POP_INFO_LINES = 14
 				containerWindowType = {
 					name = "pop_job_info"
-					size = { width = -22 height = 230 }
+					size = { width = -22 height = 270 }
 					position = { x = 18 y = 451 }
 					verticalScrollbar = "right_vertical_slider_thick_small"
 					smooth_scrolling = yes
@@ -4104,7 +4719,7 @@ guiTypes = {
 					}
 					containerWindowType = {
 						name = "force_scroll"
-						size = { width = 100%% height = 256 }
+						size = { width = 100%% height = @[ BPV_POP_INFO_LINES * 20 ] }
 					}
 					instantTextBoxType = {
 						name = "job_type"
@@ -4127,7 +4742,7 @@ guiTypes = {
 						format = left
 					}
 					instantTextBoxType = {
-						name = "pop_faction"
+						name = "pop_factions"
 						font = "font_text_14"
 						text = "Faction: Peaceful Progress Network"
 						position = { x = 10 y = 40 }
@@ -4137,10 +4752,20 @@ guiTypes = {
 						format = left
 					}
 					instantTextBoxType = {
+						name = "wanted_factions"
+						font = "font_text_14"
+						text = "Hoped Faction: Progressist"
+						position = { x = 10 y = 60 }
+						maxWidth = 390
+						maxHeight = 16
+						fixedSize = yes
+						format = left
+					}
+					instantTextBoxType = {
 						name = "happiness"
 						font = "font_text_14"
 						text = "Happiness: 50%"
-						position = { x = 10 y = 60 }
+						position = { x = 10 y = 80 }
 						maxWidth = 390
 						maxHeight = 16
 						fixedSize = yes
@@ -4150,7 +4775,7 @@ guiTypes = {
 						name = "political_power"
 						font = "font_text_14"
 						text = "Political Power: 0.5"
-						position = { x = 10 y = 80 }
+						position = { x = 10 y = 100 }
 						maxWidth = 390
 						maxHeight = 16
 						fixedSize = yes
@@ -4160,7 +4785,7 @@ guiTypes = {
 						name = "crime"
 						font = "font_text_14"
 						text = "Crime: 1.7"
-						position = { x = 10 y = 100 }
+						position = { x = 10 y = 120 }
 						maxWidth = 390
 						maxHeight = 16
 						fixedSize = yes
@@ -4170,7 +4795,7 @@ guiTypes = {
 						name = "empire_sprawl"
 						font = "font_text_14"
 						text = "Empire Sprawl: 1"
-						position = { x = 10 y = 120 }
+						position = { x = 10 y = 140 }
 						maxWidth = 390
 						maxHeight = 16
 						fixedSize = yes
@@ -4180,7 +4805,7 @@ guiTypes = {
 						name = "housing_needs"
 						font = "font_text_14"
 						text = "Housing Needs: 2"
-						position = { x = 10 y = 140 }
+						position = { x = 10 y = 160 }
 						maxWidth = 390
 						maxHeight = 16
 						fixedSize = yes
@@ -4190,7 +4815,7 @@ guiTypes = {
 						name = "amenities_usage"
 						font = "font_text_14"
 						text = "Amenities Usage: 2"
-						position = { x = 10 y = 160 }
+						position = { x = 10 y = 180 }
 						maxWidth = 390
 						maxHeight = 16
 						fixedSize = yes
@@ -4200,7 +4825,7 @@ guiTypes = {
 						name = "production"
 						font = "font_text_14"
 						text = "12 minerals"
-						position = { x = 10 y = 180 }
+						position = { x = 10 y = 200 }
 						maxWidth = 390
 						maxHeight = 16
 						fixedSize = yes
@@ -4211,7 +4836,7 @@ guiTypes = {
 						name = "upkeep"
 						font = "font_text_14"
 						text = "5 energy"
-						position = { x = 10 y = 200 }
+						position = { x = 10 y = 220 }
 						maxWidth = 390
 						maxHeight = 16
 						fixedSize = yes
@@ -4221,7 +4846,7 @@ guiTypes = {
 						name = "overlord_production"
 						font = "font_text_14"
 						text = "12 minerals"
-						position = { x = 10 y = 220 }
+						position = { x = 10 y = 240 }
 						maxWidth = 390
 						maxHeight = 16
 						fixedSize = yes
@@ -4231,7 +4856,7 @@ guiTypes = {
 						name = "overlord_upkeep"
 						font = "font_text_14"
 						text = "5 energy"
-						position = { x = 10 y = 240 }
+						position = { x = 10 y = 260 }
 						maxWidth = 390
 						maxHeight = 16
 						fixedSize = yes
@@ -4261,11 +4886,12 @@ guiTypes = {
 					size = { x = @[ planet_sidebar_width - 20 ] y = @planet_sidebar_list_height }
 					if_scaled_resolution = {
 						min_height = 1200
-						size = { x = @[ planet_sidebar_width - 20 ] y = @[ planet_sidebar_list_height + 100 ] }
+						size = { x = @[ planet_sidebar_width - 20 ] y = @[ planet_sidebar_list_height + 60 ] }
 					}
 					if_scaled_resolution = {
+						min_width = 2560
 						min_height = 1440
-						size = { x = @[ planet_sidebar_width - 20 ] y = @[ planet_sidebar_list_height + 140 ] }
+						size = { x = @[ planet_sidebar_width - 20 ] y = @[ planet_sidebar_list_height + 100 ] }
 					}
 					scrollbarType = "standardlistbox_slider_thick"
 					offset = { x = -3 y = 0 }
@@ -4369,11 +4995,12 @@ guiTypes = {
 					size = { x = @[ planet_sidebar_width - 20 ] y = @planet_sidebar_list_height }
 					if_scaled_resolution = {
 						min_height = 1200
-						size = { x = @[ planet_sidebar_width - 20 ] y = @[ planet_sidebar_list_height + 100 ] }
+						size = { x = @[ planet_sidebar_width - 20 ] y = @[ planet_sidebar_list_height + 60 ] }
 					}
 					if_scaled_resolution = {
+						min_width = 2560
 						min_height = 1440
-						size = { x = @[ planet_sidebar_width - 20 ] y = @[ planet_sidebar_list_height + 140 ] }
+						size = { x = @[ planet_sidebar_width - 20 ] y = @[ planet_sidebar_list_height + 100 ] }
 					}
 					scrollbarType = "standardlistbox_slider_thick"
 					offset = { x = -3 y = 0 }
@@ -4403,11 +5030,12 @@ guiTypes = {
 					size = { x = @[ planet_sidebar_width - 20 ] y = @planet_sidebar_list_height }
 					if_scaled_resolution = {
 						min_height = 1200
-						size = { x = @[ planet_sidebar_width - 20 ] y = @[ planet_sidebar_list_height + 100 ] }
+						size = { x = @[ planet_sidebar_width - 20 ] y = @[ planet_sidebar_list_height + 60 ] }
 					}
 					if_scaled_resolution = {
+						min_width = 2560
 						min_height = 1440
-						size = { x = @[ planet_sidebar_width - 20 ] y = @[ planet_sidebar_list_height + 140 ] }
+						size = { x = @[ planet_sidebar_width - 20 ] y = @[ planet_sidebar_list_height + 100 ] }
 					}
 					scrollbarType = "standardlistbox_slider_thick"
 					offset = { x = -3 y = 0 }
@@ -4436,11 +5064,12 @@ guiTypes = {
 					size = { x = @[ planet_sidebar_width - 20 ] y = @planet_sidebar_list_height }
 					if_scaled_resolution = {
 						min_height = 1200
-						size = { x = @[ planet_sidebar_width - 20 ] y = @[ planet_sidebar_list_height + 100 ] }
+						size = { x = @[ planet_sidebar_width - 20 ] y = @[ planet_sidebar_list_height + 60 ] }
 					}
 					if_scaled_resolution = {
+						min_width = 2560
 						min_height = 1440
-						size = { x = @[ planet_sidebar_width - 20 ] y = @[ planet_sidebar_list_height + 140 ] }
+						size = { x = @[ planet_sidebar_width - 20 ] y = @[ planet_sidebar_list_height + 100 ] }
 					}
 					scrollbarType = "standardlistbox_slider_thick"
 					offset = { x = -3 y = 0 }
@@ -4471,11 +5100,12 @@ guiTypes = {
 					size = { x = @[ planet_sidebar_width - 20 ] y = @planet_sidebar_list_height }
 					if_scaled_resolution = {
 						min_height = 1200
-						size = { x = @[ planet_sidebar_width - 20 ] y = @[ planet_sidebar_list_height + 100 ] }
+						size = { x = @[ planet_sidebar_width - 20 ] y = @[ planet_sidebar_list_height + 60 ] }
 					}
 					if_scaled_resolution = {
+						min_width = 2560
 						min_height = 1440
-						size = { x = @[ planet_sidebar_width - 20 ] y = @[ planet_sidebar_list_height + 140 ] }
+						size = { x = @[ planet_sidebar_width - 20 ] y = @[ planet_sidebar_list_height + 100 ] }
 					}
 					scrollbarType = "standardlistbox_slider_thick"
 					offset = { x = -3 y = 0 }
@@ -4505,11 +5135,12 @@ guiTypes = {
 					size = { x = @[ planet_sidebar_width - 20 ] y = @[ planet_sidebar_list_height - 40 ] }
 					if_scaled_resolution = {
 						min_height = 1200
-						size = { x = @[ planet_sidebar_width - 20 ] y = @[ planet_sidebar_list_height - 40 + 100 ] }
+						size = { x = @[ planet_sidebar_width - 20 ] y = @[ planet_sidebar_list_height - 40 + 60 ] }
 					}
 					if_scaled_resolution = {
+						min_width = 2560
 						min_height = 1440
-						size = { x = @[ planet_sidebar_width - 20 ] y = @[ planet_sidebar_list_height - 40 + 140 ] }
+						size = { x = @[ planet_sidebar_width - 20 ] y = @[ planet_sidebar_list_height - 40 + 100 ] }
 					}
 					scrollbarType = "standardlistbox_slider_thick"
 					offset = { x = -3 y = 0 }
@@ -4539,11 +5170,12 @@ guiTypes = {
 					size = { x = @[ planet_sidebar_width - 20 ] y = @planet_sidebar_list_height }
 					if_scaled_resolution = {
 						min_height = 1200
-						size = { x = @[ planet_sidebar_width - 20 ] y = @[ planet_sidebar_list_height + 100 ] }
+						size = { x = @[ planet_sidebar_width - 20 ] y = @[ planet_sidebar_list_height + 60 ] }
 					}
 					if_scaled_resolution = {
+						min_width = 2560
 						min_height = 1440
-						size = { x = @[ planet_sidebar_width - 20 ] y = @[ planet_sidebar_list_height + 140 ] }
+						size = { x = @[ planet_sidebar_width - 20 ] y = @[ planet_sidebar_list_height + 100 ] }
 					}
 					scrollbarType = "standardlistbox_slider_thick"
 					offset = { x = -3 y = 0 }
@@ -4573,11 +5205,12 @@ guiTypes = {
 					size = { x = @[ planet_sidebar_width - 20 ] y = @planet_sidebar_list_height }
 					if_scaled_resolution = {
 						min_height = 1200
-						size = { x = @[ planet_sidebar_width - 20 ] y = @[ planet_sidebar_list_height + 100 ] }
+						size = { x = @[ planet_sidebar_width - 20 ] y = @[ planet_sidebar_list_height + 60 ] }
 					}
 					if_scaled_resolution = {
+						min_width = 2560
 						min_height = 1440
-						size = { x = @[ planet_sidebar_width - 20 ] y = @[ planet_sidebar_list_height + 140 ] }
+						size = { x = @[ planet_sidebar_width - 20 ] y = @[ planet_sidebar_list_height + 100 ] }
 					}
 					scrollbarType = "standardlistbox_slider_thick"
 					offset = { x = -3 y = 0 }
@@ -4606,11 +5239,12 @@ guiTypes = {
 					size = { width = @[ planet_sidebar_width - 20 ] height = @planet_sidebar_list_height }
 					if_scaled_resolution = {
 						min_height = 1200
-						size = { width = @[ planet_sidebar_width - 20 ] height = @[ planet_sidebar_list_height + 100 ] }
+						size = { width = @[ planet_sidebar_width - 20 ] height = @[ planet_sidebar_list_height + 60 ] }
 					}
 					if_scaled_resolution = {
+						min_width = 2560
 						min_height = 1440
-						size = { width = @[ planet_sidebar_width - 20 ] height = @[ planet_sidebar_list_height + 140 ] }
+						size = { width = @[ planet_sidebar_width - 20 ] height = @[ planet_sidebar_list_height + 100 ] }
 					}
 					position = { x = 10 y = 60 }
 					background = {
@@ -4623,11 +5257,12 @@ guiTypes = {
 						size = { x = 409 y = @planet_sidebar_list_height }
 						if_scaled_resolution = {
 							min_height = 1200
-							size = { x = 409 y = @[ planet_sidebar_list_height + 100 ] }
+							size = { x = 409 y = @[ planet_sidebar_list_height + 60 ] }
 						}
 						if_scaled_resolution = {
+							min_width = 2560
 							min_height = 1440
-							size = { x = 409 y = @[ planet_sidebar_list_height + 140 ] }
+							size = { x = 409 y = @[ planet_sidebar_list_height + 100 ] }
 						}
 						scrollbarType = "standardlistbox_slider_thick"
 						offset = { x = -3 y = 0 }

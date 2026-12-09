@@ -1,5 +1,35 @@
 # Changelog
 
+## Contents
+
+- [1.1.4](#114)
+- [1.1.3](#113)
+- [1.1.2](#112)
+- [1.1.1](#111)
+- [1.1.0](#110)
+- [Unreleased](#unreleased)
+
+## 1.1.4
+
+- Widened Planet View from 1220 to 1400 GUI units. `@BPV_VIEW_EXTRA_WIDTH` adds 180 units of free space between districts and the colony summary. All four right panels move together and keep their 320-unit width.
+- Preserved the dimensions of the panorama, statistics, districts header, district cards and bottom tabs in the active GUI and all 500 MZBS presets. The top window controls and the district details drawer follow the new right edge.
+
+## 1.1.3
+
+- Ported the 60-unit Districts and Buildings header from CCV, including the centered title and counter and space for 250 markers in 50 columns of five.
+- A shared 22-unit increase moves both district areas down and grows the window at its lower edge. The construction queue gains the same space. Applied to the active GUI and all 500 MZBS presets.
+
+## 1.1.2
+
+- Aligned the colony summary, designation, resource and construction queue panels to one width. The default side margins are 5 GUI units, with 10 above, below and between panels.
+- Made the queue use the remaining column height across all supported window sizes. Updated the active GUI and all 500 MZBS presets. [Layout settings](README.md#colony-summary-column)
+
+## 1.1.1
+
+- Ported the Stellaris v4.6.1 arkship portrait, tab and controls, decision progress, ideology, and current and wanted population factions from Zone Double Row Mode into the configurable Planet View.
+- Updated the three window heights, portrait anchors, sidebar lists, resource panel and construction queues. The tall layout below a scaled width of 2560 uses the 1000-unit window and shorter lists.
+- Updated the root GUI and all 500 MZBS visual presets. Each keeps its original slot counts, vertical specialization stack and two district scroll areas.
+
 ## 1.1.0
 
 ### Added
