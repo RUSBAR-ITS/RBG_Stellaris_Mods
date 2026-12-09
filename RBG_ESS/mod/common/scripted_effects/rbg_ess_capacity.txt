@@ -1,0 +1,34 @@
+# Starbase scope owns the modifier. Its station ship stores the numeric multiplier.
+rbg_ess_update_capacity_modifier = {
+	event_target:rbg_ess_station_ship = {
+		change_variable = { which = rbg_ess_added_slots value = $DELTA$ }
+	}
+	if = {
+		limit = { has_modifier = $MODIFIER$ }
+		remove_modifier = $MODIFIER$
+	}
+	if = {
+		limit = { event_target:rbg_ess_station_ship = { rbg_ess_has_added_slots = yes } }
+		add_modifier = {
+			modifier = $MODIFIER$
+			multiplier = event_target:rbg_ess_station_ship.rbg_ess_added_slots
+			days = -1
+		}
+	}
+}
+
+rbg_ess_change_capacity = {
+	if = {
+		limit = { is_waystation_starbase = yes }
+		rbg_ess_update_capacity_modifier = {
+			MODIFIER = rbg_ess_module_slots
+			DELTA = $DELTA$
+		}
+	}
+	else = {
+		rbg_ess_update_capacity_modifier = {
+			MODIFIER = rbg_ess_building_slots
+			DELTA = $DELTA$
+		}
+	}
+}

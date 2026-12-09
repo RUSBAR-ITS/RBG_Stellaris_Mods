@@ -1,0 +1,57 @@
+# Starbase scope. Hull contributions from the four vanilla ship size definitions.
+# Outposts and tier I orbital rings have zero building slots.
+rbg_ess_base_capacity = {
+	base = 0
+	modifier = {
+		OR = {
+			is_ship_size = starbase_starport
+			is_ship_size = orbital_ring_tier_2
+			is_ship_size = starbase_deep_space_citadel_1
+		}
+		add = 1
+	}
+	modifier = {
+		OR = {
+			is_ship_size = starbase_starhold
+			is_ship_size = orbital_ring_tier_3
+			is_ship_size = starbase_deep_space_citadel_2
+		}
+		add = 2
+	}
+	modifier = { is_ship_size = starbase_starfortress add = 3 }
+	modifier = {
+		OR = {
+			is_ship_size = starbase_citadel
+			is_ship_size = starbase_hatchery
+			is_ship_size = starbase_deep_space_citadel_3
+		}
+		add = 4
+	}
+	modifier = { is_ship_size = starbase_waystation_1 add = @waystation_modules_2 }
+	modifier = { is_ship_size = starbase_waystation_2 add = @waystation_modules_4 }
+	modifier = { is_ship_size = starbase_waystation_3 add = @waystation_modules_6 }
+	modifier = { is_waystation_starbase = yes add = owner.modifier:starbase_module_capacity_add }
+	modifier = { is_waystation_starbase = no add = owner.modifier:starbase_building_capacity_add }
+}
+
+# Starbase scope. Count only the slot type controlled by this menu.
+rbg_ess_committed_slots = {
+	base = 0
+	modifier = {
+		is_waystation_starbase = yes
+		add = value:rbg_ess_count_committed|COUNT|count_starbase_modules|
+	}
+	modifier = {
+		is_waystation_starbase = no
+		add = value:rbg_ess_count_committed|COUNT|count_starbase_buildings|
+	}
+}
+
+rbg_ess_count_committed = {
+	base = 0
+	complex_trigger_modifier = {
+		trigger = $COUNT$
+		parameters = { include_being_constructed = yes }
+		mode = add
+	}
+}

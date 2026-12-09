@@ -1,0 +1,44 @@
+# Station scope. Compare against the clicking country or the menu's event root.
+rbg_ess_owned_station = {
+	is_owned_by = $OWNER$
+	OR = {
+		is_normal_starbase = yes
+		is_orbital_ring = yes
+		is_space_citadel = yes
+		is_waystation_starbase = yes
+	}
+}
+
+# Country event scope.
+rbg_ess_has_station_target = {
+	exists = event_target:rbg_ess_station.ship
+	exists = event_target:rbg_ess_station_ship
+	event_target:rbg_ess_station = {
+		rbg_ess_owned_station = { OWNER = root }
+		ship = { is_same_value = event_target:rbg_ess_station_ship }
+	}
+}
+
+# Ship scope.
+rbg_ess_has_added_slots = {
+	check_variable = { which = rbg_ess_added_slots value > 0 }
+}
+
+# Ship scope. Leave room for everything installed or queued after removing one slot.
+rbg_ess_has_spare_capacity = {
+	check_variable_arithmetic = {
+		which = rbg_ess_added_slots
+		add = starbase.value:rbg_ess_base_capacity
+		value > starbase.value:rbg_ess_committed_slots
+	}
+}
+
+# Starbase scope. These four playable hulls link to the mod's technical tiers.
+rbg_ess_has_technical_next_level = {
+	OR = {
+		is_ship_size = starbase_citadel
+		is_ship_size = orbital_ring_tier_3
+		is_ship_size = starbase_deep_space_citadel_3
+		is_ship_size = starbase_waystation_3
+	}
+}

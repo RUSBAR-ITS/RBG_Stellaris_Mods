@@ -1,0 +1,83 @@
+@rbg_ess_technical_capacity = 300
+
+rbg_ess_hull_citadel = {
+	class = shipclass_starbase
+	entity = "starbase_citadel_entity"
+	icon = ship_size_military_station
+	prerequisites = { "tech_starbase_5" }
+	resources = { category = starbases }
+	max_hitpoints = @citadel_hp
+	base_buildtime = 1440
+	modifier = {
+		starbase_module_capacity_add = @rbg_ess_technical_capacity
+		starbase_building_capacity_add = @rbg_ess_technical_capacity
+	}
+	available_to_everyone = yes
+	is_designable = no
+	is_listed = no
+	enable_default_design = no
+	potential_construction = { always = no }
+	possible_construction = { always = no }
+}
+
+rbg_ess_hull_orbital_ring = {
+	class = shipclass_starbase
+	entity = "orbital_ring_tier_3_entity"
+	is_orbital_ring = yes
+	graphical_culture = yes
+	icon = ship_size_military_station
+	prerequisites = { "tech_starbase_5" }
+	resources = { category = starbases }
+	max_hitpoints = @starhold_hp
+	base_buildtime = 1080
+	modifier = {
+		starbase_module_capacity_add = @rbg_ess_technical_capacity
+		starbase_building_capacity_add = @rbg_ess_technical_capacity
+	}
+	available_to_everyone = yes
+	is_designable = no
+	is_listed = no
+	enable_default_design = no
+	potential_construction = { always = no }
+	possible_construction = { always = no }
+}
+
+rbg_ess_hull_deep_space_citadel = {
+	class = shipclass_starbase
+	entity = "deep_space_03_starbase_citadel_entity"
+	icon = ship_size_military_station
+	prerequisites = { "tech_deep_space_citadel" }
+	resources = { category = starbases }
+	max_hitpoints = @citadel_hp
+	base_buildtime = 1440
+	modifier = {
+		starbase_module_capacity_add = @rbg_ess_technical_capacity
+		starbase_building_capacity_add = @rbg_ess_technical_capacity
+	}
+	available_to_everyone = yes
+	is_designable = no
+	is_listed = no
+	enable_default_design = no
+	potential_construction = { always = no }
+	possible_construction = { always = no }
+}
+
+rbg_ess_hull_waystation = {
+	class = shipclass_starbase
+	entity = "starbase_starfortress_entity"
+	icon = ship_size_military_station
+	prerequisites = { "tech_waystation_3" }
+	resources = { category = starbase_waystations }
+	max_hitpoints = @waystation_hp_20000
+	base_buildtime = @waystation_build_time_360
+	modifier = {
+		starbase_module_capacity_add = @rbg_ess_technical_capacity
+		starbase_building_capacity_add = @rbg_ess_technical_capacity
+	}
+	available_to_everyone = yes
+	is_designable = no
+	is_listed = no
+	enable_default_design = no
+	potential_construction = { always = no }
+	possible_construction = { always = no }
+}

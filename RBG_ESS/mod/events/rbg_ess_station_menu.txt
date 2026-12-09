@@ -1,0 +1,120 @@
+namespace = rbg_ess
+
+# The entry locks one RB_SDM session per player and initializes previously unseen stations.
+country_event = {
+	id = rbg_ess.1
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = {
+		is_ai = no
+		NOT = { has_country_flag = rbg_ess_session_open }
+	}
+	immediate = {
+		set_country_flag = rbg_ess_session_open
+		if = {
+			limit = {
+				exists = event_target:rbg_ess_station.ship
+				event_target:rbg_ess_station = { rbg_ess_owned_station = { OWNER = root } }
+			}
+			event_target:rbg_ess_station.ship = {
+				save_event_target_as = rbg_ess_station_ship
+				if = {
+					limit = { NOT = { is_variable_set = rbg_ess_added_slots } }
+					set_variable = { which = rbg_ess_added_slots value = 0 }
+				}
+			}
+		}
+		country_event = { id = rbg_ess.2 }
+	}
+}
+
+# Keep the local station target across refreshes. Recheck ownership when executing a click.
+country_event = {
+	id = rbg_ess.2
+	title = rbg_ess_menu_title
+	desc = {
+		trigger = {
+			rbg_ess_has_station_target = yes
+			event_target:rbg_ess_station = { is_waystation_starbase = no }
+		}
+		text = rbg_ess_building_desc
+	}
+	desc = {
+		trigger = {
+			rbg_ess_has_station_target = yes
+			event_target:rbg_ess_station = { is_waystation_starbase = yes }
+		}
+		text = rbg_ess_module_desc
+	}
+	desc = {
+		trigger = { rbg_ess_has_station_target = no }
+		text = rbg_ess_station_unavailable
+	}
+	picture = GFX_evt_space_station
+	is_triggered_only = yes
+	trigger = { has_country_flag = rbg_ess_session_open }
+	immediate = {
+		if = {
+			limit = { rbg_ess_has_station_target = yes }
+			event_target:rbg_ess_station_ship = {
+				set_variable = { which = rbg_ess_base value = starbase.value:rbg_ess_base_capacity }
+				set_variable = { which = rbg_ess_used value = starbase.value:rbg_ess_committed_slots }
+				set_variable = { which = rbg_ess_attached value = 0 }
+				if = {
+					limit = {
+						starbase = {
+							OR = { has_modifier = rbg_ess_building_slots has_modifier = rbg_ess_module_slots }
+						}
+					}
+					set_variable = { which = rbg_ess_attached value = 1 }
+				}
+				log = "RBG_ESS capacity: station=[rbg_ess_station.GetName] base=[This.rbg_ess_base] bonus=[This.rbg_ess_added_slots] used=[This.rbg_ess_used] attached=[This.rbg_ess_attached]"
+				clear_variable = rbg_ess_base
+				clear_variable = rbg_ess_used
+				clear_variable = rbg_ess_attached
+			}
+		}
+	}
+	option = {
+		name = rbg_ess_add_slot
+		trigger = { rbg_ess_has_station_target = yes }
+		hidden_effect = {
+			if = {
+				limit = { rbg_ess_has_station_target = yes }
+				event_target:rbg_ess_station = { rbg_ess_change_capacity = { DELTA = 1 } }
+			}
+			country_event = { id = rbg_ess.2 }
+		}
+	}
+	option = {
+		name = rbg_ess_remove_slot
+		trigger = { rbg_ess_has_station_target = yes }
+		allow = {
+			custom_tooltip = {
+				fail_text = rbg_ess_remove_requires_bonus
+				event_target:rbg_ess_station_ship = { rbg_ess_has_added_slots = yes }
+			}
+			if = {
+				limit = { event_target:rbg_ess_station_ship = { rbg_ess_has_added_slots = yes } }
+				custom_tooltip = {
+					fail_text = rbg_ess_remove_requires_spare
+					event_target:rbg_ess_station_ship = { rbg_ess_has_spare_capacity = yes }
+				}
+			}
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					rbg_ess_has_station_target = yes
+					event_target:rbg_ess_station_ship = {
+						rbg_ess_has_added_slots = yes
+						rbg_ess_has_spare_capacity = yes
+					}
+				}
+				event_target:rbg_ess_station = { rbg_ess_change_capacity = { DELTA = -1 } }
+			}
+			country_event = { id = rbg_ess.2 }
+		}
+	}
+	inline_script = rbg_ess/rbg_ess_close
+}

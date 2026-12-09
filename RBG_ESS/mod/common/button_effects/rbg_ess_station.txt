@@ -1,0 +1,78 @@
+rbg_ess_open_station_menu = {
+	potential = { always = yes }
+	allow = {
+		from = {
+			is_ai = no
+			NOT = { has_country_flag = rbg_ess_session_open }
+		}
+	}
+	effect = {
+		# A station ship or fleet must resolve back to the exact object selected.
+		switch = {
+			trigger = is_scope_type
+			starbase = {
+				log = "RBG_ESS station button: selected starbase"
+				if = {
+					limit = { rbg_ess_owned_station = { OWNER = from } }
+					save_event_target_as = rbg_ess_station
+				}
+			}
+			ship = {
+				log = "RBG_ESS station button: selected ship"
+				if = {
+					limit = {
+						exists = starbase.ship
+						is_same_value = starbase.ship
+						starbase = { rbg_ess_owned_station = { OWNER = from } }
+					}
+					starbase = { save_event_target_as = rbg_ess_station }
+				}
+			}
+			fleet = {
+				log = "RBG_ESS station button: selected fleet"
+				if = {
+					limit = {
+						exists = starbase.ship.fleet
+						is_same_value = starbase.ship.fleet
+						starbase = { rbg_ess_owned_station = { OWNER = from } }
+					}
+					starbase = { save_event_target_as = rbg_ess_station }
+				}
+			}
+			country = { log = "RBG_ESS station button: selected country" }
+			planet = { log = "RBG_ESS station button: selected planet" }
+			galactic_object = { log = "RBG_ESS station button: selected system" }
+			megastructure = { log = "RBG_ESS station button: selected megastructure" }
+			ambient_object = { log = "RBG_ESS station button: selected ambient object" }
+			federation = { log = "RBG_ESS station button: selected federation" }
+			espionage_operation = { log = "RBG_ESS station button: selected espionage operation" }
+			archaeological_site = { log = "RBG_ESS station button: selected archaeological site" }
+			first_contact = { log = "RBG_ESS station button: selected first contact" }
+			default = { log = "RBG_ESS station button: unrecognized selection" }
+		}
+		from = { country_event = { id = rbg_ess.1 } }
+	}
+}
+
+# The cover consumes pointer input over the unavailable technical upgrade.
+rbg_ess_technical_upgrade_cover = {
+	potential = {
+		switch = {
+			trigger = is_scope_type
+			starbase = { rbg_ess_has_technical_next_level = yes }
+			ship = {
+				exists = starbase.ship
+				is_same_value = starbase.ship
+				starbase = { rbg_ess_has_technical_next_level = yes }
+			}
+			fleet = {
+				exists = starbase.ship.fleet
+				is_same_value = starbase.ship.fleet
+				starbase = { rbg_ess_has_technical_next_level = yes }
+			}
+			default = { always = no }
+		}
+	}
+	allow = { hidden_trigger = { always = no } }
+	effect = { }
+}
