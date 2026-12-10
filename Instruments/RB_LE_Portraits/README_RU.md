@@ -7,13 +7,7 @@
 
 ## Сборка
 
-Команды запускаются из корня репозитория в окружении [парсера Stellaris](../Stellaris_Parser/README_RU.md). Сборка рассчитана на Stellaris 4.6.0. Она читает установленную игру и записывает четыре текстовых файла в `RB_LE/mod`. В игровой поставке нужны только сгенерированные определения, скрипты меню и локализация.
-
-```powershell
-python -B Instruments/RB_LE_Portraits/build.py --game E:/SteamLibrary/steamapps/common/Stellaris
-python -B Instruments/RB_LE_Portraits/build.py --game E:/SteamLibrary/steamapps/common/Stellaris --check
-python -B Instruments/RB_LE_Portraits/verify.py --game E:/SteamLibrary/steamapps/common/Stellaris
-```
+Четыре файла каталога генерируются из раскрытых JSON определений и правил `portraits.json`. Полная сборка запускает генератор и проверку в отдельном каталоге. Для проверки DDS используется установленная игра и её DLC. [Запуск сборки](../RB_LE_Build_Support/README_RU.md)
 
 В `gfx/portraits` находятся собственные определения портретов и селекторы слоёв. В `common/scripted_effects` файлы `rb_le_portrait_lookup.txt` и `rb_le_portrait_choices.txt` распознают портрет и устанавливают параметры образца. Наборы выбираются из ванильного редактора видов, обычных роботов и результатов возвышения предразумных видов. Фенотипы определяются по правилам лидера и правителя с учётом пола. Списки деталей используют разные файлы DDS в порядке их объявления. При смене фенотипа сохраняются общие ресурсы и выбранный цвет глаз современных людей.
 

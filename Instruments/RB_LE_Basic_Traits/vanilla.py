@@ -1,6 +1,5 @@
 """Read installed trait definitions and format Stellaris script blocks."""
 import json
-import re
 import sys
 from functools import cache
 from pathlib import Path
@@ -8,7 +7,9 @@ from types import SimpleNamespace
 
 REPO = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(REPO / "Instruments" / name) for name in ("Stellaris_Parser", "Document_Package")]
-from stellaris_parser.script.nodes import Assignment, Block, Conditional, Scalar, Source
+sys.path.append(str(REPO / "Instruments/RB_LE_Build_Support"))
+from inputs import rule
+from stellaris_parser.script.nodes import Assignment, Block, Scalar, Source
 from stellaris_parser.script.parser import Parser
 
 CONFIG = REPO / "Instruments/Stellaris_Parser/stellaris_parser/config"
@@ -34,60 +35,47 @@ def nodes(path):
     return Parser(source, SYNTAX, specials=False).sequence()[0]
 
 
-def sub(text, env):
-    return re.sub(r"\$(\w+)(?:\|([^$]*))?\$",
-                  lambda m: env.get(m[1], m[2] if m[2] is not None else m[0]), text)
-
-
-def expanded(items, env, game):
-    for item in items:
-        if isinstance(item, Conditional):
-            if (item.parameter in env) != item.negated:
-                yield from expanded(item.items, env, game)
-        elif isinstance(item, Assignment) and item.key.text == "inline_script":
-            if isinstance(item.value, Block):
-                args = {n.key.text: sub(n.value.text, env) for n in item.value.items
-                        if isinstance(n, Assignment) and isinstance(n.value, Scalar)}
-                script = args.pop("script")
-            else:
-                script, args = sub(item.value.text, env), {}
-            args.update({k: v for k, v in env.items() if k.startswith("@")})
-            yield from expanded(nodes(game / "common/inline_scripts" / (script + ".txt")), args, game)
-        else:
-            yield item, env
-
-
 def fields(block, env, game):
-    return [(sub(n.key.text, p), n.value, p) for n, p in expanded(block.items, env, game)
-            if isinstance(n, Assignment)]
+    return [(item.key.text, item.value, env) for item in block.items if isinstance(item, Assignment)]
 
 
 def render(value, env, game):
     if isinstance(value, Block):
-        return "{ " + " ".join(render(n, p, game) for n, p in expanded(value.items, env, game)) + " }"
+        return "{ " + " ".join(render(n, env, game) for n in value.items) + " }"
     if isinstance(value, Assignment):
-        return f"{sub(value.key.text, env)} {value.operator} {render(value.value, env, game)}"
-    raw = sub(value.raw, env)
+        return f"{value.key.text} {value.operator} {render(value.value, env, game)}"
+    raw = value.raw
     return env.get(raw, raw) if raw.startswith("@") else raw
 
 
 @cache
 def leader_trait_fields(game):
     result = {}
-    for path in sorted((game / "common/traits").glob("*.txt")):
-        items = nodes(path)
+    for path in game.files("common/traits"):
+        items = game.nodes(path)
         constants = {n.key.text: n.value.text for n in items if isinstance(n, Assignment)
                      and n.key.text.startswith("@") and isinstance(n.value, Scalar)}
-        for n, env in expanded(items, constants, game):
+        for n in items:
+            env = constants
             if not isinstance(n, Assignment) or not isinstance(n.value, Block):
                 continue
             ordered = fields(n.value, env, game)
             data = {k: (v, p) for k, v, p in ordered}
             if "leader_class" not in data:
                 continue
-            key = sub(n.key.text, env)
+            key = n.key.text
             assert key not in result, key
             result[key] = ordered
+    parents = {key: list(dict.fromkeys(child.text for field, value, _ in ordered if field == "replace_traits"
+                                      for child in value.items)) for key, ordered in result.items()}
+    for key in parents:
+        seen = {key}
+        current = parents[key]
+        while current:
+            if len(current) != 1 or current[0] not in parents or current[0] in seen:
+                raise ValueError(f"Invalid rank chain for {key}: {current}")
+            seen.add(current[0])
+            current = parents[current[0]]
     return result
 
 
@@ -102,7 +90,7 @@ def layers(definition, game):
     result = []
     for key, value, params in fields(block, env, game):
         if key == "icon":
-            result.append((sub(value.text, params), None, None))
+            result.append((value.text, None, None))
         else:
             assert key == "layer", key
             data = {k: render(v, p, game) for k, v, p in fields(value, params, game)}

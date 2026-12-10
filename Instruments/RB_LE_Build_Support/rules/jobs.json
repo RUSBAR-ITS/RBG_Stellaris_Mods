@@ -1,0 +1,515 @@
+{
+  "source": "BACKGROUND_JOB_VISIBILITY_4_6_0",
+  "jobs": {
+    "aid_worker": {
+      "Menu decision": "Conditional",
+      "Route": "Holding on subject colony",
+      "Domestic scripted route": ""
+    },
+    "alien_hunter": {
+      "Menu decision": "Conditional",
+      "Route": "Colony feature",
+      "Domestic scripted route": ""
+    },
+    "angler": {
+      "Menu decision": "Conditional",
+      "Route": "Scripted only",
+      "Domestic scripted route": "country_uses_food AND NOT is_crisis_faction AND NOT is_wilderness_empire AND is_anglers_empire"
+    },
+    "ark_harvester": {
+      "Menu decision": "Conditional",
+      "Route": "Job provider",
+      "Domestic scripted route": ""
+    },
+    "artisan": {
+      "Menu decision": "Conditional",
+      "Route": "Job provider",
+      "Domestic scripted route": ""
+    },
+    "astrogarbage_collector": {
+      "Menu decision": "Conditional",
+      "Route": "Colony feature",
+      "Domestic scripted route": ""
+    },
+    "augmentor": {
+      "Menu decision": "Conditional",
+      "Route": "Job provider",
+      "Domestic scripted route": ""
+    },
+    "bath_attendant": {
+      "Menu decision": "Conditional",
+      "Route": "Job provider",
+      "Domestic scripted route": ""
+    },
+    "biologist": {
+      "Menu decision": "Conditional",
+      "Route": "Jobs or scripted",
+      "Domestic scripted route": "POOL(scientist)"
+    },
+    "broken_shackles_scavenger": {
+      "Menu decision": "Conditional",
+      "Route": "Job provider",
+      "Domestic scripted route": ""
+    },
+    "bureaucrat": {
+      "Menu decision": "Conditional",
+      "Route": "Jobs or scripted",
+      "Domestic scripted route": "POOL(official)"
+    },
+    "captain": {
+      "Menu decision": "Conditional",
+      "Route": "Scripted only",
+      "Domestic scripted route": "POOL(commander)"
+    },
+    "chemist": {
+      "Menu decision": "Conditional",
+      "Route": "Scripted only",
+      "Domestic scripted route": "POOL(scientist)"
+    },
+    "chief_navigator": {
+      "Menu decision": "Conditional",
+      "Route": "Scripted only",
+      "Domestic scripted route": "POOL(commander)"
+    },
+    "chief_security_officer": {
+      "Menu decision": "Conditional",
+      "Route": "Scripted only",
+      "Domestic scripted route": "POOL(commander)"
+    },
+    "chief_supply_officer": {
+      "Menu decision": "Conditional",
+      "Route": "Scripted only",
+      "Domestic scripted route": "POOL(commander)"
+    },
+    "civilian": {
+      "Menu decision": "Conditional",
+      "Route": "Uncapped job",
+      "Domestic scripted route": ""
+    },
+    "clerk": {
+      "Menu decision": "Conditional",
+      "Route": "Jobs or scripted",
+      "Domestic scripted route": "POOL(official) OR POOL(scientist)"
+    },
+    "colonist": {
+      "Menu decision": "Conditional",
+      "Route": "Job provider",
+      "Domestic scripted route": ""
+    },
+    "commanding_officer": {
+      "Menu decision": "Conditional",
+      "Route": "Scripted only",
+      "Domestic scripted route": "POOL(commander)"
+    },
+    "criminal": {
+      "Menu decision": "Conditional",
+      "Route": "Job provider",
+      "Domestic scripted route": ""
+    },
+    "culture_worker": {
+      "Menu decision": "Conditional",
+      "Route": "Job provider",
+      "Domestic scripted route": ""
+    },
+    "cyberdome_duelist": {
+      "Menu decision": "Conditional",
+      "Route": "Job provider",
+      "Domestic scripted route": ""
+    },
+    "cyberdome_spectator": {
+      "Menu decision": "Conditional",
+      "Route": "Job provider",
+      "Domestic scripted route": ""
+    },
+    "dystopian_enforcer": {
+      "Menu decision": "Conditional",
+      "Route": "Job provider",
+      "Domestic scripted route": ""
+    },
+    "dystopian_telepath": {
+      "Menu decision": "Conditional",
+      "Route": "Job provider",
+      "Domestic scripted route": ""
+    },
+    "energy_thrall": {
+      "Menu decision": "Conditional",
+      "Route": "Job provider",
+      "Domestic scripted route": ""
+    },
+    "enforcer": {
+      "Menu decision": "Conditional",
+      "Route": "Job provider",
+      "Domestic scripted route": ""
+    },
+    "engineer": {
+      "Menu decision": "Conditional",
+      "Route": "Jobs or scripted",
+      "Domestic scripted route": "POOL(scientist)"
+    },
+    "entertainer": {
+      "Menu decision": "Conditional",
+      "Route": "Job provider",
+      "Domestic scripted route": ""
+    },
+    "experiment_engineer": {
+      "Menu decision": "Conditional",
+      "Route": "Job provider",
+      "Domestic scripted route": ""
+    },
+    "farmer": {
+      "Menu decision": "Conditional",
+      "Route": "Jobs or scripted",
+      "Domestic scripted route": "country_uses_food AND NOT is_crisis_faction AND NOT is_wilderness_empire AND NOT is_anglers_empire"
+    },
+    "foundry": {
+      "Menu decision": "Conditional",
+      "Route": "Job provider",
+      "Domestic scripted route": ""
+    },
+    "gas_plant_engineer": {
+      "Menu decision": "Conditional",
+      "Route": "Colony feature",
+      "Domestic scripted route": ""
+    },
+    "government_employee": {
+      "Menu decision": "Conditional",
+      "Route": "Scripted only",
+      "Domestic scripted route": "POOL(official) OR POOL(scientist)"
+    },
+    "head_researcher": {
+      "Menu decision": "Conditional",
+      "Route": "Scripted only",
+      "Domestic scripted route": "POOL(scientist)"
+    },
+    "healthcare": {
+      "Menu decision": "Conditional",
+      "Route": "Job provider",
+      "Domestic scripted route": ""
+    },
+    "identity_designer": {
+      "Menu decision": "Conditional",
+      "Route": "Job provider",
+      "Domestic scripted route": ""
+    },
+    "intelligence_officer": {
+      "Menu decision": "Conditional",
+      "Route": "Scripted only",
+      "Domestic scripted route": "POOL(commander)"
+    },
+    "knight": {
+      "Menu decision": "Conditional",
+      "Route": "Job provider",
+      "Domestic scripted route": ""
+    },
+    "knight_commander": {
+      "Menu decision": "Conditional",
+      "Route": "Job provider",
+      "Domestic scripted route": ""
+    },
+    "low_tech_farmer": {
+      "Menu decision": "Conditional",
+      "Route": "Job provider",
+      "Domestic scripted route": ""
+    },
+    "low_tech_laborer": {
+      "Menu decision": "Conditional",
+      "Route": "Job provider",
+      "Domestic scripted route": ""
+    },
+    "low_tech_miner": {
+      "Menu decision": "Conditional",
+      "Route": "Job provider",
+      "Domestic scripted route": ""
+    },
+    "low_tech_researcher": {
+      "Menu decision": "Conditional",
+      "Route": "Job provider",
+      "Domestic scripted route": ""
+    },
+    "low_tech_technician": {
+      "Menu decision": "Conditional",
+      "Route": "Job provider",
+      "Domestic scripted route": ""
+    },
+    "low_tech_warrior": {
+      "Menu decision": "Conditional",
+      "Route": "Job provider",
+      "Domestic scripted route": ""
+    },
+    "manufactorium_specialist": {
+      "Menu decision": "Conditional",
+      "Route": "Colony feature",
+      "Domestic scripted route": ""
+    },
+    "mind_thrall": {
+      "Menu decision": "Conditional",
+      "Route": "Holding on subject colony",
+      "Domestic scripted route": ""
+    },
+    "miner": {
+      "Menu decision": "Conditional",
+      "Route": "Job provider",
+      "Domestic scripted route": ""
+    },
+    "mortal_initiate": {
+      "Menu decision": "Conditional",
+      "Route": "Job provider",
+      "Domestic scripted route": ""
+    },
+    "myrmeku_power_farmer": {
+      "Menu decision": "Conditional",
+      "Route": "Colony feature",
+      "Domestic scripted route": ""
+    },
+    "noble": {
+      "Menu decision": "Conditional",
+      "Route": "Scripted only",
+      "Domestic scripted route": "civic_aristocratic_elite OR is_imperial_authority"
+    },
+    "odd_factory_worker": {
+      "Menu decision": "Conditional",
+      "Route": "Colony feature",
+      "Domestic scripted route": ""
+    },
+    "offworld_prospector": {
+      "Menu decision": "Conditional",
+      "Route": "Job provider",
+      "Domestic scripted route": ""
+    },
+    "overlord_academic": {
+      "Menu decision": "Conditional",
+      "Route": "Holding on subject colony",
+      "Domestic scripted route": ""
+    },
+    "overlord_arborist": {
+      "Menu decision": "Conditional",
+      "Route": "Holding on subject colony",
+      "Domestic scripted route": ""
+    },
+    "overlord_beholder": {
+      "Menu decision": "Conditional",
+      "Route": "Holding on subject colony",
+      "Domestic scripted route": ""
+    },
+    "overlord_bio_trophy": {
+      "Menu decision": "Conditional",
+      "Route": "Holding on subject colony",
+      "Domestic scripted route": ""
+    },
+    "overlord_breeder": {
+      "Menu decision": "Conditional",
+      "Route": "Holding on subject colony",
+      "Domestic scripted route": ""
+    },
+    "overlord_healthcare": {
+      "Menu decision": "Conditional",
+      "Route": "Holding on subject colony",
+      "Domestic scripted route": ""
+    },
+    "overlord_manager": {
+      "Menu decision": "Conditional",
+      "Route": "Holding on subject colony",
+      "Domestic scripted route": ""
+    },
+    "overlord_mortal_initiate": {
+      "Menu decision": "Conditional",
+      "Route": "Holding on subject colony",
+      "Domestic scripted route": ""
+    },
+    "overlord_necromancer": {
+      "Menu decision": "Conditional",
+      "Route": "Holding on subject colony",
+      "Domestic scripted route": ""
+    },
+    "overlord_offspring_drone_feeder": {
+      "Menu decision": "Conditional",
+      "Route": "Holding on subject colony",
+      "Domestic scripted route": ""
+    },
+    "overlord_propagandist": {
+      "Menu decision": "Conditional",
+      "Route": "Holding on subject colony",
+      "Domestic scripted route": ""
+    },
+    "overlord_ranger": {
+      "Menu decision": "Conditional",
+      "Route": "Holding on subject colony",
+      "Domestic scripted route": ""
+    },
+    "overlord_reassigner": {
+      "Menu decision": "Conditional",
+      "Route": "Holding on subject colony",
+      "Domestic scripted route": ""
+    },
+    "overlord_recruiter": {
+      "Menu decision": "Conditional",
+      "Route": "Holding on subject colony",
+      "Domestic scripted route": ""
+    },
+    "overlord_trader": {
+      "Menu decision": "Conditional",
+      "Route": "Holding on subject colony",
+      "Domestic scripted route": ""
+    },
+    "physicist": {
+      "Menu decision": "Conditional",
+      "Route": "Jobs or scripted",
+      "Domestic scripted route": "POOL(scientist)"
+    },
+    "politician": {
+      "Menu decision": "Conditional",
+      "Route": "Jobs or scripted",
+      "Domestic scripted route": "POOL(official)"
+    },
+    "polytechnic_mentor": {
+      "Menu decision": "Conditional",
+      "Route": "Job provider",
+      "Domestic scripted route": ""
+    },
+    "principal_pilot": {
+      "Menu decision": "Conditional",
+      "Route": "Scripted only",
+      "Domestic scripted route": "POOL(commander)"
+    },
+    "production_overseer": {
+      "Menu decision": "Conditional",
+      "Route": "Job provider",
+      "Domestic scripted route": ""
+    },
+    "professor": {
+      "Menu decision": "Conditional",
+      "Route": "Job provider",
+      "Domestic scripted route": ""
+    },
+    "reassigner": {
+      "Menu decision": "Conditional",
+      "Route": "Job provider",
+      "Domestic scripted route": ""
+    },
+    "resort_worker": {
+      "Menu decision": "Conditional",
+      "Route": "Job provider",
+      "Domestic scripted route": ""
+    },
+    "robot_caretaker": {
+      "Menu decision": "Conditional",
+      "Route": "Colony feature",
+      "Domestic scripted route": ""
+    },
+    "roboticist": {
+      "Menu decision": "Conditional",
+      "Route": "Job provider",
+      "Domestic scripted route": ""
+    },
+    "sand_caretaker": {
+      "Menu decision": "Hide",
+      "Route": "Excluded",
+      "Domestic scripted route": ""
+    },
+    "sand_whisperer": {
+      "Menu decision": "Conditional",
+      "Route": "Colony feature",
+      "Domestic scripted route": ""
+    },
+    "ship_logistics_officer": {
+      "Menu decision": "Conditional",
+      "Route": "Scripted only",
+      "Domestic scripted route": "POOL(commander)"
+    },
+    "ship_weapons_officer": {
+      "Menu decision": "Conditional",
+      "Route": "Scripted only",
+      "Domestic scripted route": "POOL(commander)"
+    },
+    "shroud_trader": {
+      "Menu decision": "Conditional",
+      "Route": "Branch on owned colony",
+      "Domestic scripted route": ""
+    },
+    "skywatcher": {
+      "Menu decision": "Conditional",
+      "Route": "Job provider",
+      "Domestic scripted route": ""
+    },
+    "soldier": {
+      "Menu decision": "Conditional",
+      "Route": "Job provider",
+      "Domestic scripted route": ""
+    },
+    "space_junk_collector": {
+      "Menu decision": "Conditional",
+      "Route": "Colony feature",
+      "Domestic scripted route": ""
+    },
+    "spe_colonist": {
+      "Menu decision": "Conditional",
+      "Route": "Job provider",
+      "Domestic scripted route": ""
+    },
+    "special_operations_commander": {
+      "Menu decision": "Conditional",
+      "Route": "Scripted only",
+      "Domestic scripted route": "POOL(commander)"
+    },
+    "squire": {
+      "Menu decision": "Conditional",
+      "Route": "Uncapped job",
+      "Domestic scripted route": ""
+    },
+    "stasis_warden": {
+      "Menu decision": "Conditional",
+      "Route": "Colony feature",
+      "Domestic scripted route": ""
+    },
+    "stratovent_refiner": {
+      "Menu decision": "Conditional",
+      "Route": "Colony modifier",
+      "Domestic scripted route": ""
+    },
+    "stratovent_refiner_minerals": {
+      "Menu decision": "Conditional",
+      "Route": "Colony modifier",
+      "Domestic scripted route": ""
+    },
+    "stratovent_refiner_upg": {
+      "Menu decision": "Conditional",
+      "Route": "Colony modifier",
+      "Domestic scripted route": ""
+    },
+    "technician": {
+      "Menu decision": "Conditional",
+      "Route": "Job provider",
+      "Domestic scripted route": ""
+    },
+    "telepath": {
+      "Menu decision": "Conditional",
+      "Route": "Job provider",
+      "Domestic scripted route": ""
+    },
+    "test_subject": {
+      "Menu decision": "Conditional",
+      "Route": "Job provider",
+      "Domestic scripted route": ""
+    },
+    "trader": {
+      "Menu decision": "Conditional",
+      "Route": "Job provider",
+      "Domestic scripted route": ""
+    },
+    "transference_volunteer": {
+      "Menu decision": "Conditional",
+      "Route": "Job provider",
+      "Domestic scripted route": ""
+    },
+    "treasure_gatherer": {
+      "Menu decision": "Conditional",
+      "Route": "Colony feature",
+      "Domestic scripted route": ""
+    },
+    "wrangler": {
+      "Menu decision": "Conditional",
+      "Route": "Job provider",
+      "Domestic scripted route": ""
+    }
+  }
+}

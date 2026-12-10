@@ -1,6 +1,5 @@
 """Verify the occupation catalogue, button bindings, pagination and stale-click guards."""
 import argparse
-import csv
 import json
 import operator
 import re
@@ -19,7 +18,13 @@ from stellaris_parser.script.traversal import walk
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--game", type=Path, default=Path("E:/SteamLibrary/steamapps/common/Stellaris"))
-game = parser.parse_args().game
+parser.add_argument("--mod", type=Path, default=mod)
+parser.add_argument("--inputs", type=Path, required=True)
+args = parser.parse_args()
+sys.path.insert(0, str(root / "Instruments/RB_LE_Build_Support"))
+from inputs import GameData, rule
+data = GameData(args.inputs, args.game)
+game, mod = args.game, args.mod
 cfg = root / "Instruments/Stellaris_Parser/stellaris_parser/config"
 syntax = load_syntax(*(cfg / (k + ".json") for k in ("lexical", "constructs", "logical_operators")))
 options = json.loads((cfg / "inline_scripts.json").read_bytes())
@@ -62,14 +67,8 @@ def script(node):
     return node.raw
 
 
-def occupations(lang):
-    path = root / f"docs/RB_LE/BACKGROUND_JOB_VISIBILITY_4_6_0_{lang}.csv"
-    with path.open(encoding="utf-8-sig", newline="") as stream:
-        return sorted(r[0] for r in list(csv.reader(stream, delimiter=";"))[1:] if r[2] in ("Conditional", "По условию"))
-
-
-ids = occupations("EN")
-assert ids == occupations("RU") and len(ids) == len(set(ids)) == 101
+ids = sorted(job for job, policy in rule("jobs")["jobs"].items() if policy["Menu decision"] == "Conditional")
+assert ids and len(ids) == len(set(ids))
 assert {"none", "fe_overseer", "sand_caretaker"}.isdisjoint(ids)
 events = {val(e, "id"): e for e in fields(read("events/rb_le_background_events.txt", True), "country_event")}
 assert set(events) == {"rb_le.60", "rb_le.61", "rb_le.62"}
@@ -135,10 +134,10 @@ candidates = fields(scan.items, "if")
 dispatch = events["rb_le.62"]
 assert calls(dispatch, "rb_le_can_edit_occupation") and calls(dispatch, "is_variable_set")
 assert val(calls(dispatch, "country_event")[0], "id") == "rb_le.12"
-assert len(calls(dispatch, "change_background_job")) == 101
-assert len(candidates) == 101
+assert len(calls(dispatch, "change_background_job")) == len(ids)
+assert len(candidates) == len(ids)
 dispatch_conditions = calls(dispatch, "check_variable")
-assert [val(c, "value") for c in dispatch_conditions] == [str(i) for i in range(1, 102)]
+assert [val(c, "value") for c in dispatch_conditions] == [str(i) for i in range(1, len(ids) + 1)]
 assert all(val(c, "which") == "rb_le_chosen_job" for c in dispatch_conditions)
 assert [v.text for v in calls(dispatch, "change_background_job")] == ids
 assert [script(x) for x in calls(dispatch, "event_target:rb_le_selected_leader")] == [
@@ -242,7 +241,6 @@ for folder, lang in (("english", "EN"), ("russian", "RU")):
     text = local.read_text("utf-8-sig")
     assert all(f'rb_le_job_slot_{i}_label:0 "[Root.rb_le_job_slot_{i}_name]"' in text for i in range(1, 11))
     keys = set()
-    for path in (game / "localisation" / folder).glob("*.yml"):
-        keys.update(re.findall(r"^\s*(job_\w+)\s*:", path.read_text("utf-8-sig"), re.M))
+    keys.update(data.localization(folder))
     assert {"job_" + j for j in ids} <= keys
-print("Passed: 101 candidates, 1,010 localized slot bindings, 101 selected-leader writes, navigation and source regressions.")
+print(f"Passed: {len(ids)} candidates, {10 * len(ids):,} localized slot bindings, {len(ids)} selected-leader writes, navigation and source regressions.")

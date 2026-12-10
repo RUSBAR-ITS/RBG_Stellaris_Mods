@@ -1,0 +1,142 @@
+{
+  "source": "NEGATIVE_TRAIT_MENU_REQUIREMENTS_4_6_1",
+  "folders": {
+    "negative_personal": [
+      "leader_trait_fallible",
+      "leader_trait_stubborn",
+      "leader_trait_arrested_development",
+      "leader_trait_melancholic",
+      "leader_trait_substance_abuser",
+      "leader_trait_lavish_lifestyle",
+      "leader_trait_excessive",
+      "leader_trait_destructive"
+    ],
+    "negative_command": [
+      "leader_trait_nervous",
+      "leader_trait_lethargic",
+      "leader_trait_micromanager",
+      "leader_trait_reckless",
+      "leader_trait_slipshod",
+      "leader_trait_armchair_commander",
+      "leader_trait_uninspiring",
+      "leader_trait_slothful",
+      "leader_trait_victory_or_death",
+      "leader_trait_disorganized",
+      "leader_trait_neurotic"
+    ],
+    "negative_colony": [
+      "leader_trait_lawless",
+      "leader_trait_corrupt",
+      "leader_trait_sadistic",
+      "leader_trait_polluter",
+      "leader_trait_profligate",
+      "leader_trait_insider_trading",
+      "leader_trait_procrastinator",
+      "leader_trait_opinionated"
+    ],
+    "negative_council": [
+      "leader_trait_reclusive",
+      "leader_trait_intolerant",
+      "leader_trait_gullible",
+      "leader_trait_irenic",
+      "leader_trait_volatile",
+      "leader_trait_passive",
+      "leader_trait_bureaucratic",
+      "leader_trait_tyrannical",
+      "leader_trait_embezzler",
+      "leader_trait_paranoid",
+      "leader_trait_narrow_minded"
+    ],
+    "negative_special": [
+      "leader_trait_traumatized",
+      "leader_trait_maimed",
+      "leader_trait_partially_digested",
+      "leader_trait_black_light_blinded",
+      "leader_trait_cutholoid_victim",
+      "leader_trait_hibernating",
+      "leader_trait_blinded",
+      "leader_trait_hacked",
+      "leader_trait_backup_clone",
+      "leader_trait_dissident",
+      "leader_trait_disillusioned"
+    ]
+  },
+  "labels": {
+    "Personal Flaws": [
+      "negative_personal",
+      "Личные недостатки"
+    ],
+    "Command and Expeditions": [
+      "negative_command",
+      "Командование и экспедиции"
+    ],
+    "Colony Administration": [
+      "negative_colony",
+      "Управление колониями"
+    ],
+    "Councilor Traits": [
+      "negative_council",
+      "Черты советника"
+    ],
+    "Event and Special Traits": [
+      "negative_special",
+      "Событийные и особые черты"
+    ]
+  },
+  "special": {
+    "partially_digested": [
+      "has_astral_planes_dlc = yes"
+    ],
+    "black_light_blinded": [
+      "has_astral_planes_dlc = yes"
+    ],
+    "cutholoid_victim": [
+      "has_grand_archive_dlc = yes"
+    ],
+    "hibernating": [
+      "has_infernals = yes",
+      "species = { is_robotic = no }",
+      "owner = { is_homicidal = no }"
+    ],
+    "blinded": [
+      "has_shroud_dlc = yes",
+      "owner = { has_origin = origin_endbringers }",
+      "is_same_species = owner.species"
+    ],
+    "hacked": [
+      "has_machine_age_dlc = yes",
+      "has_trait = leader_trait_cyborg"
+    ],
+    "backup_clone": [
+      "species = { is_robotic = no }",
+      "OR = { has_trait = leader_trait_has_backup_clone rb_le_backup_clone_route = yes }"
+    ],
+    "dissident": [
+      "has_force_of_will_dlc = yes",
+      "owner = { is_gestalt = no exists = ideology }"
+    ]
+  },
+  "excluded": "leader_trait_obelisk_curse",
+  "ethic_pairs": [
+    [
+      "militarist",
+      "pacifist"
+    ],
+    [
+      "spiritualist",
+      "materialist"
+    ],
+    [
+      "xenophobe",
+      "xenophile"
+    ],
+    [
+      "authoritarian",
+      "egalitarian"
+    ]
+  ],
+  "recruitment_only": [
+    "leader_trait_fallible"
+  ],
+  "ethic_pair_recipient": "disillusioned"
+}

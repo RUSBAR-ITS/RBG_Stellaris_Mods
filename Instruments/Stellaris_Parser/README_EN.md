@@ -6,6 +6,7 @@
 - [Full preparation](#full-preparation)
 - [Localization](#localization)
 - [Game scripts](#game-scripts)
+- [Ordered JSON](#ordered-json)
 
 ## Installation
 
@@ -49,3 +50,9 @@ python -m stellaris_parser parse --config $config --reuse-libraries --output TMP
 The first invocation prepares five library JSON files and a manifest in `artifacts/libraries`, then writes one expanded document per source under `artifacts/scripts`, preserving source-relative paths. Each main document contains `items` and its `metadata.expansions` history. The subsequent invocations verify and reuse the libraries. Rebuild after a diagnostic identifying changed library inputs.
 
 Set `batch.directories`, `exclude_files`, `output` and `workers` to select directories, exact file exclusions, the output directory and the worker limit. Library source paths and output filenames are configured separately. [Library settings](stellaris_parser/config/libraries.json) · [Specification and acceptance criteria](Docs/TZ_BATCH_PARSE_EN.md)
+
+## Ordered JSON
+
+The function `stellaris_parser.script.ordered_json.project(node, filename)` projects an expanded node for generators. An assignment is `["=", key, operator, value, file, line]`, a block is `["{}", items]` and a tagged block is `["tag", tag, block]`. Scalars and formulas retain their original spelling, including quotation marks. The item array preserves order and duplicate keys. Logical operations use the assignment form. Expanded template nodes carry the available source location.
+
+The optional `implicit_blocks` argument to `parse_text` selects names of blocks with an omitted assignment sign for a particular file. The reviewed exceptions are in `stellaris_parser/config/implicit_graphics_blocks.json`. The default list is empty.

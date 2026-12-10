@@ -10,6 +10,8 @@ from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / "Instruments" / p) for p in ("Stellaris_Parser", "Document_Package")]
+sys.path.insert(0, str(ROOT / "Instruments/RB_LE_Build_Support"))
+from inputs import GameData, literal as render_node, rule
 from stellaris_parser.script.nodes import Assignment, Block, Scalar
 from stellaris_parser.script.parser import parse_text
 from stellaris_parser.script.syntax import load_syntax
@@ -17,7 +19,8 @@ from stellaris_parser.script.syntax import load_syntax
 CONFIG = ROOT / "Instruments/Stellaris_Parser/stellaris_parser/config"
 SYNTAX = load_syntax(*(CONFIG / (n + ".json") for n in ("lexical", "constructs", "logical_operators")))
 MOD = ROOT / "RB_LE/mod"
-GENDERS = ("male", "female", "indeterminable")
+POLICY = rule("portraits")
+GENDERS = POLICY["genders"]
 
 
 def fields(block):
@@ -38,14 +41,11 @@ def distinct(seq):
 
 def read(path):
     text = path.read_text("utf-8-sig")
-    if path.name == "11_portraits_humanoid_hp.txt":
-        # These vanilla group declarations omit the equals sign.
-        text = re.sub(r"(?m)^(\s*humanoid_hp_\w+)\s+\{", r"\1 = {", text)
     return text, parse_text(text, SYNTAX, str(path), role="template")
 
 
 def literal(node, text):
-    return " ".join(re.sub(r"#[^\n]*", "", text[node.span.start:node.span.end]).split())
+    return render_node(node) if text is None else " ".join(re.sub(r"#[^\n]*", "", text[node.span.start:node.span.end]).split())
 
 
 def kv(block, key):
@@ -66,14 +66,14 @@ def list_files(block):
 
 
 def scan(game):
-    categories = {"robots"}
-    for path in sorted((game / "common/portrait_categories").glob("*.txt")):
-        _, doc = read(path)
+    categories = set(POLICY["extra_sets"])
+    for path in game.files("common/portrait_categories"):
+        doc = Block(game.nodes(path), None)
         for _, category in fields(doc):
             categories.update(k for v in values(category, "sets") for k in words(v))
     normal = set()
-    for path in sorted((game / "common/portrait_sets").glob("*.txt")):
-        _, doc = read(path)
+    for path in game.files("common/portrait_sets"):
+        doc = Block(game.nodes(path), None)
         for key, group in fields(doc):
             normal.update(k for b in values(group, "uplifted_portraits") for k in words(b))
             if key in categories:
@@ -81,8 +81,8 @@ def scan(game):
                     normal.update(k for v in values(b, "portraits") for k in words(v))
 
     variants, groups, selectors = {}, {}, {}
-    for path in sorted((game / "gfx/portraits/portraits").glob("*.txt")):
-        text, doc = read(path)
+    for path in game.files("gfx/portraits/portraits"):
+        text, doc = None, Block(game.nodes(path), None)
         for b in values(doc, "portraits"):
             variants.update({k: (v, text) for k, v in fields(b)})
         for b in values(doc, "portrait_groups"):
@@ -91,8 +91,8 @@ def scan(game):
                     # Vanilla repeats several group definitions. The last ones
                     # include the leader branches and agree on their members.
                     groups[k] = v, text
-    for path in sorted((game / "gfx/portraits/asset_selectors").glob("*.txt")):
-        _, doc = read(path)
+    for path in game.files("gfx/portraits/asset_selectors"):
+        doc = Block(game.nodes(path), None)
         selectors.update({key: list_files(b) for key, b in fields(doc) if isinstance(b, Block)})
 
     routes = {}
@@ -108,8 +108,15 @@ def scan(game):
                             triggers = values(entry, "trigger")
                             if triggers:
                                 rule = literal(triggers[0], text)
-                                matches = re.findall(r"\bgender = (\w+)", rule)
-                                assert matches and not re.search(r"\b(NOT|NOR|AND)\b", rule), rule
+                                conditions = triggers[0].items
+                                if (len(conditions) == 1 and isinstance(conditions[0], Assignment)
+                                        and conditions[0].key.text == "OR" and conditions[0].operator == "="):
+                                    conditions = conditions[0].value.items
+                                if not conditions or any(not isinstance(n, Assignment) or n.key.text != "gender"
+                                                         or n.operator != "=" or not isinstance(n.value, Scalar)
+                                                         or n.value.text not in GENDERS for n in conditions):
+                                    raise ValueError(f"Unclassified {key} {role} portrait condition: {rule}")
+                                matches = [n.value.text for n in conditions]
                                 if gender not in matches:
                                     continue
                             if operation == "set":
@@ -118,7 +125,7 @@ def scan(game):
                                 assert operation == "add", operation
                             for p in values(entry, "portraits"):
                                 for face in words(p):
-                                    if face == "cyb12_m" and face not in variants:
+                                    if face == POLICY["missing_ruler_face"]["id"] and key == POLICY["missing_ruler_face"]["group"] and face not in variants:
                                         # The ruler branch uses a nonexistent generic male
                                         # face. Use this group's concrete male leader list.
                                         result.extend(pools["leader", "male"])
@@ -267,16 +274,14 @@ def make_portrait(body, hair, outfit, texture, stage, key):
 
 
 def compile_catalogue(game):
-    version = json.loads((game / "launcher-settings.json").read_text("utf-8-sig"))["rawVersion"]
-    if version != "v4.6.0":
-        raise ValueError(f"Review portrait definitions before rebuilding for {version}")
+    version = game.manifest["version"]
     routes, variants, selectors = scan(game)
     sources = {}
     for group, pools in routes.items():
         for k in distinct(x for p in pools.values() for x in p):
             assert k in variants and (k not in sources or routes[sources[k]] == pools), (k, group)
             sources.setdefault(k, group)
-    exists = asset_checker(game)
+    exists = asset_checker(game.assets)
     bodies = {k: Appearance(k, variants[k], selectors, exists) for k in sorted(sources)}
     family_numbers = {}
     def family_number(pool):
@@ -374,7 +379,7 @@ def compile_catalogue(game):
             actions = "\n".join(rule for rule in rules_for_change if rule)
             if actions:
                 changes.append((eq("body", ids[prev]), actions))
-        label = {"ATTACHMENTS": 0, "HAIR_STYLE": 1, "MASK": 2, "HAT": 3}[a.label]
+        label = POLICY["attachment_labels"][a.label]
         limits = "\n".join(setvar(var, value) for var, value in [
             ("body", ids[k]), ("hair_kind", label), ("hair_n", max(1, len(a.hairs))),
             ("outfit_n", max(1, len(a.outfits))), ("tex_n", len(a.textures)), ("stage_n", len(a.stages)),
@@ -393,7 +398,7 @@ def compile_catalogue(game):
                for action, number in context_rules.items()]
     edited = definition("if", "limit = { check_variable = { which = rb_le_read_look value > 0 } }\n" + "\n".join(edited_families))
     registry = definition("rb_le_identify_portrait", "\n".join([definition("event_target:rb_le_portrait_probe", switch), edited, *resolve]))
-    head = "# Generated by Instruments/RB_LE_Portraits/build.py for Stellaris 4.6.0.\n"
+    head = f"# Generated by Leader Editor for Stellaris {version}.\n"
     return {
         "gfx/portraits/portraits/rb_le_appearances.txt": head + definition("portraits", "\n".join(graphics)),
         "gfx/portraits/asset_selectors/rb_le_layers.txt": head + "\n".join(rules),
@@ -406,9 +411,11 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--game", type=Path, required=True)
     cli.add_argument("--check", action="store_true")
+    cli.add_argument("--inputs", type=Path, required=True)
+    cli.add_argument("--mod", type=Path, default=MOD)
     args = cli.parse_args()
-    for rel, content in compile_catalogue(args.game).items():
-        file = MOD / rel
+    for rel, content in compile_catalogue(GameData(args.inputs, args.game)).items():
+        file = args.mod / rel
         if args.check:
             if not file.exists() or file.read_text("utf-8") != content:
                 raise SystemExit(f"Out of date: {rel}")

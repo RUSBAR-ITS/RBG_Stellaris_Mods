@@ -40,11 +40,7 @@ def trait_page_entry(index, leader_condition, prepare_tooltip):
 
 
 def localization_keys(game, language="english"):
-    result = {}
-    for path in sorted((game / "localisation" / language).rglob("*.yml")):
-        for key, value in re.findall(r'^\s*([^\s:#]+):\d*\s*"(.*?)"\s*(?:#.*)?$', path.read_text(encoding="utf-8-sig"), re.M):
-            result[key] = value
-    return result
+    return game.localization(language)
 
 
 def scoped_localization_keys(strings):
@@ -348,17 +344,20 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--game", type=Path, default=Path("E:/SteamLibrary/steamapps/common/Stellaris"))
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("--inputs", type=Path, required=True)
+    parser.add_argument("--mod", type=Path, default=MOD)
     args = parser.parse_args()
-    files = build(args.game)
+    from inputs import GameData
+    files = build(GameData(args.inputs, args.game))
     for relative, data in files.items():
-        path = MOD / relative
+        path = args.mod / relative
         if args.check:
             if not path.is_file() or path.read_bytes() != data:
                 raise SystemExit(f"Out of date: {relative}")
         else:
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(data)
-    stale = {p.relative_to(MOD).as_posix() for p in (MOD / "gfx/interface/icons/rb_le_traits").glob("*.dds")} - files.keys()
+    stale = {p.relative_to(args.mod).as_posix() for p in (args.mod / "gfx/interface/icons/rb_le_traits").glob("*.dds")} - files.keys()
     if stale:
         raise SystemExit(f"Obsolete generated icons: {sorted(stale)}")
     print(f"{len(files)} generated files, including {sum(p.endswith('.dds') for p in files)} unique composite icons")

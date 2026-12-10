@@ -1,0 +1,135 @@
+{
+  "source": "DOSSIER_MENU_REQUIREMENTS",
+  "themes": [
+    [
+      "scout observant commanding_presence artillerist shipbreaker corsair plunderer",
+      ""
+    ],
+    [
+      "wrecker juryrigger",
+      "opposites"
+    ],
+    [
+      "artillery_specialization carrier_specialization rocketry_specialization gunship_specialization",
+      "has_any_admiral_speciality"
+    ],
+    [
+      "archaeo_specialization energy_weapon_specialist",
+      ""
+    ],
+    [
+      "annihilator demolisher surgical_bombardment heavy_hitter hardy dreaded interrogator crusader iron_will",
+      ""
+    ],
+    [
+      "gale_speed armada_logistician trait_ruler_military_pioneer crew_trainer trait_ruler_from_the_ranks trait_ruler_recruiter",
+      ""
+    ],
+    [
+      "trait_ruler_fortifier border_guard home_guard guardian intimidator",
+      ""
+    ],
+    [
+      "martinet warden reinforcer conscripter",
+      ""
+    ],
+    [
+      "mining_focus generator_focus farming_focus forge_focus industrial_focus refinement_focus",
+      "has_any_governor_focus"
+    ],
+    [
+      "space_miner manufacturer assembler naturalist settler pop_focused distribution_lines collaborator",
+      ""
+    ],
+    [
+      "frontier_spirit cartographer trait_ruler_architectural_sense trait_ruler_investor cultural_focus reformer",
+      ""
+    ],
+    [
+      "slippery prospector tuner explorer_cloaking_focus",
+      ""
+    ],
+    [
+      "academic_dig_site_expert academic_minor_artifacts_expert academic_astral_rift_expert salvager",
+      ""
+    ],
+    [
+      "physics_focus society_focus engineering_focus",
+      "has_scientist_focus"
+    ],
+    [
+      "inquisitive maniacal science_communicator trait_ruler_expansionist",
+      ""
+    ],
+    [
+      "expertise_field_manipulation expertise_particles expertise_computing",
+      "is_specialist_researcher_physics"
+    ],
+    [
+      "expertise_biology expertise_new_worlds expertise_statecraft expertise_military_theory expertise_psionics expertise_archaeostudies",
+      "is_specialist_researcher_society"
+    ],
+    [
+      "expertise_materials expertise_propulsion expertise_voidcraft expertise_industry",
+      "is_specialist_researcher_engineering"
+    ],
+    [
+      "resolution_category_*",
+      ""
+    ],
+    [
+      "federal_*",
+      ""
+    ],
+    [
+      "consul_general overseer courtroom_training trait_ruler_deep_connections shadow_broker ambassador_*",
+      ""
+    ],
+    [
+      "adventurous_spirit",
+      ""
+    ],
+    [
+      "legendary_*",
+      ""
+    ]
+  ],
+  "subclasses": [
+    "subclass_scientist_explorer",
+    "subclass_scientist_scholar",
+    "subclass_scientist_governor",
+    "subclass_scientist_councilor",
+    "subclass_official_delegate",
+    "subclass_official_governor",
+    "subclass_official_diplomacy_councilor",
+    "subclass_official_economy_councilor",
+    "subclass_commander_admiral",
+    "subclass_commander_general",
+    "subclass_commander_governor",
+    "subclass_commander_councilor"
+  ],
+  "root_condition_by_rank": {
+    "leader_trait_maniacal_3": "OR = { has_leader_flag = renowned_materialist1 $CONDITION$ }"
+  },
+  "root_condition_by_family": {
+    "leader_trait_plunderer": "OR = { AND = { species = { has_trait = trait_reavers } is_xenophile = no is_pacifist = no } $CONDITION$ }",
+    "leader_trait_energy_weapon_specialist": "OR = { AND = { $CONDITION$ species = { is_species_class = EXD } } AND = { has_paragon_dlc = yes exists = event_target:beholder_leader is_same_species = event_target:beholder_leader } }"
+  },
+  "family_conditions": {
+    "leader_trait_iron_will": [
+      "has_shroud_dlc = yes",
+      "exists = event_target:mindwarden_enclave_species",
+      "is_same_species = event_target:mindwarden_enclave_species"
+    ]
+  },
+  "origin_routes": {
+    "origin_legendary_leader": {
+      "origins": [
+        "origin_legendary_leader",
+        "origin_legendary_leader_dictatorial",
+        "origin_legendary_leader_imperial"
+      ],
+      "recipient": "has_leader_flag = paragon_origin_legendary_leader"
+    }
+  }
+}

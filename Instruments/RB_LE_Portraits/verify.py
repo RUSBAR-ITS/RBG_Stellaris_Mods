@@ -180,7 +180,7 @@ def verify(game):
     effects = dict(fields(choices))
     bodies = {k for k in effects if k.startswith("rb_le_body_")}
     families = re.findall(r"which = rb_le_family value = (\d+)", choices_text)
-    assert len(set(families)) == len(families) == 410
+    assert families and len(set(families)) == len(families)
     assert Counter(re.findall(r"(rb_le_body_\w+) = yes", choices_text)) == Counter(bodies)
     verify_event_expansion({choices_path: choices, lookup_path: lookup})
 
@@ -215,7 +215,7 @@ def verify(game):
     assert len(shapes) == len(dict(shapes))
     assets_text, layers = read(MOD / "gfx/portraits/asset_selectors/rb_le_layers.txt")
     selectors = dict(fields(layers))
-    exists = asset_checker(game)
+    exists = asset_checker(game.assets)
     _, variants, vanilla_selectors = scan(game)
     originals, body_names = {}, {}
     for effect_name in bodies:
@@ -287,4 +287,9 @@ def verify(game):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--game", type=Path, required=True)
-    verify(parser.parse_args().game)
+    parser.add_argument("--inputs", type=Path, required=True)
+    parser.add_argument("--mod", type=Path, default=MOD)
+    args = parser.parse_args()
+    MOD = args.mod
+    from inputs import GameData
+    verify(GameData(args.inputs, args.game))

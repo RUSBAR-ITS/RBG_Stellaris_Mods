@@ -14,8 +14,8 @@ class TraitIcons:
         self.game = game
         self.files = files
         self.sprites = {}
-        for path in [*sorted((game / "interface/icons/traits").glob("*.gfx")), game / "interface/leaders.gfx"]:
-            for group in nodes(path):
+        for path in [*game.files("interface/icons/traits"), "interface/leaders.gfx"]:
+            for group in game.nodes(path):
                 if not isinstance(group, Assignment) or group.key.text.lower() != "spritetypes":
                     continue
                 for sprite in group.value.items:
@@ -26,9 +26,11 @@ class TraitIcons:
                     if "name" in data:
                         self.sprites[data["name"]] = data
         self.colors = {}
-        for path in (game / "common/named_colors").glob("*.txt"):
-            for name, rgba in re.findall(r"(\w+)\s*=?\s*\{\s*color\s*=\s*\{([\d\s]+)\}", path.read_text(encoding="utf-8-sig")):
-                self.colors[name] = tuple(map(int, rgba.split()))
+        for path in game.files("common/named_colors"):
+            for entry in game.nodes(path):
+                for field in entry.value.items:
+                    if field.key.text == "color":
+                        self.colors[entry.key.text] = tuple(int(v.text) for v in field.value.items)
         self.composites = {}
         self.registry = []
 
@@ -38,7 +40,7 @@ class TraitIcons:
         frame = int(desc.get("default_frame", 1))
         if "sprite_sheet_sprite_type" in desc:
             desc = self.sprites[desc["sprite_sheet_sprite_type"]]
-        with Image.open(self.game / desc["texturefile"]) as image:
+        with Image.open(self.game.assets / desc["texturefile"]) as image:
             img = image.convert("RGBA")
         count = int(desc.get("noofframes", 1))
         if count > 1:

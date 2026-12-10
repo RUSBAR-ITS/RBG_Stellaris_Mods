@@ -2,10 +2,15 @@
 
 ## Contents
 
+- [Build sources for 4.6.2](#build-sources-for-462)
 - [Decision and events](#decision-and-events)
 - [Target and navigation](#target-and-navigation)
 - [Leader details](#leader-details)
 - [Editing a leader](#editing-a-leader)
+
+## Build sources for 4.6.2
+
+The builder reads `gfx/portraits/asset_selectors/humanoid_05_female_clothes_01.txt` and uses the new outfits in its own selectors, choice menu and reverse lookup. Conditions from `common/zones/00_zones.txt`, including `zone_exotic_gases_volcanic`, buildings and colony features contribute to occupation availability. Trait definitions under `common/traits/` and expanded icon templates supply the values for `leader_trait_scholarium_investigator`, all three ranks of `leader_trait_legendary_military_knowledge` and contextual negative-trait layers. Read scopes and search keys are recorded in the [parser profile](../../Instruments/RB_LE_Build_Support/profile.json).
 
 ## Decision and events
 

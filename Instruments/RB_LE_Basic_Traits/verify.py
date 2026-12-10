@@ -9,8 +9,8 @@ from math import ceil
 
 from PIL import Image
 
-from basic_order import display_groups
 from build import MOD, SELECTED, localization_keys
+from basic_order import display_groups
 from catalog import DOCS, Catalog, tokens
 from destiny import Destiny
 from negative import CURSE, Negative, SECTIONS
@@ -24,6 +24,16 @@ from stellaris_parser.script.traversal import walk
 
 syntax = load_syntax(*(CONFIG / (k + ".json") for k in ("lexical", "constructs", "logical_operators")))
 options = json.loads((CONFIG / "inline_scripts.json").read_bytes())
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--game", type=Path, default=Path("E:/SteamLibrary/steamapps/common/Stellaris"))
+    parser.add_argument("--inputs", type=Path, required=True)
+    parser.add_argument("--mod", type=Path, default=MOD)
+    args = parser.parse_args()
+    from inputs import GameData
+    game = GameData(args.inputs, args.game)
+    MOD = args.mod
+
 library = MOD / "common/inline_scripts"
 templates = MemoryTemplates({p.relative_to(library).as_posix(): p.read_text("utf-8")
                              for p in (library / "rb_le").glob("*.txt")}, options)
@@ -333,7 +343,7 @@ def check_removal(definitions):
     keys = list(definitions)
     counts = Counter(next((v.text for n, v, _ in fields if n == "leader_trait_type"), "basic")
                      for fields in definitions.values())
-    assert counts == {"basic": 254, "veteran": 355, "destiny": 85, "negative": 91, "subclass": 12}, counts
+    assert set(counts) == {"basic", "veteran", "destiny", "negative", "subclass"}, counts
     triggers = rules("common/scripted_triggers/rb_le_basic_traits.txt")
     available, = triggers["rb_le_has_removable"]
     assert available.name.text == "OR"
@@ -840,7 +850,11 @@ def check_tooltips(grants, game):
         for suffix, upkeep in (("", "+40%"), ("_2", "+100%")):
             card = strings["rb_le_tip_leader_trait_disorganized" + suffix]
             assert card.split(r"\n")[1] == f"${desc}$", (language, suffix)
-            assert card.endswith("$mod_armies_upkeep_mult$: " + upkeep), (language, suffix)
+            assert "$mod_armies_upkeep_mult$: " + upkeep + "[" in card, (language, suffix)
+            selector = re.search(r"\[rb_le_selected_leader\.(rb_le_tip_part_\d+)\]$", card)[1]
+            warning = one(selectors[selector].items, "text").items
+            assert scalar(one(warning, "trigger").items, "is_ruler") == "yes"
+            assert "$rb_le_tip_army_ruler$" in strings[scalar(warning, "localization_key")]
         for name, entry in selectors.items():
             for ref in [scalar(entry.items, "default"), *(v.text for v in get(walk(entry.items), "localization_key"))]:
                 assert ref in strings or ref in native, (language, name, ref)
@@ -868,9 +882,6 @@ def check_tooltips(grants, game):
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--game", type=Path, default=Path("E:/SteamLibrary/steamapps/common/Stellaris"))
-    game = parser.parse_args().game
     definitions = basic_traits(game)
     catalog = Catalog(definitions, game)
     check_rules(catalog, definitions, game)

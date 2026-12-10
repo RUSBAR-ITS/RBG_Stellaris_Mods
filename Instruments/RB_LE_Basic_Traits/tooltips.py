@@ -5,97 +5,15 @@ from decimal import Decimal
 from vanilla import leader_trait_fields, block, defined, fields, layers, render
 
 
-HEADINGS = {
-    "modifier": "ASSIGNMENT", "self_modifier": "LEADER", "country_modifier": "EMPIRE",
-    "councilor_modifier": "EMPIRE_EFFECTS_TXT", "fleet_modifier": "FLEET_EFFECTS_TXT",
-    "army_modifier": "ARMY_EFFECTS_TXT", "planet_modifier": "PLANET_EFFECTS_TXT",
-    "sector_modifier": "SECTOR_EFFECTS_TXT", "galcom_modifier": "GALCOM_EFFECTS_TXT",
-    "advocate_modifier": "ADVOCATE_EFFECTS_TXT", "federation_modifier": "FEDERATION_EFFECTS_TXT",
-    "background_planet_modifier": "BACKGROUND_PLANET_EFFECTS_TXT",
-}
+from vanilla import rule
 
-# Built-in modifiers whose localization key differs from their script identifier.
-ALIASES = {
-    "all_technology_research_speed": "MOD_COUNTRY_ALL_TECH_RESEARCH_SPEED",
-    "cohesion_ethics_penalty_mult": "MOD_FEDERATION_COHESION_ETHICS_PENALTY_MULT",
-    "councilor_exp_gain": "MOD_LEADER_COUNCILOR_EXP_GAIN",
-    "envoys_add": "MOD_COUNTRY_ENVOYS_ADD", "modify_species_cost_mult": "MOD_COUNTRY_MODIFY_SPECIES_COST_MULT",
-    "num_tech_alternatives_add": "MOD_COUNTRY_NUM_TECH_ALTERNATIVES_ADD",
-    "pop_ethics_shift_speed_mult": "MOD_POP_ETHICS_SHIFT_SPEED",
-    "science_ship_survey_speed": "MOD_SHIP_SCIENCE_SURVEY_SPEED",
-    "ship_anomaly_research_speed_mult": "MOD_SHIP_ANOMALY_RESEARCH_SPEED",
-    "ship_emergency_ftl_mult": "MOD_SHIP_EMERGENCY_FTL", "species_leader_exp_gain": "MOD_LEADER_SPECIES_EXP_GAIN",
-    "cohesion_add": "MOD_FEDERATION_COHESION_ADD",
-    "federation_naval_cap_contribution_mult": "MOD_COUNTRY_FEDERATION_NAVAL_CAP_CONTRIBUTION_MULT",
-    "monthly_loyalty_from_subjects": "MOD_MONTHLY_LOYALTY_GAIN_FROM_SUBJECTS",
-    "rare_tech_draw_chance_mult": "MOD_COUNTRY_RARE_TECH_DRAW_CHANCE",
-    "rare_tech_research_speed_mult": "MOD_COUNTRY_RARE_TECH_RESEARCH_SPEED",
-    "research_sharing_mult": "MOD_COUNTRY_RESEARCH_SHARING_MULT",
-    "science_ship_survey_speed_uninhabitable": "MOD_SHIP_SCIENCE_SURVEY_SPEED_UNINHABITABLE",
-    "ship_anomaly_generation_chance_mult_uninhabitable": "MOD_SHIP_ANOMALY_GENERATION_CHANCE_UNINHABITABLE",
-    "ship_anomaly_research_speed_mult_uninhabitable": "MOD_SHIP_ANOMALY_RESEARCH_SPEED_UNINHABITABLE",
-    "terraform_speed_mult": "MOD_COUNTRY_TERRAFORM_SPEED_MULT",
-}
+HEADINGS = rule("tooltips")["headings"]
+ALIASES = rule("tooltips")["aliases"]
+FRACTIONS = rule("tooltips")["fractions"]
+PERCENT_POINTS = rule("tooltips")["percent_points"]
+REGEN_RATINGS = rule("tooltips")["regen_ratings"]
+NOTES = rule("tooltips")["notes"]
 
-FRACTIONS = set("""
-all_technology_research_speed army_health army_morale council_agenda_progress_speed councilor_exp_gain
-pop_cat_ruler_happiness pop_citizen_happiness pop_government_ethic_attraction pop_happiness pop_political_power
-science_ship_survey_speed ship_armor_hardening_add ship_capture_chance_add ship_shield_hardening_add
-ship_size_damage_factor ship_weapon_damage shroud_delve_cooldown species_leader_exp_gain
-country_society_tech_research_speed country_trust_growth create_debris_chance intel_gain_speed
-planet_orbital_bombardment_damage pop_cat_ruler_political_power science_ship_survey_speed_uninhabitable
-ship_anomaly_generation_chance_mult_uninhabitable ship_anomaly_research_speed_mult_uninhabitable
-scientist_exp_gain ship_steal_defeated_ship_chance
-""".split())
-PERCENT_POINTS = {"ship_accuracy_add", "ship_evasion_add", "ship_tracking_add"}
-REGEN_RATINGS = {"ship_hull_regen_add_perc", "ship_armor_regen_add_perc", "ship_shield_regen_add_perc"}
-
-NOTES = {
-    "english": {
-        "rb_le_tip_disorganized_desc": "$leader_trait_disorganized_desc$",
-        "rb_le_remove_result": "Removes this trait and its ongoing effects. Earlier ranks are not restored.",
-        "rb_le_remove_age_job": "The leader keeps their current age and previous occupation.",
-        "rb_le_remove_job": "The leader keeps their previous occupation.",
-        "rb_le_remove_history": "Any entry already recorded in the empire timeline remains.",
-        "rb_le_remove_delayed": "The event scheduled when this trait was gained remains scheduled.",
-        "rb_le_tip_fleet_ruler": "Fleet bonuses apply while commanding a fleet. They are inactive while this leader is ruler.",
-        "rb_le_tip_army_ruler": "Army bonuses require a field command. They are inactive while this leader is ruler.",
-        "rb_le_tip_command_ruler": "Fleet and army bonuses apply to the forces this leader commands. They are inactive while this leader is ruler.",
-        "rb_le_tip_governor_ruler": "Governor bonuses require an appointment to govern a colony. They are inactive while this leader is ruler.",
-        "rb_le_tip_science_ruler": "Ship bonuses require command of a science ship. They are inactive while this leader is ruler.",
-        "rb_le_tip_personal_ruler": "The vanilla icon marks this leader as ruler. The personal modifier applies to the leader directly.",
-        "rb_le_tip_no_active": "The conditions for this trait’s bonuses are currently unmet.",
-        "rb_le_tip_council": "Council bonuses apply when this leader holds a seat on the Council.",
-        "rb_le_tip_spare_organs": "This leader has already used the extra life granted by $trait_spare_organs$.",
-        "rb_le_tip_other_councilors": "Requires another $leader_trait_golden_generation$ councilor.",
-        "rb_le_tip_oath": "The fleet bonus uses the empire’s current oath count. Only the original Revenant can increase it.",
-        "rb_le_tip_deep_scan": "Only the original naturalist unlocks these deep scanning abilities.",
-        "rb_le_tip_trophies": "Only the original champion can recover trophies.",
-        "rb_le_tip_memories": "Memory recovery belongs to the princess’s storyline. A regular delegate gains no numerical bonus.",
-    },
-    "russian": {
-        "rb_le_tip_disorganized_desc": "Под командованием этого лидера войска действуют скорее как банда, чем как настоящая армия.",
-        "rb_le_remove_result": "Черта будет снята, её постоянные эффекты прекратятся. Предыдущие ранги не восстанавливаются.",
-        "rb_le_remove_age_job": "Текущий возраст и прежняя профессия лидера сохранятся.",
-        "rb_le_remove_job": "Прежняя профессия лидера сохранится.",
-        "rb_le_remove_history": "Уже сделанная запись в летописи державы сохранится.",
-        "rb_le_remove_delayed": "Событие, запланированное при получении черты, останется в очереди.",
-        "rb_le_tip_fleet_ruler": "Бонусы действуют при командовании флотом. Пока лидер занимает пост правителя, флот их не получает.",
-        "rb_le_tip_army_ruler": "Бонусы действуют при командовании армией. Пока лидер занимает пост правителя, армия их не получает.",
-        "rb_le_tip_command_ruler": "Бонусы получает флот или армия под командованием лидера. На посту правителя эти бонусы не действуют.",
-        "rb_le_tip_governor_ruler": "Бонусы губернатора действуют при управлении колонией. На посту правителя эти бонусы не действуют.",
-        "rb_le_tip_science_ruler": "Корабельные бонусы действуют, когда учёный командует научным кораблём. На посту правителя эти бонусы не действуют.",
-        "rb_le_tip_personal_ruler": "Ванильный значок отмечает, что лидер занимает пост правителя. Личный модификатор действует на самого лидера.",
-        "rb_le_tip_no_active": "Сейчас условия для действия бонусов этой черты не выполнены.",
-        "rb_le_tip_council": "Бонусы совета действуют, когда лидер занимает должность в совете.",
-        "rb_le_tip_spare_organs": "Лидер уже использовал дополнительную жизнь, которую даёт черта «$trait_spare_organs$».",
-        "rb_le_tip_other_councilors": "Требуется ещё один член совета с чертой «$leader_trait_golden_generation$».",
-        "rb_le_tip_oath": "Бонус флота зависит от текущего счётчика клятвы державы. Увеличивать его может только исходный носитель черты.",
-        "rb_le_tip_deep_scan": "Эти возможности глубокого сканирования открывает только исходный натуралист.",
-        "rb_le_tip_trophies": "Добывать трофеи может только исходный чемпион.",
-        "rb_le_tip_memories": "Восстановление памяти связано с историей принцессы. У обычного делегата эта черта не даёт числового бонуса.",
-    },
-}
 SELECTED = "event_target:rb_le_selected_leader"
 
 
@@ -111,8 +29,10 @@ class TraitTooltips:
         self.conditions = {}
         self.scoped_keys = set()
         self.constants = {}
-        for path in sorted((game / "common/scripted_variables").glob("*.txt")):
-            self.constants.update(re.findall(r"^\s*(@\w+)\s*=\s*(-?[\d.]+)\b", path.read_text("utf-8-sig"), re.M))
+        for path in game.files("common/scripted_variables"):
+            for entry in game.entries(path):
+                if isinstance(entry, list) and entry[0] == "=" and entry[1].startswith("@") and isinstance(entry[3], str):
+                    self.constants[entry[1]] = entry[3]
 
     def reference(self, key):
         assert key in self.loc or key in NOTES["english"], key

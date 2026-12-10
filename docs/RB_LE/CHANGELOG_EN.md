@@ -2,6 +2,8 @@
 
 ## Contents
 
+- [Version 1.1.0](#version-110)
+- [Preparation for Stellaris 4.6.2](#preparation-for-stellaris-462)
 - [Dossier menu design](#dossier-menu-design)
 - [Artwork in progress](#artwork-in-progress)
 - [Version 1.0.0](#version-100)
@@ -43,6 +45,17 @@
 - [Version 0.0.2](#version-002)
 - [Version 0.0.1](#version-001)
 - [Vanilla research](#vanilla-research)
+
+## Version 1.1.0
+
+- Rebuilt trait, occupation and portrait catalogues for Stellaris 4.6.2 (9281). Two elf ruler outfits add 94 humanoid appearance combinations.
+- Occupation sources now account for the volcanic exotic-gas zone and current construction requirements. Updated four trait cards, a conditional scientist description and negative-trait ruler icon variants.
+- Added a reproducible shared-parser build with JSON rules, a version comparison and a separate candidate package. [Build guide](../../Instruments/RB_LE_Build_Support/README_EN.md)
+- A playtest on 4.6.2 confirmed that edited human and arthropoid appearances could be applied and recognized. The session log contained no Leader Editor errors. The release uses the game files from the tested 1.0.1 build with the descriptor version raised to 1.1.0.
+
+## Preparation for Stellaris 4.6.2
+
+Drafted requirements for a full rebuild using the shared parser. The draft covers JSON authoring rules, portrait comparison down to individual layer variants, and review of changes affecting menus, occupations and tooltips. [Draft requirements](../../Instruments/RB_LE_Build_Support/TZ_EN.md)
 
 ## Dossier menu design
 

@@ -7,13 +7,7 @@
 
 ## Build
 
-Run these commands from the repository root in the [Stellaris parser environment](../Stellaris_Parser/README_EN.md). The build targets Stellaris 4.6.0. It reads the installed game and writes four text files to `RB_LE/mod`. Players only need the generated definitions, menu scripts and localization.
-
-```powershell
-python -B Instruments/RB_LE_Portraits/build.py --game E:/SteamLibrary/steamapps/common/Stellaris
-python -B Instruments/RB_LE_Portraits/build.py --game E:/SteamLibrary/steamapps/common/Stellaris --check
-python -B Instruments/RB_LE_Portraits/verify.py --game E:/SteamLibrary/steamapps/common/Stellaris
-```
+The four catalogue files are generated from expanded definition JSON and `portraits.json`. The full build runs compilation and verification in a separate candidate directory. DDS checks use the installed game and its DLC. [Running the build](../RB_LE_Build_Support/README_EN.md)
 
 The mod’s portrait definitions and layer selectors live under `gfx/portraits`. In `common/scripted_effects`, `rb_le_portrait_lookup.txt` identifies appearances and `rb_le_portrait_choices.txt` sets the sample parameters. The catalogue draws from vanilla species designer sets, regular robots and uplifted presapients. Leader and ruler rules determine the phenotypes for each gender. Controls list distinct DDS files in declaration order. Switching phenotype preserves shared assets and the selected eye colour for modern humans.
 

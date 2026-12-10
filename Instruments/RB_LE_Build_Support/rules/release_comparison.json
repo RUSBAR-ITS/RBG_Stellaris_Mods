@@ -1,0 +1,235 @@
+{
+  "source": "Byte-level comparison of Leader Editor 1.0.0 and 1.1.0 built from Stellaris 4.6.2 (9281). Descriptions apply only to the listed pairs of hashes.",
+  "reasons": {
+    "header": "Only the generator and target game version in the file header changed.",
+    "occupation_sources": "Recomputed buildability from the current providers, including the volcanic exotic-gas zone, fumarole and prerequisites of upgraded Fallen Empire buildings.",
+    "occupations": "Regenerated occupation availability from source scopes and multipliers, including the volcanic zone as a miner provider.",
+    "outfit_layers": "Two additional textures from the female elf selector now have single-texture preview selectors.",
+    "appearance": "The two additional outfits produce 94 more full humanoid appearances.",
+    "portrait_choices": "The elf selector now has eight outfits; regenerated outfit indexes and selection effects.",
+    "portrait_lookup": "Regenerated reverse lookup to recognize the expanded outfit list and its appearance indexes.",
+    "ruler_icon": "Additional negative-trait texture for the ruler context derived from the class-dependent vanilla icon layer.",
+    "sprites": "Bound the new negative-trait textures to sprites.",
+    "icon_bindings": "Select the class-dependent negative-trait icon for the edited leader.",
+    "tooltips": "Added the conditional scientist description binding using the resolved localized text.",
+    "localization": "Updated Scholarium and Legendary Military Knowledge values, conditional description and contextual negative-trait icon references.",
+    "descriptor": "Updated the release version from 1.0.0 to 1.1.0."
+  },
+  "files": {
+    "common/inline_scripts/rb_le/occupation_candidates.txt": {
+      "before": "6918555111b19924fc7c3cb481c851ea04a016109891defa938aa272178affee",
+      "after": "994c98d02ce85fc0249c0a13b8898b9d3cc5cc5e3bb89efbda44ab3e4b0b3f39",
+      "reason": "header"
+    },
+    "common/inline_scripts/rb_le/occupation_dispatch.txt": {
+      "before": "b23c755004e8e769d762191a7d7438f0382d6cbf0ab7903cfcbb33afd7ab37b8",
+      "after": "2c9deb8c8d046ce641db5674c7a3ed43c1e1146dbe78362d38e9ad11f2cc31b3",
+      "reason": "header"
+    },
+    "common/inline_scripts/rb_le/occupation_labels.txt": {
+      "before": "7160b473c1b047d09cd5cb2d28c6694ae3e1bdfc2eaa1c826be4974dc273ee2f",
+      "after": "8d434e6d2f05417925212b8fc11147454591ba5ccaa94a9765e8bb246895b4af",
+      "reason": "header"
+    },
+    "common/script_values/rb_le_occupation_limits.txt": {
+      "before": "cb8ee2a82c9eafa08b02393c73fa7630f464036733cf8d9803b294ff667e0eb8",
+      "after": "73460522d637beb92d7e6a3c1a3c21f38f23615ef7b2cca627422c9af75bfdb2",
+      "reason": "header"
+    },
+    "common/scripted_effects/rb_le_portrait_choices.txt": {
+      "before": "2a08eb677aa8454be5fd0112ad66b88261ef21a106ba3fccc86af5d0edf4e0f3",
+      "after": "06ae91f7d109e18244c97d168ccc0b8c429efc29a5375d90c3d162aaf72c1ccc",
+      "reason": "portrait_choices"
+    },
+    "common/scripted_effects/rb_le_portrait_lookup.txt": {
+      "before": "aee64337bd7c8bca2129d43e8e020978ff1719a313e8e5a2789269b440fc1800",
+      "after": "c9b357f583ae6001395052d83ef4058a07708f612572c63d282ae801ac4dc888",
+      "reason": "portrait_lookup"
+    },
+    "common/scripted_loc/rb_le_basic_traits.txt": {
+      "before": "d85d2cd542c765afe5de40c5f9dd91840162056a5dc48b3caeaaf672fc59ecdc",
+      "after": "18a5e6a537502ae4a30e0f0535fde882ee9a50bfc4bae1c4edd3d69413477406",
+      "reason": "icon_bindings"
+    },
+    "common/scripted_loc/rb_le_trait_tooltips.txt": {
+      "before": "70f3a10543bd16286278dede1d57267567ed7269d93a8f77cadcfbb1d8716847",
+      "after": "7ea7eb2310af96f75ad20f46cd0c4b2cf3948ab78e3383763317d19bb03a3e0e",
+      "reason": "tooltips"
+    },
+    "common/scripted_triggers/rb_le_occupation_sources.txt": {
+      "before": "fa6494b3e7f9dcefc03762b55c54a98b4f5052449f3aed226b4798da9ea53560",
+      "after": "5e9ac238d38c6d51b599bae4e688c90dbea29a88ccb5f6da6b01d653dc95d72e",
+      "reason": "occupation_sources"
+    },
+    "common/scripted_triggers/rb_le_occupations.txt": {
+      "before": "8bf702ccf571877b4238a3ffedfb19f856142ab159085c1338b997028f65d6b2",
+      "after": "d6bbf99e393e5211ed5c892c831d63c5b4ead021cb3164a59a69c97772d84883",
+      "reason": "occupations"
+    },
+    "descriptor.mod": {
+      "before": "60e47b68d9cbc261ef12a9d5e273c0575faff2d73bcdae551646793cca088e50",
+      "after": "a37d4d05df0ae96cba1c00f35a001e6f54542a19f7cfda9f5e1acf40c3db92ff",
+      "reason": "descriptor"
+    },
+    "gfx/interface/icons/rb_le_traits/rb_le_icon_leader_trait_armchair_commander_1.dds": {
+      "before": null,
+      "after": "9223e0b49ce567674cf82af207430b532a2f838b8368d929d4cf1d8b471c3eff",
+      "reason": "ruler_icon"
+    },
+    "gfx/interface/icons/rb_le_traits/rb_le_icon_leader_trait_armchair_commander_2_1.dds": {
+      "before": null,
+      "after": "1de31d8b13f88a22b9dcabf95e63cacd8c8664a8ff388b3cf0a773f7e4896ecb",
+      "reason": "ruler_icon"
+    },
+    "gfx/interface/icons/rb_le_traits/rb_le_icon_leader_trait_disorganized_1.dds": {
+      "before": null,
+      "after": "10360e22c5abaf28c913aa32ef65c8d4379689674fe321da4b822299b3a82fd9",
+      "reason": "ruler_icon"
+    },
+    "gfx/interface/icons/rb_le_traits/rb_le_icon_leader_trait_disorganized_2_1.dds": {
+      "before": null,
+      "after": "2c65554931d8cf99630abed09aee5c6fb8f4a72814c8c9fd78beeb86f9257e68",
+      "reason": "ruler_icon"
+    },
+    "gfx/interface/icons/rb_le_traits/rb_le_icon_leader_trait_hibernating_1.dds": {
+      "before": null,
+      "after": "59dd3475571518f90b7b49af5275719467c5e0a9773842e0c4a643722c7d7c36",
+      "reason": "ruler_icon"
+    },
+    "gfx/interface/icons/rb_le_traits/rb_le_icon_leader_trait_lethargic_1.dds": {
+      "before": null,
+      "after": "2623f13bbc839a2208e9a23336f509a40e11faf55404929ed6d10188635ea5d0",
+      "reason": "ruler_icon"
+    },
+    "gfx/interface/icons/rb_le_traits/rb_le_icon_leader_trait_lethargic_2_1.dds": {
+      "before": null,
+      "after": "03e21ac16ab1e1327073816dfa12c406c04be3093391b8caeeb3c5073fffc39e",
+      "reason": "ruler_icon"
+    },
+    "gfx/interface/icons/rb_le_traits/rb_le_icon_leader_trait_micromanager_1.dds": {
+      "before": null,
+      "after": "9652177a46fa206fafba9602d7c741ce449a7cf0f0a4f34efa927c5bfdb85937",
+      "reason": "ruler_icon"
+    },
+    "gfx/interface/icons/rb_le_traits/rb_le_icon_leader_trait_micromanager_2_1.dds": {
+      "before": null,
+      "after": "53f2c79a774b09a15f3aba1949299d782780036abb8421012f66c123fd007689",
+      "reason": "ruler_icon"
+    },
+    "gfx/interface/icons/rb_le_traits/rb_le_icon_leader_trait_nervous_1.dds": {
+      "before": null,
+      "after": "16a7c221049012c8c2f309db54875da13b421567c37eb7ac68ab780f0b1b482e",
+      "reason": "ruler_icon"
+    },
+    "gfx/interface/icons/rb_le_traits/rb_le_icon_leader_trait_nervous_2_1.dds": {
+      "before": null,
+      "after": "3c9e544f8f9ea197a245469b3dc17b33b5a2d14d5bb8b18b5a757bc83fb2ebe5",
+      "reason": "ruler_icon"
+    },
+    "gfx/interface/icons/rb_le_traits/rb_le_icon_leader_trait_neurotic_1.dds": {
+      "before": null,
+      "after": "7b81281716cf90e58a6bf7a944cfd1a416d2dbb4d29a8b0e83730a3c50dbe63b",
+      "reason": "ruler_icon"
+    },
+    "gfx/interface/icons/rb_le_traits/rb_le_icon_leader_trait_neurotic_2_1.dds": {
+      "before": null,
+      "after": "2005d9f93a630a52f56070ca38f75a42173fdafbfb7eefa04757f09572f1a3d3",
+      "reason": "ruler_icon"
+    },
+    "gfx/interface/icons/rb_le_traits/rb_le_icon_leader_trait_opinionated_1.dds": {
+      "before": null,
+      "after": "3f710d6ec885ccfe99dd8d78469ef85bb8e22d0fb22e31c3b521c81d7cbe1e35",
+      "reason": "ruler_icon"
+    },
+    "gfx/interface/icons/rb_le_traits/rb_le_icon_leader_trait_opinionated_2_1.dds": {
+      "before": null,
+      "after": "cc9b0bf1cbf7f9601d31ace5d243b819a3a1424c7b2e9004ddf8fb6295704f54",
+      "reason": "ruler_icon"
+    },
+    "gfx/interface/icons/rb_le_traits/rb_le_icon_leader_trait_reckless_1.dds": {
+      "before": null,
+      "after": "218e24b49e3180957264857e000746ea1fa5243b485019eccc5836162e8342fd",
+      "reason": "ruler_icon"
+    },
+    "gfx/interface/icons/rb_le_traits/rb_le_icon_leader_trait_reckless_2_1.dds": {
+      "before": null,
+      "after": "bbebadc9ec41cc78edd731dcf244203472bf474463d9badbc7a2fc68a6562d7e",
+      "reason": "ruler_icon"
+    },
+    "gfx/interface/icons/rb_le_traits/rb_le_icon_leader_trait_slipshod_1.dds": {
+      "before": null,
+      "after": "dd44333c0bbb1aea5c981e5212987bf7f045460dcf5d523ac30e54c1a8871769",
+      "reason": "ruler_icon"
+    },
+    "gfx/interface/icons/rb_le_traits/rb_le_icon_leader_trait_slipshod_2_1.dds": {
+      "before": null,
+      "after": "2db1b069dbc0788df8c959a8f4bc72e56c1fb3373f3b6549957d6ea4aa37809f",
+      "reason": "ruler_icon"
+    },
+    "gfx/interface/icons/rb_le_traits/rb_le_icon_leader_trait_slothful_1.dds": {
+      "before": null,
+      "after": "02366949bd8b23a3c817a62eeb25c7c42105f25709c3d864aeea7c03cfe45fce",
+      "reason": "ruler_icon"
+    },
+    "gfx/interface/icons/rb_le_traits/rb_le_icon_leader_trait_slothful_2_1.dds": {
+      "before": null,
+      "after": "82d0039f6845776421537c5dff070a50d3e8d04dd0c518a6505365cc4f633bb3",
+      "reason": "ruler_icon"
+    },
+    "gfx/interface/icons/rb_le_traits/rb_le_icon_leader_trait_traumatized_1.dds": {
+      "before": null,
+      "after": "99139627cdbb6822463421ec31665177fed97f03191b7696d4d6526bc58ea676",
+      "reason": "ruler_icon"
+    },
+    "gfx/interface/icons/rb_le_traits/rb_le_icon_leader_trait_traumatized_2_1.dds": {
+      "before": null,
+      "after": "79054dbf7b92d9879a522bb26b0d06add69350d533c58b615e0b3e6b994894ce",
+      "reason": "ruler_icon"
+    },
+    "gfx/interface/icons/rb_le_traits/rb_le_icon_leader_trait_uninspiring_1.dds": {
+      "before": null,
+      "after": "16eedbcde466aecc1fa22fbba21cf16ef758b828ea405b99d059cf495e1dbfa9",
+      "reason": "ruler_icon"
+    },
+    "gfx/interface/icons/rb_le_traits/rb_le_icon_leader_trait_uninspiring_2_1.dds": {
+      "before": null,
+      "after": "3c550ffad1c687b5b8d1ff5d0943c9649538542948b33fbad1af5dfe01f97afe",
+      "reason": "ruler_icon"
+    },
+    "gfx/interface/icons/rb_le_traits/rb_le_icon_leader_trait_victory_or_death_1.dds": {
+      "before": null,
+      "after": "9b352c8788975284aaa4cab2123a9847cc221747463001720b8033d23a1ae2d6",
+      "reason": "ruler_icon"
+    },
+    "gfx/interface/icons/rb_le_traits/rb_le_icon_leader_trait_victory_or_death_2_1.dds": {
+      "before": null,
+      "after": "db9569e8552d1615bcd31ab593cfb2fa43154679c179b0ddad4eae65456de74b",
+      "reason": "ruler_icon"
+    },
+    "gfx/portraits/asset_selectors/rb_le_layers.txt": {
+      "before": "0b7b7cb14ad5cd1ea2df503a0f7dd725d65e12302440af80bdf34cab5c299b5f",
+      "after": "2efc4088b5834afc6a4724b391a6fa0b89e4614a1bb01c8d91e56ee7f847a04c",
+      "reason": "outfit_layers"
+    },
+    "gfx/portraits/portraits/rb_le_appearances.txt": {
+      "before": "e6eb947d84d475d7ea137809e4ee274b5d54c8d4920cd68b19e9fd1edf81e8dc",
+      "after": "58ec0a1120c49d9ba8595c6eb7d8acf492e5d679437bab44c1a97f85174cb4e8",
+      "reason": "appearance"
+    },
+    "interface/rb_le_trait_texticons.gfx": {
+      "before": "83028b58179a8e50b27e904db4900cdc1f507b6b1666891019046e2ac2c6e1ec",
+      "after": "bf3bd1bf7cd8d7735a78432124f22aee9fbf7b5a14bca3a03af44e163639357a",
+      "reason": "sprites"
+    },
+    "localisation/english/rb_le_traits_l_english.yml": {
+      "before": "c957e97df912df1d544e51f9b10edffe09a35cd58146c242fbaa34e20b86f704",
+      "after": "9e26d5e7fe9103d13c099078d84b34838efe8a486351d38990fabf4be6ba9f92",
+      "reason": "localization"
+    },
+    "localisation/russian/rb_le_traits_l_russian.yml": {
+      "before": "2aa56bbe2c3272a401a259526a547a5edea998497b96c576aa7c8a2dfeb64005",
+      "after": "ab37e3e6598ae664ca8ff9642892695d9e52331849c0810dd2d14855b574859e",
+      "reason": "localization"
+    }
+  }
+}

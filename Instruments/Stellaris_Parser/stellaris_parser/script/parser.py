@@ -8,12 +8,13 @@ from .traversal import locate
 
 
 class Parser:
-    def __init__(self, source, syntax, specials=True):
+    def __init__(self, source, syntax, specials=True, *, implicit_blocks=()):
         self.source, self.syntax = source, syntax
         self.specials = specials
         self.lexer = Lexer(source, syntax)
         self.tokens = []
         self.pending = None
+        self.implicit_blocks = implicit_blocks
 
     def read(self, opaque=False):
         while (token := self.lexer.next_token(opaque)) is not None:
@@ -98,7 +99,8 @@ class Parser:
         if token.kind not in ("atom", "string", "formula"):
             self.source.fail("unexpected_token", f"Unexpected token: {token.raw}", token.span.start)
         following = self.peek()
-        if (root_block_rules and token.kind == "atom" and token.raw in root_block_rules
+        if (token.kind == "atom" and (token.raw in self.implicit_blocks or
+                                     (root_block_rules and token.raw in root_block_rules))
                 and following and following.kind == "open"):
             value = self.block(self.take())
             return Assignment(self.scalar(token), "=", value, self.span(token, value))
@@ -137,7 +139,7 @@ class Parser:
         return items, None
 
 
-def parse_source(source, syntax, specials=True, *, root_block_rules=None):
+def parse_source(source, syntax, specials=True, *, root_block_rules=None, implicit_blocks=()):
     from .metrics import ACTIVE
     from time import perf_counter
     metrics, start = ACTIVE.get(), perf_counter()
@@ -149,7 +151,7 @@ def parse_source(source, syntax, specials=True, *, root_block_rules=None):
     dynamic = source.call_id is not None
     if metrics:
         metrics.count('dynamic_parses' if dynamic else 'source_parses')
-    parser = Parser(source, syntax, specials)
+    parser = Parser(source, syntax, specials, implicit_blocks=implicit_blocks)
     try:
         items, _ = parser.sequence(root_block_rules=root_block_rules)
     except RecursionError:
@@ -163,7 +165,7 @@ def parse_source(source, syntax, specials=True, *, root_block_rules=None):
                     {"expansions": []})
 
 
-def parse_text(text, syntax, source_name=None, *, expansion=None, role="source", root="STELLARIS_ROOT"):
+def parse_text(text, syntax, source_name=None, *, expansion=None, role="source", root="STELLARIS_ROOT", implicit_blocks=()):
     from .traversal import walk
     if role not in ("source", "template"):
         raise ValueError(f"Unknown document role: {role}")
@@ -171,7 +173,7 @@ def parse_text(text, syntax, source_name=None, *, expansion=None, role="source",
     if expansion is not None:
         from .source_insertions import repair
         source = repair(source, syntax, expansion)
-    document = parse_source(source, syntax)
+    document = parse_source(source, syntax, implicit_blocks=implicit_blocks)
     if role == "template":
         return document
     if expansion is not None:
