@@ -2,8 +2,21 @@
 
 ## Contents
 
+- [Version 0.0.3](#version-003)
 - [Version 0.0.2](#version-002)
 - [Version 0.0.1](#version-001)
+
+## Version 0.0.3
+
+RB's Russian localisation file supplies three vanilla text overrides and two grammatical endings used by RE. Paths refer to Stellaris 4.6.2.
+
+| RB key | File and use |
+| --- | --- |
+| `horizon_needle_dive_no_destination_tt` | `localisation/russian/machine_age_l_russian.yml`. The dive action uses this failure tooltip in `common/scripted_actions/00_paragons.txt`. |
+| `MESSAGE_SUBJECT_REVOLT_COLLAPSE_TITLE` | `localisation/russian/unrest_l_russian.yml`. The notification in `common/message_types/00_message_types.txt` uses this title. |
+| `infernals.2535.desc` | `localisation/russian/infernals_events_l_russian.yml`, used by the event in `events/infernals_1_events.txt`. The `GetInterstellarRefugiaDesc2535` call selects a branch in `common/scripted_loc/14_scripted_loc_infernals.txt`. |
+| `end_ella` | Corrects the RE entry in `localisation/replace/grammar_rinfix_l_russian.yml`. Three RE tooltips for the `unrest.4200` event refer to this ending. |
+| `end_yokkla` | Required by RE's `cstorms.2295.desc.end.psionic_individual_robot` in `localisation/russian/cosmic_storms_l_russian.yml`. Two description variants are selected by `events/precursor_events_cosmic_storms.txt`. |
 
 ## Version 0.0.2
 

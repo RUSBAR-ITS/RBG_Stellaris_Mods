@@ -2,8 +2,21 @@
 
 ## Оглавление
 
+- [Версия 0.0.3](#версия-003)
 - [Версия 0.0.2](#версия-002)
 - [Версия 0.0.1](#версия-001)
+
+## Версия 0.0.3
+
+В собственном файле русской локализации RB появились три переопределения ванильных строк и два окончания, используемых переводом RE. Пути соответствуют Stellaris 4.6.2.
+
+| Ключ RB | Файл и место использования |
+| --- | --- |
+| `horizon_needle_dive_no_destination_tt` | `localisation/russian/machine_age_l_russian.yml`. Условие погружения использует подсказку в `common/scripted_actions/00_paragons.txt`. |
+| `MESSAGE_SUBJECT_REVOLT_COLLAPSE_TITLE` | `localisation/russian/unrest_l_russian.yml`. Заголовок уведомления задан в `common/message_types/00_message_types.txt`. |
+| `infernals.2535.desc` | `localisation/russian/infernals_events_l_russian.yml`, событие в `events/infernals_1_events.txt`. Вызов `GetInterstellarRefugiaDesc2535` использует ветви из `common/scripted_loc/14_scripted_loc_infernals.txt`. |
+| `end_ella` | Исправляет запись RE из `localisation/replace/grammar_rinfix_l_russian.yml`. Окончание используется в трёх вариантах подсказки события `unrest.4200` в RE. |
+| `end_yokkla` | Требуется русскому тексту RE `cstorms.2295.desc.end.psionic_individual_robot` в `localisation/russian/cosmic_storms_l_russian.yml`. Два варианта описания вызываются из `events/precursor_events_cosmic_storms.txt`. |
 
 ## Версия 0.0.2
 
