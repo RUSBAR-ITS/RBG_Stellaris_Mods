@@ -1,4 +1,4 @@
-# BPV Reborn — Configure Zone Rows Mode 2.0.0
+# BPV Reborn — Configure Zone Rows Mode 2.0.1
 
 ## Contents
 
@@ -8,7 +8,7 @@
 
 ## Choosing a profile
 
-For PIF_MZBS 2.0.1 and Stellaris v4.6.1, load CZRM after UI Overhaul Dynamic. CZRM reserves space in the interface. The game and MZBS settings determine how many zones and slots are available.
+For PIF_MZBS 2.1.0 and Stellaris v4.6.*, load CZRM after UI Overhaul Dynamic. CZRM reserves space in the interface. The game and MZBS settings determine how many zones and slots are available.
 
 | GUI profile | Specialization slots | City zone building slots | Building slots per specialization | Lower district building slots |
 |---|---:|---:|---:|---:|

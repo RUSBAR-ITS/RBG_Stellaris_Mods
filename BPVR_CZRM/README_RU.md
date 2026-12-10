@@ -1,4 +1,4 @@
-# BPV Reborn - Configure Zone Rows Mode 2.0.0
+# BPV Reborn - Configure Zone Rows Mode 2.0.1
 
 ## Оглавление
 
@@ -20,7 +20,7 @@
 
 ## Установка и выбор пресета
 
-Для Stellaris `v4.6.1` загрузите **UI Overhaul Dynamic**, затем **BPV Reborn - Configure Zone Rows Mode**. CZRM задаёт размеры окна планеты. Игровые настройки и PIF_MZBS 2.0.1 определяют количество доступных зон и зданий. [Журнал изменений](CHANGELOG_RU.md) · [English guide](README_EN.md)
+Для Stellaris `v4.6.*` загрузите **UI Overhaul Dynamic**, затем **BPV Reborn - Configure Zone Rows Mode**. CZRM задаёт размеры окна планеты. Игровые настройки и PIF_MZBS 2.1.0 определяют количество доступных зон и зданий. [Журнал изменений](CHANGELOG_RU.md) · [English guide](README_EN.md)
 
 По умолчанию активен `S05_G024_MS012_R020_default`. Это пять вторичных зон основного района, 24 здания в правительственной зоне, 12 зданий в каждой вторичной зоне и 20 зданий в каждой ресурсной или специализированной зоне.
 

@@ -4,6 +4,7 @@
 
 - [Presets and active configuration](#presets-and-active-configuration)
 - [Verification](#verification)
+- [Stellaris v4.6.2 update](#stellaris-v462-update)
 
 ## Presets and active configuration
 
@@ -26,3 +27,9 @@ Update both `README_PRESETS` guides with the active values, available options an
 - Check the five directory names, the target file path, the 100 variable names and each value against the selected limit. Verify that the active file is byte-identical to `020_buildings_default`.
 - Check active categories 01–03 against their respective defaults and verify the paths in both guides.
 - In game, check access to the last slot with the selected limit and a matching UI capacity. For the default, check the 20th slot in a regular resource specialization and a specialized arkship zone.
+
+## Stellaris v4.6.2 update
+
+For MZBS 2.1.0 and PIF 2.1.0, add `zone_exotic_gases_volcanic` to all five resource capacity presets. Set the PIF variable to the chosen capacity of 4, 8, 20, 40 or 60. The zone uses `district_melting_exotic_gases` as its `swap_type`. Keep the existing 17 districts configured for additional secondary slots.
+
+Prepare and verify the distribution directly in `PIF_MZBS/` with the standard 5/24/12/20 settings. Compare every active file with its `_default` preset and check all 137 capacity variables against PIF. The user playtests and publishes the standard configuration. Restore the personal 30/120/24/60 settings after the user confirms publication.

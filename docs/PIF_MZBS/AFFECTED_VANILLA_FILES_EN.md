@@ -9,7 +9,7 @@
 
 ## Secondary zone count
 
-MZBS 2.0.0 for Stellaris `v4.6.1` sets the slot sequence through PIF's `common/inline_scripts/pif/districts/<district>/zone_slots.txt` files. Each preset preserves the original district slots and adds copies of the last secondary slot. The paths below identify the original vanilla district definitions.
+MZBS 2.1.0 for Stellaris `v4.6.2` sets the slot sequence through PIF's `common/inline_scripts/pif/districts/<district>/zone_slots.txt` files. Each preset preserves the original district slots and adds copies of the last secondary slot. The paths below identify the original vanilla district definitions.
 
 **`common/districts/00_special_districts.txt`** (1)
 
@@ -51,7 +51,7 @@ MZBS 2.0.0 for Stellaris `v4.6.1` sets the slot sequence through PIF's `common/i
 
 ## Government zone capacity
 
-The presets set the listed zones' `max_buildings` field through PIF 2.0.0 variables. The active preset file contains the current values. [Active preset](../../PIF_MZBS/common/scripted_variables/000_piz_01_government_zone_capacity_variables.txt)
+The presets set the listed zones' `max_buildings` field through PIF 2.1.0 variables. The active preset file contains the current values. [Active preset](../../PIF_MZBS/common/scripted_variables/000_piz_01_government_zone_capacity_variables.txt)
 
 **`common/zones/00_zones.txt`** (1)
 
@@ -59,7 +59,7 @@ The presets set the listed zones' `max_buildings` field through PIF 2.0.0 variab
 
 ## Main district secondary zone capacity
 
-The presets set the listed zones' `max_buildings` field through PIF 2.0.0 variables. The active preset file contains the current values. [Active preset](../../PIF_MZBS/common/scripted_variables/000_piz_02_main_secondary_zone_capacity_variables.txt)
+The presets set the listed zones' `max_buildings` field through PIF 2.1.0 variables. The active preset file contains the current values. [Active preset](../../PIF_MZBS/common/scripted_variables/000_piz_02_main_secondary_zone_capacity_variables.txt)
 
 **`common/zones/00_zones.txt`** (16)
 
@@ -113,9 +113,9 @@ The presets set the listed zones' `max_buildings` field through PIF 2.0.0 variab
 
 ## Resource and specialized zone capacity
 
-The presets set the listed zones' `max_buildings` field through PIF 2.0.0 variables. The active preset file contains the current values. [Active preset](../../PIF_MZBS/common/scripted_variables/000_piz_03_resource_zone_capacity_variables.txt)
+The presets set the listed zones' `max_buildings` field through PIF 2.1.0 variables. The active preset file contains the current values. [Active preset](../../PIF_MZBS/common/scripted_variables/000_piz_03_resource_zone_capacity_variables.txt)
 
-**`common/zones/00_zones.txt`** (13)
+**`common/zones/00_zones.txt`** (14)
 
 - `zone_agrarian_anglers`
 - `zone_agrarian_urban`
@@ -123,6 +123,7 @@ The presets set the listed zones' `max_buildings` field through PIF 2.0.0 variab
 - `zone_betharian`
 - `zone_energy`
 - `zone_exotic_gases`
+- `zone_exotic_gases_volcanic`
 - `zone_food`
 - `zone_minerals`
 - `zone_minerals_physics`

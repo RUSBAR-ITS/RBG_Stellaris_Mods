@@ -6,6 +6,7 @@
 - [Lower card dimensions](#lower-card-dimensions)
 - [Documentation and version](#documentation-and-version)
 - [Verification](#verification)
+- [Compatibility with the 4.6 series](#compatibility-with-the-46-series)
 
 ## Profiles and active layout
 
@@ -48,3 +49,7 @@ Set `2.0.0` in `descriptor.mod` and the existing local `BPVR_CZRM.mod` launcher 
 - Independently verify the upper and lower grids, card heights, pitches, marker rows and scroll grid height for each profile. At viewport heights of 244 and 284, verify that the last building slot in the third row of cards can be reached, including for R = 60. Compare the shared widget layout with the previous release.
 - Check descriptor versions and paths, documentation links, contents and labels for worked examples.
 - In game, the user checks selection of slots 20 and 60 with the respective matching gameplay and GUI presets, scrolling to the final lower card, and access to the fifth specialization with the default profile.
+
+## Compatibility with the 4.6 series
+
+For CZRM 2.0.1, set `supported_version="v4.6.*"` and install an exact copy of `S05_G024_MS012_R020_default` in `BPVR_CZRM/interface/`. Keep all 500 profiles and the UI Overhaul Dynamic dependency. Cross-check the profiles against the MZBS 2.1.0 options and compare the active layout with the default. The user playtests both mods together on Stellaris v4.6.2 and publishes the default layout. Restore `S30_G120_MS024_R060` after the user confirms publication.

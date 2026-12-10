@@ -9,7 +9,7 @@
 
 ## Число вторичных зон
 
-MZBS 2.0.0 для Stellaris `v4.6.1` задаёт последовательность слотов через файлы PIF `common/inline_scripts/pif/districts/<district>/zone_slots.txt`. Каждый пресет сохраняет исходные слоты района и добавляет копии его последнего вторичного слота. Ниже приведены пути к исходным определениям районов в ванили.
+MZBS 2.1.0 для Stellaris `v4.6.2` задаёт последовательность слотов через файлы PIF `common/inline_scripts/pif/districts/<district>/zone_slots.txt`. Каждый пресет сохраняет исходные слоты района и добавляет копии его последнего вторичного слота. Ниже приведены пути к исходным определениям районов в ванили.
 
 **`common/districts/00_special_districts.txt`** (1)
 
@@ -51,7 +51,7 @@ MZBS 2.0.0 для Stellaris `v4.6.1` задаёт последовательно
 
 ## Вместимость правительственной зоны
 
-Пресеты меняют поле `max_buildings` перечисленных зон через переменные PIF 2.0.0. Значения активной конфигурации приведены в файле пресета. [Активный пресет](../../PIF_MZBS/common/scripted_variables/000_piz_01_government_zone_capacity_variables.txt)
+Пресеты меняют поле `max_buildings` перечисленных зон через переменные PIF 2.1.0. Значения активной конфигурации приведены в файле пресета. [Активный пресет](../../PIF_MZBS/common/scripted_variables/000_piz_01_government_zone_capacity_variables.txt)
 
 **`common/zones/00_zones.txt`** (1)
 
@@ -59,7 +59,7 @@ MZBS 2.0.0 для Stellaris `v4.6.1` задаёт последовательно
 
 ## Вместимость вторичных зон основного района
 
-Пресеты меняют поле `max_buildings` перечисленных зон через переменные PIF 2.0.0. Значения активной конфигурации приведены в файле пресета. [Активный пресет](../../PIF_MZBS/common/scripted_variables/000_piz_02_main_secondary_zone_capacity_variables.txt)
+Пресеты меняют поле `max_buildings` перечисленных зон через переменные PIF 2.1.0. Значения активной конфигурации приведены в файле пресета. [Активный пресет](../../PIF_MZBS/common/scripted_variables/000_piz_02_main_secondary_zone_capacity_variables.txt)
 
 **`common/zones/00_zones.txt`** (16)
 
@@ -113,9 +113,9 @@ MZBS 2.0.0 для Stellaris `v4.6.1` задаёт последовательно
 
 ## Вместимость ресурсных и специализированных зон
 
-Пресеты меняют поле `max_buildings` перечисленных зон через переменные PIF 2.0.0. Значения активной конфигурации приведены в файле пресета. [Активный пресет](../../PIF_MZBS/common/scripted_variables/000_piz_03_resource_zone_capacity_variables.txt)
+Пресеты меняют поле `max_buildings` перечисленных зон через переменные PIF 2.1.0. Значения активной конфигурации приведены в файле пресета. [Активный пресет](../../PIF_MZBS/common/scripted_variables/000_piz_03_resource_zone_capacity_variables.txt)
 
-**`common/zones/00_zones.txt`** (13)
+**`common/zones/00_zones.txt`** (14)
 
 - `zone_agrarian_anglers`
 - `zone_agrarian_urban`
@@ -123,6 +123,7 @@ MZBS 2.0.0 для Stellaris `v4.6.1` задаёт последовательно
 - `zone_betharian`
 - `zone_energy`
 - `zone_exotic_gases`
+- `zone_exotic_gases_volcanic`
 - `zone_food`
 - `zone_minerals`
 - `zone_minerals_physics`

@@ -2,6 +2,7 @@
 
 ## Contents
 
+- [2.0.1](#201)
 - [2.0.0](#200)
 - [1.1.10](#1110)
 - [1.1.9](#119)
@@ -15,6 +16,10 @@
 - [1.1.1](#111)
 - [1.1.0](#110)
 - [Unreleased](#unreleased)
+
+## 2.0.1
+
+- Declared Stellaris `v4.6.*` support and selected `S05_G024_MS012_R020_default` as the release layout, matching the MZBS 2.1.0 defaults.
 
 ## 2.0.0
 

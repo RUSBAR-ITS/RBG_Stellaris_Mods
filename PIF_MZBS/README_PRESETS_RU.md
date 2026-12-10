@@ -15,7 +15,7 @@
 
 ## Порядок загрузки
 
-MZBS `2.0.1` относится к категории `Gameplay` и требует Planetary Infrastructure Framework (PIF) `2.0.0` для Stellaris `v4.6.1`. Пресеты меняют число вторичных зон в районах и максимальное количество зданий в отдельных зонах.
+MZBS `2.1.0` относится к категории `Gameplay` и требует Planetary Infrastructure Framework (PIF) `2.1.0` для Stellaris `v4.6.2`. Пресеты меняют число вторичных зон в районах и максимальное количество зданий в отдельных зонах.
 
 ```txt
 Planetary Infrastructure Framework
@@ -55,7 +55,7 @@ PIF - More Secondary Zones and Building Slots
 | [`040_buildings`](_presets/04_resource_zone_capacity/040_buildings/common) | 40 | 10 |
 | [`060_buildings`](_presets/04_resource_zone_capacity/060_buildings/common) | 60 | 15 |
 
-В BPVR_CZRM 2.0.0 выберите профиль с таким же значением R. Профили R020 вмещают 20 зданий в пяти рядах, R060 — 60 зданий в пятнадцати.
+В BPVR_CZRM 2.0.1 выберите профиль с таким же значением R. Профили R020 вмещают 20 зданий в пяти рядах, R060 — 60 зданий в пятнадцати.
 
 ## Как переключить пресет
 
@@ -84,7 +84,7 @@ _presets/04_resource_zone_capacity/020_buildings_default/common
 
 Пресеты вместимости намеренно лежат в файлах с префиксом `000_piz_`.
 
-Stellaris использует первое загруженное объявление scripted variable. Благодаря префиксу `000_piz_` игра читает значения пресета раньше значений по умолчанию из `pif_zones_variables.txt` в PIF 2.0.0.
+Stellaris использует первое загруженное объявление scripted variable. Благодаря префиксу `000_piz_` игра читает значения пресета раньше значений по умолчанию из `pif_zones_variables.txt` в PIF 2.1.0.
 
 Если в `error.log` остаются предупреждения о повторе переменных, они должны указывать на PIF-файлы. Если они указывают на `000_piz_*` файлы, значит пресет загрузился недостаточно рано.
 

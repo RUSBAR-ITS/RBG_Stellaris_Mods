@@ -2,12 +2,19 @@
 
 ## Contents
 
+- [2.1.0](#210)
 - [2.0.1](#201)
 - [2.0.0](#200)
 - [1.0.0](#100)
 - [0.1.1](#011)
 - [0.1.0](#010)
 - [Documentation update](#documentation-update)
+
+## 2.1.0
+
+- Added Fumarole Gas Capture to all five resource capacity presets for Stellaris `v4.6.2` and PIF 2.1.0. The presets cover 101 resource and specialized zones and 137 zones in total.
+- Selected the release defaults of 5 secondary zones, 24 government buildings, 12 buildings per main secondary zone and 20 per resource zone.
+- Restored the personal 30/120/24/60 presets for local play after publication. Fumarole Gas Capture also has capacity for 60 buildings.
 
 ## 2.0.1
 

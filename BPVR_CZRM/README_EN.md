@@ -1,6 +1,6 @@
-# BPV Reborn - Configure Zone Rows Mode 2.0.0
+# BPV Reborn - Configure Zone Rows Mode 2.0.1
 
-Planet View layout for Stellaris `v4.6.1` and **UI Overhaul Dynamic**. The active profile matches the PIF_MZBS 2.0.1 defaults: 5 secondary zones, 24 government buildings, 12 buildings per main secondary zone and 20 per resource or specialized zone. [Preset index](PIF_PRESET_INDEX_EN.md) · [Русское руководство](README_RU.md)
+Planet View layout for Stellaris `v4.6.*` and **UI Overhaul Dynamic**. The active profile matches the PIF_MZBS 2.1.0 defaults: 5 secondary zones, 24 government buildings, 12 buildings per main secondary zone and 20 per resource or specialized zone. [Preset index](PIF_PRESET_INDEX_EN.md) · [Русское руководство](README_RU.md)
 
 This mod changes the **interface layout only**. It gives Planet View enough UI space to display larger BPV-style zone and building-slot layouts, but it does not add districts, zones, buildings, or building slots by itself. Game data and other mods still decide what actually exists.
 
@@ -61,7 +61,7 @@ This mod changes the **interface layout only**. It gives Planet View enough UI s
 
 Required:
 
-1. Stellaris `v4.6.1`
+1. Stellaris `v4.6.*`
 2. UI Overhaul Dynamic for Stellaris 4.6
 3. This mod loaded after UI Overhaul Dynamic
 
@@ -392,7 +392,7 @@ Examples:
 
 ## Configuration presets
 
-Vanilla, Expanded and Huge below are custom worked examples. The 500 selectable MZBS combinations are listed in the [2.0.0 preset index](PIF_PRESET_INDEX_EN.md). They keep the horizontal layout stable and change only the number of rows.
+Vanilla, Expanded and Huge below are custom worked examples. The 500 selectable MZBS combinations are listed in the [2.0.1 preset index](PIF_PRESET_INDEX_EN.md). They keep the horizontal layout stable and change only the number of rows.
 
 The `*_TARGET_COUNT` values are calculation helpers for this guide. The game UI uses the active row and column values in `zz_bpv_planet_view.gui`.
 
@@ -1046,7 +1046,7 @@ Then repeat the testing checklist above.
 
 ## PIF gameplay preset compatibility
 
-The 500 visual profiles match the four preset categories in PIF_MZBS 2.0.1. Choose your combination of secondary zone count (S), government capacity (G), main secondary capacity (MS) and resource capacity (R). Copy that profile's `interface` directory into the CZRM root, replace `zz_bpv_planet_view.gui` and restart Stellaris. Restoring the default uses the same steps with `S05_G024_MS012_R020_default`. [All 500 profiles and dimensions](PIF_PRESET_INDEX_EN.md)
+The 500 visual profiles match the four preset categories in PIF_MZBS 2.1.0. Choose your combination of secondary zone count (S), government capacity (G), main secondary capacity (MS) and resource capacity (R). Copy that profile's `interface` directory into the CZRM root, replace `zz_bpv_planet_view.gui` and restart Stellaris. Restoring the default uses the same steps with `S05_G024_MS012_R020_default`. [All 500 profiles and dimensions](PIF_PRESET_INDEX_EN.md)
 
 | R | Building rows | Lower card height | Card pitch | Marker rows | Scroll grid height |
 |---:|---:|---:|---:|---:|---:|

@@ -15,7 +15,7 @@
 
 ## Load order
 
-MZBS `2.0.1` is a `Gameplay` mod that requires Planetary Infrastructure Framework (PIF) `2.0.0` for Stellaris `v4.6.1`. Its presets control how many secondary zones a district has and how many buildings each zone can hold.
+MZBS `2.1.0` is a `Gameplay` mod that requires Planetary Infrastructure Framework (PIF) `2.1.0` for Stellaris `v4.6.2`. Its presets control how many secondary zones a district has and how many buildings each zone can hold.
 
 ```txt
 Planetary Infrastructure Framework
@@ -55,7 +55,7 @@ With the default presets, an arkship's urban district has one government zone an
 | [`040_buildings`](_presets/04_resource_zone_capacity/040_buildings/common) | 40 | 10 |
 | [`060_buildings`](_presets/04_resource_zone_capacity/060_buildings/common) | 60 | 15 |
 
-In BPVR_CZRM 2.0.0, select a profile with the matching R value. R020 fits 20 buildings in five rows and R060 fits 60 buildings in fifteen.
+In BPVR_CZRM 2.0.1, select a profile with the matching R value. R020 fits 20 buildings in five rows and R060 fits 60 buildings in fifteen.
 
 ## How to switch presets
 
@@ -84,7 +84,7 @@ _presets/04_resource_zone_capacity/020_buildings_default/common
 
 This mod intentionally stores capacity presets in files starting with `000_piz_`.
 
-Stellaris uses the first scripted variable declaration it loads. The `000_piz_` prefix makes the game read the preset values before the defaults in PIF 2.0.0's `pif_zones_variables.txt`.
+Stellaris uses the first scripted variable declaration it loads. The `000_piz_` prefix makes the game read the preset values before the defaults in PIF 2.1.0's `pif_zones_variables.txt`.
 
 Expected duplicate-variable warnings, if present, must point to PIF files. If duplicate-variable warnings point to `000_piz_*` files, the preset did not load early enough.
 

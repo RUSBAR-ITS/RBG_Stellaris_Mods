@@ -1,4 +1,4 @@
-# BPVR_CZRM 2.0.0 preset index
+# BPVR_CZRM 2.0.1 preset index
 
 ## Contents
 
@@ -8,7 +8,7 @@
 
 ## Naming convention
 
-Choose the combination matching your four PIF_MZBS 2.0.1 settings. Copy the profile's `interface` directory to the CZRM root, replace the file and restart Stellaris. [Guide](README_EN.md) · [Русский индекс](PIF_PRESET_INDEX_RU.md)
+Choose the combination matching your four PIF_MZBS 2.1.0 settings. Copy the profile's `interface` directory to the CZRM root, replace the file and restart Stellaris. [Guide](README_EN.md) · [Русский индекс](PIF_PRESET_INDEX_RU.md)
 
 | Token | Setting | Values |
 |---|---|---|
