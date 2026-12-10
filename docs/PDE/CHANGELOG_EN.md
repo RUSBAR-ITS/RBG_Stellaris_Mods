@@ -2,6 +2,10 @@
 
 ## Contents
 
+- [2026-12-10 — PDE 2.2.1](#2026-12-10--pde-221)
+- [2026-12-10 — Circular pagination proposal](#2026-12-10--circular-pagination-proposal)
+- [2026-12-10 — Decisions for the 4.6.2 update](#2026-12-10--decisions-for-the-462-update)
+- [2026-12-09 — Generator and PDE 2.1.3 candidate](#2026-12-09--generator-and-pde-213-candidate)
 - [2026-11-24 — Steam Workshop description](#2026-11-24--steam-workshop-description)
 - [2026-11-24 — PDE 2.1.2](#2026-11-24--pde-212)
 - [2026-11-24 — PDE 2.1.1](#2026-11-24--pde-211)
@@ -71,6 +75,44 @@
 - [2026-11-22 — Broken Shackles](#2026-11-22--broken-shackles)
 - [2026-11-22 — Volcanic worlds](#2026-11-22--volcanic-worlds)
 - [2026-11-22 — Agriculture deposit classification](#2026-11-22--agriculture-deposit-classification)
+
+## 2026-12-10 — PDE 2.2.1
+
+Controls after the entries now appear in the order Next, Previous, Back, Close. With two or more pages both arrows appear on every page and wrap at both ends of the list. Root and nested menus use a shared pair of paging options.
+
+Built the Stellaris 4.6.2 candidate with 270 screens. Compared with 2.2.0, two templates and the descriptor changed, and the shared paging block was added. Verification covered 0, 1, 10, 11, 20 and 21 visible entries and page bounds after removal. The replay produced 289 byte-identical files. [Specification](TZ_NAVIGATION_EN.md) · [Verification](../../TMP/PDE/4.6.2-pde-2.2.1-verification/verification.json)
+
+After the in-game run on Stellaris 4.6.2, the tested build was promoted to the permanent `PDE/` directory. All 289 runtime files match the candidate byte for byte. The fresh `error.log` contains no PDE entries. [Release descriptor](../../PDE/descriptor.mod)
+
+## 2026-12-10 — Circular pagination proposal
+
+Drafted the specification for control order and paging between the first and last pages. [Specification](TZ_NAVIGATION_EN.md)
+
+## 2026-12-10 — Decisions for the 4.6.2 update
+
+The author resolved questions 1–5. Both forgotten cryo-pod tooltips now include the local requirement for Install Cryo-Pods alongside the civic removal condition in the build rules. PDE continues to remove a single instance directly. [Author decisions](../../Instruments/PDE_Build_Support/review_state.json)
+
+The author resolved questions 6–10. Both renewed cryo-pod tooltips now describe the two acquisition routes and the role of the pods in the installation and deep sleep decisions. The machine prototype tooltips identify which specializations lose the machine world bonus to mining jobs. The author retained the menu sections and placement rules for the orbital mineral deposit and nature preserve. [Tooltip rules](../../Instruments/PDE_Build_Support/rules/external_checks.json)
+
+The author resolved questions 11–15. The nature preserve and spawning complex removal tooltips explain what happens to the local blocker and the associated holding. The Old Towns warning names Synthetic Tourism and its requirement on the capital. The spawning complex remains in the Utility section, and the symbiotic link remains available for removal only. [Warnings](QUEST_TOOLTIP_WARNINGS_EN.md#removal-button)
+
+The author resolved questions 16, 19 and 20. The symbiotic link removal tooltip explains the loss of its growth bonus and the continued operation of the holding with its existing counter. Both fumarole tooltips retain the building, specialization and shared technology requirement. The stifling atmosphere removal tooltip explains that another qualifying local deposit continues to meet the volatile motes requirement. [Tooltip rules](../../Instruments/PDE_Build_Support/rules/external_checks.json)
+
+The author resolved all 23 questions. The Abandoned Wing and Destroyed Promenade remain under Star Mall with manual placement on habitats. Invasive Overgrowth remains under Utility. Its removal tooltip explains that a district slot is freed and the holding, link counter and bonus on the overlord's capital are retained. The +2 Zro deposit remains an ordinary orbital deposit with manual placement on toxic and shrouded worlds. [Author decisions](../../Instruments/PDE_Build_Support/review_state.json)
+
+The PDE 2.1.3 candidate for Stellaris 4.6.2 (9281) incorporates the approved decisions. It includes 529 placement actions, 592 removal actions and 270 screens. A repeat build produced 288 byte-identical files. Changes from 2.1.2 affect the descriptor, the cryo-pod preview and 22 keys in each of the two localization files. The review report has no open questions. [Candidate](../../TMP/PDE/4.6.2-author-reviewed/PDE/) · [Verification](../../TMP/PDE/4.6.2-author-reviewed-verification/verification.json) · [Review report](../../TMP/PDE/4.6.2-author-reviewed/decision_review_EN.md)
+
+Candidate 2.2.0 was built for in-game testing from the same JSON inputs and author decisions. A comparison of all 288 files with the verified 2.1.3 candidate found a single change to the `version` field in `descriptor.mod`. [2.2.0 candidate](../../TMP/PDE/4.6.2-pde-2.2.0/PDE/)
+
+## 2026-12-09 — Generator and PDE 2.1.3 candidate
+
+The builder lists editorial decisions affected by changes to definitions, requirements, grants and consumers. Each question includes the current PDE choice, the expressions on both sides of the patch and their sources. Authors can resolve one tooltip, retain other open questions and separately adopt a game snapshot. [Specification](../../Instruments/PDE_Build_Support/TZ_DECISION_REVIEW_EN.md) · [Review workflow](../../Instruments/PDE_Build_Support/README_EN.md#author-decisions)
+
+The 4.6.0 → 4.6.2 comparison produced 23 questions across 16 deposits with the same inventory of 593 definitions. The fumarole entry links both tooltips to the new building and specialization checks. The accepted 4.6.0 snapshot remains the reference for subsequent builds. [Editorial report](../../TMP/PDE/4.6.2-review-final/decision_review_EN.md)
+
+The persistent build tool generates the catalog, actions, placement conditions, menus and localization from a shared-parser snapshot. The 4.6.2 candidate updates the fumarole, stifling atmosphere and cryo pod tooltips. Cryo pod values use current game variables. [Build command](../../Instruments/PDE_Build_Support/README_EN.md)
+
+The isolated 4.6.2 (9281) run produced 593 definitions, 529 placement actions and 592 removal actions. All 288 files matched on replay. The checks covered discovery of a synthetic deposit and removal of an obsolete tooltip after changing a technology requirement. In-game verification of the candidate is pending. [Report](../../TMP/PDE/4.6.2-build-2.1.3/report.json) · [Verification results](../../TMP/PDE/4.6.2-build-2.1.3-checks/verification.json)
 
 ## 2026-11-24 — Steam Workshop description
 

@@ -240,6 +240,8 @@ ID отсортированы по алфавиту. В последней ко�
 
 ## Кнопка удаления
 
+В правилах сборки для 4.6.2 у блокеров владений есть отдельные пояснения об удалении. Снятие заповедника освобождает место под район и сохраняет заставу рейнджеров. Снятие комплекса выведения сохраняет владение «Осколок улья» и симбиотическую связь на столице сюзерена. Снятие инвазивных зарослей освобождает место под район. Владение «Поляна дикого сознания», счётчик связей и бонус на столице сюзерена сохраняются. [Застава](E:/SteamLibrary/steamapps/common/Stellaris/common/buildings/15_overlord_holdings.txt:1570) · [Комплекс и связь](E:/SteamLibrary/steamapps/common/Stellaris/common/buildings/15_overlord_holdings.txt:617) · [Заросли и поляна](E:/SteamLibrary/steamapps/common/Stellaris/common/buildings/15_overlord_holdings.txt:2354)
+
 В одной строке собраны ID с одинаковым условием риска. Источник указывает на проверку, выбор цели или действие, которое пропустит прямое удаление.
 
 | ID | Когда возникает риск | Ванильный источник |
@@ -263,7 +265,7 @@ ID отсортированы по алфавиту. В последней ко�
 | `d_machine_care_home` | Заключительное событие о судьбе учреждения требует его присутствия на планете. | [situation_events:2779](E:/SteamLibrary/steamapps/common/Stellaris/events/situation_events.txt:2779) |
 | `d_mothballed_facilities` | В «Ожидающем мире» оплаченный вариант расчищает объект. Без него игрок может заплатить и потерять фермы, шахты и районы. | [horizonsignal_events:2661](E:/SteamLibrary/steamapps/common/Stellaris/events/horizonsignal_events.txt:2661) · [02_event_planetary_deposits:667](E:/SteamLibrary/steamapps/common/Stellaris/common/deposits/02_event_planetary_deposits.txt:667) |
 | `d_odd_factory` | Для следующего похищения нужны фабрика и занятые ею рабочие. | [colony_events_2:2430](E:/SteamLibrary/steamapps/common/Stellaris/events/colony_events_2.txt:2430) |
-| `d_old_towns` | Во время синтетического вознесения для события на столице требуется старый город. | [machine_age_situation_events_2:729](E:/SteamLibrary/steamapps/common/Stellaris/events/machine_age_situation_events_2.txt:729) |
+| `d_old_towns` | Для события «Синтетический туризм» на столице должен быть хотя бы один блокер «Старые города». После удаления последнего экземпляра событие недоступно, пока на столице снова не появится такой блокер. | [machine_age_situation_events_2:729](E:/SteamLibrary/steamapps/common/Stellaris/events/machine_age_situation_events_2.txt:729) |
 | `d_progenitor` | Событие потери прародителя проверяет депозит и заменяет его пустым гнездом. | [origin_events_3:482](E:/SteamLibrary/steamapps/common/Stellaris/events/origin_events_3.txt:482) |
 | `d_progenitor_empty` | Восстановление прародителя требует пустое гнездо. | [07_overlord_decisions:104](E:/SteamLibrary/steamapps/common/Stellaris/common/decisions/07_overlord_decisions.txt:104) |
 | `d_rare_crystals_1`, `d_rare_crystals_2`, `d_rare_crystals_3`, `d_rare_crystals_4`, `d_rare_crystals_5` | Дефицит стратегического ресурса. Для экстренной добычи ситуация выбирает станцию над одной из залежей соответствующего типа. Эта же станция может быть целью обучения. | [situation_deficit_events:756](E:/SteamLibrary/steamapps/common/Stellaris/events/situation_deficit_events.txt:756) · [tutorial_events:2693](E:/SteamLibrary/steamapps/common/Stellaris/events/tutorial_events.txt:2693) |

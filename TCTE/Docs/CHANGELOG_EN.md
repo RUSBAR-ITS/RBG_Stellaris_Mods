@@ -2,6 +2,8 @@
 
 ## Contents
 
+- [0.0.10 — 2026-12-10](#0010--2026-12-10)
+- [2026-12-10 — Force of Will correction proposal](#2026-12-10--force-of-will-correction-proposal)
 - [0.0.9 — 2026-11-24](#009--2026-11-24)
 - [0.0.8 — 2026-11-15](#008--2026-11-15)
 - [Draft specification: envoys — 2026-11-15](#draft-specification-envoys--2026-11-15)
@@ -17,6 +19,16 @@
 - [0.0.1 — 2026-11-14](#001--2026-11-14)
 - [Specification extension: descriptions and substitutions — 2026-11-14](#specification-extension-descriptions-and-substitutions--2026-11-14)
 - [Specification preparation — 2026-11-14](#specification-preparation--2026-11-14)
+
+## 0.0.10 — 2026-12-10
+
+The ascension perk menu now allows Force of Will for an authoritarian ideology that meets the other Tass requirements. Removed six lines containing the old check and `requires_ideology_not_authoritarian` from the `tass_cheat.6` override. Verified the diff against Tass `20261124`, the remaining ideology conditions and all 117 files in the archive and local installation. [Specification](TZ_FORCE_OF_WILL_EN.md)
+
+After the in-game run on Stellaris 4.6.2, the log no longer reports `requires_ideology_not_authoritarian`. The engine still reports selecting TCTE's override of `can_remove_beneficial_genetic_traits`. All 117 runtime files in the repository match the installed copy and the archive. [Release descriptor](../descriptor.mod)
+
+## 2026-12-10 — Force of Will correction proposal
+
+Identified the cause of the Force of Will tooltip error in Stellaris 4.6.2 and drafted the specification for correcting the condition in the Tass menu. [Specification](TZ_FORCE_OF_WILL_EN.md)
 
 ## 0.0.9 — 2026-11-24
 

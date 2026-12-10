@@ -1,0 +1,35 @@
+cdpd_increment_counter = {
+	if = {
+		limit = {
+			is_variable_set = $COUNTER$
+		}
+		change_variable = { which = $COUNTER$ value = 1 }
+	}
+	else = {
+		set_variable = { which = $COUNTER$ value = 1 }
+	}
+}
+
+cdpd_decrement_counter = {
+	if = {
+		limit = {
+			is_variable_set = $COUNTER$
+		}
+		if = {
+			limit = {
+				check_variable = { which = $COUNTER$ value > 1 }
+			}
+			change_variable = { which = $COUNTER$ value = -1 }
+		}
+		else = {
+			clear_variable = $COUNTER$
+		}
+	}
+}
+
+cdpd_remove_instance = {
+	random_deposit = {
+		limit = { is_deposit_type = $DEPOSIT$ }
+		remove_deposit = yes
+	}
+}

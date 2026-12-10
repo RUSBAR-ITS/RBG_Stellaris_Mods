@@ -1,4 +1,4 @@
-# PDE 2.1.2 directory and file layout
+# PDE 2.2.1 directory and file layout
 
 ## Contents
 
@@ -10,7 +10,7 @@
 
 ## Mod root
 
-The mod root is `PDE/`. It contains the descriptor, thumbnail and decision icon. The release fields are `version="2.1.2"` and `supported_version="v4.6.*"`. The verification baseline is Stellaris 4.6.0. New game keys use the existing `cdpd_` prefix and events use the `CDPD` namespace. [Current descriptor](../../PDE/descriptor.mod) · [PDE events](../../PDE/events/cdpd_menu_events.txt)
+The mod root is `PDE/`. It contains the descriptor, thumbnail and decision icon. The release fields are `version="2.2.1"` and `supported_version="v4.6.*"`. The verification baseline is Stellaris 4.6.2. New game keys use the existing `cdpd_` prefix and events use the `CDPD` namespace. [Current descriptor](../../PDE/descriptor.mod) · [PDE events](../../PDE/events/cdpd_menu_events.txt)
 
 Project documents live in `docs/PDE/`, including requirements, classification, the warning register and the changelog. This directory also contains the [2.0.0 specification](TZ_EN.md) and the [vanilla files and functions register](VANILLA_CHANGES_EN.md). Research data and individual run outputs live in `TMP/PDE/<game version>/`. PDE embeds the RB_SDM menu under its own identifiers. Players install PDE as a standalone mod. [Requirements](REQUIREMENTS_EN.md) · [RB_SDM guide](../../RB_SDM/README_EN.md#copy-a-section-into-your-mod)
 
@@ -41,6 +41,7 @@ PDE/
 │       │   ├── cdpd_deposit_button.txt
 │       │   ├── cdpd_section_option.txt
 │       │   ├── cdpd_navigation.txt
+│       │   ├── cdpd_page_options.txt
 │       │   ├── cdpd_root_navigation.txt
 │       │   ├── cdpd_close.txt
 │       │   └── cdpd_clear_rank.txt

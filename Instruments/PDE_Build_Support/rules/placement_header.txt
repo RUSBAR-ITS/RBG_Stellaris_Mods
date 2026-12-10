@@ -1,0 +1,11 @@
+cdpd_is_colonizable_or_colonized = {
+	OR = {
+		is_colonizable = yes
+		is_colony = yes
+	}
+}
+
+cdpd_is_arkship = {
+	carrier_is_type = ship
+	is_colony = yes
+}

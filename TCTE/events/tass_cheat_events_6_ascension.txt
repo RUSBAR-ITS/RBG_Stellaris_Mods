@@ -1,0 +1,932 @@
+namespace = tass_cheat
+
+#ascension Cheat Event
+country_event = {
+	id = tass_cheat.6
+	title = tass_cheat.6.name
+	desc = tass_cheat.6.desc
+	is_triggered_only = yes
+	trigger = {
+		is_ai = no
+		}
+	picture = GFX_evt_psionics
+
+	option = {
+		name = tass_cheat.6.unlock_ap_slots
+		custom_tooltip = tass_cheat.6.unlock_ap_slots_tooltip
+		ai_chance = {
+			factor = 0
+		}
+		trigger = {
+			is_ai = no
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = tass_cheat.6.unlock_ap_slots_fail
+				is_ai = no
+				NOT = { has_modifier = "modifier_tass_ascension_perks_increase" }
+			}
+		}
+		hidden_effect = {
+			add_modifier = {
+				modifier = modifier_tass_ascension_perks_increase
+				days = -1
+			}
+			country_event = { id = tass_cheat.6}
+		}
+	}
+
+	option = {
+		name = tass_cheat.6.engineered_evolution
+		ai_chance = {
+			factor = 0
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = "synthetic_empire_biological_ascension"
+				NOT = { has_trait = trait_mechanical }
+			}
+			custom_tooltip = {
+				fail_text = "requires_not_ap_the_flesh_is_weak"
+				NOT = { has_ascension_perk = ap_the_flesh_is_weak }
+			}
+			custom_tooltip = {
+				fail_text = "requires_not_ap_organo_machine_interfacing"
+				NOT = { has_ascension_perk = ap_organo_machine_interfacing }
+			}
+			custom_tooltip = {
+				fail_text = "requires_not_ap_mind_over_matter"
+				has_psionic_ascension = no
+			}
+			custom_tooltip = {
+				fail_text = "requires_not_ap_synthetic_evolution"
+				NOT = { has_ascension_perk = ap_synthetic_evolution }
+			}
+			if = {
+				limit = {
+					has_origin = origin_clone_army
+				}
+				custom_tooltip = {
+					fail_text = "clone_soldier_locked_genes"
+					OR = {
+						has_country_flag = clone_army_fertility_unlocked
+						has_country_flag = clone_army_full_potential
+					}
+				}
+			}
+			custom_tooltip = {
+				fail_text = "requires_free_tradition_tree"
+				num_tradition_categories < @max_tradition_trees
+			}
+		}
+		trigger = {
+			is_ai = no
+			NOR = {
+				has_ascension_perk = ap_engineered_evolution
+				has_ascension_perk = ap_the_flesh_is_weak 
+				has_ascension_perk = ap_organo_machine_interfacing
+				has_ascension_perk = ap_organo_machine_interfacing_assimilator
+				has_ascension_perk = ap_synthetic_evolution
+				has_ascension_perk = ap_mind_over_matter
+				has_ascension_perk = ap_synthetic_age
+				is_machine_empire = yes
+				has_origin = origin_shroudwalker_apprentice
+				has_origin = origin_cybernetic_creed
+				has_origin = origin_synthetic_fertility
+				has_origin = origin_endbringers
+			}
+			is_mechanical_empire = no
+			is_individual_machine = no
+			is_cyborg_empire = no
+			is_natural_design_empire = no
+			NOT = { has_valid_civic = civic_augmentation_bazaars }
+			is_chosen_empire = no
+			is_entropy_drinkers_empire = no
+		}
+		hidden_effect = {
+			add_ascension_perk = ap_engineered_evolution
+			country_event = { id = tass_cheat.6}
+		}
+	}
+
+	option = {
+		name = tass_cheat.6.flesh_is_weak
+		ai_chance = {
+			factor = 0
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = "synthetic_empire_synthetic_ascension"
+				NOT = { has_trait = trait_mechanical }
+			}
+			custom_tooltip = {
+				fail_text = "requires_not_ap_engineered_evolution"
+				NOT = { has_ascension_perk = ap_engineered_evolution }
+			}
+			custom_tooltip = {
+				fail_text = "requires_not_ap_mind_over_matter"
+				has_psionic_ascension = no
+			}
+			custom_tooltip = {
+				fail_text = "requires_not_ap_synthetic_evolution"
+				NOT = { has_ascension_perk = ap_synthetic_evolution }
+			}
+			custom_tooltip = {
+				fail_text = "requires_free_tradition_tree"
+				num_tradition_categories < @max_tradition_trees
+			}
+		}
+		trigger = {
+			is_ai = no
+			NOR = {
+				has_ascension_perk = ap_engineered_evolution
+				has_ascension_perk = ap_the_flesh_is_weak 
+				has_ascension_perk = ap_organo_machine_interfacing
+				has_ascension_perk = ap_organo_machine_interfacing_assimilator
+				has_ascension_perk = ap_synthetic_evolution
+				has_ascension_perk = ap_mind_over_matter
+				has_ascension_perk = ap_synthetic_age
+				has_origin = origin_shroudwalker_apprentice
+				has_origin = origin_cybernetic_creed
+				has_origin = origin_synthetic_fertility
+				has_origin = origin_evolutionary_predators
+				has_origin = origin_endbringers
+				AND = {
+					has_origin = origin_unplugged
+					OR = {
+						has_country_flag = is_decyberized
+						has_country_flag = is_cyberized
+					}
+				}
+			}
+			is_gestalt = no
+			is_individual_machine = no
+			is_natural_design_empire = no
+			is_chosen_empire = no
+			owner_species = {
+				NOT = { has_trait = trait_unplugged_decyberized }
+			}
+			is_entropy_drinkers_empire = no
+		}
+		hidden_effect = {
+			add_ascension_perk = ap_the_flesh_is_weak
+			country_event = { id = tass_cheat.6}
+		}
+	}
+
+	option = {
+		name = tass_cheat.6.organo_machine_interfacing
+		ai_chance = {
+			factor = 0
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = "requires_not_ap_engineered_evolution"
+				NOT = { has_ascension_perk = ap_engineered_evolution }
+			}
+			if = {
+				limit = { has_shroud_dlc = yes }
+				custom_tooltip = {
+					fail_text = "requires_not_ap_mind_over_matter"
+					has_psionic_ascension = no
+				}
+				NOT = { country_has_situation = { SITUATION = situation_shroud_forged } }
+			}
+			custom_tooltip = {
+				fail_text = "requires_free_tradition_tree"
+				num_tradition_categories < @max_tradition_trees
+			}
+		}
+		trigger = {
+			is_ai = no
+			NOR = {
+				has_ascension_perk = ap_engineered_evolution
+				has_ascension_perk = ap_the_flesh_is_weak 
+				has_ascension_perk = ap_organo_machine_interfacing
+				has_ascension_perk = ap_organo_machine_interfacing_assimilator
+				has_ascension_perk = ap_synthetic_evolution
+				has_ascension_perk = ap_mind_over_matter
+				has_ascension_perk = ap_synthetic_age
+				has_origin = origin_evolutionary_predators
+				has_origin = origin_wilderness
+				has_origin = origin_endbringers
+			}
+			is_hive_empire = yes
+			is_natural_design_empire = no
+			is_chosen_empire = no
+			is_entropy_drinkers_empire = no
+		}
+		hidden_effect = {
+			add_ascension_perk = ap_organo_machine_interfacing
+			country_event = { id = tass_cheat.6}
+		}
+	}
+
+	option = {
+		name = tass_cheat.6.organo_machine_interfacing_assimilator
+		ai_chance = {
+			factor = 0
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = "requires_not_ap_synthetic_age"
+				NOT = { has_ascension_perk = ap_synthetic_age }
+			}
+			if = {
+				limit = { has_shroud_dlc = yes }
+				custom_tooltip = {
+					fail_text = "requires_not_ap_interdimensional_processing"
+					has_psionic_ascension = no
+				}
+				NOT = { country_has_situation = { SITUATION = situation_shroud_forged } }
+			}
+			custom_tooltip = {
+				fail_text = "requires_free_tradition_tree"
+				num_tradition_categories < @max_tradition_trees
+			}
+		}
+		trigger = {
+			is_ai = no
+			NOR = {
+				has_ascension_perk = ap_engineered_evolution
+				has_ascension_perk = ap_the_flesh_is_weak 
+				has_ascension_perk = ap_organo_machine_interfacing
+				has_ascension_perk = ap_organo_machine_interfacing_assimilator
+				has_ascension_perk = ap_synthetic_evolution
+				has_ascension_perk = ap_mind_over_matter
+				has_ascension_perk = ap_synthetic_age
+				has_origin = origin_endbringers
+			}
+			has_civic = civic_machine_assimilator
+			is_chosen_empire = no
+			is_entropy_drinkers_empire = no
+		}
+		hidden_effect = {
+			add_ascension_perk = ap_organo_machine_interfacing_assimilator
+			country_event = { id = tass_cheat.6}
+		}
+	}
+
+	option = {
+		name = tass_cheat.6.synthetic_evolution
+		ai_chance = {
+			factor = 0
+		}
+		allow = {
+			custom_tooltip = {
+			fail_text = "synthetic_empire_synthetic_ascension"
+			NOT = { has_trait = trait_mechanical }
+			}
+			custom_tooltip = {
+				fail_text = "requires_not_ap_engineered_evolution"
+				NOT = { has_ascension_perk = ap_engineered_evolution }
+			}
+			custom_tooltip = {
+				fail_text = "requires_not_ap_the_flesh_is_weak"
+				NOT = { has_ascension_perk = ap_the_flesh_is_weak }
+			}
+			custom_tooltip = {
+				fail_text = "requires_not_ap_mind_over_matter"
+				has_psionic_ascension = no
+			}
+			custom_tooltip = {
+				fail_text = "requires_free_tradition_tree"
+				num_tradition_categories < @max_tradition_trees
+			}
+		}
+		trigger = {
+			is_ai = no
+			NOR = {
+				has_ascension_perk = ap_engineered_evolution
+				has_ascension_perk = ap_the_flesh_is_weak 
+				has_ascension_perk = ap_organo_machine_interfacing
+				has_ascension_perk = ap_organo_machine_interfacing_assimilator
+				has_ascension_perk = ap_synthetic_evolution
+				has_ascension_perk = ap_mind_over_matter
+				has_ascension_perk = ap_synthetic_age
+				is_machine_empire = yes
+				has_origin = origin_shroudwalker_apprentice
+				has_origin = origin_cybernetic_creed
+				has_origin = origin_synthetic_fertility
+				has_origin = origin_evolutionary_predators
+				has_origin = origin_endbringers
+				has_tradition = tr_cybernetics_adopt
+			}
+			is_gestalt = no
+			is_mechanical_empire = no
+			is_natural_design_empire = no
+			NOT = { has_valid_civic = civic_augmentation_bazaars }
+			is_individual_machine = no
+			owner_species = {
+				NOT = { has_trait = trait_unplugged_decyberized }
+			}
+			is_chosen_empire = no
+			is_galvanic_empire = no
+			is_entropy_drinkers_empire = no
+		}
+		hidden_effect = {
+			add_ascension_perk = ap_synthetic_evolution
+			country_event = { id = tass_cheat.6}
+		}
+	}
+
+	option = {
+		name = tass_cheat.6.mind_over_matter
+		ai_chance = {
+			factor = 0
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = "requires_not_ap_engineered_evolution"
+				NOT = { has_ascension_perk = ap_engineered_evolution }
+			}
+			custom_tooltip = {
+				fail_text = "requires_not_ap_the_flesh_is_weak"
+				NOT = { has_ascension_perk = ap_the_flesh_is_weak }
+			}
+			custom_tooltip = {
+				fail_text = "requires_not_ap_synthetic_evolution"
+				NOT = { has_ascension_perk = ap_synthetic_evolution }
+			}
+			custom_tooltip = {
+				fail_text = "requires_not_ap_synthetic_age"
+				NOT = { has_ascension_perk = ap_synthetic_age }
+			}
+			custom_tooltip = {
+				fail_text = "requires_not_ap_organo_machine_interfacing"
+				NOR = {
+					has_ascension_perk = ap_organo_machine_interfacing
+					has_ascension_perk = ap_organo_machine_interfacing_assimilator
+				}
+			}
+			if = {
+				limit = {
+					has_origin = origin_unplugged
+				}
+				custom_tooltip = {
+					fail_text = "requires_unplugged_decyberized"
+					has_country_flag = is_decyberized
+				}
+			}
+			if = {
+				limit = { has_origin = origin_shroud_forged }
+				if = {
+					limit = {
+						any_situation = {
+							is_situation_type = situation_shroud_forged
+						}
+					}
+					custom_tooltip = {
+						fail_text = "shroud_forged_situation_ongoing"
+						always = no
+					}
+				}
+				else = {	
+					custom_tooltip = {
+						fail_text = "shroud_forged_liberation_acquired"
+						NOT = { has_country_flag = finish_shroud_forged_liberation_flag }
+					}
+				}
+			}
+			custom_tooltip = {
+				fail_text = "requires_free_tradition_tree"
+				num_tradition_categories < @max_tradition_trees
+			}
+		}
+		trigger = {
+			is_ai = no
+			NOR = {
+				has_country_flag = ratling_country
+				has_ascension_perk = ap_engineered_evolution
+				has_ascension_perk = ap_the_flesh_is_weak 
+				has_ascension_perk = ap_organo_machine_interfacing
+				has_ascension_perk = ap_organo_machine_interfacing_assimilator
+				has_ascension_perk = ap_synthetic_evolution
+				has_ascension_perk = ap_mind_over_matter
+				has_ascension_perk = ap_synthetic_age
+				has_origin = origin_shroudwalker_apprentice
+				has_origin = origin_cybernetic_creed
+				has_origin = origin_synthetic_fertility
+				has_origin = origin_evolutionary_predators
+				has_origin = origin_wilderness
+				has_valid_civic = civic_augmentation_bazaars
+				has_origin = origin_mindwardens
+				has_origin = origin_endbringers
+			}
+			OR = {
+				has_shroud_dlc = yes 
+				AND = {
+					is_gestalt = no
+					is_mechanical_empire = no
+					OR = {
+						is_cyborg_empire = no
+						AND = {
+							has_origin = origin_unplugged
+							NOT = { has_country_flag = is_cyberized }
+						}
+					}
+					is_individual_machine = no
+			}
+			}
+			is_natural_design_empire = no
+			if = {
+				limit = { has_origin = origin_shroud_forged }
+				NOT = { has_country_flag = finish_shroud_forged_control_flag }
+			}
+		}
+		hidden_effect = {
+			add_ascension_perk = ap_mind_over_matter
+			country_event = { id = tass_cheat.6}
+		}
+	}
+
+	option = {
+		name = tass_cheat.6.synthetic_age
+		ai_chance = {
+			factor = 0
+		}
+		trigger = {
+			is_ai = no
+			OR = {
+				is_machine_empire = yes
+				is_individual_machine = yes
+			}
+			NOR = {
+				has_ascension_perk = ap_engineered_evolution
+				has_ascension_perk = ap_the_flesh_is_weak 
+				has_ascension_perk = ap_organo_machine_interfacing
+				has_ascension_perk = ap_organo_machine_interfacing_assimilator
+				has_ascension_perk = ap_synthetic_evolution
+				has_ascension_perk = ap_mind_over_matter
+				has_ascension_perk = ap_synthetic_age
+				has_origin = origin_shroudwalker_apprentice
+				has_origin = origin_endbringers
+			}
+			is_natural_design_empire = no
+			is_chosen_empire = no
+			is_entropy_drinkers_empire = no
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = "requires_not_ap_organo_machine_interfacing"
+				NOT = { has_ascension_perk = ap_organo_machine_interfacing_assimilator }
+			}
+			custom_tooltip = {
+				fail_text = "requires_not_ap_interdimensional_processing"
+				has_psionic_ascension = no
+				NOT = { country_has_situation = { SITUATION = situation_shroud_forged } }
+			}
+			custom_tooltip = {
+				fail_text = "requires_free_tradition_tree"
+				num_tradition_categories < @max_tradition_trees
+			}
+		}
+		
+		hidden_effect = {
+			add_ascension_perk = ap_synthetic_age
+			country_event = { id = tass_cheat.6}
+		}
+	}
+	
+	option = {
+		name = tass_cheat.6.force_of_will
+		ai_chance = {
+			factor = 0
+		}
+		trigger = {
+			is_ai = no
+			NOR = {
+				has_ambition = yes
+				is_player_crisis = yes
+				has_origin = origin_endbringers
+				has_ascension_perk = ap_defender_of_the_galaxy
+				has_ascension_perk = ap_defender_of_the_galaxy_nomads
+			}
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = requires_fanatic
+				is_fanatic = yes
+			}
+			if = {
+				limit = {
+					NOT = { exists = ideology }
+				}
+				custom_tooltip = {
+					fail_text = "must_have_good_ideology"
+					always = no
+				}
+			}
+			else = {
+				custom_tooltip = {
+					fail_text = "must_be_ideological_custodian"
+					ideology = {
+						is_ideology_custodian = root
+					}
+				}
+				custom_tooltip = {
+					fail_text = requires_ideology_not_militarist
+					ideology = {
+						is_militarist = no
+					}
+				}
+				custom_tooltip = {
+					fail_text = requires_ideology_not_xenophobe
+					ideology = {
+						is_xenophobe = no
+					}
+				}
+			}
+		}
+		hidden_effect = {
+			add_ascension_perk = ap_force_of_will
+			country_event = { id = tass_cheat.6}
+		}
+	}
+
+	option = {
+		name = tass_cheat.6.defender_of_the_galaxy_nomads
+		ai_chance = {
+			factor = 0
+		}
+		trigger = {
+			is_ai = no
+			has_nomads_dlc = yes
+			NOR = {
+				has_defender_of_the_galaxy_ap = yes
+				has_ascension_perk = ap_force_of_will
+				is_player_crisis = yes
+				has_origin = origin_endbringers
+				is_unfriendly = yes
+			}
+		}
+		allow = {
+			NOR = {
+				is_fanatic_xenophobe = yes
+				has_civic = civic_inwards_perfection
+			}
+			custom_tooltip = {
+				fail_text = "requires_actor_not_khan"
+				NOT = { has_country_flag = heir_of_the_khan_khan }
+			}
+		}
+		hidden_effect = {
+			add_ascension_perk = ap_defender_of_the_galaxy_nomads
+			country_event = { id = tass_cheat.6}
+		}
+	}
+
+	option = {
+		name = tass_cheat.6.defender_of_the_galaxy
+		ai_chance = {
+			factor = 0
+		}
+		trigger = {
+			is_ai = no
+			has_nomads_dlc = no
+			NOR = {
+				has_ambition = yes
+				is_player_crisis = yes
+				has_origin = origin_endbringers
+				is_unfriendly = yes
+			}
+		}
+		allow = {
+			NOR = {
+				is_fanatic_xenophobe = yes
+				has_civic = civic_inwards_perfection
+			}
+			custom_tooltip = {
+				fail_text = "requires_actor_not_khan"
+				NOT = { has_country_flag = heir_of_the_khan_khan }
+			}
+		}
+		hidden_effect = {
+			add_ascension_perk = ap_defender_of_the_galaxy
+			country_event = { id = tass_cheat.6}
+		}
+	}
+
+	option = {
+		name = tass_cheat.6.become_the_crisis
+		ai_chance = {
+			factor = 0
+		}
+		trigger = {
+			is_ai = no
+			NOR = {
+				is_player_crisis = yes
+				has_ambition = yes
+				has_origin = origin_slavers
+				has_origin = origin_endbringers
+			}
+			is_wilderness_empire = no
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = "requires_independence"
+				is_subject = no
+			}
+			custom_tooltip = {
+				fail_text = "must_not_be_custodian"
+				is_galactic_custodian = no
+			}
+			custom_tooltip = {
+				fail_text = "must_not_be_emperor"
+				is_galactic_emperor = no
+			}
+			custom_tooltip = {
+				fail_text = "must_finish_shroud_forged_situation"
+				OR = {
+					NOT = { has_origin = origin_shroud_forged }
+					NOT = {
+						any_situation = {
+							is_situation_type = situation_shroud_forged
+						}
+					}
+				}
+			}
+			custom_tooltip = {
+				fail_text = "locked_by_shroud_forged_situation"
+				OR = {
+					NOT = { has_origin = origin_shroud_forged }
+					NOT = { has_country_flag = finish_shroud_forged_liberation_flag }
+				}
+			}
+			if = {
+				limit = {
+					OR = {
+						NOT = { has_origin = origin_shroud_forged }
+						NOT = { has_country_flag = shroud_forged_can_become_the_crisis }
+					}
+				}
+				NOR = {
+					is_xenophile = yes
+					is_pacifist = yes
+					has_civic = civic_machine_servitor
+					has_valid_civic = civic_hive_familiar_face
+				}
+			}
+		}
+		hidden_effect = {
+			add_ascension_perk = ap_become_the_crisis
+			country_event = { id = tass_cheat.6}
+		}
+	}
+
+	option = {
+		name = tass_cheat.6.cosmogenesis
+		ai_chance = {
+			factor = 0
+		}
+		trigger = {
+			is_ai = no
+			NOR = {
+				is_player_crisis = yes
+				has_ambition = yes
+				has_origin = origin_slavers
+				has_origin = origin_endbringers
+			}
+			is_wilderness_empire = no
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = "requires_independence"
+				is_subject = no
+			}
+			custom_tooltip = {
+				fail_text = "must_not_be_custodian"
+				is_galactic_custodian = no
+			}
+			custom_tooltip = {
+				fail_text = "must_not_be_emperor"
+				is_galactic_emperor = no
+			}
+		}
+		hidden_effect = {
+			add_ascension_perk = ap_cosmogenesis
+			country_event = { id = tass_cheat.6}
+		}
+	}
+
+	option = {
+		name = tass_cheat.6.behemoths
+		ai_chance = {
+			factor = 0
+		}
+		trigger = {
+			is_ai = no
+			NOR = {
+				is_player_crisis = yes
+				has_ambition = yes
+				has_origin = origin_slavers
+				has_origin = origin_endbringers
+			}
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = "requires_independence"
+				is_subject = no
+			}
+			custom_tooltip = {
+				fail_text = "must_not_be_custodian"
+				is_galactic_custodian = no
+			}
+			custom_tooltip = {
+				fail_text = "must_not_be_emperor"
+				is_galactic_emperor = no
+			}
+			custom_tooltip = {
+				fail_text = "must_use_bioships"
+				country_uses_bio_ships = yes
+			}
+			is_xenophile = no
+			is_pacifist = no
+		}
+		hidden_effect = {
+			add_ascension_perk = ap_behemoths
+			country_event = { id = tass_cheat.6}
+		}
+	}
+
+	option = {
+		name = tass_cheat.6.galactic_hyperthermia
+		ai_chance = {
+			factor = 0
+		}
+		trigger = {
+			is_ai = no
+			NOR = {
+				is_player_crisis = yes
+				has_ambition = yes
+				has_origin = origin_slavers
+				has_origin = origin_endbringers
+				is_wilderness_empire = yes
+			}
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = "requires_independence"
+				is_subject = no
+			}
+			custom_tooltip = {
+				fail_text = "must_not_be_custodian"
+				is_galactic_custodian = no
+			}
+			custom_tooltip = {
+				fail_text = "must_not_be_emperor"
+				is_galactic_emperor = no
+			}
+			NOR = {
+				is_xenophile = yes
+				is_pacifist = yes
+				has_valid_civic = civic_hive_familiar_face
+			}
+		}
+		hidden_effect = {
+			add_ascension_perk = ap_galactic_hyperthermia
+			country_event = { id = tass_cheat.6}
+		}
+	}
+
+	option = {
+		name = tass_cheat.6.world_shaper
+		ai_chance = {
+			factor = 0
+		}
+		trigger = {
+			is_ai = no
+			NOT = {
+				has_ascension_perk = ap_world_shaper
+			}
+		}
+		allow = {
+			is_nomadic = no
+			OR = {
+				is_hive_empire = no
+				is_wilderness_empire = yes
+			}
+			OR = {
+				is_machine_empire = no
+				has_valid_civic = civic_machine_servitor
+				has_valid_civic = civic_machine_assimilator
+			}
+		}
+		hidden_effect = {
+			give_technology = { tech = tech_terrestrial_sculpting message = yes }
+			give_technology = { tech = tech_ecological_adaptation message = yes }
+			give_technology = { tech = tech_climate_restoration message = yes }
+			give_technology = { tech = tech_volcanic_terraforming message = yes }
+			add_ascension_perk = ap_world_shaper
+			country_event = { id = tass_cheat.6}
+		}
+	}
+
+	option = {
+		name = tass_cheat.6.hive_worlds
+		ai_chance = {
+			factor = 0
+		}
+		trigger = {
+			is_ai = no
+			NOT = {
+				has_ascension_perk = ap_hive_worlds
+			}
+		}
+		allow = {
+			is_nomadic = no
+			is_hive_empire = yes
+			is_lithoid_devouring_swarm = no
+			is_wilderness_empire = no
+		}
+		hidden_effect = {
+			give_technology = { tech = tech_terrestrial_sculpting message = yes }
+			give_technology = { tech = tech_ecological_adaptation message = yes }
+			give_technology = { tech = tech_climate_restoration message = yes }
+			give_technology = { tech = tech_volcanic_terraforming message = yes }
+			add_ascension_perk = ap_hive_worlds
+			country_event = { id = tass_cheat.6}
+		}
+	}
+
+	option = {
+		name = tass_cheat.6.machine_worlds
+		ai_chance = {
+			factor = 0
+		}
+		trigger = {
+			is_ai = no
+			NOT = {
+				has_ascension_perk = ap_machine_worlds
+			}
+		}
+		allow = {
+			is_nomadic = no
+			is_machine_empire = yes
+		}
+		hidden_effect = {
+			give_technology = { tech = tech_terrestrial_sculpting message = yes }
+			give_technology = { tech = tech_ecological_adaptation message = yes }
+			give_technology = { tech = tech_climate_restoration message = yes }
+			give_technology = { tech = tech_volcanic_terraforming message = yes }
+			add_ascension_perk = ap_machine_worlds
+			country_event = { id = tass_cheat.6}
+		}
+	}
+
+	option = {
+		name = tass_cheat.6.arcology_project
+		ai_chance = {
+			factor = 0
+		}
+		trigger = {
+			is_ai = no
+			NOT = {
+				has_ascension_perk = ap_arcology_project
+			}
+		}
+		allow = {
+			is_nomadic = no
+			OR = {
+				is_regular_empire = yes
+				has_valid_civic = civic_machine_servitor
+			}
+			NOT = { has_valid_civic = civic_agrarian_idyll }
+		}
+		hidden_effect = {
+			add_ascension_perk = ap_arcology_project
+			country_event = { id = tass_cheat.6}
+		}
+	}
+
+	option = {
+		name = tass_cheat.6.wanderlust
+		ai_chance = {
+			factor = 0
+		}
+		trigger = {
+			is_ai = no
+			NOT = {
+				has_ascension_perk = ap_wanderlust
+			}
+		}
+		allow = {
+			is_nomadic = yes
+		}
+		hidden_effect = {
+			add_ascension_perk = ap_wanderlust
+			country_event = { id = tass_cheat.6}
+		}
+	}
+
+	option = {
+		name = tass_cheat.6.exit
+		default_hide_option = yes
+		ai_chance = {
+			factor = 100
+		}
+		hidden_effect = {
+			country_event = { id = tass_cheat.1}
+		}
+	}
+}

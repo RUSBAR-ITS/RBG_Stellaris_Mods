@@ -1,0 +1,27 @@
+country_event = {
+	id = {ROUTE}
+	is_triggered_only = yes
+	hide_window = yes
+	immediate = {
+		if = {
+			limit = {
+				cdpd_live_target = yes
+			}
+			if = {
+				limit = {
+					event_target:cdpd_target = {
+						{VISIBLE} = yes
+					}
+				}
+				country_event = { id = {SCREEN} }
+			}
+			else = {
+				set_variable = { which = cdpd_page value = 1 }
+				country_event = { id = {PARENT} }
+			}
+		}
+		else = {
+			country_event = { id = CDPD.3 }
+		}
+	}
+}

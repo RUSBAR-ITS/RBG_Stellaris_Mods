@@ -2,16 +2,18 @@
 
 ## Contents
 
-- [Version 0.0.9 scope](#version-009-scope)
+- [Version 0.0.10 scope](#version-0010-scope)
 - [Files and policies](#files-and-policies)
 - [Resource menu](#resource-menu)
 - [Species modification](#species-modification)
 - [Extra envoys](#extra-envoys)
 - [Preserved behavior and validation](#preserved-behavior-and-validation)
 
-## Version 0.0.9 scope
+## Version 0.0.10 scope
 
-TCTE overrides 97 Tass files: 94 policy files, two event files, and one static-modifier file. The standalone override of one vanilla trigger is recorded separately in [VANILLA_CHANGES_EN.md](VANILLA_CHANGES_EN.md).
+TCTE overrides 98 Tass files, including 94 policy files, three event files and one static-modifier file. The standalone override of one vanilla trigger is recorded separately in [VANILLA_CHANGES_EN.md](VANILLA_CHANGES_EN.md).
+
+Version 0.0.10 adds `events/tass_cheat_events_6_ascension.txt`. It removes the authoritarian ideology check and its obsolete `fail_text` from the Force of Will option in `tass_cheat.6`. [Specification](TZ_FORCE_OF_WILL_EN.md)
 
 Under the approved [specification](TZ_LEVELS_EN.md), TCTE overrides 94 policy files from Tass Cheat Tool version `20261124`. Workshop originals are unchanged. Each file uses the same relative path `common/policies/<filename>` inside TCTE; source policy IDs are preserved. New options use `tcte_policy_<name>_<regular|monthly>_<level>`.
 

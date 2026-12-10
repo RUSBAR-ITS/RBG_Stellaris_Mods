@@ -20,7 +20,7 @@
   - [Blocker clearance results](#blocker-clearance-results)
 - [Remove deposits](#remove-deposits)
 
-The PDE 2.0.3 main menu has four entries in the order shown below. Within each section, a screen contains either subfolders or a list of actions. The words **deposit list** stand for all deposit buttons in that folder. Empty folders are hidden for the selected body. Each page holds up to ten visible entries. Page controls, Back and Close appear separately.
+The main menu has four entries in the order shown below. Within each section, a screen contains either subfolders or a list of actions. The words **deposit list** stand for all deposit buttons in that folder. Empty folders are hidden for the selected body. Each page holds up to ten visible entries. Available controls follow the entries in the order Next, Previous, Back, Close. With two or more pages both arrows cycle through the section. A single page hides both arrows. Back appears only in nested sections.
 
 ## Planetary deposits
 

@@ -16,9 +16,11 @@
 
 ## Purpose and requirements
 
-**Tass Cheat Tool Extender**, ID **TCTE**, version **0.0.9**. The mod localizes Tass Cheat Tool into Russian, extends policies to ten levels, adds resource and cumulative envoy menus, and provides a species modification toggle with additional permission to remove beneficial traits.
+**Tass Cheat Tool Extender**, ID **TCTE**, version **0.0.10**. The mod localizes Tass Cheat Tool into Russian, extends policies to ten levels, adds resource and cumulative envoy menus, and provides a species modification toggle with additional permission to remove beneficial traits.
 
 The required dependency is **Tass Cheat Tool**, Workshop ID `682851228`, verified version `20261124`. The target Stellaris version is `v4.6.*`; the installed baseline was Corona Borealis `v4.6.0 (3d1a)`. Load TCTE after the base mod. Russian Localization Fix RE supplied preferred terminology and is not a mandatory dependency.
+
+In 0.0.10, Force of Will eligibility reflects the updated ideology requirements in Stellaris 4.6.2. [Specification](TZ_FORCE_OF_WILL_EN.md)
 
 ## Policy levels
 
@@ -93,7 +95,7 @@ The local runtime is installed at `C:/Users/RUSBAR/Documents/Paradox Interactive
 
 For testing, the user adds **Tass Cheat Tool Extender** to the desired playset after **Tass Cheat Tool** and selects Russian as the game language. The agent did not modify playsets.
 
-[TCTE_0.0.9.zip](../../TMP/TCTE/TCTE_0.0.9.zip) contains 116 runtime files: the descriptor, 94 policy files, four event files, one static-modifier file, one trigger file, one technology file, and fourteen localization files. For manual transfer, extract it into a user mod directory and create an external `TCTE.mod` containing the manifest metadata and a `path` pointing to that directory. Documentation, the glossary, and temporary reports are excluded.
+[TCTE_0.0.10.zip](../../TMP/TCTE/TCTE_0.0.10.zip) contains 117 runtime files, including the descriptor, 94 policy files, five event files, one static-modifier file, one trigger file, one technology file, and fourteen localization files. For manual transfer, extract it into a user mod directory and create an external `TCTE.mod` containing the manifest metadata and a `path` pointing to that directory. Documentation, the glossary, and temporary reports are excluded.
 
 When updating manually from 0.0.6, remove the previous `common/scripted_triggers/05_scripted_triggers_traits.txt` from the user mod directory. Version 0.0.7 instead provides `common/scripted_triggers/tcte_species_traits_triggers.txt` with only the modified trigger.
 

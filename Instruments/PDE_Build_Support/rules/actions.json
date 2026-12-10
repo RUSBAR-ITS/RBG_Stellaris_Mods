@@ -1,0 +1,20 @@
+{
+  "add_ash_storms": "\t{PLACE}\n\tcdpd_increment_counter = { COUNTER = pyrolatry_var }",
+  "remove_ash_storms": "\t{REMOVE}\n\tcdpd_decrement_counter = { COUNTER = pyrolatry_var }",
+  "add_charged_atmosphere": "\t{PLACE}\n\tcdpd_increment_counter = { COUNTER = pyrolatry_var }",
+  "remove_charged_atmosphere": "\t{REMOVE}\n\tcdpd_decrement_counter = { COUNTER = pyrolatry_var }",
+  "add_large_volcano": "\t{PLACE}\n\tcdpd_increment_counter = { COUNTER = pyrolatry_var }",
+  "remove_large_volcano": "\t{REMOVE}\n\tcdpd_decrement_counter = { COUNTER = pyrolatry_var }",
+  "add_lava_flooding": "\t{PLACE}\n\tcdpd_increment_counter = { COUNTER = pyrolatry_var }",
+  "remove_lava_flooding": "\t{REMOVE}\n\tcdpd_decrement_counter = { COUNTER = pyrolatry_var }",
+  "add_seed_bombing_fungoid_blocker": "\t{PLACE}\n\tcdpd_increment_counter = { COUNTER = seed_bomb_blockers }",
+  "remove_seed_bombing_fungoid_blocker": "\t{REMOVE}\n\tcdpd_decrement_counter = { COUNTER = seed_bomb_blockers }",
+  "add_seed_bombing_plantoid_blocker": "\t{PLACE}\n\tcdpd_increment_counter = { COUNTER = seed_bomb_blockers }",
+  "remove_seed_bombing_plantoid_blocker": "\t{REMOVE}\n\tcdpd_decrement_counter = { COUNTER = seed_bomb_blockers }",
+  "add_seismic_bombing_crater": "\t{PLACE}\n\tcdpd_increment_counter = { COUNTER = seismic_bombing_var }",
+  "remove_seismic_bombing_crater": "\t{REMOVE}\n\tcdpd_decrement_counter = { COUNTER = seismic_bombing_var }",
+  "add_titanic_life_blocker": "\tif = {\n\t\tlimit = {\n\t\t\tNOT = { has_deposit = d_titanic_life_blocker }\n\t\t}\n\t\tif = {\n\t\t\tlimit = {\n\t\t\t\thas_modifier = titanic_life\n\t\t\t}\n\t\t\tset_carrier_flag = cdpd_titanic_life_independent\n\t\t}\n\t\telse = {\n\t\t\tremove_carrier_flag = cdpd_titanic_life_independent\n\t\t}\n\t}\n\t{PLACE}\n\tif = {\n\t\tlimit = {\n\t\t\tNOT = { has_modifier = titanic_life }\n\t\t}\n\t\tremove_carrier_flag = cdpd_titanic_life_independent\n\t\tadd_modifier = { modifier = titanic_life days = -1 }\n\t}",
+  "remove_titanic_life_blocker": "\t{REMOVE}\n\tif = {\n\t\tlimit = {\n\t\t\tNOT = { has_deposit = d_titanic_life_blocker }\n\t\t}\n\t\tif = {\n\t\t\tlimit = {\n\t\t\t\thas_modifier = titanic_life\n\t\t\t\tNOT = { has_carrier_flag = cdpd_titanic_life_independent }\n\t\t\t}\n\t\t\tremove_modifier = titanic_life\n\t\t}\n\t\tremove_carrier_flag = cdpd_titanic_life_independent\n\t}",
+  "add_toxic_atmosphere": "\t{PLACE}\n\tcdpd_increment_counter = { COUNTER = pyrolatry_var }",
+  "remove_toxic_atmosphere": "\t{REMOVE}\n\tcdpd_decrement_counter = { COUNTER = pyrolatry_var }"
+}

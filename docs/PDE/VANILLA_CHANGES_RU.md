@@ -1,14 +1,15 @@
-# PDE 2.1.2 — ванильные файлы и функции
+# PDE 2.2.1 — ванильные файлы и функции
 
 ## Оглавление
 
 - [Область изменений](#область-изменений)
 - [Решение и депозиты](#решение-и-депозиты)
 - [Состояние планеты](#состояние-планеты)
+- [Условия для 4.6.2](#условия-для-462)
 
 ## Область изменений
 
-PDE 2.1.2 использует собственные скрипты и ключи. Зависимости сверены с установленной Stellaris 4.6.0. Штатные решения, определения депозитов и события используются без переопределения ванильных файлов. Ниже указаны зависимости проекта, которые нужно сверять при смене версии игры. [ТЗ](TZ_RU.md)
+PDE 2.2.1 использует собственные скрипты и ключи. Исходные зависимости сверены на Stellaris 4.6.0, изменения для выпуска проверены на 4.6.2. Штатные решения, определения депозитов и события используются без переопределения ванильных файлов. Ниже указаны зависимости проекта, которые нужно сверять при смене версии игры. [ТЗ](TZ_RU.md)
 
 ## Решение и депозиты
 
@@ -40,3 +41,21 @@ PDE 2.1.2 использует собственные скрипты и ключ
 | `seismic_bombing_var` | Сейсмическая бомбардировка увеличивает переменную и добавляет кратер. При расчистке кратера ваниль вычитает единицу. [Выдача](E:/SteamLibrary/steamapps/common/Stellaris/events/infernals_1_events.txt:200) · [Расчистка](E:/SteamLibrary/steamapps/common/Stellaris/common/deposits/15_infernals_deposits.txt:192) |
 | `pyrolatry_var` | Решение увеличивает переменную и выбирает один из пяти блокеров. Пять обработчиков расчистки вычитают по единице. При терраформировании отдельное событие может сбросить переменную. [Пять типов](E:/SteamLibrary/steamapps/common/Stellaris/common/decisions/14_infernal_decisions.txt:35) · [Определения блокеров](E:/SteamLibrary/steamapps/common/Stellaris/common/deposits/15_infernals_deposits.txt:208) · [Сброс](E:/SteamLibrary/steamapps/common/Stellaris/events/infernals_1_events.txt:6096) |
 | `cd_pods_var` | При обычной расчистке стазисных капсул эта переменная продвигает отдельную особенность древних тоннелей. Прямое удаление капсул сохраняет её значение. [Капсулы и тоннели](E:/SteamLibrary/steamapps/common/Stellaris/common/deposits/15_infernals_deposits.txt:96) |
+
+## Условия для 4.6.2
+
+В `common/buildings/10_deposit_buildings.txt` и `common/zones/00_zones.txt` проверяются фумарола и технология извлечения экзотических газов. В `common/scripted_triggers/01_scripted_triggers_buildings.txt` условие `has_volatile_motes_deposit` учитывает удушающую атмосферу в ветке для тел, которые не считаются орбитальными поселениями. Триггер вызывают здание и шаблон `common/inline_scripts/zones/shared_volatile_motes_zone.txt`.
+
+В `common/governments/civics/00_civics.txt`, `02_gestalt_civics.txt` и `03_corporate_civics.txt` четыре варианта гражданской модели проверяют наличие криокапсул на любой колонии державы при попытке снять модель. Количество жилья и рабочих мест задают переменные в `common/scripted_variables/10_scripted_variables_nomads.txt`.
+
+Решение `decision_install_cryo_pods` проверяет отсутствие капсул обоих видов на выбранной колонии и добавляет обновлённые капсулы. Их также даёт обычная расчистка позабытых капсул через `on_cleared`. Решение `decision_deep_sleep` проверяет наличие обновлённых капсул. Сборщик использует эти условия и эффекты в подсказках. [Установка](E:/SteamLibrary/steamapps/common/Stellaris/common/decisions/15_nomads_dlc_decisions.txt:191) · [Расчистка](E:/SteamLibrary/steamapps/common/Stellaris/common/deposits/17_nomads_deposits.txt:43) · [Подготовка к глубокому сну](E:/SteamLibrary/steamapps/common/Stellaris/common/decisions/15_nomads_dlc_decisions.txt:142)
+
+Блокер `d_machine_prototype_pc_machine` исключает планету из проверки `planet_is_ecu_equivalent`. Сборщик прослеживает использование этой проверки в `jobs/zone_miner_add`, чтобы объяснить влияние на число рабочих мест в добывающих специализациях. [Проверка планеты](E:/SteamLibrary/steamapps/common/Stellaris/common/scripted_triggers/01_scripted_triggers_buildings.txt:1158) · [Рабочие места](E:/SteamLibrary/steamapps/common/Stellaris/common/inline_scripts/jobs/zone_miner_add.txt:36)
+
+Для подсказок удаления учтены обработчики `on_destroy` владений `holding_park_ranger_lodge` и `holding_splinter_hive` и проверка `d_old_towns` на столице в событии `synth.305`. [Снос заставы](E:/SteamLibrary/steamapps/common/Stellaris/common/buildings/15_overlord_holdings.txt:1570) · [Снос осколка улья](E:/SteamLibrary/steamapps/common/Stellaris/common/buildings/15_overlord_holdings.txt:617) · [Условие события](E:/SteamLibrary/steamapps/common/Stellaris/events/machine_age_situation_events_2.txt:729)
+
+При прямом удалении `d_splinter_hive_link` исчезает бонус этого экземпляра к росту. Счётчик `symbiotic_links` привязан к постройке и сносу владения. [Бонус](E:/SteamLibrary/steamapps/common/Stellaris/common/deposits/08_overlord_deposits.txt:203) · [Счётчик](E:/SteamLibrary/steamapps/common/Stellaris/common/scripted_effects/overlord_effects.txt:830)
+
+В снимках 4.6.0 и 4.6.2 у `d_star_mall_blocker` и `d_star_mall_promenade_blocker` одинаковый нулевой вес случайного размещения. Единственный источник выдачи в обоих снимках — `the_star_mall_initializer`. В 4.6.2 он создаёт до одной системы на галактику и размещает восемь крыльев и один променад на особом `pc_habitat`. Обе ванильные категории имеют `blocker = yes`. У прежней категории также есть `important = yes`. [Размещение](E:/SteamLibrary/steamapps/common/Stellaris/common/solar_system_initializers/special_system_initializers.txt:3415) · [Категории](E:/SteamLibrary/steamapps/common/Stellaris/common/deposit_categories/00_deposit_categories.txt:6) · [Изменение интерфейса в патче 4.6.2](https://steamdb.info/patchnotes/27144646/)
+
+Владение `holding_wilderness_glade` при постройке размещает `d_wilderness_glade_blocker` на планете субъекта. При сносе оно снимает блокер, уменьшает счётчик связей и пересчитывает бонус на столице сюзерена. PDE удаляет один местный блокер напрямую. [Штраф к пределу районов](E:/SteamLibrary/steamapps/common/Stellaris/common/deposits/12_wilderness_deposits.txt:302) · [Обработчики владения](E:/SteamLibrary/steamapps/common/Stellaris/common/buildings/15_overlord_holdings.txt:2344)

@@ -1,0 +1,135 @@
+[
+  {
+    "deposit": "d_volcanic_fumarole",
+    "object": "building_volcanic_gas_extractors",
+    "wording": "Meets the local deposit requirement for $building_volcanic_gas_extractors$. The building also requires $tech_mine_exotic_gases$ and has separate owner restrictions.",
+    "paths": [
+      [
+        "potential"
+      ]
+    ],
+    "requires": [
+      [
+        "prerequisites",
+        "",
+        "tech_mine_exotic_gases"
+      ],
+      [
+        "potential",
+        "owner",
+        "is_wilderness_empire",
+        "no"
+      ],
+      [
+        "potential",
+        "owner",
+        "is_nomadic",
+        "no"
+      ]
+    ]
+  },
+  {
+    "deposit": "d_volcanic_fumarole",
+    "object": "zone_exotic_gases_volcanic",
+    "wording": "Meets the deposit requirement for $zone_exotic_gases_volcanic$. Unlocking this specialization also requires $tech_mine_exotic_gases$.",
+    "paths": [
+      [
+        "unlock",
+        "hidden_trigger"
+      ]
+    ],
+    "requires": [
+      [
+        "unlock",
+        "owner?",
+        "has_technology",
+        "tech_mine_exotic_gases"
+      ]
+    ]
+  },
+  {
+    "deposit": "d_volcanic_stifling_atmosphere",
+    "object": "has_volatile_motes_deposit",
+    "removal_note": "cdpd_remove_volcanic_stifling_atmosphere_warning",
+    "wording": "Outside habitat-equivalent worlds, this feature satisfies one alternative in the local $volatile_motes$ check for $building_mote_harvesters$ and mining specializations that use the same check. Other construction requirements still apply.",
+    "paths": [
+      [
+        "else",
+        "OR"
+      ]
+    ],
+    "requires": [
+      [
+        "if",
+        "limit",
+        "planet_is_habitat_equivalent",
+        "yes"
+      ]
+    ],
+    "consumers": [
+      "building_mote_harvesters",
+      "zones/shared_volatile_motes_zone"
+    ]
+  },
+  {
+    "deposit": "d_deep_sleep_cryo_pods",
+    "object": "civic_deep_sleep",
+    "also": [
+      "civic_corporate_deep_sleep",
+      "civic_hive_deep_sleep",
+      "civic_machine_deep_sleep"
+    ],
+    "paths": [
+      [
+        "modification",
+        "remove",
+        "custom_tooltip",
+        "NOT",
+        "any_owned_colony"
+      ]
+    ],
+    "wording": "As long as any owned colony has these pods, the empire cannot remove its Deep Sleep civic ($civic_deep_sleep$, $civic_corporate_deep_sleep$, $civic_hive_deep_sleep$ or $civic_machine_deep_sleep$)."
+  },
+  {
+    "deposit": "d_deep_sleep_cryo_pods",
+    "object": "decision_install_cryo_pods",
+    "paths": [["potential", "NOR"]],
+    "requires": [
+      ["potential", "NOR", "has_deposit", "d_deep_sleep_cryo_pods_renewed"]
+    ],
+    "wording": "The $decision_install_cryo_pods$ decision requires this colony to have neither $d_deep_sleep_cryo_pods$ nor $d_deep_sleep_cryo_pods_renewed$."
+  },
+  {
+    "deposit": "d_deep_sleep_cryo_pods_renewed",
+    "object": "d_deep_sleep_cryo_pods",
+    "operation": "add_deposit",
+    "paths": [["on_cleared"]],
+    "wording": "Clearing $d_deep_sleep_cryo_pods$ produces these pods."
+  },
+  {
+    "deposit": "d_deep_sleep_cryo_pods_renewed",
+    "object": "decision_install_cryo_pods",
+    "operation": "add_deposit",
+    "paths": [["effect", "hidden_effect", "while"]],
+    "requires": [
+      ["potential", "NOR", "has_deposit", "d_deep_sleep_cryo_pods"],
+      ["potential", "NOR", "has_deposit", "d_deep_sleep_cryo_pods_renewed"]
+    ],
+    "wording": "The $decision_install_cryo_pods$ decision can also install these pods. It requires a colony with neither $d_deep_sleep_cryo_pods$ nor $d_deep_sleep_cryo_pods_renewed$."
+  },
+  {
+    "deposit": "d_deep_sleep_cryo_pods_renewed",
+    "object": "decision_deep_sleep",
+    "paths": [["allow", "custom_tooltip"]],
+    "wording": "These pods satisfy the local cryo-pod requirement for $decision_deep_sleep$."
+  },
+  {
+    "deposit": "d_machine_prototype_pc_machine",
+    "object": "planet_is_ecu_equivalent",
+    "paths": [["NOT"]],
+    "requires": [["OR", "uses_district_set", "machine_world"]],
+    "consumers": ["jobs/zone_miner_add"],
+    "consumer_path": ["triggered_district_planet_modifier", "potential"],
+    "wording": "While this blocker is present, specializations that scale $job_miner_plural$ or $job_mining_drone_plural$ jobs by world type lose the $pc_machine$ bonus to those jobs."
+  }
+]

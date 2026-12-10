@@ -240,6 +240,8 @@ IDs are alphabetical. The final column links to the vanilla script for the story
 
 ## Removal button
 
+The build rules for 4.6.2 include separate removal notes for holding blockers. Removing a nature preserve frees a district slot and retains the Ranger Lodge. Removing a spawning complex retains the Splinter Hive holding and the symbiotic link on the overlord's capital. Removing invasive overgrowth frees a district slot and retains the Wilderness Glade holding, the link counter and the bonus on the overlord's capital. [Ranger Lodge](E:/SteamLibrary/steamapps/common/Stellaris/common/buildings/15_overlord_holdings.txt:1570) · [Spawning complex and link](E:/SteamLibrary/steamapps/common/Stellaris/common/buildings/15_overlord_holdings.txt:617) · [Overgrowth and glade](E:/SteamLibrary/steamapps/common/Stellaris/common/buildings/15_overlord_holdings.txt:2354)
+
 IDs share a row when their risk conditions match. Sources point to the requirement, target selection or callback bypassed by direct removal.
 
 | ID | Risk condition | Vanilla source |
@@ -263,7 +265,7 @@ IDs share a row when their risk conditions match. Sources point to the requireme
 | `d_machine_care_home` | The event deciding the facility’s fate requires it to be present. | [situation_events:2779](E:/SteamLibrary/steamapps/common/Stellaris/events/situation_events.txt:2779) |
 | `d_mothballed_facilities` | On the Waiting World the paid option clears the facilities. Without them the player can pay and miss the farms, mines and districts. | [horizonsignal_events:2661](E:/SteamLibrary/steamapps/common/Stellaris/events/horizonsignal_events.txt:2661) · [02_event_planetary_deposits:667](E:/SteamLibrary/steamapps/common/Stellaris/common/deposits/02_event_planetary_deposits.txt:667) |
 | `d_odd_factory` | The next kidnapping requires both the factory and workers assigned to it. | [colony_events_2:2430](E:/SteamLibrary/steamapps/common/Stellaris/events/colony_events_2.txt:2430) |
-| `d_old_towns` | The synthetic ascension tourism event requires this feature on the capital. | [machine_age_situation_events_2:729](E:/SteamLibrary/steamapps/common/Stellaris/events/machine_age_situation_events_2.txt:729) |
+| `d_old_towns` | Synthetic Tourism requires at least one Old Towns blocker on the capital. Removing the last one makes the event unavailable while the capital has none. | [machine_age_situation_events_2:729](E:/SteamLibrary/steamapps/common/Stellaris/events/machine_age_situation_events_2.txt:729) |
 | `d_progenitor` | The event for losing the Progenitor checks the deposit before replacing it with its empty stage. | [origin_events_3:482](E:/SteamLibrary/steamapps/common/Stellaris/events/origin_events_3.txt:482) |
 | `d_progenitor_empty` | Regrowing the Progenitor requires the empty stage. | [07_overlord_decisions:104](E:/SteamLibrary/steamapps/common/Stellaris/common/decisions/07_overlord_decisions.txt:104) |
 | `d_rare_crystals_1`, `d_rare_crystals_2`, `d_rare_crystals_3`, `d_rare_crystals_4`, `d_rare_crystals_5` | Strategic resource shortage. Emergency extraction selects a station over a matching deposit. The station can also be a tutorial target. | [situation_deficit_events:756](E:/SteamLibrary/steamapps/common/Stellaris/events/situation_deficit_events.txt:756) · [tutorial_events:2693](E:/SteamLibrary/steamapps/common/Stellaris/events/tutorial_events.txt:2693) |
