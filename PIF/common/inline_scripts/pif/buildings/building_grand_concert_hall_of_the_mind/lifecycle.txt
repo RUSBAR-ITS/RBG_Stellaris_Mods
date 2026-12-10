@@ -1,4 +1,8 @@
-can_demolish = no
+can_demolish = {
+	owner? = {
+		has_country_flag = cybernetic_creed_research
+	}
+}
 destroy_trigger = {
 	exists = owner
 	OR = {

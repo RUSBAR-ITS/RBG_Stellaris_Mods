@@ -1,1 +1,24 @@
-# PIF extension point.
+triggered_planet_modifier = {
+	potential = {
+		has_force_of_will_dlc = yes
+		ideologies_enabled = yes
+	}
+	colony_materialist_ideological_reach_add = @pif_jobs_overlord_knight_triggered_planet_modifier_colony_materialist_ideological_reach_a_4837928fbae47598
+}
+triggered_planet_modifier = {
+	potential = {
+		has_force_of_will_dlc = yes
+		ideologies_enabled = yes
+		owner? = {
+			has_edict = research_subsidies
+		}
+	}
+	colony_materialist_ideological_reach_add = @pif_jobs_overlord_knight_triggered_planet_modifier_colony_materialist_ideological_reach_a_ef22320d9b40635c
+}
+triggered_planet_modifier = {
+	potential = {
+		has_force_of_will_dlc = yes
+		ideologies_enabled = yes
+	}
+	colony_militarist_ideological_reach_add = @pif_jobs_overlord_knight_triggered_planet_modifier_colony_militarist_ideological_reach_ad_a2809e07bbd77cc1
+}

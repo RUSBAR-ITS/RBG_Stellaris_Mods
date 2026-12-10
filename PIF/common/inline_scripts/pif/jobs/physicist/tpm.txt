@@ -1,1 +1,96 @@
-# PIF extension point.
+triggered_planet_modifier = {
+	potential = {
+		has_force_of_will_dlc = yes
+		ideologies_enabled = yes
+	}
+	colony_materialist_ideological_reach_add = @pif_jobs_physicist_triggered_planet_modifier_colony_materialist_ideological_reach_a_4837928fbae47598
+}
+triggered_planet_modifier = {
+	potential = {
+		has_force_of_will_dlc = yes
+		ideologies_enabled = yes
+		owner? = {
+			has_edict = research_subsidies
+		}
+	}
+	colony_materialist_ideological_reach_add = @pif_jobs_physicist_triggered_planet_modifier_colony_materialist_ideological_reach_a_ef22320d9b40635c
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			has_active_tradition = tr_discovery_faith_in_science
+		}
+	}
+	planet_amenities_add = @pif_jobs_physicist_triggered_planet_modifier_planet_amenities_add_88e7b400a81269a5
+	mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+}
+triggered_planet_modifier = {
+	potential = {
+		leader? = {
+			has_trait = leader_trait_nomadic_caregiver
+		}
+		owner? = {
+			NOT = {
+				has_valid_civic = civic_dystopian_society
+			}
+		}
+	}
+	planet_amenities_add = @pif_jobs_physicist_triggered_planet_modifier_planet_amenities_add_66ffbfc5d674ac20
+	mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+}
+triggered_planet_modifier = {
+	potential = {
+		colony? = {
+			has_modifier = dportal_trade_normal
+		}
+		owner? = {
+			NOT = {
+				has_valid_civic = civic_dystopian_society
+			}
+		}
+	}
+	planet_amenities_add = @pif_jobs_physicist_triggered_planet_modifier_planet_amenities_add_f34609a7145ea581
+	mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+}
+triggered_planet_modifier = {
+	potential = {
+		colony? = {
+			has_modifier = dportal_trade_high
+		}
+		owner? = {
+			NOT = {
+				has_valid_civic = civic_dystopian_society
+			}
+		}
+	}
+	planet_amenities_add = @pif_jobs_physicist_triggered_planet_modifier_planet_amenities_add_a2347ca4f3f83c9d
+	mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+}
+triggered_planet_modifier = {
+	potential = {
+		colony? = {
+			has_modifier = dportal_trade_low
+		}
+		owner? = {
+			NOT = {
+				has_valid_civic = civic_dystopian_society
+			}
+		}
+	}
+	planet_amenities_add = @pif_jobs_physicist_triggered_planet_modifier_planet_amenities_add_3b7e14ba3dc87dbb
+	mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+}
+triggered_planet_modifier = {
+	potential = {
+		colony? = {
+			has_modifier = dportal_trade_crisis
+		}
+		owner? = {
+			NOT = {
+				has_valid_civic = civic_dystopian_society
+			}
+		}
+	}
+	planet_amenities_add = @pif_jobs_physicist_triggered_planet_modifier_planet_amenities_add_6ec0a8ecc0a5b104
+	mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+}

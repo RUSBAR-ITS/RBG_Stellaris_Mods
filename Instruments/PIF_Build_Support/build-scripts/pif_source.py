@@ -14,6 +14,48 @@ from stellaris_parser.script.parser import parse_text
 from stellaris_parser.script.syntax import load_syntax
 
 
+UNSIGNED_NUMBER = r"(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?"
+NUMBER = re.compile(r"[+-]?" + UNSIGNED_NUMBER)
+FORMULA_TOKEN = re.compile(
+    rf"\#[^\r\n]*|{UNSIGNED_NUMBER}|"
+    r"(?P<name>@?[A-Za-z_][A-Za-z_0-9]*)|[\s+*/%()|^\-]+|(?P<unknown>.)"
+)
+
+
+class Formula(str):
+    """An arithmetic expression identified by the Stellaris parser."""
+
+    def __new__(cls, raw, source=""):
+        formula = super().__new__(cls, raw)
+        formula.source = source
+        return formula
+
+    def bind_locals(self, local, shared=None):
+        def operand(token):
+            if token.lastgroup == "unknown":
+                raise ValueError(f"Unsupported formula token {token[0]!r} in {self}")
+            if token.lastgroup != "name":
+                return token[0]
+            name = "@" + token[0].lstrip("@")
+            seen = set()
+            while name in local:
+                if name in seen:
+                    raise ValueError(f"Recursive formula operand {name}")
+                seen.add(name)
+                value = local[name]
+                if isinstance(value, str) and NUMBER.fullmatch(value):
+                    return f"({value})" if value.startswith(("+", "-")) else value
+                if not isinstance(value, str) or not re.fullmatch(r"@\w+", value):
+                    raise ValueError(f"Non-numeric local formula operand {name}: {value}")
+                name = value
+            if shared is not None and name not in shared:
+                raise ValueError(f"Unknown formula variable {name}")
+            return name if token[0].startswith("@") else name[1:]
+
+        start = self.index("[") + 1
+        return self[:start] + FORMULA_TOKEN.sub(operand, self[start:-1]) + self[-1]
+
+
 @dataclass(frozen=True)
 class Field:
     key: str
@@ -25,7 +67,9 @@ class Field:
 def tree(node):
     if isinstance(node, nodes.Block):
         return tuple(tree(item) for item in node.items)
-    if isinstance(node, (nodes.Scalar, nodes.Formula)):
+    if isinstance(node, nodes.Formula):
+        return Formula(node.raw, node.origin["file"])
+    if isinstance(node, nodes.Scalar):
         return node.raw
     origin = node.origin["file"]
     if isinstance(node, nodes.Assignment):
@@ -102,12 +146,16 @@ def resolved(value, variables):
     return value
 
 
-def substitute(node, variables):
+def substitute(node, variables, local, root_file):
     if isinstance(node, str):
-        return resolved(node, variables)
+        value = resolved(node, variables)
+        if isinstance(value, Formula):
+            return value.bind_locals(local if value.source == root_file else {})
+        return value
     if isinstance(node, Field):
-        return Field(node.key, node.op, substitute(node.value, variables), node.source)
-    return tuple(substitute(item, variables) for item in node)
+        value = substitute(node.value, variables, local, root_file)
+        return Field(node.key, node.op, value, node.source)
+    return tuple(substitute(item, variables, local, root_file) for item in node)
 
 
 def source_objects(reader, profile):

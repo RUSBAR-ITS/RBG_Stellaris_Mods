@@ -55,7 +55,7 @@ def summarize(issues):
     return [dict(reason=reason, field=field, occurrences=items) for (reason, field), items in sorted(groups.items())]
 
 
-def package(stage, distribution, game_version, release_series):
+def package(stage, distribution, game_version, release_series, previous_candidate=None):
     """Complete a verified candidate using the repository's distribution metadata."""
     descriptor = (distribution / "descriptor.mod").read_text(encoding="utf-8-sig")
     match = re.search(r'(?m)^version="(\d+)\.(\d+)\.(\d+)"\s*$', descriptor)
@@ -64,6 +64,12 @@ def package(stage, distribution, game_version, release_series):
     if not re.fullmatch(r"(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)", release_series):
         raise ValueError("Expected an X.Y mod series in release_series.txt")
     patch = int(match[3]) + 1 if release_series == f"{match[1]}.{match[2]}" else 0
+    if previous_candidate is not None:
+        candidate = re.fullmatch(r"((?:0|[1-9]\d*)\.(?:0|[1-9]\d*))\.(0|[1-9]\d*)", previous_candidate)
+        if not candidate:
+            raise ValueError("Expected an X.Y.Z version in previous_candidate.txt")
+        if candidate[1] == release_series:
+            patch = max(patch, int(candidate[2]) + 1)
     version = f"{release_series}.{patch}"
     descriptor = re.sub(r'(?m)^version="[^"]+"', f'version="{version}"', descriptor)
     descriptor, count = re.subn(r'(?m)^supported_version="[^"]+"', f'supported_version="{game_version}"', descriptor)
@@ -100,7 +106,7 @@ def main(argv=None):
                 if key in seen:
                     issues.append(dict(reason="duplicate source object", path=key, object=key, source=str(path), value=key))
                 seen.add(key)
-                plan = plan_object(family, profile, scalar, path, key, body, vanilla, variables | local, local)
+                plan = plan_object(family, profile, scalar, path, key, body, vanilla, variables, local)
                 plans.append(plan)
                 issues.extend(plan.issues)
                 inventory.setdefault(plan.source, []).append(key)
@@ -130,7 +136,9 @@ def main(argv=None):
             report["status"] = "failed"
         if not args.verify and report["status"] == "verified":
             series = (args.config / "release_series.txt").read_text(encoding="utf-8-sig").strip()
-            report["mod_version"] = package(stage, PROJECT.parents[1] / "PIF", metadata["rawVersion"], series)
+            previous_file = args.config / "previous_candidate.txt"
+            previous = previous_file.read_text(encoding="utf-8-sig").strip() if previous_file.is_file() else None
+            report["mod_version"] = package(stage, PROJECT.parents[1] / "PIF", metadata["rawVersion"], series, previous)
         print(report["status"], {k: v for k, v in result.items() if k != "findings"}, flush=True)
         return int(bool(result["findings"] or issues))
     except (BuildError, ValueError, KeyError, OSError, RuntimeError) as exc:

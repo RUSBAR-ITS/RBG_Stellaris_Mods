@@ -4,8 +4,8 @@ from collections import Counter, defaultdict
 from dataclasses import replace
 from decimal import Decimal
 from stellaris_parser.script.parser import parse_text
-from pif_source import Field, Reader, render, source_objects, substitute, tree
-from pif_rules import NUMBER, ROOT, define
+from pif_source import Field, Formula, NUMBER, Reader, render, source_objects, substitute, tree
+from pif_rules import ROOT, define
 
 
 def grouped(items):
@@ -103,6 +103,19 @@ def declarations(reader, findings):
     return found
 
 
+def check_hook_formulas(items, globals_, path, findings):
+    for item in items:
+        value = item.value if isinstance(item, Field) else item
+        field_path = path + "/" + item.key if isinstance(item, Field) else path
+        if isinstance(value, tuple):
+            check_hook_formulas(value, globals_, field_path, findings)
+        elif isinstance(value, Formula):
+            try:
+                value.bind_locals({}, globals_)
+            except ValueError as exc:
+                findings.append(dict(path=field_path, reason=str(exc), value=str(value)))
+
+
 def verify(plans, profiles, mod, vanilla, shared, scalar):
     findings = []
     by_family = defaultdict(dict)
@@ -119,6 +132,7 @@ def verify(plans, profiles, mod, vanilla, shared, scalar):
 
     base = Reader(mod / "common")
     actual_vars = declarations(base, findings)
+    hook_globals = shared | actual_vars
     for name in sorted(actual_vars.keys() | settings.keys()):
         if actual_vars.get(name) != settings.get(name):
             findings.append(dict(path=name, expected=settings.get(name), actual=actual_vars.get(name)))
@@ -142,7 +156,9 @@ def verify(plans, profiles, mod, vanilla, shared, scalar):
         # Parse actual hook contents separately. Swapping the contents of two hooks
         # can preserve vanilla behavior and still break independently installed add-ons.
         parsed = parse_text(contents, base.syntax, name, role="template")
-        compare(expected, tuple(tree(i) for i in parsed.items), name, findings)
+        items = tuple(tree(i) for i in parsed.items)
+        check_hook_formulas(items, hook_globals, "common/inline_scripts/" + name + ".txt", findings)
+        compare(expected, items, name, findings)
         marker = f"pif_probe_hook_{index}"
         markers[marker] = name
         overlay[name] = contents + f"\n{marker} = yes\n"
@@ -153,20 +169,25 @@ def verify(plans, profiles, mod, vanilla, shared, scalar):
         reader = Reader(base.common, texts)
         for family, profile in profiles.items():
             seen = Counter()
-            for _, key, body, local in source_objects(reader, profile):
+            for file, key, body, local in source_objects(reader, profile):
                 seen[key] += 1
                 plan = by_family[family].get(key)
                 if not plan:
                     continue
-                wanted = substitute(expected_body(plan, profile, vanilla), shared | plan.locals)
+                try:
+                    wanted = substitute(expected_body(plan, profile, vanilla), shared | plan.locals, plan.locals, plan.source)
+                    actual_vars_in_file = (hook_globals | probes if probing else hook_globals) | local
+                    actual = substitute(body, actual_vars_in_file, local, file.relative_to(base.common).as_posix())
+                except ValueError as exc:
+                    findings.append(dict(path=family + "/" + key, reason=str(exc)))
+                    continue
                 wanted = reference_repeats(wanted, family, scalar)
                 if probing:
                     marker_order = [markers[i.key] for i in body if i.key in markers]
                     if marker_order != [plan.hook(c) for c in plan.hooks]:
                         findings.append(dict(path=key, reason="hook owner, order or call count differs", actual=marker_order))
-                    body = tuple(i for i in body if i.key not in markers)
+                    actual = tuple(i for i in actual if i.key not in markers)
                     wanted = symbol_tree(wanted, plan.expected_symbols, probes)
-                actual = substitute(body, shared | actual_vars | (probes if probing else {}) | local)
                 compare_object(wanted, actual, family + "/" + key, findings)
                 order = [ROOT, *plan.hooks]
                 sequence = sorted(range(len(plan.routes)), key=lambda i: order.index(plan.routes[i]))

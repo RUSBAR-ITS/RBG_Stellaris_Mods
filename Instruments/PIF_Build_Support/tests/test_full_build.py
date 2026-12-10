@@ -9,7 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "build-scripts"))
 from pif_build import WORK, emit, package, write
 from pif_check import verify
 from pif_rules import load_rules, plan_object
-from pif_source import Reader, source_objects
+from pif_source import Field, Formula, Reader, source_objects
 
 
 class FullBuildTests(unittest.TestCase):
@@ -31,11 +31,13 @@ class FullBuildTests(unittest.TestCase):
     def plans(self, family="zones"):
         reader = Reader(self.common)
         profile = self.profiles[family]
-        return [plan_object(family, profile, self.scalar, path, key, body, self.common, local, local)
+        shared = reader.variables()
+        return [plan_object(family, profile, self.scalar, path, key, body, self.common, shared, local)
                 for path, key, body, local in source_objects(reader, profile)]
 
     def check(self, plans, family="zones"):
-        return verify(plans, {family: self.profiles[family]}, self.stage, self.common, {}, self.scalar)["findings"]
+        shared = Reader(self.common).variables()
+        return verify(plans, {family: self.profiles[family]}, self.stage, self.common, shared, self.scalar)["findings"]
 
     def test_default_and_independent_overrides(self):
         plans = self.plans()
@@ -242,13 +244,82 @@ class FullBuildTests(unittest.TestCase):
         hook = self.stage / "common/inline_scripts/pif/zones/zone_one/ai.txt"
         self.assertIn("value:example", hook.read_text())
 
+    def test_clone_vats_weight_and_inaccessible_hook_operand(self):
+        file = self.common / "buildings/01_pop_assembly_buildings.txt"
+        original = "@[ pop_assembly_ai_weight * 1.5 ]"
+        for weight in (80, 100):
+            write(file, f"@pop_assembly_ai_weight = {weight}\nbuilding_clone_vats = {{ additional_ai_weight = {original} }}")
+            plan, = self.plans("buildings")
+            self.assertFalse(plan.issues)
+            emit([plan], self.profiles, self.stage)
+            hook = self.stage / "common/inline_scripts/pif/buildings/building_clone_vats/ai.txt"
+            self.assertEqual(f"additional_ai_weight = @[ {weight} * 1.5 ]\n", hook.read_text())
+            self.assertEqual([], self.check([plan], "buildings"))
+
+        # Even if the build plan expects the same broken file, its caller's declaration is out of scope.
+        plan.buckets["ai"] = [Field("additional_ai_weight", "=", Formula(original))]
+        write(hook, f"additional_ai_weight = {original}\n")
+        findings = self.check([plan], "buildings")
+        self.assertTrue(any(row.get("reason") == "Unknown formula variable @pop_assembly_ai_weight"
+                            and "ai.txt/additional_ai_weight" in row["path"] for row in findings))
+
+    def test_formula_preserves_global_operands_and_detects_local_shadowing(self):
+        write(self.common / "scripted_variables/shared.txt", "@weight = 7\n@weight_bonus = 3\n")
+        file = self.common / "buildings/test.txt"
+        write(file, "@weight = -2\n@alias = @weight_bonus\n"
+                    r"building_one = { additional_ai_weight = @\[weight * 1e-2 + alias + @weight_bonus] }")
+        plan, = self.plans("buildings")
+        self.assertFalse(plan.issues)
+        emit([plan], self.profiles, self.stage)
+        hook = self.stage / "common/inline_scripts/pif/buildings/building_one/ai.txt"
+        correct = r"@\[(-2) * 1e-2 + weight_bonus + @weight_bonus]"
+        self.assertIn(correct, hook.read_text())
+        self.assertEqual([], self.check([plan], "buildings"))
+
+        # The old spelling is valid here but would read the global 7 instead of the local -2.
+        wrong = correct.replace("(-2)", "weight")
+        plan.buckets["ai"] = [Field("additional_ai_weight", "=", Formula(wrong))]
+        write(hook, f"additional_ai_weight = {wrong}\n")
+        self.assertTrue(any(row.get("expected") == correct and row.get("actual") == wrong
+                            for row in self.check([plan], "buildings")))
+
+    def test_unresolved_formula_is_reported_at_source_field(self):
+        file = self.common / "buildings/test.txt"
+        for declarations, name, reason in (("", "absent", "Unknown formula variable"),
+                                           ("@x = @y\n@y = @x", "x", "Recursive formula operand"),
+                                           ("@x = some_label", "x", "Non-numeric local formula operand")):
+            with self.subTest(reason=reason):
+                write(file, f"{declarations}\nbuilding_one = {{ additional_ai_weight = @[ {name} * 2 ] }}")
+                plan, = self.plans("buildings")
+                issue, = plan.issues
+                self.assertIn(reason, issue["reason"])
+                self.assertEqual(("buildings/test.txt", "building_one", "additional_ai_weight"),
+                                 (issue["source"], issue["object"], issue["path"]))
+
+    def test_local_alias_exports_global_formula_or_binds_local_formula(self):
+        write(self.common / "scripted_variables/shared.txt", "@factor = 7\n@global_weight = @[ factor * 2 ]\n")
+        file = self.common / "buildings/test.txt"
+        for definition, expected in (("@global_weight", "@global_weight"),
+                                     ("@[ factor * 2 ]", "@[ 3 * 2 ]")):
+            with self.subTest(definition=definition):
+                write(file, f"@factor = 3\n@alias = {definition}\nbuilding_one = {{ additional_ai_weight = @alias }}")
+                plan, = self.plans("buildings")
+                self.assertFalse(plan.issues)
+                emit([plan], self.profiles, self.stage)
+                hook = self.stage / "common/inline_scripts/pif/buildings/building_one/ai.txt"
+                self.assertEqual(f"additional_ai_weight = {expected}\n", hook.read_text())
+                self.assertEqual([], self.check([plan], "buildings"))
+
     def test_candidate_metadata(self):
         dist = self.root / "distribution"
         write(dist / "descriptor.mod", 'name="PIF"\nversion="1.2.3"\nsupported_version="v4.3.7"\n')
         (dist / "thumbnail.png").write_bytes(b"thumbnail")
         self.stage.mkdir()
         self.assertEqual("1.2.4", package(self.stage, dist, "v4.6.1", "1.2"))
-        self.assertEqual("2.0.0", package(self.stage, dist, "v4.6.1", "2.0"))
+        self.assertEqual("1.2.5", package(self.stage, dist, "v4.6.1", "1.2", "1.2.4"))
+        self.assertEqual("1.2.4", package(self.stage, dist, "v4.6.1", "1.2", "1.2.1"))
+        self.assertEqual("2.0.1", package(self.stage, dist, "v4.6.1", "2.0", "2.0.0"))
+        self.assertEqual("2.0.0", package(self.stage, dist, "v4.6.1", "2.0", "1.2.4"))
         self.assertIn('version="2.0.0"', (self.stage / "descriptor.mod").read_text())
         self.assertIn('supported_version="v4.6.1"', (self.stage / "descriptor.mod").read_text())
         self.assertIn('version="1.2.3"', (dist / "descriptor.mod").read_text())

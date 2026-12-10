@@ -1,13 +1,13 @@
-# PIF 2.0 builder reference
+# PIF 2.1 builder reference
 
 ## Contents
 
-- [Build for Stellaris v4.6.1](#build-for-stellaris-v461)
+- [Build for Stellaris v4.6.2](#build-for-stellaris-v462)
 - [Rules for the five object families](#rules-for-the-five-object-families)
 - [Variables and repeated fields](#variables-and-repeated-fields)
 - [Report and acceptance](#report-and-acceptance)
 
-## Build for Stellaris v4.6.1
+## Build for Stellaris v4.6.2
 
 Run the commands from the repository root in a Python 3.12 or newer environment with the Stellaris Parser dependencies installed. The builder reads the installed game's `common/` directory and `launcher-settings.json` manifest. [Parser dependencies](../../Stellaris_Parser/pyproject.toml) · [Entry point](../build-scripts/pif_run_all.py)
 
@@ -23,9 +23,11 @@ Verify the game definitions in the repository distribution:
 python -B Instruments/PIF_Build_Support/build-scripts/pif_run_all.py --verify PIF
 ```
 
-`--game` defaults to the directory in the first command. Use `--config` to select a rules directory other than `Instruments/PIF_Build_Support/config/`. Passing `--profile` to this entry point selects the historical single-family builder. For the 2.0 release, use the command above without this option.
+`--game` defaults to the directory in the first command. Use `--config` to select a rules directory other than `Instruments/PIF_Build_Support/config/`. Passing `--profile` to this entry point selects the historical single-family builder. For the 2.1 release, use the command above without this option.
 
-Each run, including verification, prints a separate `TMP/PIF_Build_Support/build-*/` directory. Successful generation produces a `PIF/` candidate there with game files, cover and descriptor. The cover and base descriptor come from the repository distribution. The release series comes from `release_series.txt`. A candidate in the current series increments the patch number, and a new series starts at patch zero. Exact game compatibility comes from the game manifest. Verification writes only a report. [Release series](../config/release_series.txt) · [Build and packaging](../build-scripts/pif_build.py)
+Each run, including verification, prints a separate `TMP/PIF_Build_Support/build-*/` directory. Successful generation produces a `PIF/` candidate there with game files, cover and descriptor. The cover and base descriptor come from the repository distribution. Exact game compatibility comes from the game manifest. Verification writes only a report. [Build and packaging](../build-scripts/pif_build.py)
+
+`release_series.txt` selects the `X.Y` series. When preparing a fix after a playtest, record the version issued for that playtest in `previous_candidate.txt`. Within the selected series the builder takes the higher patch number from the distribution and the previous candidate, then adds one. The first version in a new series is `X.Y.0`. Rebuilding with the same inputs reproduces the same version. [Release series](../config/release_series.txt) · [Previous candidate](../config/previous_candidate.txt)
 
 ## Rules for the five object families
 
@@ -47,6 +49,8 @@ In each JSON profile, `source` selects a directory under the game's `common/`, `
 Each declared hook has its own `common/inline_scripts/pif/<family>/<object>/<category>.txt` file and a call in the object definition. An add-on can also override a hook whose file contains only a comment. See the [vanilla object inventory](../../../docs/PIF/AFFECTED_VANILLA_FILES_EN.md) for the full release contents.
 
 ## Variables and repeated fields
+
+When moving an arithmetic expression into a separate inline script, the builder substitutes numeric constants declared in the source file and preserves references to global variables. For example, a local `@pop_assembly_ai_weight = 100` produces `@[ 100 * 1.5 ]` in `building_clone_vats/ai.txt`. The validator checks names in each hook file before expanding its calls and compares the result with the vanilla object.
 
 In `scalars.json`, the `settings` and `literals` regular expressions match the entire field path. The former expose a number as a named setting and the latter preserve the original expression. The jobs profile lists configurable flags in `boolean_settings`. The files with default values live in `common/scripted_variables/`. [Shared rules](../config/scalars.json)
 

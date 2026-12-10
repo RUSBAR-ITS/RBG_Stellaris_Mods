@@ -15,3 +15,20 @@ triggered_planet_modifier = {
 	branch_office_criminal_syndicate_value_add = @pif_jobs_test_subject_triggered_planet_modifier_branch_office_criminal_syndicate_value_457bd48eb12ca5eb
 	mult = value:pop_branch_office_councilor_level|TYPE|councilor_criminal_heritage|
 }
+triggered_planet_modifier = {
+	potential = {
+		has_force_of_will_dlc = yes
+		ideologies_enabled = yes
+	}
+	colony_materialist_ideological_reach_add = @pif_jobs_test_subject_triggered_planet_modifier_colony_materialist_ideological_reach_a_4837928fbae47598
+}
+triggered_planet_modifier = {
+	potential = {
+		has_force_of_will_dlc = yes
+		ideologies_enabled = yes
+		owner? = {
+			has_edict = research_subsidies
+		}
+	}
+	colony_materialist_ideological_reach_add = @pif_jobs_test_subject_triggered_planet_modifier_colony_materialist_ideological_reach_a_ef22320d9b40635c
+}

@@ -1,0 +1,19 @@
+potential = {
+	has_deposit = d_volcanic_fumarole
+}
+unlock = {
+	hidden_trigger = {
+		has_deposit = d_volcanic_fumarole
+	}
+	owner? = {
+		has_technology = tech_mine_exotic_gases
+	}
+}
+planet_limit = {
+	base = @pif_zones_zone_exotic_gases_volcanic_planet_limit_base
+}
+show_in_tech = tech_mine_exotic_gases
+show_tech_unlock_if = {
+	is_nomadic = no
+	has_infernals = yes
+}

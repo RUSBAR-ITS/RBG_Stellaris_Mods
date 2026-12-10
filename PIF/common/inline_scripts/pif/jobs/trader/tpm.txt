@@ -1,1 +1,59 @@
-# PIF extension point.
+triggered_planet_modifier = {
+	potential = {
+		has_force_of_will_dlc = yes
+		ideologies_enabled = yes
+	}
+	colony_xenophile_ideological_reach_add = @pif_jobs_trader_triggered_planet_modifier_colony_xenophile_ideological_reach_add_98be3a4544384d58
+}
+triggered_planet_modifier = {
+	potential = {
+		trader_is_subterranean = yes
+		owner? = {
+			NOT = {
+				has_valid_civic = civic_dystopian_society
+			}
+		}
+	}
+	planet_amenities_add = @pif_jobs_trader_triggered_planet_modifier_planet_amenities_add_95ea310ef48954e0
+	mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			has_tradition = tr_mercantile_commercial_enterprise
+			NOT = {
+				has_valid_civic = civic_dystopian_society
+			}
+		}
+	}
+	planet_amenities_add = @pif_jobs_trader_triggered_planet_modifier_planet_amenities_add_4472c42fc334d2e9
+	mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+}
+triggered_planet_modifier = {
+	potential = {
+		colony.orbital_defence.starbase? = {
+			has_starbase_building = ring_trade_hub
+		}
+		owner? = {
+			NOT = {
+				has_valid_civic = civic_dystopian_society
+			}
+		}
+	}
+	planet_amenities_add = @pif_jobs_trader_triggered_planet_modifier_planet_amenities_add_ad9cf200e1b06bf9
+	mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+}
+triggered_planet_modifier = {
+	potential = {
+		ship.starbase? = {
+			has_starbase_building = arkship_trade_hub
+		}
+		owner? = {
+			NOT = {
+				has_valid_civic = civic_dystopian_society
+			}
+		}
+	}
+	planet_amenities_add = @pif_jobs_trader_triggered_planet_modifier_planet_amenities_add_a58ef9c05bce9ac1
+	mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+}

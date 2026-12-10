@@ -1,1 +1,71 @@
-# PIF extension point.
+triggered_planet_modifier = {
+	potential = {
+		has_force_of_will_dlc = yes
+		ideologies_enabled = yes
+	}
+	colony_materialist_ideological_reach_add = @pif_jobs_biologist_triggered_planet_modifier_colony_materialist_ideological_reach_a_4837928fbae47598
+}
+triggered_planet_modifier = {
+	potential = {
+		has_force_of_will_dlc = yes
+		ideologies_enabled = yes
+		owner? = {
+			has_edict = research_subsidies
+		}
+	}
+	colony_materialist_ideological_reach_add = @pif_jobs_biologist_triggered_planet_modifier_colony_materialist_ideological_reach_a_ef22320d9b40635c
+}
+triggered_planet_modifier = {
+	potential = {
+		owner? = {
+			has_active_tradition = tr_discovery_faith_in_science
+		}
+	}
+	planet_amenities_add = @pif_jobs_biologist_triggered_planet_modifier_planet_amenities_add_88e7b400a81269a5
+	mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+}
+triggered_planet_modifier = {
+	potential = {
+		leader? = {
+			has_trait = leader_trait_nomadic_caregiver
+		}
+		owner? = {
+			NOT = {
+				has_valid_civic = civic_dystopian_society
+			}
+		}
+	}
+	planet_amenities_add = @pif_jobs_biologist_triggered_planet_modifier_planet_amenities_add_66ffbfc5d674ac20
+	mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+}
+triggered_planet_modifier = {
+	potential = {
+		biologist_is_ranger_trigger = yes
+		owner? = {
+			NOT = {
+				has_valid_civic = civic_dystopian_society
+			}
+		}
+	}
+	planet_amenities_add = @pif_jobs_biologist_triggered_planet_modifier_planet_amenities_add_4432e26fbbd2885c
+	mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+}
+triggered_planet_modifier = {
+	potential = {
+		biologist_is_vent_researcher_trigger = yes
+		owner? = {
+			NOT = {
+				has_valid_civic = civic_dystopian_society
+			}
+		}
+	}
+	planet_amenities_add = @pif_jobs_biologist_triggered_planet_modifier_planet_amenities_add_ec28d99785671e80
+	mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+}
+triggered_planet_modifier = {
+	potential = {
+		biologist_is_zookeeper_trigger = yes
+	}
+	planet_amenities_add = @pif_jobs_biologist_triggered_planet_modifier_planet_amenities_add_2b60ec84f3e5bc1f
+	mult = value:zoo_keeper_amenity_output
+}

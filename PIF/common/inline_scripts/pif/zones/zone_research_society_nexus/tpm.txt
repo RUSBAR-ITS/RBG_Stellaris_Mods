@@ -85,8 +85,7 @@ triggered_district_planet_modifier = {
 		planet_is_habitat_equivalent = yes
 	}
 	job_biologist_add = @pif_zones_zone_research_society_nexus_triggered_district_planet_modifier_job_biologist_add_8534ecf2f5f53d0a
-	mult = owner.value:hab_void_dweller_jobs
-	mult = @pif_zones_zone_research_society_nexus_triggered_district_planet_modifier_mult_9e1838f82cd56c16
+	mult = owner.value:hab_void_dweller_jobs_mult|MULT|0.2|
 }
 triggered_district_planet_modifier = {
 	potential = {
@@ -269,8 +268,7 @@ triggered_district_planet_modifier = {
 		planet_is_habitat_equivalent = yes
 	}
 	job_calculator_biologist_add = @pif_zones_zone_research_society_nexus_triggered_district_planet_modifier_job_calculator_biologist_add_934b445a293d9de1
-	mult = owner.value:hab_void_dweller_jobs
-	mult = @pif_zones_zone_research_society_nexus_triggered_district_planet_modifier_mult_8cb7d9ff51fb8a9d
+	mult = owner.value:hab_void_dweller_jobs_mult|MULT|0.2|
 }
 triggered_district_planet_modifier = {
 	potential = {
@@ -329,6 +327,17 @@ triggered_district_planet_modifier = {
 	}
 	job_calculator_biologist_add = @pif_zones_zone_research_society_nexus_triggered_district_planet_modifier_job_calculator_biologist_add_cce395922faa33e6
 	mult = @pif_zones_zone_research_society_nexus_triggered_district_planet_modifier_mult_e7902fc40e0e5a71
+}
+triggered_district_planet_modifier = {
+	potential = {
+		owner? = {
+			is_gestalt = yes
+			has_active_tradition = tr_discovery_faith_in_science
+		}
+		planet_is_ring_world_equivalent = yes
+	}
+	job_calculator_biologist_add = @pif_zones_zone_research_society_nexus_triggered_district_planet_modifier_job_calculator_biologist_add_f78571ccf1a0ae42
+	mult = @pif_zones_zone_research_society_nexus_triggered_district_planet_modifier_mult_807ce137d6746436
 }
 triggered_district_planet_modifier = {
 	potential = {
@@ -426,8 +435,7 @@ triggered_district_planet_modifier = {
 		planet_is_habitat_equivalent = yes
 	}
 	job_fe_archivist_add = @pif_zones_zone_research_society_nexus_triggered_district_planet_modifier_job_fe_archivist_add_3bd0779d0641102d
-	mult = owner.value:hab_void_dweller_jobs
-	mult = @pif_zones_zone_research_society_nexus_triggered_district_planet_modifier_mult_4d13de1ae7a7e64e
+	mult = owner.value:hab_void_dweller_jobs_mult|MULT|0.2|
 }
 triggered_district_planet_modifier = {
 	potential = {

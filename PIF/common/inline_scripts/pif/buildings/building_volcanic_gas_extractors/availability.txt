@@ -1,0 +1,15 @@
+planet_limit = @pif_buildings_building_volcanic_gas_extractors_planet_limit
+potential = {
+	owner = {
+		is_wilderness_empire = no
+		is_nomadic = no
+	}
+	has_deposit = d_volcanic_fumarole
+}
+prerequisites = {
+	"tech_mine_exotic_gases"
+}
+show_tech_unlock_if = {
+	is_nomadic = no
+	has_infernals = yes
+}

@@ -9,11 +9,10 @@ import json
 from pathlib import Path
 import re
 
-from pif_source import Field, render, resolved
+from pif_source import Field, Formula, NUMBER, render, resolved
 
 
 CONFIG_DIR = Path(__file__).resolve().parents[1] / "config"
-NUMBER = re.compile(r"[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?")
 SCRIPT_VALUE = re.compile(r"(?:[\w:]+\.)*value:\w+(?:\|[^\s{}]+)?")
 ROOT = "root"
 
@@ -246,8 +245,10 @@ def number_block_settings(plan, items, name, blocks, original_uses):
             plan.issue("repeated field in one block", numbered, sites)
 
 
-def plan_object(family, profile, scalar, path, key, original, common, variables=None, local=None):
-    variables = variables or {}
+def plan_object(family, profile, scalar, path, key, original, common, shared=None, local=None):
+    shared = shared or {}
+    local = local or {}
+    variables = shared | local
     variants = matching_subtypes(profile, original)
     if len(variants) == 1:
         profile = profile | variants[0]
@@ -257,7 +258,7 @@ def plan_object(family, profile, scalar, path, key, original, common, variables=
     body = reduce_block(body, (), scalar, variables, result)
     if len(variants) > 1:
         result.issue("ambiguous subtype", key, [v["name"] for v in variants])
-    result.locals = local or {}
+    result.locals = local
     result.buckets = {name: [] for name in [ROOT, *result.hooks]}
     bindings = defaultdict(list)
     for binding in profile.get("bindings", []):
@@ -300,6 +301,18 @@ def plan_object(family, profile, scalar, path, key, original, common, variables=
         spelling = node
         node = resolved(node, variables)
         linked = bindings.get(path_text, [])
+        if isinstance(node, Formula):
+            exported = spelling
+            while exported in local:
+                exported = local[exported]
+            if isinstance(exported, Formula):
+                try:
+                    exported = exported.bind_locals(local if exported.source == source else {}, shared)
+                except ValueError as exc:
+                    result.issue(str(exc), path_text, spelling)
+                    return spelling
+            if routes[address[0]] != ROOT:
+                spelling = exported
         is_flag = path_text in profile.get("boolean_settings", []) and node in ("yes", "no")
         if not linked and not is_flag and not NUMBER.fullmatch(node):
             return spelling

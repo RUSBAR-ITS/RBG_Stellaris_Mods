@@ -15,14 +15,17 @@ potential = {
 allow = {
 	custom_tooltip = {
 		fail_text = ancrel.10004.failtext
-		owner? = {
-			OR = {
-				check_variable = {
-					which = fe_security_1_upgrade_count
-					value >= 1
+		OR = {
+			has_building_construction = building_fe_security_2
+			owner? = {
+				OR = {
+					check_variable = {
+						which = fe_security_1_upgrade_count
+						value >= 1
+					}
+					is_fallen_empire = yes
+					has_technology = tech_fe_security_2
 				}
-				is_fallen_empire = yes
-				has_technology = tech_fe_security_2
 			}
 		}
 	}

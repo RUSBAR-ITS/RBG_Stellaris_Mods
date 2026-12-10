@@ -3,6 +3,7 @@
 ## Contents
 
 - [Summary](#summary)
+- [Additions in v4.6.2](#additions-in-v462)
 - [Districts](#districts)
 - [Zones](#zones)
 - [Zone slots](#zone-slots)
@@ -11,18 +12,28 @@
 
 ## Summary
 
-PIF `2.0.0` · Stellaris `v4.6.1` (25d2).
+PIF `2.1.0` · Stellaris `v4.6.2` (9281).
 
 | Directory | Source files | Objects |
 |---|---:|---:|
-| `common/districts` | 9 | 147 |
-| `common/zones` | 6 | 148 |
+| `common/districts` | 9 | 148 |
+| `common/zones` | 6 | 149 |
 | `common/zone_slots` | 2 | 36 |
-| `common/buildings` | 28 | 514 |
+| `common/buildings` | 28 | 515 |
 | `common/pop_jobs` | 21 | 369 |
-| **Total** | **66** | **1214** |
+| **Total** | **66** | **1217** |
 
 PIF overrides the listed objects by their game identifiers. Each path below refers to the original Stellaris file.
+
+## Additions in v4.6.2
+
+PIF 2.1.0 adds support for three vanilla objects from Stellaris v4.6.2.
+
+| Stellaris source file | New object |
+| --- | --- |
+| `common/buildings/10_deposit_buildings.txt` | `building_volcanic_gas_extractors` |
+| `common/districts/06_swap_districts.txt` | `district_melting_exotic_gases` |
+| `common/zones/00_zones.txt` | `zone_exotic_gases_volcanic` |
 
 ## Districts
 
@@ -99,7 +110,7 @@ PIF overrides the listed objects by their game identifiers. Each path below refe
 - `district_orchard_forests`
 - `district_photosynthesis_fields`
 
-**`common/districts/06_swap_districts.txt`** (90)
+**`common/districts/06_swap_districts.txt`** (91)
 
 - `district_arcology_administrative`
 - `district_arcology_arms_industry`
@@ -147,6 +158,7 @@ PIF overrides the listed objects by their game identifiers. Each path below refe
 - `district_hive_spawning`
 - `district_hive_trade`
 - `district_hive_volatile_motes`
+- `district_melting_exotic_gases`
 - `district_mining_betharian`
 - `district_mining_engineering`
 - `district_mining_physics`
@@ -203,7 +215,7 @@ PIF overrides the listed objects by their game identifiers. Each path below refe
 
 ## Zones
 
-**`common/zones/00_zones.txt`** (39)
+**`common/zones/00_zones.txt`** (40)
 
 - `zone_agrarian_anglers`
 - `zone_agrarian_urban`
@@ -213,6 +225,7 @@ PIF overrides the listed objects by their game identifiers. Each path below refe
 - `zone_default`
 - `zone_energy`
 - `zone_exotic_gases`
+- `zone_exotic_gases_volcanic`
 - `zone_factory`
 - `zone_food`
 - `zone_fortress`
@@ -636,12 +649,13 @@ PIF overrides the listed objects by their game identifiers. Each path below refe
 - `building_planetary_shield_generator`
 - `building_stronghold`
 
-**`common/buildings/10_deposit_buildings.txt`** (5)
+**`common/buildings/10_deposit_buildings.txt`** (6)
 
 - `building_betharian_power_plant`
 - `building_crystal_mines`
 - `building_gas_extractors`
 - `building_mote_harvesters`
+- `building_volcanic_gas_extractors`
 - `building_xeno_zoo`
 
 **`common/buildings/11_primitive_buildings.txt`** (28)

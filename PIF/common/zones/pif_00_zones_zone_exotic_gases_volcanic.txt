@@ -1,0 +1,29 @@
+zone_exotic_gases_volcanic = {
+	icon = GFX_district_specialization_exotic_gases
+	base_buildtime = @pif_zones_zone_exotic_gases_volcanic_base_buildtime
+	triggered_desc = {
+		text = miner_is_gas_extractor_tt
+		trigger = {
+			owner? = {
+				is_gestalt = no
+			}
+		}
+	}
+	triggered_desc = {
+		text = mining_drone_is_gas_extractor_tt
+		trigger = {
+			owner? = {
+				is_gestalt = yes
+			}
+		}
+	}
+	swap_type = district_melting_exotic_gases
+	swap_type_weight = 5
+	max_buildings = @pif_zone_exotic_gases_volcanic_building_capacity_max_buildings_1
+	inline_script = "pif/zones/zone_exotic_gases_volcanic/availability"
+	inline_script = "pif/zones/zone_exotic_gases_volcanic/zone_config"
+	inline_script = "pif/zones/zone_exotic_gases_volcanic/economy"
+	inline_script = "pif/zones/zone_exotic_gases_volcanic/tpm"
+	inline_script = "pif/zones/zone_exotic_gases_volcanic/lifecycle"
+	inline_script = "pif/zones/zone_exotic_gases_volcanic/ai"
+}
