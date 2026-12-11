@@ -1,0 +1,52 @@
+{
+  "roots": ["E:/SteamLibrary/steamapps/common/Stellaris", "../../PIF"],
+  "library_directory": "../../TMP/RB_ST/hulls/libraries",
+  "sources": [
+    "common/ship_sizes/00_ship_sizes.txt",
+    "common/ship_sizes/00_starbases.txt",
+    "common/ship_sizes/00_space_citadel.txt",
+    "common/ship_sizes/01_colossi.txt",
+    "common/ship_sizes/18_juggernauts.txt",
+    "common/section_templates/corvette.txt",
+    "common/section_templates/destroyer.txt",
+    "common/section_templates/cruiser.txt",
+    "common/section_templates/battleship.txt",
+    "common/section_templates/titan.txt",
+    "common/section_templates/juggernaut.txt",
+    "common/section_templates/other.txt",
+    "common/section_templates/starbase.txt",
+    "common/section_templates/colossus.txt",
+    "common/section_templates/space_citadel.txt",
+    "common/component_templates/0*.txt",
+    "common/scripted_triggers/07_scripted_triggers_ships.txt",
+    "common/scripted_triggers/01_scripted_triggers_planet_killers.txt",
+    "common/on_actions/01_planet_destruction.txt",
+    "common/starbase_levels/01_juggernauts.txt",
+    "common/starbase_levels/04_space_citadel_levels.txt",
+    "common/megastructures/19_deep_space_citadel.txt"
+  ],
+  "selected_objects": {
+    "common/scripted_triggers/05_scripted_triggers_biogenesis.txt": ["is_space_citadel", "is_space_citadel_ship_size"],
+    "common/scripted_triggers/09_scripted_triggers_nomads.txt": ["is_megastructure_incompatible_with_nomads"],
+    "common/buildings/pif_22_biogenesis_buildings_building_citadel_uplink.txt": ["building_citadel_uplink"],
+    "common/script_values/06_script_values_biogenesis.txt": ["skywatcher_dsc_mult"],
+    "common/static_modifiers/23_static_modifiers_biogenesis.txt": ["defensive_stations_tracking_add", "defensive_stations_weapon_range_mult", "defensive_stations_hull_mult", "defensive_stations_armor_mult", "defensive_stations_shield_hardening_add"],
+    "common/governments/councilors/05_biogenesis_councilors.txt": ["councilor_warden_of_the_citadel"],
+    "common/game_rules/00_rules.txt": ["can_orbitable_repair_ships"]
+  },
+  "slots": {
+    "corvette": {"mid": {"small": 10, "aux": 60}},
+    "frigate": {"mid": {"small": 10, "aux": 60}},
+    "destroyer": {"bow": {"small": 15}, "stern": {"aux": 60}},
+    "cruiser": {"bow": {"medium": 10}, "mid": {"medium": 10}, "stern": {"aux": 60}},
+    "battleship": {"bow": {"large": 10}, "mid": {"large": 10}, "stern": {"aux": 60}},
+    "titan": {"bow": {"large": 15}, "mid": {"large": 15}, "stern": {"aux": 60}},
+    "juggernaut": {"core": {"large": 35, "aux": 60}},
+    "military_station_small": {"west": {"medium": 10, "aux": 60}, "east": {"medium": 10, "aux": 60}},
+    "ion_cannon": {"ship": {"large": 15, "aux": 60}},
+    "colossus": {"ship": {"large": 15}},
+    "starbase_deep_space_citadel_1": {"core": {"large": 15, "aux": 60}},
+    "starbase_deep_space_citadel_2": {"core": {"large": 20, "aux": 60}},
+    "starbase_deep_space_citadel_3": {"core": {"large": 30, "aux": 60}}
+  }
+}

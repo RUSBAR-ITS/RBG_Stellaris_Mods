@@ -1,0 +1,9 @@
+rb_st_planned_economy = {
+	length = -1
+	icon = "GFX_edict_type_policy"
+	resources = { category = edicts }
+	potential = { is_ai = no }
+	effect = { set_country_flag = rb_st_soviet_tech }
+	on_disabled = { remove_country_flag = rb_st_soviet_tech }
+	ai_weight = { weight = 0 }
+}

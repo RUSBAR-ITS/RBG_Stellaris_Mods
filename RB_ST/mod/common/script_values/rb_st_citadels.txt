@@ -1,0 +1,44 @@
+skywatcher_dsc_mult = {
+	base = 1
+	modifier = {
+		any_ship_in_system = {
+			OR = {
+				OR = {
+					is_ship_size = starbase_deep_space_citadel_2
+					is_ship_size = rb_st_starbase_deep_space_citadel_2
+				}
+				OR = {
+					is_ship_size = starbase_deep_space_citadel_3
+					is_ship_size = rb_st_starbase_deep_space_citadel_3
+				}
+			}
+		}
+		add = 1
+	}
+	modifier = {
+		any_ship_in_system = {
+			OR = {
+				is_ship_size = starbase_deep_space_citadel_3
+				is_ship_size = rb_st_starbase_deep_space_citadel_3
+			}
+		}
+		add = 1
+	}
+}
+
+rb_st_citadel_capacity_after_sites = {
+	base = 0
+	add = from.modifier:deep_space_citadel_limit_add
+	complex_trigger_modifier = {
+		trigger = count_system_megastructure
+		parameters = {
+			limit = {
+				OR = {
+					is_megastructure_type = deep_space_citadel_0
+					is_megastructure_type = rb_st_deep_space_citadel_0
+				}
+			}
+		}
+		mode = subtract
+	}
+}

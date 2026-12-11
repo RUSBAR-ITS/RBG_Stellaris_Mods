@@ -1,0 +1,29 @@
+can_orbitable_repair_ships = {
+	OR = {
+		AND = {
+			is_scope_type = starbase
+			OR = {
+				has_starbase_size >= starbase_starport
+				OR = {
+					has_starbase_size >= starbase_deep_space_citadel_1
+					has_starbase_size >= rb_st_starbase_deep_space_citadel_1
+				}
+				has_starbase_size = juggernaut
+				has_starbase_size = enclave_mercenary_station
+				is_arkship_starbase = yes
+				has_starbase_module = waystation_repair_bay
+			}
+			fleet = {
+				is_disabled = no
+			}
+		}
+		AND = {
+			is_scope_type = megastructure
+			OR = {
+				is_megastructure_type = mega_shipyard_1
+				is_megastructure_type = mega_shipyard_2
+				is_megastructure_type = mega_shipyard_3
+			}
+		}
+	}
+}

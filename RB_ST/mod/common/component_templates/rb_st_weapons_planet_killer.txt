@@ -1,0 +1,337 @@
+weapon_component_template = {
+	key = "RB_ST_PLANET_KILLER_CRACKER"
+	size = planet_killer
+	type = planet_killer
+	use_ship_main_target = no
+	prerequisites = { "tech_pk_cracker" }
+	icon = GFX_ship_part_world_cracker
+	icon_frame = 1
+	potential = {
+		is_ship_size = rb_st_colossus
+	}
+	component_set = "PLANET_KILLER_CRACKER"
+	planet_destruction_gfx = "shatter_planet_gfx"
+	ai_weight = {
+		factor = 2
+	}
+	power = -7500.00
+	range = 0.00
+	accuracy = 1.00
+	tracking = 0.00
+	hull_damage = 0.00
+	armor_damage = 0.00
+	shield_damage = 0.00
+	shield_penetration = 0.00
+	armor_penetration = 0.00
+	size_damage_factor = 0.00
+	military_power_multiplier = 1.00
+	damage = {
+		min = 0.00
+		max = 0.00
+	}
+	windup = {
+		min = 90.00
+		max = 0.00
+	}
+	total_fire_time = 30.00
+}
+
+weapon_component_template = {
+	key = "RB_ST_PLANET_KILLER_SHIELDER"
+	size = planet_killer
+	type = planet_killer
+	use_ship_main_target = no
+	prerequisites = { "tech_pk_shielder" }
+	icon = GFX_ship_part_global_pacifier
+	icon_frame = 1
+	potential = {
+		is_ship_size = rb_st_colossus
+	}
+	component_set = "PLANET_KILLER_SHIELDER"
+	planet_destruction_gfx = "global_pacifier_gfx"
+	ai_weight = {
+		factor = 1
+		modifier = {
+			factor = 8
+			is_pacifist = yes
+		}
+	}
+	power = -7500.00
+	range = 0.00
+	accuracy = 1.00
+	tracking = 0.00
+	hull_damage = 0.00
+	armor_damage = 0.00
+	shield_damage = 0.00
+	shield_penetration = 0.00
+	armor_penetration = 0.00
+	size_damage_factor = 0.00
+	military_power_multiplier = 1.00
+	damage = {
+		min = 0.00
+		max = 0.00
+	}
+	windup = {
+		min = 90.00
+		max = 0.00
+	}
+	total_fire_time = 30.00
+}
+
+weapon_component_template = {
+	key = "RB_ST_PLANET_KILLER_NEUTRON"
+	size = planet_killer
+	type = planet_killer
+	use_ship_main_target = no
+	prerequisites = { "tech_pk_neutron" }
+	icon = GFX_ship_part_neutron_sweep
+	icon_frame = 1
+	potential = {
+		is_ship_size = rb_st_colossus
+	}
+	component_set = "PLANET_KILLER_NEUTRON"
+	planet_destruction_gfx = "neutron_planet_gfx"
+	ai_weight = {
+		factor = 1
+		modifier = {
+			factor = 5
+			is_homicidal = no
+		}
+	}
+	power = -7500.00
+	range = 0.00
+	accuracy = 1.00
+	tracking = 0.00
+	hull_damage = 0.00
+	armor_damage = 0.00
+	shield_damage = 0.00
+	shield_penetration = 0.00
+	armor_penetration = 0.00
+	size_damage_factor = 0.00
+	military_power_multiplier = 1.00
+	damage = {
+		min = 0.00
+		max = 0.00
+	}
+	windup = {
+		min = 90.00
+		max = 0.00
+	}
+	total_fire_time = 30.00
+}
+
+weapon_component_template = {
+	key = "RB_ST_PLANET_KILLER_GODRAY"
+	size = planet_killer
+	type = planet_killer
+	use_ship_main_target = no
+	prerequisites = { "tech_pk_godray" }
+	icon = GFX_ship_part_divine_enforcer
+	icon_frame = 1
+	potential = {
+		is_ship_size = rb_st_colossus
+	}
+	component_set = "PLANET_KILLER_GODRAY"
+	planet_destruction_gfx = "god_ray_gfx"
+	ai_weight = {
+		factor = 1
+		modifier = {
+			factor = 8
+			is_spiritualist = yes
+		}
+	}
+	power = -7500.00
+	range = 0.00
+	accuracy = 1.00
+	tracking = 0.00
+	hull_damage = 0.00
+	armor_damage = 0.00
+	shield_damage = 0.00
+	shield_penetration = 0.00
+	armor_penetration = 0.00
+	size_damage_factor = 0.00
+	military_power_multiplier = 1.00
+	damage = {
+		min = 0.00
+		max = 0.00
+	}
+	windup = {
+		min = 90.00
+		max = 0.00
+	}
+	total_fire_time = 30.00
+}
+
+weapon_component_template = {
+	key = "RB_ST_PLANET_KILLER_NANOBOTS"
+	size = planet_killer
+	type = planet_killer
+	use_ship_main_target = no
+	prerequisites = { "tech_pk_nanobots" }
+	icon = GFX_ship_part_nanobot_diffuser
+	icon_frame = 1
+	potential = {
+		is_ship_size = rb_st_colossus
+	}
+	component_set = "PLANET_KILLER_NANOBOTS"
+	planet_destruction_gfx = "assimilation_nanobots_gfx"
+	ai_weight = {
+		factor = 1
+		modifier = {
+			factor = 10
+			is_machine_empire = yes
+		}
+	}
+	power = -7500.00
+	range = 0.00
+	accuracy = 1.00
+	tracking = 0.00
+	hull_damage = 0.00
+	armor_damage = 0.00
+	shield_damage = 0.00
+	shield_penetration = 0.00
+	armor_penetration = 0.00
+	size_damage_factor = 0.00
+	military_power_multiplier = 1.00
+	damage = {
+		min = 0.00
+		max = 0.00
+	}
+	windup = {
+		min = 90.00
+		max = 0.00
+	}
+	total_fire_time = 30.00
+}
+
+weapon_component_template = {
+	key = "RB_ST_PLANET_KILLER_DELUGE"
+	size = planet_killer
+	type = planet_killer
+	use_ship_main_target = no
+	valid_for_country = {
+		has_ascension_perk = ap_hydrocentric
+	}
+	icon = GFX_ship_part_deluge
+	icon_frame = 1
+	potential = {
+		is_ship_size = rb_st_colossus
+	}
+	component_set = "PLANET_KILLER_DELUGE"
+	planet_destruction_gfx = "planet_deluge_gfx"
+	ai_weight = {
+		factor = 10
+	}
+	power = -7500.00
+	range = 0.00
+	accuracy = 1.00
+	tracking = 0.00
+	hull_damage = 0.00
+	armor_damage = 0.00
+	shield_damage = 0.00
+	shield_penetration = 0.00
+	armor_penetration = 0.00
+	size_damage_factor = 0.00
+	military_power_multiplier = 1.00
+	damage = {
+		min = 0.00
+		max = 0.00
+	}
+	windup = {
+		min = 90.00
+		max = 0.00
+	}
+	total_fire_time = 30.00
+}
+
+weapon_component_template = {
+	key = "RB_ST_PLANET_KILLER_DEVOLUTION"
+	size = planet_killer
+	type = planet_killer
+	use_ship_main_target = no
+	prerequisites = { "tech_archaeo_pk_devolving_beam" }
+	icon = GFX_ship_part_devolution_beam
+	icon_frame = 1
+	potential = {
+		is_ship_size = rb_st_colossus
+	}
+	component_set = "PLANET_KILLER_DEVOLVER"
+	planet_destruction_gfx = "neutron_planet_gfx"
+	ai_weight = {
+		factor = 1
+		modifier = {
+			factor = 3
+			is_homicidal = no
+		}
+		modifier = {
+			factor = 3
+			has_ascension_perk = ap_archaeoengineers
+		}
+	}
+	power = -7500.00
+	range = 0.00
+	accuracy = 1.00
+	tracking = 0.00
+	hull_damage = 0.00
+	armor_damage = 0.00
+	shield_damage = 0.00
+	shield_penetration = 0.00
+	armor_penetration = 0.00
+	size_damage_factor = 0.00
+	military_power_multiplier = 1.00
+	damage = {
+		min = 0.00
+		max = 0.00
+	}
+	windup = {
+		min = 90.00
+		max = 0.00
+	}
+	total_fire_time = 30.00
+}
+
+weapon_component_template = {
+	key = "RB_ST_PLANET_KILLER_SMELTER"
+	size = planet_killer
+	type = planet_killer
+	use_ship_main_target = no
+	prerequisites = { "tech_pk_smelter" }
+	icon = GFX_ship_part_planet_smelter
+	icon_frame = 1
+	potential = {
+		is_ship_size = rb_st_colossus
+	}
+	component_set = "PLANET_KILLER_SMELTER"
+	planet_destruction_gfx = "planet_smelter_effect_gfx"
+	ai_weight = {
+		factor = 1
+		modifier = {
+			factor = 2
+			is_homicidal = yes
+		}
+		modifier = {
+			factor = 2
+			is_infernal_empire = yes
+		}
+	}
+	power = -7500.00
+	range = 0.00
+	accuracy = 1.00
+	tracking = 0.00
+	hull_damage = 0.00
+	armor_damage = 0.00
+	shield_damage = 0.00
+	shield_penetration = 0.00
+	armor_penetration = 0.00
+	size_damage_factor = 0.00
+	military_power_multiplier = 1.00
+	damage = {
+		min = 0.00
+		max = 0.00
+	}
+	windup = {
+		min = 90.00
+		max = 0.00
+	}
+	total_fire_time = 30.00
+}

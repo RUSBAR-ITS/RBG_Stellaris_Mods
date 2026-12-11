@@ -1,0 +1,416 @@
+utility_component_template = {
+	key = "RB_ST_SHIP_AURA_SHIELD_DAMPENER"
+	size = medium
+	icon = "GFX_ship_part_aura_shield_dampener"
+	icon_frame = 1
+	power = 0
+	potential = {
+		OR = {
+			is_ship_size = rb_st_titan
+			is_ship_size = rb_st_starbase_deep_space_citadel_1
+			is_ship_size = rb_st_starbase_deep_space_citadel_2
+			is_ship_size = rb_st_starbase_deep_space_citadel_3
+		}
+	}
+	component_set = "ship_aura_components"
+	hostile_aura = {
+		name = "aura_shield_dampener"
+		radius = 80
+		apply_on = ships
+		stack_info = {
+			id = hostile_shield_dampener
+			priority = 1
+		}
+		modifier = {
+			ship_shield_mult = -0.20
+		}
+	}
+	ai_weight = {
+		weight = 10
+		modifier = {
+			factor = 2
+			is_ai = yes
+			is_preferred_weapons = weapon_type_energy
+		}
+	}
+}
+
+utility_component_template = {
+	key = "RB_ST_SHIP_AURA_QUANTUM_DESTABILIZER"
+	size = medium
+	icon = "GFX_ship_part_aura_quantum_destabilizer"
+	icon_frame = 1
+	power = 0
+	potential = {
+		OR = {
+			is_ship_size = rb_st_titan
+			is_ship_size = rb_st_starbase_deep_space_citadel_1
+			is_ship_size = rb_st_starbase_deep_space_citadel_2
+			is_ship_size = rb_st_starbase_deep_space_citadel_3
+		}
+	}
+	component_set = "ship_aura_components"
+	hostile_aura = {
+		name = "aura_quantum_destabilizer"
+		radius = 80
+		apply_on = ships
+		stack_info = {
+			id = hostile_quantum_destabilizer
+			priority = 10
+		}
+		modifier = {
+			ship_fire_rate_mult = -0.10
+		}
+	}
+	ai_weight = {
+		weight = 10
+	}
+}
+
+utility_component_template = {
+	key = "RB_ST_SHIP_AURA_SUBSPACE_SNARE"
+	size = medium
+	icon = "GFX_ship_part_aura_snare"
+	icon_frame = 1
+	power = 0
+	potential = {
+		OR = {
+			is_ship_size = rb_st_titan
+			is_ship_size = rb_st_starbase_deep_space_citadel_1
+			is_ship_size = rb_st_starbase_deep_space_citadel_2
+			is_ship_size = rb_st_starbase_deep_space_citadel_3
+		}
+	}
+	component_set = "ship_aura_components"
+	hostile_aura = {
+		name = "aura_ship_subspace_snare"
+		radius = 80
+		apply_on = fleets
+		stack_info = {
+			id = hostile_snare_aura
+			priority = 1
+		}
+		modifier = {
+			ship_emergency_ftl_min_days_mult = 1
+			ship_disengage_chance_mult = -0.20
+		}
+	}
+	ai_weight = {
+		weight = 10
+	}
+}
+
+utility_component_template = {
+	key = "RB_ST_SHIP_AURA_INSPIRING_PRESENCE"
+	size = medium
+	icon = "GFX_ship_part_aura_inspiring_presence"
+	icon_frame = 1
+	power = 0
+	potential = {
+		OR = {
+			is_ship_size = rb_st_titan
+			is_ship_size = rb_st_starbase_deep_space_citadel_1
+			is_ship_size = rb_st_starbase_deep_space_citadel_2
+			is_ship_size = rb_st_starbase_deep_space_citadel_3
+		}
+	}
+	component_set = "ship_aura_components"
+	friendly_aura = {
+		name = "aura_inspiring_presence"
+		radius = 80
+		apply_on = ships
+		stack_info = {
+			id = friendly_inspiring_presence
+			priority = 20
+		}
+		modifier = {
+			ship_fire_rate_mult = 0.05
+		}
+	}
+	ai_weight = {
+		weight = 10
+	}
+}
+
+utility_component_template = {
+	key = "RB_ST_SHIP_AURA_TARGETING_GRID"
+	size = medium
+	icon = "GFX_ship_part_aura_targeting_grid"
+	icon_frame = 1
+	power = 0
+	potential = {
+		OR = {
+			is_ship_size = rb_st_titan
+			is_ship_size = rb_st_starbase_deep_space_citadel_1
+			is_ship_size = rb_st_starbase_deep_space_citadel_2
+			is_ship_size = rb_st_starbase_deep_space_citadel_3
+		}
+	}
+	component_set = "ship_aura_components"
+	friendly_aura = {
+		name = "aura_targeting_grid"
+		radius = 80
+		apply_on = ships
+		stack_info = {
+			id = friendly_targeting_grid
+			priority = 20
+		}
+		modifier = {
+			ship_tracking_add = 10
+		}
+	}
+	ai_weight = {
+		weight = 10
+		modifier = {
+			factor = 2.0
+			is_ai = yes
+			is_preferred_weapons = weapon_type_kinetic
+		}
+	}
+}
+
+utility_component_template = {
+	key = "RB_ST_SHIP_AURA_NANOBOT_CLOUD"
+	size = medium
+	icon = "GFX_ship_part_aura_nanobot"
+	icon_frame = 1
+	power = 0
+	potential = {
+		OR = {
+			is_ship_size = rb_st_titan
+			is_ship_size = rb_st_starbase_deep_space_citadel_1
+			is_ship_size = rb_st_starbase_deep_space_citadel_2
+			is_ship_size = rb_st_starbase_deep_space_citadel_3
+		}
+	}
+	component_set = "ship_aura_components"
+	friendly_aura = {
+		name = "aura_nanobot_cloud"
+		radius = 80
+		apply_on = ships
+		stack_info = {
+			id = friendly_nanobot_cloud
+			priority = 20
+		}
+		modifier = {
+			ship_hull_regen_add_perc = 0.05
+			ship_armor_regen_add_perc = 0.15
+		}
+	}
+	ai_weight = {
+		weight = 10
+	}
+}
+
+utility_component_template = {
+	key = "RB_ST_SHIP_AURA_DETECTION_SCRAMBLER"
+	size = medium
+	icon = "GFX_ship_part_aura_detection_scrambler"
+	icon_frame = 1
+	power = 0
+	resources = {
+		category = ship_components
+		cost = {
+			minor_artifacts = @minor_artifacts_cost_xl
+		}
+	}
+	potential = {
+		is_ship_size = rb_st_titan
+	}
+	component_set = "ship_aura_components"
+	friendly_aura = {
+		name = "aura_detection_scrambler"
+		radius = 80
+		apply_on = ships
+		stack_info = {
+			id = friendly_detection_scrambler
+			priority = 20
+		}
+		modifier = {
+			ship_evasion_add = 5
+		}
+	}
+	prerequisites = { "tech_archaeo_detection_scrambler" }
+	ai_weight = {
+		weight = 10
+	}
+}
+
+utility_component_template = {
+	key = "RB_ST_SHIP_AURA_STRIKE_CRAFT"
+	size = medium
+	icon = "GFX_ship_part_aura_strike_craft"
+	icon_frame = 1
+	power = 0
+	potential = {
+		OR = {
+			is_ship_size = rb_st_juggernaut
+			is_ship_size = rb_st_starbase_deep_space_citadel_1
+			is_ship_size = rb_st_starbase_deep_space_citadel_2
+			is_ship_size = rb_st_starbase_deep_space_citadel_3
+		}
+	}
+	component_set = "ship_aura_components"
+	friendly_aura = {
+		name = "aura_strike_craft"
+		system_wide = yes
+		stack_info = {
+			id = friendly_strike_craft
+			priority = 1
+		}
+		modifier = {
+			weapon_type_strike_craft_weapon_damage_mult = 0.2
+			weapon_type_strike_craft_speed_mult = 0.2
+		}
+	}
+	ai_weight = {
+		weight = 10
+		modifier = {
+			factor = 2
+			is_ai = yes
+			is_preferred_weapons = weapon_type_energy
+		}
+	}
+}
+
+utility_component_template = {
+	key = "RB_ST_SHIP_AURA_RANGE"
+	size = medium
+	icon = "GFX_ship_part_aura_range"
+	icon_frame = 1
+	power = 0
+	potential = {
+		OR = {
+			is_ship_size = rb_st_juggernaut
+			is_ship_size = rb_st_starbase_deep_space_citadel_1
+			is_ship_size = rb_st_starbase_deep_space_citadel_2
+			is_ship_size = rb_st_starbase_deep_space_citadel_3
+		}
+	}
+	component_set = "ship_aura_components"
+	friendly_aura = {
+		name = "aura_range"
+		system_wide = yes
+		stack_info = {
+			id = friendly_range
+			priority = 1
+		}
+		modifier = {
+			ship_weapon_range_mult = 0.4
+		}
+	}
+	ai_weight = {
+		weight = 10
+		modifier = {
+			factor = 2
+			is_ai = yes
+			is_preferred_weapons = weapon_type_energy
+		}
+	}
+}
+
+utility_component_template = {
+	key = "RB_ST_SHIP_AURA_HYPERLANE"
+	size = medium
+	icon = "GFX_ship_part_aura_hyperlane"
+	icon_frame = 1
+	power = 0
+	potential = {
+		OR = {
+			is_ship_size = rb_st_juggernaut
+			is_ship_size = rb_st_starbase_deep_space_citadel_1
+			is_ship_size = rb_st_starbase_deep_space_citadel_2
+			is_ship_size = rb_st_starbase_deep_space_citadel_3
+		}
+	}
+	component_set = "ship_aura_components"
+	friendly_aura = {
+		name = "aura_hyperlane"
+		system_wide = yes
+		stack_info = {
+			id = friendly_hyperlane
+			priority = 1
+		}
+		modifier = {
+			ship_windup_mult = -0.4
+			ship_winddown_mult = -0.4
+			ship_jumpdrive_cooldown_mult = -0.4
+		}
+	}
+	ai_weight = {
+		weight = 10
+		modifier = {
+			factor = 2
+			is_ai = yes
+			is_preferred_weapons = weapon_type_energy
+		}
+	}
+}
+
+utility_component_template = {
+	key = "RB_ST_SHIP_AURA_PD_PENETRATION"
+	size = medium
+	icon = "GFX_ship_part_aura_pd_penetration"
+	icon_frame = 1
+	power = 0
+	potential = {
+		OR = {
+			is_ship_size = rb_st_juggernaut
+			is_ship_size = rb_st_starbase_deep_space_citadel_1
+			is_ship_size = rb_st_starbase_deep_space_citadel_2
+			is_ship_size = rb_st_starbase_deep_space_citadel_3
+		}
+	}
+	component_set = "ship_aura_components"
+	hostile_aura = {
+		name = "aura_pd_penetration"
+		system_wide = yes
+		stack_info = {
+			id = hostile_pd_penetration
+			priority = 1
+		}
+		modifier = {
+			weapon_type_point_defense_weapon_damage_mult = -0.3
+			weapon_type_point_defense_weapon_fire_rate_mult = -0.3
+		}
+	}
+	ai_weight = {
+		weight = 10
+		modifier = {
+			factor = 2
+			is_ai = yes
+			is_preferred_weapons = weapon_type_energy
+		}
+	}
+}
+
+utility_component_template = {
+	key = "RB_ST_SHIP_AURA_BOMBARDMENT"
+	size = medium
+	icon = "GFX_ship_part_aura_bombardment"
+	icon_frame = 1
+	power = 0
+	potential = {
+		is_ship_size = rb_st_juggernaut
+	}
+	component_set = "ship_aura_components"
+	friendly_aura = {
+		name = "aura_bombardment"
+		system_wide = yes
+		stack_info = {
+			id = friendly_bombardment
+			priority = 1
+		}
+		modifier = {
+			ship_orbital_bombardment_mult = 0.3
+		}
+	}
+	ai_weight = {
+		weight = 10
+		modifier = {
+			factor = 2
+			is_ai = yes
+			is_preferred_weapons = weapon_type_energy
+		}
+	}
+}

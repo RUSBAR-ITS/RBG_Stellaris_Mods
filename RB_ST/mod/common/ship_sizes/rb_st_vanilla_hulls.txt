@@ -1,0 +1,1164 @@
+corvette = {
+	formation_priority = @corvette_formation_priority
+	max_speed = @speed_very_fast
+	acceleration = 0.35
+	rotation_speed = 0.1
+	collision_radius = @corvette_collision_radius
+	max_hitpoints = @corvette_hp
+	modifier = {
+		ship_evasion_add = @corvette_evasion
+	}
+	size_multiplier = @corvette_size_multiplier
+	map_counter_icon = ship_counter_4
+	icon = ship_size_military_1
+	fleet_slot_size = 1
+	section_slots = {
+		"mid" = {
+			locator = "part1"
+		}
+	}
+	num_target_locators = 2
+	is_space_station = no
+	base_buildtime = @corvette_build_time
+	can_have_federation_design = yes
+	enable_default_design = yes
+	enable_3dview_in_ship_browser = yes
+	role_background = "GFX_role_selection_corvette"
+	ship_roles = { screen gunship artillery brawler }
+	triggered_ship_roles = {
+		{
+			name = brawler_stealth
+			trigger = {
+				has_cloaking_tech = yes
+			}
+		}
+	}
+	default_behavior = swarm
+	prerequisites = { "tech_corvettes" }
+	combat_disengage_chance = 1.00
+	class = shipclass_military
+	construction_type = starbase_shipyard
+	required_component_set = "power_core"
+	required_component_set = "ftl_components"
+	required_component_set = "thruster_components"
+	required_component_set = "sensor_components"
+	required_component_set = "combat_computers"
+	resources = {
+		category = ships
+		upkeep = {
+			energy = @corvette_upkeep_energy
+			alloys = @corvette_upkeep_alloys
+		}
+		logistics = {
+			trade = @corvette_logistic_upkeep_trade
+		}
+	}
+	min_upgrade_cost = {
+		alloys = 1
+	}
+	ai_ship_data = {
+		fraction = {
+			base = 0
+			modifier = {
+				add = 15
+				uses_standard_ship_sizes = yes
+			}
+			modifier = {
+				factor = @composition_tech_taper
+				has_technology = tech_battleships
+			}
+			inline_script = {
+				script = "ai/doctrine_composition_weight"
+				SPEARHEAD = @doctrine_composition_strong_favored
+				BATTLELINE = @doctrine_composition_neutral
+				BARRAGE = @doctrine_composition_disfavored
+				STRIKE_WING = @doctrine_composition_minor
+				AMBUSH = @doctrine_composition_minor
+				PHALANX = @doctrine_composition_favored
+			}
+		}
+	}
+	potential_country = {
+		NOT = {
+			has_country_flag = rb_st_soviet_tech
+		}
+	}
+}
+
+frigate = {
+	formation_priority = @frigate_formation_priority
+	entity = corvette_entity
+	max_speed = @speed_fast
+	acceleration = 0.25
+	rotation_speed = 0.1
+	collision_radius = @frigate_collision_radius
+	max_hitpoints = @frigate_hp
+	modifier = {
+		ship_evasion_add = @frigate_evasion
+	}
+	size_multiplier = @frigate_size_multiplier
+	map_counter_icon = ship_counter_8
+	icon = ship_size_military_1_torpedo
+	fleet_slot_size = 1
+	hull_scale = 1.35
+	section_slots = {
+		"mid" = {
+			locator = "part1"
+		}
+	}
+	num_target_locators = 2
+	is_space_station = no
+	base_buildtime = @frigate_build_time
+	can_have_federation_design = yes
+	enable_default_design = yes
+	enable_3dview_in_ship_browser = yes
+	use_shipnames_from = corvette
+	default_behavior = torpedo
+	role_background = "GFX_role_selection_frigate"
+	ship_roles = { explosive }
+	triggered_ship_roles = {
+		{
+			name = explosive_stealth
+			trigger = {
+				has_cloaking_tech = yes
+			}
+		}
+		{
+			name = energy_torpedoes
+			trigger = {
+				has_energy_torpedo_tech = yes
+			}
+		}
+	}
+	prerequisites = { "tech_torpedoes_1" }
+	combat_disengage_chance = 1.00
+	class = shipclass_military
+	construction_type = starbase_shipyard
+	required_component_set = "power_core"
+	required_component_set = "ftl_components"
+	required_component_set = "thruster_components"
+	required_component_set = "sensor_components"
+	required_component_set = "combat_computers"
+	resources = {
+		category = ships
+		upkeep = {
+			energy = @corvette_upkeep_energy
+			alloys = @corvette_upkeep_alloys
+		}
+		logistics = {
+			trade = @frigate_logistic_upkeep_trade
+		}
+	}
+	min_upgrade_cost = {
+		alloys = 1
+	}
+	ai_ship_data = {
+		fraction = {
+			base = 0
+			modifier = {
+				add = 10
+				uses_standard_ship_sizes = yes
+			}
+			modifier = {
+				factor = @composition_tech_taper
+				has_technology = tech_battleships
+			}
+			inline_script = {
+				script = "ai/doctrine_composition_weight"
+				SPEARHEAD = @doctrine_composition_neutral
+				BATTLELINE = @doctrine_composition_neutral
+				BARRAGE = @doctrine_composition_minor
+				STRIKE_WING = @doctrine_composition_minor_disfavored
+				AMBUSH = @doctrine_composition_favored
+				PHALANX = @doctrine_composition_neutral
+			}
+			inline_script = {
+				script = "ai/weapon_preference_composition_weight"
+				SHIP_SIZE = frigate
+			}
+		}
+	}
+	potential_country = {
+		NOT = {
+			has_country_flag = rb_st_soviet_tech
+		}
+	}
+}
+
+destroyer = {
+	formation_priority = @destroyer_formation_priority
+	max_speed = @speed_fast
+	acceleration = 0.3
+	rotation_speed = 0.2
+	collision_radius = @destroyer_collision_radius
+	max_hitpoints = @destroyer_hp
+	modifier = {
+		ship_evasion_add = @destroyer_evasion
+	}
+	size_multiplier = @destroyer_size_multiplier
+	map_counter_icon = ship_counter_8
+	fleet_slot_size = 2
+	section_slots = {
+		"bow" = {
+			locator = "part1"
+		}
+		"stern" = {
+			locator = "part2"
+		}
+	}
+	num_target_locators = 4
+	icon = ship_size_military_2
+	is_space_station = no
+	base_buildtime = @destroyer_build_time
+	can_have_federation_design = yes
+	enable_default_design = yes
+	enable_3dview_in_ship_browser = yes
+	default_behavior = picket
+	role_background = "GFX_role_selection_destroyer"
+	ship_roles = { screen gunship artillery brawler }
+	triggered_ship_roles = {
+		{
+			name = artillery_stealth
+			trigger = {
+				has_technology = tech_cloaking_2
+			}
+		}
+	}
+	prerequisites = { "tech_destroyers" }
+	combat_disengage_chance = 1.50
+	class = shipclass_military
+	construction_type = starbase_shipyard
+	required_component_set = "power_core"
+	required_component_set = "ftl_components"
+	required_component_set = "thruster_components"
+	required_component_set = "sensor_components"
+	required_component_set = "combat_computers"
+	resources = {
+		category = ships
+		upkeep = {
+			energy = @destroyer_upkeep_energy
+			alloys = @destroyer_upkeep_alloys
+		}
+		logistics = {
+			trade = @destroyer_logistic_upkeep_trade
+		}
+	}
+	min_upgrade_cost = {
+		alloys = 2
+	}
+	ai_ship_data = {
+		fraction = {
+			base = 0
+			modifier = {
+				add = 10
+				uses_standard_ship_sizes = yes
+			}
+			inline_script = {
+				script = "ai/doctrine_composition_weight"
+				SPEARHEAD = @doctrine_composition_favored
+				BATTLELINE = @doctrine_composition_neutral
+				BARRAGE = @doctrine_composition_minor_disfavored
+				STRIKE_WING = @doctrine_composition_minor
+				AMBUSH = @doctrine_composition_favored
+				PHALANX = @doctrine_composition_favored
+			}
+		}
+	}
+	potential_country = {
+		NOT = {
+			has_country_flag = rb_st_soviet_tech
+		}
+	}
+}
+
+cruiser = {
+	formation_priority = @cruiser_formation_priority
+	max_speed = @speed_default
+	acceleration = 0.25
+	rotation_speed = 0.175
+	collision_radius = @cruiser_collision_radius
+	max_hitpoints = @cruiser_hp
+	modifier = {
+		ship_evasion_add = @cruiser_evasion
+	}
+	size_multiplier = @cruiser_size_multiplier
+	map_counter_icon = ship_counter_16
+	icon = ship_size_military_4
+	fleet_slot_size = 3
+	section_slots = {
+		"bow" = {
+			locator = "part1"
+		}
+		"mid" = {
+			locator = "part2"
+		}
+		"stern" = {
+			locator = "part3"
+		}
+	}
+	num_target_locators = 4
+	is_space_station = no
+	base_buildtime = @cruiser_build_time
+	can_have_federation_design = yes
+	enable_default_design = yes
+	enable_3dview_in_ship_browser = yes
+	default_behavior = line
+	role_background = "GFX_role_selection_cruiser"
+	ship_roles = { gunship artillery carrier }
+	triggered_ship_roles = {
+		{
+			name = explosive
+			trigger = {
+				has_technology = tech_torpedoes_1
+			}
+		}
+		{
+			name = explosive_stealth
+			trigger = {
+				has_technology = tech_cloaking_3
+			}
+		}
+		{
+			name = energy_torpedoes
+			trigger = {
+				has_energy_torpedo_tech = yes
+			}
+		}
+		{
+			name = energy_torpedoes_stealth
+			trigger = {
+				has_technology = tech_cloaking_3
+				has_technology = tech_energy_torpedoes_1
+			}
+		}
+		{
+			name = artillery_stealth
+			trigger = {
+				has_technology = tech_cloaking_3
+			}
+		}
+	}
+	prerequisites = { "tech_cruisers" }
+	combat_disengage_chance = 1.50
+	class = shipclass_military
+	construction_type = starbase_shipyard
+	required_component_set = "power_core"
+	required_component_set = "ftl_components"
+	required_component_set = "thruster_components"
+	required_component_set = "sensor_components"
+	required_component_set = "combat_computers"
+	resources = {
+		category = ships
+		upkeep = {
+			energy = @cruiser_upkeep_energy
+			alloys = @cruiser_upkeep_alloys
+		}
+		logistics = {
+			trade = @cruiser_logistic_upkeep_trade
+		}
+	}
+	min_upgrade_cost = {
+		alloys = 4
+	}
+	ai_ship_data = {
+		fraction = {
+			base = 0
+			modifier = {
+				add = 50
+				uses_standard_ship_sizes = yes
+			}
+			inline_script = {
+				script = "ai/doctrine_composition_weight"
+				SPEARHEAD = @doctrine_composition_minor_disfavored
+				BATTLELINE = @doctrine_composition_neutral
+				BARRAGE = @doctrine_composition_favored
+				STRIKE_WING = @doctrine_composition_favored
+				AMBUSH = @doctrine_composition_minor
+				PHALANX = @doctrine_composition_neutral
+			}
+			inline_script = {
+				script = "ai/weapon_preference_composition_weight"
+				SHIP_SIZE = cruiser
+			}
+		}
+	}
+	potential_country = {
+		NOT = {
+			has_country_flag = rb_st_soviet_tech
+		}
+	}
+}
+
+battleship = {
+	formation_priority = @battleship_formation_priority
+	max_speed = @speed_slow
+	acceleration = 0.2
+	rotation_speed = 0.15
+	collision_radius = @battleship_collision_radius
+	max_hitpoints = @battleship_hp
+	modifier = {
+		ship_evasion_add = @battleship_evasion
+	}
+	size_multiplier = @battleship_size_multiplier
+	map_counter_icon = ship_counter_32
+	icon = ship_size_military_8
+	fleet_slot_size = 4
+	section_slots = {
+		"bow" = {
+			locator = "part1"
+		}
+		"mid" = {
+			locator = "part2"
+		}
+		"stern" = {
+			locator = "part3"
+		}
+	}
+	num_target_locators = 4
+	is_space_station = no
+	base_buildtime = @battleship_build_time
+	can_have_federation_design = yes
+	enable_default_design = yes
+	enable_3dview_in_ship_browser = yes
+	default_behavior = artillery
+	role_background = "GFX_role_selection_battleship"
+	ship_roles = { artillery carrier gunship }
+	prerequisites = { "tech_battleships" }
+	combat_disengage_chance = 1.25
+	class = shipclass_military
+	construction_type = starbase_shipyard
+	required_component_set = "power_core"
+	required_component_set = "ftl_components"
+	required_component_set = "thruster_components"
+	required_component_set = "sensor_components"
+	required_component_set = "combat_computers"
+	resources = {
+		category = ships
+		upkeep = {
+			energy = @battleship_upkeep_energy
+			alloys = @battleship_upkeep_alloys
+		}
+		logistics = {
+			trade = @battleship_logistic_upkeep_trade
+		}
+	}
+	min_upgrade_cost = {
+		alloys = 8
+	}
+	ai_ship_data = {
+		fraction = {
+			base = 0
+			modifier = {
+				add = 50
+				uses_standard_ship_sizes = yes
+			}
+			inline_script = {
+				script = "ai/doctrine_composition_weight"
+				SPEARHEAD = @doctrine_composition_disfavored
+				BATTLELINE = @doctrine_composition_neutral
+				BARRAGE = @doctrine_composition_strong_favored
+				STRIKE_WING = @doctrine_composition_favored
+				AMBUSH = @doctrine_composition_neutral
+				PHALANX = @doctrine_composition_minor
+			}
+			inline_script = {
+				script = "ai/weapon_preference_composition_weight"
+				SHIP_SIZE = battleship
+			}
+		}
+	}
+	potential_country = {
+		NOT = {
+			has_country_flag = rb_st_soviet_tech
+		}
+	}
+}
+
+titan = {
+	formation_priority = @titan_formation_priority
+	max_speed = @speed_slow
+	acceleration = 0.2
+	rotation_speed = 0.15
+	collision_radius = @titan_collision_radius
+	max_hitpoints = @titan_hp
+	modifier = {
+		ship_evasion_add = @titan_evasion
+	}
+	size_multiplier = @titan_size_multiplier
+	map_counter_icon = ship_counter_64
+	icon = ship_size_military_16
+	fleet_slot_size = 8
+	section_slots = {
+		"bow" = {
+			locator = "part1"
+		}
+		"mid" = {
+			locator = "part2"
+		}
+		"stern" = {
+			locator = "part3"
+		}
+	}
+	num_target_locators = 4
+	is_space_station = no
+	base_buildtime = @titan_build_time
+	can_have_federation_design = yes
+	enable_default_design = yes
+	enable_3dview_in_ship_browser = yes
+	selectable = {
+		host_has_dlc = "Apocalypse"
+	}
+	default_behavior = artillery
+	role_background = "GFX_role_selection_titan"
+	ship_roles = { artillery gunship }
+	prerequisites = { "tech_titans" }
+	combat_disengage_chance = 1.25
+	class = shipclass_military
+	construction_type = starbase_shipyard
+	required_component_set = "power_core"
+	required_component_set = "ftl_components"
+	required_component_set = "thruster_components"
+	required_component_set = "sensor_components"
+	required_component_set = "combat_computers"
+	required_component_set = "ship_aura_components"
+	potential_construction = {
+		titan_potential_construction = yes
+	}
+	possible_construction = {
+		titan_possible_construction = yes
+	}
+	resources = {
+		category = ships
+		upkeep = {
+			energy = @titan_upkeep_energy
+			alloys = @titan_upkeep_alloys
+		}
+		logistics = {
+			trade = @titan_logistic_upkeep_trade
+		}
+	}
+	min_upgrade_cost = {
+		alloys = 16
+	}
+	ai_ship_data = {
+		min = 1
+		max = 15
+		planet_mult = 0.1
+	}
+	potential_country = {
+		NOT = {
+			has_country_flag = rb_st_soviet_tech
+		}
+	}
+}
+
+juggernaut = {
+	formation_priority = @juggernaut_formation_priority
+	max_speed = @speed_slow
+	acceleration = 0.2
+	rotation_speed = 0.15
+	collision_radius = @juggernaut_collision_radius
+	max_hitpoints = @juggernaut_hp
+	modifier = {
+		ship_evasion_add = @juggernaut_evasion
+		starbase_shipyard_capacity_add = 10
+	}
+	base_buildtime = @juggernaut_build_time
+	resources = {
+		category = ships
+		upkeep = {
+			energy = @juggernaut_upkeep_energy
+			alloys = @juggernaut_upkeep_alloys
+		}
+	}
+	combat_size_multiplier = 100
+	size_multiplier = 100
+	map_counter_icon = ship_counter_128
+	icon = ship_size_military_64
+	fleet_slot_size = 32
+	section_slots = {
+		"core" = {
+			locator = "part1"
+		}
+	}
+	potential_construction = {
+		juggernaut_potential_construction = yes
+	}
+	possible_construction = {
+		juggernaut_possible_construction = yes
+	}
+	num_target_locators = 0
+	can_have_federation_design = no
+	enable_default_design = yes
+	enable_3dview_in_ship_browser = yes
+	can_disable = no
+	icon_frame = 7
+	ship_class_icon_frame = 35
+	selectable = {
+		host_has_dlc = "Federations"
+	}
+	default_behavior = carrier
+	ship_roles = { carrier artillery }
+	prerequisites = { "tech_juggernaut" }
+	class = shipclass_starbase
+	construction_type = starbase_shipyard
+	required_component_set = "power_core"
+	required_component_set = "sensor_components"
+	required_component_set = "combat_computers"
+	required_component_set = "ftl_components"
+	required_component_set = "thruster_components"
+	required_component_set = "ship_aura_components"
+	min_upgrade_cost = {
+		alloys = 50
+	}
+	ai_ship_data = {
+		min = 1
+		max = 1
+	}
+	available_to_everyone = yes
+	potential_country = {
+		NOT = {
+			has_country_flag = rb_st_soviet_tech
+		}
+	}
+}
+
+military_station_small = {
+	max_speed = 6
+	rotation_speed = 10
+	acceleration = 10
+	max_hitpoints = @station_small_hp
+	modifier = {
+		ship_evasion_mult = -1
+		ships_upkeep_mult = -0.25
+	}
+	ship_modifier = {
+		ship_weapon_range_mult = 0.30
+	}
+	combat_size_multiplier = 20
+	size_multiplier = 1
+	map_counter_icon = ship_counter_4
+	fleet_slot_size = 2
+	section_slots = {
+		"west" = {
+			locator = "part1"
+		}
+		"east" = {
+			locator = "part2"
+		}
+	}
+	is_designable = yes
+	uses_name_prefix = no
+	takes_name_from_ship_design = yes
+	num_target_locators = 0
+	is_space_station = yes
+	base_buildtime = @corvette_build_time
+	role_background = "GFX_role_selection_defense_platform"
+	ship_roles = { gunship screen artillery carrier energy_torpedoes }
+	enable_default_design = yes
+	prerequisites = { "tech_space_defense_station_1" }
+	class = shipclass_military_station
+	construction_type = starbase_defenses
+	required_component_set = "power_core"
+	required_component_set = "sensor_components"
+	required_component_set = "combat_computers"
+	build_block_radius = @build_block_radius_military
+	potential_construction = {
+		is_scope_type = starbase
+		OR = {
+			has_starbase_size >= starbase_outpost
+			has_starbase_size >= orbital_ring_tier_1
+			OR = {
+				has_starbase_size >= starbase_deep_space_citadel_1
+				has_starbase_size >= rb_st_starbase_deep_space_citadel_1
+			}
+		}
+	}
+	resources = {
+		category = ships
+	}
+	available_to_everyone = yes
+	potential_country = {
+		NOT = {
+			has_country_flag = rb_st_soviet_tech
+		}
+	}
+}
+
+ion_cannon = {
+	max_speed = 6
+	rotation_speed = 10
+	acceleration = 10
+	max_hitpoints = 10000
+	modifier = {
+		ship_evasion_mult = -1
+	}
+	ship_modifier = {
+		ship_weapon_range_mult = 0.20
+	}
+	size_multiplier = 8
+	map_counter_icon = ship_counter_8
+	icon = ship_size_military_station
+	fleet_slot_size = 40
+	combat_size_multiplier = 40
+	section_slots = {
+		"ship" = {
+			locator = "part1"
+		}
+	}
+	is_designable = yes
+	components_add_to_cost = yes
+	uses_name_prefix = no
+	takes_name_from_ship_design = yes
+	num_target_locators = 0
+	is_space_station = yes
+	base_buildtime = @battleship_build_time
+	auto_upgrade = no
+	available_to_everyone = yes
+	enable_default_design = yes
+	prerequisites = { "tech_titans" }
+	class = shipclass_military_station
+	ship_class_icon_frame = 26
+	construction_type = starbase_defenses
+	required_component_set = "power_core"
+	required_component_set = "sensor_components"
+	required_component_set = "combat_computers"
+	potential_construction = {
+		is_scope_type = starbase
+		is_waystation_starbase = no
+		is_arkship_starbase = no
+	}
+	possible_construction = {
+		OR = {
+			has_starbase_size >= starbase_citadel
+			has_starbase_size >= orbital_ring_tier_3
+			OR = {
+				has_starbase_size >= starbase_deep_space_citadel_1
+				has_starbase_size >= rb_st_starbase_deep_space_citadel_1
+			}
+		}
+	}
+	resources = {
+		category = starbases
+		cost = {
+			alloys = 1000
+		}
+		upkeep = {
+			energy = 4
+		}
+	}
+	potential_country = {
+		NOT = {
+			has_country_flag = rb_st_soviet_tech
+		}
+	}
+}
+
+colossus = {
+	formation_priority = @colossus_formation_priority
+	max_speed = @speed_very_slow
+	acceleration = 0.2
+	rotation_speed = 0.15
+	collision_radius = @colossus_collision_radius
+	max_hitpoints = @colossus_hp
+	modifier = {
+		ship_evasion_add = @colossus_evasion
+	}
+	size_multiplier = 100
+	map_counter_icon = ship_counter_128
+	icon = ship_size_military_32
+	fleet_slot_size = 32
+	section_slots = {
+		"ship" = {
+			locator = "frame_ship"
+		}
+	}
+	num_target_locators = 4
+	is_space_station = no
+	base_buildtime = @colossus_build_time
+	can_have_federation_design = no
+	enable_default_design = yes
+	enable_3dview_in_ship_browser = yes
+	selectable = {
+		host_has_dlc = "Apocalypse"
+	}
+	prerequisites = { "tech_colossus" }
+	class = shipclass_military_special
+	construction_type = starbase_shipyard
+	required_component_set = "power_core"
+	required_component_set = "ftl_components"
+	required_component_set = "thruster_components"
+	required_component_set = "combat_computers"
+	potential_construction = {
+		colossus_potential_construction = yes
+	}
+	possible_construction = {
+		colossus_possible_construction = yes
+	}
+	resources = {
+		category = ships
+		cost = {
+			alloys = 10000
+		}
+		upkeep = {
+			energy = @colossus_upkeep_energy
+			alloys = @colossus_upkeep_alloys
+		}
+		logistics = {
+			trade = @colossus_logistic_upkeep_trade
+		}
+	}
+	min_upgrade_cost = {
+		alloys = 10
+	}
+	ai_ship_data = {
+		min = 1
+		max = 1
+	}
+	available_to_everyone = yes
+	potential_country = {
+		NOT = {
+			has_country_flag = rb_st_soviet_tech
+		}
+	}
+}
+
+starbase_deep_space_citadel_1 = {
+	entity = "deep_space_01_starbase_citadel_frame_entity"
+	max_speed = 0.0
+	acceleration = 0.0
+	rotation_speed = 0.0
+	resources = {
+		category = starbases
+		cost = {
+			trigger = {
+				from = {
+					country_uses_bio_ships = no
+				}
+			}
+			alloys = 500
+		}
+		cost = {
+			trigger = {
+				from = {
+					country_uses_bio_ships = yes
+				}
+			}
+			alloys = 500
+			mult = 0.5
+		}
+		cost = {
+			trigger = {
+				from = {
+					country_uses_bio_ships = yes
+				}
+			}
+			food = 500
+			mult = @halved_alloy_to_food_cost_ratio
+		}
+		upkeep = {
+			alloys = 5
+			energy = 10
+		}
+	}
+	modifier = {
+		starbase_building_capacity_add = 1
+		starbase_defense_platform_capacity_add = 9
+		ship_sensor_range_add = 1
+		ideological_push_mult = 0.05
+	}
+	ship_modifier = {
+		ship_evasion_mult = -1
+		ship_armor_add = @starhold_armor
+		ship_shield_add = @starhold_armor
+		ship_shield_regen_add_static = 35
+		ship_fire_rate_mult = 0.25
+		ship_weapon_range_mult = 0.25
+		ship_weapon_damage = 0.25
+	}
+	max_hitpoints = @starhold_hp
+	base_buildtime = 720
+	potential_construction = {
+		AND = {
+			exists = this.starbase
+			is_ship_size = starbase_deep_space_citadel_1
+		}
+	}
+	possible_construction = {
+		AND = {
+			exists = this.starbase
+			is_ship_size = starbase_deep_space_citadel_1
+		}
+	}
+	role_background = "GFX_role_selection_background"
+	ship_roles = { citadel }
+	combat_size_multiplier = 40
+	size_multiplier = 40
+	map_counter_icon = ship_counter_32
+	fleet_slot_size = 2
+	section_slots = {
+		"core" = {
+			locator = "part1"
+		}
+	}
+	is_designable = yes
+	num_target_locators = 0
+	is_space_station = yes
+	can_have_federation_design = no
+	is_civilian = no
+	components_add_to_cost = no
+	is_listed = no
+	can_disable = yes
+	enable_default_design = yes
+	prerequisites = { "tech_deep_space_citadel" }
+	class = shipclass_starbase
+	use_shipnames_from = military_station_small
+	required_component_set = "power_core"
+	required_component_set = "sensor_components"
+	required_component_set = "combat_computers"
+	required_component_set = "ftl_inhibitor"
+	required_component_set = "dsc_aura_components"
+	auto_upgrade = no
+	available_to_everyone = yes
+	build_block_radius = 20
+	formation_priority = 1
+	icon_frame = 10
+	icon = ship_size_military_station
+	on_click_sound = "deep_space_citadel_select"
+	potential_country = {
+		NOT = {
+			has_country_flag = rb_st_soviet_tech
+		}
+	}
+}
+
+starbase_deep_space_citadel_2 = {
+	entity = "deep_space_02_starbase_citadel_entity"
+	max_speed = 0.0
+	acceleration = 0.0
+	rotation_speed = 0.0
+	resources = {
+		category = starbases
+		cost = {
+			trigger = {
+				NOT = {
+					is_ship_size = starbase_deep_space_citadel_2
+				}
+			}
+			unity = 2500
+		}
+		cost = {
+			rare_crystals = 100
+		}
+		cost = {
+			trigger = {
+				from = {
+					country_uses_bio_ships = no
+				}
+			}
+			alloys = @starfort_cost
+		}
+		cost = {
+			trigger = {
+				from = {
+					country_uses_bio_ships = yes
+				}
+			}
+			alloys = @starfort_cost
+			mult = 0.5
+		}
+		cost = {
+			trigger = {
+				from = {
+					country_uses_bio_ships = yes
+				}
+			}
+			food = @starfort_cost
+			mult = @halved_alloy_to_food_cost_ratio
+		}
+		upkeep = {
+			alloys = 10
+			energy = 15
+			rare_crystals = 2
+		}
+	}
+	modifier = {
+		starbase_building_capacity_add = 2
+		starbase_defense_platform_capacity_add = 12
+		ship_sensor_range_add = 1
+		ideological_push_mult = 0.1
+	}
+	ship_modifier = {
+		ship_evasion_mult = -1
+		ship_armor_add = @starfort_armor
+		ship_shield_add = @starfort_armor
+		ship_shield_regen_add_static = 68
+		ship_fire_rate_mult = 0.50
+		ship_weapon_range_mult = 0.50
+		ship_weapon_damage = 0.50
+	}
+	max_hitpoints = @starfort_hp
+	base_buildtime = 1080
+	potential_construction = {
+		always = no
+	}
+	possible_construction = {
+		always = no
+	}
+	role_background = "GFX_role_selection_background"
+	ship_roles = { citadel }
+	combat_size_multiplier = 60
+	size_multiplier = 60
+	map_counter_icon = ship_counter_64
+	fleet_slot_size = 2
+	section_slots = {
+		"core" = {
+			locator = "part1"
+		}
+	}
+	is_designable = yes
+	num_target_locators = 0
+	is_space_station = no
+	can_have_federation_design = no
+	is_civilian = no
+	components_add_to_cost = no
+	is_listed = no
+	can_disable = yes
+	enable_default_design = yes
+	prerequisites = { "tech_deep_space_citadel" }
+	class = shipclass_starbase
+	required_component_set = "power_core"
+	required_component_set = "sensor_components"
+	required_component_set = "combat_computers"
+	required_component_set = "ftl_inhibitor"
+	required_component_set = "dsc_aura_components"
+	auto_upgrade = no
+	available_to_everyone = yes
+	build_block_radius = 20
+	formation_priority = 1
+	icon_frame = 11
+	icon = ship_size_military_station
+	on_click_sound = "deep_space_citadel_select"
+	use_shipnames_from = military_station_small
+	potential_country = {
+		NOT = {
+			has_country_flag = rb_st_soviet_tech
+		}
+	}
+}
+
+starbase_deep_space_citadel_3 = {
+	entity = "deep_space_03_starbase_citadel_entity"
+	max_speed = 0.0
+	acceleration = 0.0
+	rotation_speed = 0.0
+	resources = {
+		category = starbases
+		cost = {
+			trigger = {
+				NOT = {
+					is_ship_size = starbase_deep_space_citadel_3
+				}
+			}
+			unity = 5000
+		}
+		cost = {
+			rare_crystals = 500
+		}
+		cost = {
+			trigger = {
+				from = {
+					country_uses_bio_ships = no
+				}
+			}
+			alloys = @citadel_cost
+		}
+		cost = {
+			trigger = {
+				from = {
+					country_uses_bio_ships = yes
+				}
+			}
+			alloys = @citadel_cost
+			mult = 0.5
+		}
+		cost = {
+			trigger = {
+				from = {
+					country_uses_bio_ships = yes
+				}
+			}
+			food = @citadel_cost
+			mult = @halved_alloy_to_food_cost_ratio
+		}
+		upkeep = {
+			alloys = 20
+			energy = 30
+			rare_crystals = 5
+		}
+	}
+	modifier = {
+		starbase_building_capacity_add = 4
+		starbase_defense_platform_capacity_add = 15
+		ship_sensor_range_add = 1
+		ideological_push_mult = 0.15
+	}
+	ship_modifier = {
+		ship_evasion_mult = -1
+		ship_armor_add = @citadel_armor
+		ship_shield_add = @citadel_armor
+		ship_shield_regen_add_static = 132
+		ship_fire_rate_mult = 0.75
+		ship_weapon_range_mult = 0.75
+		ship_weapon_damage = 0.75
+	}
+	max_hitpoints = @citadel_hp
+	base_buildtime = 1440
+	potential_construction = {
+		always = no
+	}
+	possible_construction = {
+		always = no
+	}
+	role_background = "GFX_role_selection_background"
+	ship_roles = { citadel }
+	combat_size_multiplier = 80
+	size_multiplier = 80
+	map_counter_icon = ship_counter_64
+	fleet_slot_size = 2
+	section_slots = {
+		"core" = {
+			locator = "part1"
+		}
+	}
+	is_designable = yes
+	num_target_locators = 0
+	is_space_station = no
+	can_have_federation_design = no
+	is_civilian = no
+	components_add_to_cost = no
+	is_listed = no
+	can_disable = yes
+	enable_default_design = yes
+	prerequisites = { "tech_deep_space_citadel" }
+	class = shipclass_starbase
+	required_component_set = "power_core"
+	required_component_set = "sensor_components"
+	required_component_set = "combat_computers"
+	required_component_set = "ftl_inhibitor"
+	required_component_set = "dsc_aura_components"
+	required_component_set = "ship_aura_components"
+	auto_upgrade = no
+	available_to_everyone = yes
+	build_block_radius = 20
+	formation_priority = 1
+	icon_frame = 12
+	icon = ship_size_military_station
+	on_click_sound = "deep_space_citadel_select"
+	use_shipnames_from = military_station_small
+	potential_country = {
+		NOT = {
+			has_country_flag = rb_st_soviet_tech
+		}
+	}
+}

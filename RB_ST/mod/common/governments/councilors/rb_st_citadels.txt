@@ -1,0 +1,23 @@
+councilor_warden_of_the_citadel = {
+	possible = {
+		has_country_flag = unlocks_warden_of_the_citadel
+	}
+	leader_class = { commander }
+	is_leader_possible = {
+		leader_class = commander
+	}
+	icon = "GFX_icon_councilor_defense"
+	modifier = {
+		starbases_upkeep_mult = -0.05
+		ship_friendly_territory_armor_mult = 0.01
+		shipsize_starbase_deep_space_citadel_1_hull_mult = 0.02
+		shipsize_rb_st_starbase_deep_space_citadel_1_hull_mult = 0.02
+		shipsize_starbase_deep_space_citadel_2_hull_mult = 0.02
+		shipsize_rb_st_starbase_deep_space_citadel_2_hull_mult = 0.02
+		shipsize_starbase_deep_space_citadel_3_hull_mult = 0.02
+		shipsize_rb_st_starbase_deep_space_citadel_3_hull_mult = 0.02
+	}
+	ai_hiring_weight = {
+		inline_script = councilor_leader_weights
+	}
+}

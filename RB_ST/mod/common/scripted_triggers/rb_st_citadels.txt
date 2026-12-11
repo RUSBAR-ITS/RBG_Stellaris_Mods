@@ -1,0 +1,109 @@
+is_space_citadel = {
+	OR = {
+		OR = {
+			has_starbase_size = starbase_deep_space_citadel_1
+			has_starbase_size = rb_st_starbase_deep_space_citadel_1
+		}
+		OR = {
+			has_starbase_size = starbase_deep_space_citadel_2
+			has_starbase_size = rb_st_starbase_deep_space_citadel_2
+		}
+		OR = {
+			has_starbase_size = starbase_deep_space_citadel_3
+			has_starbase_size = rb_st_starbase_deep_space_citadel_3
+		}
+	}
+}
+
+is_space_citadel_ship_size = {
+	OR = {
+		OR = {
+			is_ship_size = starbase_deep_space_citadel_1
+			is_ship_size = rb_st_starbase_deep_space_citadel_1
+		}
+		OR = {
+			is_ship_size = starbase_deep_space_citadel_2
+			is_ship_size = rb_st_starbase_deep_space_citadel_2
+		}
+		OR = {
+			is_ship_size = starbase_deep_space_citadel_3
+			is_ship_size = rb_st_starbase_deep_space_citadel_3
+		}
+	}
+}
+
+is_megastructure_incompatible_with_nomads = {
+	OR = {
+		OR = {
+			is_megastructure_type = deep_space_citadel_0
+			is_megastructure_type = rb_st_deep_space_citadel_0
+		}
+		is_megastructure_type = dyson_swarm_1
+		is_megastructure_type = dyson_swarm_2
+		is_megastructure_type = dyson_swarm_3
+		is_megastructure_type = dyson_sphere_0
+		is_megastructure_type = dyson_sphere_1
+		is_megastructure_type = dyson_sphere_2
+		is_megastructure_type = dyson_sphere_3
+		is_megastructure_type = dyson_sphere_4
+		is_megastructure_type = dyson_sphere_5
+		is_megastructure_type = dyson_sphere_disco
+		is_megastructure_type = dyson_sphere_restored
+		is_megastructure_type = dyson_sphere_disco_restored
+		is_megastructure_type = interstellar_assembly_0
+		is_megastructure_type = interstellar_assembly_1
+		is_megastructure_type = interstellar_assembly_2
+		is_megastructure_type = interstellar_assembly_3
+		is_megastructure_type = interstellar_assembly_4
+		is_megastructure_type = interstellar_assembly_restored
+		is_megastructure_type = habitat_central_complex
+		is_megastructure_type = mega_art_installation_0
+		is_megastructure_type = mega_art_installation_1
+		is_megastructure_type = mega_art_installation_2
+		is_megastructure_type = mega_art_installation_3
+		is_megastructure_type = mega_art_installation_4
+		is_megastructure_type = mega_art_installation_restored
+		is_megastructure_type = mega_art_installation_restored_2
+		is_megastructure_type = mega_shipyard_0
+		is_megastructure_type = mega_shipyard_1
+		is_megastructure_type = mega_shipyard_2
+		is_megastructure_type = mega_shipyard_3
+		is_megastructure_type = mega_shipyard_restored
+		is_megastructure_type = ring_world_1
+		is_megastructure_type = ring_world_2_intermediate
+		is_megastructure_type = ring_world_3_intermediate
+		is_megastructure_type = quantum_catapult_0
+		is_megastructure_type = quantum_catapult_1
+		is_megastructure_type = quantum_catapult_2
+		is_megastructure_type = quantum_catapult_3
+		is_megastructure_type = quantum_catapult_restored
+		is_megastructure_type = quantum_catapult_restored_slingshot
+		is_megastructure_type = quantum_catapult_improved_slingshot
+		is_megastructure_type = think_tank_0
+		is_megastructure_type = think_tank_1
+		is_megastructure_type = think_tank_2
+		is_megastructure_type = think_tank_3
+		is_megastructure_type = think_tank_4
+		is_megastructure_type = think_tank_restored
+		is_megastructure_type = spy_orb_0
+		is_megastructure_type = spy_orb_1
+		is_megastructure_type = spy_orb_2
+		is_megastructure_type = spy_orb_3
+		is_megastructure_type = spy_orb_4
+		is_megastructure_type = spy_orb_restored
+		is_megastructure_type = strategic_coordination_center_0
+		is_megastructure_type = strategic_coordination_center_1
+		is_megastructure_type = strategic_coordination_center_2
+		is_megastructure_type = strategic_coordination_center_3
+		is_megastructure_type = strategic_coordination_center_restored
+		is_megastructure_galactic_halls = yes
+	}
+}
+
+rb_st_is_soviet_citadel_size = {
+	OR = {
+		is_ship_size = rb_st_starbase_deep_space_citadel_1
+		is_ship_size = rb_st_starbase_deep_space_citadel_2
+		is_ship_size = rb_st_starbase_deep_space_citadel_3
+	}
+}

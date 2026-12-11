@@ -1,0 +1,2022 @@
+utility_component_template = {
+	key = "RB_ST_SHIP_THRUSTER_1"
+	size = small
+	icon = "GFX_ship_part_thruster_1"
+	icon_frame = 1
+	power = -10
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 3
+		}
+	}
+	modifier = { }
+	prerequisites = { "tech_thrusters_1" }
+	component_set = "thruster_components"
+	potential = {
+		from = {
+			country_uses_bio_ships = no
+		}
+		OR = {
+			is_ship_size = rb_st_corvette
+			is_ship_size = rb_st_frigate
+		}
+	}
+	upgrades_to = "RB_ST_SHIP_THRUSTER_2"
+	ai_weight = {
+		weight = 1
+	}
+}
+
+utility_component_template = {
+	key = "RB_ST_DESTROYER_SHIP_THRUSTER_1"
+	size = small
+	icon = "GFX_ship_part_thruster_1"
+	icon_frame = 1
+	power = -20
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 6
+		}
+	}
+	modifier = { }
+	prerequisites = { "tech_thrusters_1" }
+	component_set = "thruster_components"
+	potential = {
+		from = {
+			country_uses_bio_ships = no
+		}
+		is_ship_size = rb_st_destroyer
+	}
+	upgrades_to = "RB_ST_DESTROYER_SHIP_THRUSTER_2"
+	ai_weight = {
+		weight = 1
+	}
+}
+
+utility_component_template = {
+	key = "RB_ST_CRUISER_SHIP_THRUSTER_1"
+	size = small
+	icon = "GFX_ship_part_thruster_1"
+	icon_frame = 1
+	power = -40
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 12
+		}
+	}
+	modifier = { }
+	prerequisites = { "tech_thrusters_1" }
+	component_set = "thruster_components"
+	potential = {
+		from = {
+			country_uses_bio_ships = no
+		}
+		is_ship_size = rb_st_cruiser
+	}
+	upgrades_to = "RB_ST_CRUISER_SHIP_THRUSTER_2"
+	ai_weight = {
+		weight = 1
+	}
+}
+
+utility_component_template = {
+	key = "RB_ST_BATTLESHIP_SHIP_THRUSTER_1"
+	size = small
+	icon = "GFX_ship_part_thruster_1"
+	icon_frame = 1
+	power = -80
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 24
+		}
+	}
+	modifier = { }
+	prerequisites = { "tech_thrusters_1" }
+	component_set = "thruster_components"
+	potential = {
+		from = {
+			country_uses_bio_ships = no
+		}
+		is_ship_size = rb_st_battleship
+	}
+	upgrades_to = "RB_ST_BATTLESHIP_SHIP_THRUSTER_2"
+	ai_weight = {
+		weight = 1
+	}
+}
+
+utility_component_template = {
+	key = "RB_ST_TITAN_SHIP_THRUSTER_1"
+	size = small
+	icon = "GFX_ship_part_thruster_1"
+	icon_frame = 1
+	power = -160
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 48
+		}
+	}
+	modifier = { }
+	prerequisites = { "tech_thrusters_1" }
+	component_set = "thruster_components"
+	potential = {
+		from = {
+			country_uses_bio_ships = no
+		}
+		is_ship_size = rb_st_titan
+	}
+	upgrades_to = "RB_ST_TITAN_SHIP_THRUSTER_2"
+	ai_weight = {
+		weight = 1
+	}
+}
+
+utility_component_template = {
+	key = "RB_ST_COLOSSUS_SHIP_THRUSTER_1"
+	size = small
+	icon = "GFX_ship_part_thruster_1"
+	icon_frame = 1
+	power = -200
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 60
+		}
+	}
+	modifier = { }
+	prerequisites = { "tech_thrusters_1" }
+	component_set = "thruster_components"
+	potential = {
+		OR = {
+			from = {
+				country_uses_bio_ships = no
+			}
+			is_arkship_ship = yes
+		}
+		OR = {
+			is_ship_size = rb_st_juggernaut
+			is_ship_size = rb_st_colossus
+		}
+	}
+	upgrades_to = "RB_ST_COLOSSUS_SHIP_THRUSTER_2"
+	ai_weight = {
+		weight = 1
+	}
+}
+
+utility_component_template = {
+	key = "RB_ST_SHIP_THRUSTER_2"
+	size = small
+	icon = "GFX_ship_part_thruster_2"
+	icon_frame = 1
+	power = -15
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 6
+		}
+	}
+	modifier = {
+		ship_base_speed_mult = 0.25
+		ship_evasion_add = 5
+	}
+	prerequisites = { "tech_thrusters_2" }
+	component_set = "thruster_components"
+	potential = {
+		from = {
+			country_uses_bio_ships = no
+		}
+		OR = {
+			is_ship_size = rb_st_corvette
+			is_ship_size = rb_st_frigate
+		}
+	}
+	upgrades_to = "RB_ST_SHIP_THRUSTER_3"
+	ai_weight = {
+		weight = 2
+	}
+}
+
+utility_component_template = {
+	key = "RB_ST_DESTROYER_SHIP_THRUSTER_2"
+	size = small
+	icon = "GFX_ship_part_thruster_2"
+	icon_frame = 1
+	power = -30
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 12
+		}
+	}
+	modifier = {
+		ship_base_speed_mult = 0.25
+		ship_evasion_add = 4
+	}
+	prerequisites = { "tech_thrusters_2" }
+	component_set = "thruster_components"
+	potential = {
+		from = {
+			country_uses_bio_ships = no
+		}
+		is_ship_size = rb_st_destroyer
+	}
+	upgrades_to = "RB_ST_DESTROYER_SHIP_THRUSTER_3"
+	ai_weight = {
+		weight = 2
+	}
+}
+
+utility_component_template = {
+	key = "RB_ST_CRUISER_SHIP_THRUSTER_2"
+	size = small
+	icon = "GFX_ship_part_thruster_2"
+	icon_frame = 1
+	power = -60
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 24
+		}
+	}
+	modifier = {
+		ship_base_speed_mult = 0.25
+		ship_evasion_add = 3
+	}
+	prerequisites = { "tech_thrusters_2" }
+	component_set = "thruster_components"
+	potential = {
+		from = {
+			country_uses_bio_ships = no
+		}
+		is_ship_size = rb_st_cruiser
+	}
+	upgrades_to = "RB_ST_CRUISER_SHIP_THRUSTER_3"
+	ai_weight = {
+		weight = 2
+	}
+}
+
+utility_component_template = {
+	key = "RB_ST_BATTLESHIP_SHIP_THRUSTER_2"
+	size = small
+	icon = "GFX_ship_part_thruster_2"
+	icon_frame = 1
+	power = -120
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 48
+		}
+	}
+	modifier = {
+		ship_base_speed_mult = 0.25
+		ship_evasion_add = 2
+	}
+	prerequisites = { "tech_thrusters_2" }
+	component_set = "thruster_components"
+	potential = {
+		from = {
+			country_uses_bio_ships = no
+		}
+		is_ship_size = rb_st_battleship
+	}
+	upgrades_to = "RB_ST_BATTLESHIP_SHIP_THRUSTER_3"
+	ai_weight = {
+		weight = 2
+	}
+}
+
+utility_component_template = {
+	key = "RB_ST_TITAN_SHIP_THRUSTER_2"
+	size = small
+	icon = "GFX_ship_part_thruster_2"
+	icon_frame = 1
+	power = -240
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 96
+		}
+	}
+	modifier = {
+		ship_base_speed_mult = 0.25
+		ship_evasion_add = 1
+	}
+	prerequisites = { "tech_thrusters_2" }
+	component_set = "thruster_components"
+	potential = {
+		from = {
+			country_uses_bio_ships = no
+		}
+		is_ship_size = rb_st_titan
+	}
+	upgrades_to = "RB_ST_TITAN_SHIP_THRUSTER_3"
+	ai_weight = {
+		weight = 2
+	}
+}
+
+utility_component_template = {
+	key = "RB_ST_COLOSSUS_SHIP_THRUSTER_2"
+	size = small
+	icon = "GFX_ship_part_thruster_2"
+	icon_frame = 1
+	power = -300
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 120
+		}
+	}
+	modifier = {
+		ship_base_speed_mult = 0.25
+	}
+	prerequisites = { "tech_thrusters_2" }
+	component_set = "thruster_components"
+	potential = {
+		OR = {
+			from = {
+				country_uses_bio_ships = no
+			}
+			is_arkship_ship = yes
+		}
+		OR = {
+			is_ship_size = rb_st_juggernaut
+			is_ship_size = rb_st_colossus
+		}
+	}
+	upgrades_to = "RB_ST_COLOSSUS_SHIP_THRUSTER_3"
+	ai_weight = {
+		weight = 2
+	}
+}
+
+utility_component_template = {
+	key = "RB_ST_SHIP_THRUSTER_3"
+	size = small
+	icon = "GFX_ship_part_thruster_3"
+	icon_frame = 1
+	power = -20
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 9
+		}
+	}
+	modifier = {
+		ship_base_speed_mult = 0.50
+		ship_evasion_add = 10
+	}
+	prerequisites = { "tech_thrusters_3" }
+	component_set = "thruster_components"
+	potential = {
+		from = {
+			country_uses_bio_ships = no
+		}
+		OR = {
+			is_ship_size = rb_st_corvette
+			is_ship_size = rb_st_frigate
+		}
+	}
+	upgrades_to = "RB_ST_SHIP_THRUSTER_4"
+	ai_weight = {
+		weight = 3
+	}
+}
+
+utility_component_template = {
+	key = "RB_ST_DESTROYER_SHIP_THRUSTER_3"
+	size = small
+	icon = "GFX_ship_part_thruster_3"
+	icon_frame = 1
+	power = -40
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 18
+		}
+	}
+	modifier = {
+		ship_base_speed_mult = 0.50
+		ship_evasion_add = 8
+	}
+	prerequisites = { "tech_thrusters_3" }
+	component_set = "thruster_components"
+	potential = {
+		from = {
+			country_uses_bio_ships = no
+		}
+		is_ship_size = rb_st_destroyer
+	}
+	upgrades_to = "RB_ST_DESTROYER_SHIP_THRUSTER_4"
+	ai_weight = {
+		weight = 3
+	}
+}
+
+utility_component_template = {
+	key = "RB_ST_CRUISER_SHIP_THRUSTER_3"
+	size = small
+	icon = "GFX_ship_part_thruster_3"
+	icon_frame = 1
+	power = -80
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 36
+		}
+	}
+	modifier = {
+		ship_base_speed_mult = 0.50
+		ship_evasion_add = 6
+	}
+	prerequisites = { "tech_thrusters_3" }
+	component_set = "thruster_components"
+	potential = {
+		from = {
+			country_uses_bio_ships = no
+		}
+		is_ship_size = rb_st_cruiser
+	}
+	upgrades_to = "RB_ST_CRUISER_SHIP_THRUSTER_4"
+	ai_weight = {
+		weight = 3
+	}
+}
+
+utility_component_template = {
+	key = "RB_ST_BATTLESHIP_SHIP_THRUSTER_3"
+	size = small
+	icon = "GFX_ship_part_thruster_3"
+	icon_frame = 1
+	power = -160
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 72
+		}
+	}
+	modifier = {
+		ship_base_speed_mult = 0.50
+		ship_evasion_add = 4
+	}
+	prerequisites = { "tech_thrusters_3" }
+	component_set = "thruster_components"
+	potential = {
+		from = {
+			country_uses_bio_ships = no
+		}
+		is_ship_size = rb_st_battleship
+	}
+	upgrades_to = "RB_ST_BATTLESHIP_SHIP_THRUSTER_4"
+	ai_weight = {
+		weight = 3
+	}
+}
+
+utility_component_template = {
+	key = "RB_ST_TITAN_SHIP_THRUSTER_3"
+	size = small
+	icon = "GFX_ship_part_thruster_3"
+	icon_frame = 1
+	power = -320
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 144
+		}
+	}
+	modifier = {
+		ship_base_speed_mult = 0.50
+		ship_evasion_add = 2
+	}
+	prerequisites = { "tech_thrusters_3" }
+	component_set = "thruster_components"
+	potential = {
+		from = {
+			country_uses_bio_ships = no
+		}
+		is_ship_size = rb_st_titan
+	}
+	upgrades_to = "RB_ST_TITAN_SHIP_THRUSTER_4"
+	ai_weight = {
+		weight = 3
+	}
+}
+
+utility_component_template = {
+	key = "RB_ST_COLOSSUS_SHIP_THRUSTER_3"
+	size = small
+	icon = "GFX_ship_part_thruster_3"
+	icon_frame = 1
+	power = -400
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 180
+		}
+	}
+	modifier = {
+		ship_base_speed_mult = 0.50
+	}
+	prerequisites = { "tech_thrusters_3" }
+	component_set = "thruster_components"
+	potential = {
+		OR = {
+			from = {
+				country_uses_bio_ships = no
+			}
+			is_arkship_ship = yes
+		}
+		OR = {
+			is_ship_size = rb_st_juggernaut
+			is_ship_size = rb_st_colossus
+		}
+	}
+	upgrades_to = "RB_ST_COLOSSUS_SHIP_THRUSTER_4"
+	ai_weight = {
+		weight = 3
+	}
+}
+
+utility_component_template = {
+	key = "RB_ST_SHIP_THRUSTER_4"
+	size = small
+	icon = "GFX_ship_part_thruster_4"
+	icon_frame = 1
+	power = -25
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 12
+		}
+	}
+	modifier = {
+		ship_base_speed_mult = 0.75
+		ship_evasion_add = 15
+	}
+	prerequisites = { "tech_thrusters_4" }
+	component_set = "thruster_components"
+	potential = {
+		from = {
+			country_uses_bio_ships = no
+		}
+		OR = {
+			is_ship_size = rb_st_corvette
+			is_ship_size = rb_st_frigate
+		}
+	}
+	upgrades_to = "RB_ST_SHIP_THRUSTER_5"
+	ai_weight = {
+		weight = 4
+	}
+}
+
+utility_component_template = {
+	key = "RB_ST_DESTROYER_SHIP_THRUSTER_4"
+	size = small
+	icon = "GFX_ship_part_thruster_4"
+	icon_frame = 1
+	power = -50
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 24
+		}
+	}
+	modifier = {
+		ship_base_speed_mult = 0.75
+		ship_evasion_add = 12
+	}
+	prerequisites = { "tech_thrusters_4" }
+	component_set = "thruster_components"
+	potential = {
+		from = {
+			country_uses_bio_ships = no
+		}
+		is_ship_size = rb_st_destroyer
+	}
+	upgrades_to = "RB_ST_DESTROYER_SHIP_THRUSTER_5"
+	ai_weight = {
+		weight = 4
+	}
+}
+
+utility_component_template = {
+	key = "RB_ST_CRUISER_SHIP_THRUSTER_4"
+	size = small
+	icon = "GFX_ship_part_thruster_4"
+	icon_frame = 1
+	power = -100
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 48
+		}
+	}
+	modifier = {
+		ship_base_speed_mult = 0.75
+		ship_evasion_add = 9
+	}
+	prerequisites = { "tech_thrusters_4" }
+	component_set = "thruster_components"
+	potential = {
+		from = {
+			country_uses_bio_ships = no
+		}
+		is_ship_size = rb_st_cruiser
+	}
+	upgrades_to = "RB_ST_CRUISER_SHIP_THRUSTER_5"
+	ai_weight = {
+		weight = 4
+	}
+}
+
+utility_component_template = {
+	key = "RB_ST_BATTLESHIP_SHIP_THRUSTER_4"
+	size = small
+	icon = "GFX_ship_part_thruster_4"
+	icon_frame = 1
+	power = -200
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 96
+		}
+	}
+	modifier = {
+		ship_base_speed_mult = 0.75
+		ship_evasion_add = 6
+	}
+	prerequisites = { "tech_thrusters_4" }
+	component_set = "thruster_components"
+	potential = {
+		from = {
+			country_uses_bio_ships = no
+		}
+		is_ship_size = rb_st_battleship
+	}
+	upgrades_to = "RB_ST_BATTLESHIP_SHIP_THRUSTER_5"
+	ai_weight = {
+		weight = 4
+	}
+}
+
+utility_component_template = {
+	key = "RB_ST_TITAN_SHIP_THRUSTER_4"
+	size = small
+	icon = "GFX_ship_part_thruster_4"
+	icon_frame = 1
+	power = -400
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 192
+		}
+	}
+	modifier = {
+		ship_base_speed_mult = 0.75
+		ship_evasion_add = 3
+	}
+	prerequisites = { "tech_thrusters_4" }
+	component_set = "thruster_components"
+	potential = {
+		from = {
+			country_uses_bio_ships = no
+		}
+		is_ship_size = rb_st_titan
+	}
+	upgrades_to = "RB_ST_TITAN_SHIP_THRUSTER_5"
+	ai_weight = {
+		weight = 4
+	}
+}
+
+utility_component_template = {
+	key = "RB_ST_COLOSSUS_SHIP_THRUSTER_4"
+	size = small
+	icon = "GFX_ship_part_thruster_4"
+	icon_frame = 1
+	power = -500
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 240
+		}
+	}
+	modifier = {
+		ship_base_speed_mult = 0.75
+	}
+	prerequisites = { "tech_thrusters_4" }
+	component_set = "thruster_components"
+	potential = {
+		OR = {
+			from = {
+				country_uses_bio_ships = no
+			}
+			is_arkship_ship = yes
+		}
+		OR = {
+			is_ship_size = rb_st_juggernaut
+			is_ship_size = rb_st_colossus
+		}
+	}
+	upgrades_to = "RB_ST_COLOSSUS_SHIP_THRUSTER_5"
+	ai_weight = {
+		weight = 4
+	}
+}
+
+utility_component_template = {
+	key = "RB_ST_SHIP_THRUSTER_5"
+	size = small
+	icon = "GFX_ship_part_thruster_5"
+	icon_frame = 1
+	power = -30
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 12
+			sr_dark_matter = 1
+		}
+	}
+	modifier = {
+		ship_base_speed_mult = 1.25
+		ship_evasion_add = 20
+	}
+	prerequisites = { "tech_dark_matter_propulsion" }
+	component_set = "thruster_components"
+	potential = {
+		from = {
+			country_uses_bio_ships = no
+		}
+		OR = {
+			is_ship_size = rb_st_corvette
+			is_ship_size = rb_st_frigate
+		}
+	}
+	ai_weight = {
+		weight = 5
+		modifier = {
+			factor = 0.0
+			no_resource_for_component = {
+				RESOURCE = sr_dark_matter
+			}
+		}
+		modifier = {
+			factor = 0.0
+			is_ai = yes
+		}
+	}
+}
+
+utility_component_template = {
+	key = "RB_ST_DESTROYER_SHIP_THRUSTER_5"
+	size = small
+	icon = "GFX_ship_part_thruster_5"
+	icon_frame = 1
+	power = -60
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 24
+			sr_dark_matter = 2
+		}
+	}
+	modifier = {
+		ship_base_speed_mult = 1.25
+		ship_evasion_add = 16
+	}
+	prerequisites = { "tech_dark_matter_propulsion" }
+	component_set = "thruster_components"
+	potential = {
+		from = {
+			country_uses_bio_ships = no
+		}
+		is_ship_size = rb_st_destroyer
+	}
+	ai_weight = {
+		weight = 5
+		modifier = {
+			factor = 0.0
+			no_resource_for_component = {
+				RESOURCE = sr_dark_matter
+			}
+		}
+		modifier = {
+			factor = 0.0
+			is_ai = yes
+		}
+	}
+}
+
+utility_component_template = {
+	key = "RB_ST_CRUISER_SHIP_THRUSTER_5"
+	size = small
+	icon = "GFX_ship_part_thruster_5"
+	icon_frame = 1
+	power = -120
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 48
+			sr_dark_matter = 4
+		}
+	}
+	modifier = {
+		ship_base_speed_mult = 1.25
+		ship_evasion_add = 12
+	}
+	prerequisites = { "tech_dark_matter_propulsion" }
+	component_set = "thruster_components"
+	potential = {
+		from = {
+			country_uses_bio_ships = no
+		}
+		is_ship_size = rb_st_cruiser
+	}
+	ai_weight = {
+		weight = 5
+		modifier = {
+			factor = 0.0
+			no_resource_for_component = {
+				RESOURCE = sr_dark_matter
+			}
+		}
+		modifier = {
+			factor = 0.0
+			is_ai = yes
+		}
+	}
+}
+
+utility_component_template = {
+	key = "RB_ST_BATTLESHIP_SHIP_THRUSTER_5"
+	size = small
+	icon = "GFX_ship_part_thruster_5"
+	icon_frame = 1
+	power = -240
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 96
+			sr_dark_matter = 8
+		}
+	}
+	modifier = {
+		ship_base_speed_mult = 1.25
+		ship_evasion_add = 8
+	}
+	prerequisites = { "tech_dark_matter_propulsion" }
+	component_set = "thruster_components"
+	potential = {
+		from = {
+			country_uses_bio_ships = no
+		}
+		is_ship_size = rb_st_battleship
+	}
+	ai_weight = {
+		weight = 5
+		modifier = {
+			factor = 0.0
+			no_resource_for_component = {
+				RESOURCE = sr_dark_matter
+			}
+		}
+		modifier = {
+			factor = 0.0
+			is_ai = yes
+		}
+	}
+}
+
+utility_component_template = {
+	key = "RB_ST_TITAN_SHIP_THRUSTER_5"
+	size = small
+	icon = "GFX_ship_part_thruster_5"
+	icon_frame = 1
+	power = -480
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 192
+			sr_dark_matter = 16
+		}
+	}
+	modifier = {
+		ship_base_speed_mult = 1.25
+		ship_evasion_add = 4
+	}
+	prerequisites = { "tech_dark_matter_propulsion" }
+	component_set = "thruster_components"
+	potential = {
+		from = {
+			country_uses_bio_ships = no
+		}
+		is_ship_size = rb_st_titan
+	}
+	ai_weight = {
+		weight = 5
+		modifier = {
+			factor = 0.0
+			no_resource_for_component = {
+				RESOURCE = sr_dark_matter
+			}
+		}
+		modifier = {
+			factor = 0.0
+			is_ai = yes
+		}
+	}
+}
+
+utility_component_template = {
+	key = "RB_ST_COLOSSUS_SHIP_THRUSTER_5"
+	size = small
+	icon = "GFX_ship_part_thruster_5"
+	icon_frame = 1
+	power = -600
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 300
+			sr_dark_matter = 32
+		}
+	}
+	modifier = {
+		ship_base_speed_mult = 1.25
+	}
+	prerequisites = { "tech_dark_matter_propulsion" }
+	component_set = "thruster_components"
+	potential = {
+		OR = {
+			from = {
+				country_uses_bio_ships = no
+			}
+			is_arkship_ship = yes
+		}
+		OR = {
+			is_ship_size = rb_st_juggernaut
+			is_ship_size = rb_st_colossus
+		}
+	}
+	ai_weight = {
+		weight = 5
+		modifier = {
+			factor = 0.0
+			no_resource_for_component = {
+				RESOURCE = sr_dark_matter
+			}
+		}
+		modifier = {
+			factor = 0.0
+			is_ai = yes
+		}
+	}
+}
+
+utility_component_template = {
+	key = "RB_ST_BIO_SHIP_THRUSTER_1"
+	size = small
+	icon = "GFX_ship_part_bioship_thruster_1"
+	icon_frame = 1
+	power = -10
+	resources = {
+		category = ship_components
+		cost = {
+			food = 3
+			mult = @alloy_to_food_cost_ratio
+		}
+	}
+	modifier = { }
+	prerequisites = { "tech_thrusters_1" }
+	component_set = "thruster_components"
+	potential = {
+		is_arkship_ship = no
+		from = {
+			country_uses_bio_ships = yes
+		}
+		OR = {
+			is_ship_size = rb_st_corvette
+			is_ship_size = rb_st_frigate
+		}
+	}
+	upgrades_to = "RB_ST_BIO_SHIP_THRUSTER_2"
+	ai_weight = {
+		weight = 1
+	}
+}
+
+utility_component_template = {
+	key = "RB_ST_DESTROYER_BIO_SHIP_THRUSTER_1"
+	size = small
+	icon = "GFX_ship_part_bioship_thruster_1"
+	icon_frame = 1
+	power = -20
+	resources = {
+		category = ship_components
+		cost = {
+			food = 6
+			mult = @alloy_to_food_cost_ratio
+		}
+	}
+	modifier = { }
+	prerequisites = { "tech_thrusters_1" }
+	component_set = "thruster_components"
+	potential = {
+		is_arkship_ship = no
+		from = {
+			country_uses_bio_ships = yes
+		}
+		is_ship_size = rb_st_destroyer
+	}
+	upgrades_to = "RB_ST_DESTROYER_BIO_SHIP_THRUSTER_2"
+	ai_weight = {
+		weight = 1
+	}
+}
+
+utility_component_template = {
+	key = "RB_ST_CRUISER_BIO_SHIP_THRUSTER_1"
+	size = small
+	icon = "GFX_ship_part_bioship_thruster_1"
+	icon_frame = 1
+	power = -40
+	resources = {
+		category = ship_components
+		cost = {
+			food = 12
+			mult = @alloy_to_food_cost_ratio
+		}
+	}
+	modifier = { }
+	prerequisites = { "tech_thrusters_1" }
+	component_set = "thruster_components"
+	potential = {
+		is_arkship_ship = no
+		from = {
+			country_uses_bio_ships = yes
+		}
+		is_ship_size = rb_st_cruiser
+	}
+	upgrades_to = "RB_ST_CRUISER_BIO_SHIP_THRUSTER_2"
+	ai_weight = {
+		weight = 1
+	}
+}
+
+utility_component_template = {
+	key = "RB_ST_BATTLESHIP_BIO_SHIP_THRUSTER_1"
+	size = small
+	icon = "GFX_ship_part_bioship_thruster_1"
+	icon_frame = 1
+	power = -80
+	resources = {
+		category = ship_components
+		cost = {
+			food = 24
+			mult = @alloy_to_food_cost_ratio
+		}
+	}
+	modifier = { }
+	prerequisites = { "tech_thrusters_1" }
+	component_set = "thruster_components"
+	potential = {
+		is_arkship_ship = no
+		from = {
+			country_uses_bio_ships = yes
+		}
+		is_ship_size = rb_st_battleship
+	}
+	upgrades_to = "RB_ST_BATTLESHIP_BIO_SHIP_THRUSTER_2"
+	ai_weight = {
+		weight = 1
+	}
+}
+
+utility_component_template = {
+	key = "RB_ST_TITAN_BIO_SHIP_THRUSTER_1"
+	size = small
+	icon = "GFX_ship_part_bioship_thruster_1"
+	icon_frame = 1
+	power = -160
+	resources = {
+		category = ship_components
+		cost = {
+			food = 48
+			mult = @alloy_to_food_cost_ratio
+		}
+	}
+	modifier = { }
+	prerequisites = { "tech_thrusters_1" }
+	component_set = "thruster_components"
+	potential = {
+		is_arkship_ship = no
+		from = {
+			country_uses_bio_ships = yes
+		}
+		is_ship_size = rb_st_titan
+	}
+	upgrades_to = "RB_ST_TITAN_BIO_SHIP_THRUSTER_2"
+	ai_weight = {
+		weight = 1
+	}
+}
+
+utility_component_template = {
+	key = "RB_ST_COLOSSUS_BIO_SHIP_THRUSTER_1"
+	size = small
+	icon = "GFX_ship_part_bioship_thruster_1"
+	icon_frame = 1
+	power = -200
+	resources = {
+		category = ship_components
+		cost = {
+			food = 60
+			mult = @alloy_to_food_cost_ratio
+		}
+	}
+	modifier = { }
+	prerequisites = { "tech_thrusters_1" }
+	component_set = "thruster_components"
+	potential = {
+		is_arkship_ship = no
+		from = {
+			country_uses_bio_ships = yes
+		}
+		OR = {
+			is_ship_size = rb_st_juggernaut
+			is_ship_size = rb_st_colossus
+		}
+	}
+	upgrades_to = "RB_ST_COLOSSUS_BIO_SHIP_THRUSTER_2"
+	ai_weight = {
+		weight = 1
+	}
+}
+
+utility_component_template = {
+	key = "RB_ST_BIO_SHIP_THRUSTER_2"
+	size = small
+	icon = "GFX_ship_part_bioship_thruster_2"
+	icon_frame = 1
+	power = -15
+	resources = {
+		category = ship_components
+		cost = {
+			food = 6
+			mult = @alloy_to_food_cost_ratio
+		}
+	}
+	modifier = {
+		ship_base_speed_mult = 0.25
+		ship_evasion_add = 5
+	}
+	prerequisites = { "tech_thrusters_2" }
+	component_set = "thruster_components"
+	potential = {
+		is_arkship_ship = no
+		from = {
+			country_uses_bio_ships = yes
+		}
+		OR = {
+			is_ship_size = rb_st_corvette
+			is_ship_size = rb_st_frigate
+		}
+	}
+	upgrades_to = "RB_ST_BIO_SHIP_THRUSTER_3"
+	ai_weight = {
+		weight = 2
+	}
+}
+
+utility_component_template = {
+	key = "RB_ST_DESTROYER_BIO_SHIP_THRUSTER_2"
+	size = small
+	icon = "GFX_ship_part_bioship_thruster_2"
+	icon_frame = 1
+	power = -30
+	resources = {
+		category = ship_components
+		cost = {
+			food = 12
+			mult = @alloy_to_food_cost_ratio
+		}
+	}
+	modifier = {
+		ship_base_speed_mult = 0.25
+		ship_evasion_add = 4
+	}
+	prerequisites = { "tech_thrusters_2" }
+	component_set = "thruster_components"
+	potential = {
+		is_arkship_ship = no
+		from = {
+			country_uses_bio_ships = yes
+		}
+		is_ship_size = rb_st_destroyer
+	}
+	upgrades_to = "RB_ST_DESTROYER_BIO_SHIP_THRUSTER_3"
+	ai_weight = {
+		weight = 2
+	}
+}
+
+utility_component_template = {
+	key = "RB_ST_CRUISER_BIO_SHIP_THRUSTER_2"
+	size = small
+	icon = "GFX_ship_part_bioship_thruster_2"
+	icon_frame = 1
+	power = -60
+	resources = {
+		category = ship_components
+		cost = {
+			food = 24
+			mult = @alloy_to_food_cost_ratio
+		}
+	}
+	modifier = {
+		ship_base_speed_mult = 0.25
+		ship_evasion_add = 3
+	}
+	prerequisites = { "tech_thrusters_2" }
+	component_set = "thruster_components"
+	potential = {
+		is_arkship_ship = no
+		from = {
+			country_uses_bio_ships = yes
+		}
+		is_ship_size = rb_st_cruiser
+	}
+	upgrades_to = "RB_ST_CRUISER_BIO_SHIP_THRUSTER_3"
+	ai_weight = {
+		weight = 2
+	}
+}
+
+utility_component_template = {
+	key = "RB_ST_BATTLESHIP_BIO_SHIP_THRUSTER_2"
+	size = small
+	icon = "GFX_ship_part_bioship_thruster_2"
+	icon_frame = 1
+	power = -120
+	resources = {
+		category = ship_components
+		cost = {
+			food = 48
+			mult = @alloy_to_food_cost_ratio
+		}
+	}
+	modifier = {
+		ship_base_speed_mult = 0.25
+		ship_evasion_add = 2
+	}
+	prerequisites = { "tech_thrusters_2" }
+	component_set = "thruster_components"
+	potential = {
+		is_arkship_ship = no
+		from = {
+			country_uses_bio_ships = yes
+		}
+		is_ship_size = rb_st_battleship
+	}
+	upgrades_to = "RB_ST_BATTLESHIP_BIO_SHIP_THRUSTER_3"
+	ai_weight = {
+		weight = 2
+	}
+}
+
+utility_component_template = {
+	key = "RB_ST_TITAN_BIO_SHIP_THRUSTER_2"
+	size = small
+	icon = "GFX_ship_part_bioship_thruster_2"
+	icon_frame = 1
+	power = -240
+	resources = {
+		category = ship_components
+		cost = {
+			food = 96
+			mult = @alloy_to_food_cost_ratio
+		}
+	}
+	modifier = {
+		ship_base_speed_mult = 0.25
+		ship_evasion_add = 1
+	}
+	prerequisites = { "tech_thrusters_2" }
+	component_set = "thruster_components"
+	potential = {
+		is_arkship_ship = no
+		from = {
+			country_uses_bio_ships = yes
+		}
+		is_ship_size = rb_st_titan
+	}
+	upgrades_to = "RB_ST_TITAN_BIO_SHIP_THRUSTER_3"
+	ai_weight = {
+		weight = 2
+	}
+}
+
+utility_component_template = {
+	key = "RB_ST_COLOSSUS_BIO_SHIP_THRUSTER_2"
+	size = small
+	icon = "GFX_ship_part_bioship_thruster_2"
+	icon_frame = 1
+	power = -300
+	resources = {
+		category = ship_components
+		cost = {
+			food = 120
+			mult = @alloy_to_food_cost_ratio
+		}
+	}
+	modifier = {
+		ship_base_speed_mult = 0.25
+	}
+	prerequisites = { "tech_thrusters_2" }
+	component_set = "thruster_components"
+	potential = {
+		is_arkship_ship = no
+		from = {
+			country_uses_bio_ships = yes
+		}
+		OR = {
+			is_ship_size = rb_st_juggernaut
+			is_ship_size = rb_st_colossus
+		}
+	}
+	upgrades_to = "RB_ST_COLOSSUS_BIO_SHIP_THRUSTER_3"
+	ai_weight = {
+		weight = 2
+	}
+}
+
+utility_component_template = {
+	key = "RB_ST_BIO_SHIP_THRUSTER_3"
+	size = small
+	icon = "GFX_ship_part_bioship_thruster_3"
+	icon_frame = 1
+	power = -20
+	resources = {
+		category = ship_components
+		cost = {
+			food = 9
+			mult = @alloy_to_food_cost_ratio
+		}
+	}
+	modifier = {
+		ship_base_speed_mult = 0.50
+		ship_evasion_add = 10
+	}
+	prerequisites = { "tech_thrusters_3" }
+	component_set = "thruster_components"
+	potential = {
+		is_arkship_ship = no
+		from = {
+			country_uses_bio_ships = yes
+		}
+		OR = {
+			is_ship_size = rb_st_corvette
+			is_ship_size = rb_st_frigate
+		}
+	}
+	upgrades_to = "RB_ST_BIO_SHIP_THRUSTER_4"
+	ai_weight = {
+		weight = 3
+	}
+}
+
+utility_component_template = {
+	key = "RB_ST_DESTROYER_BIO_SHIP_THRUSTER_3"
+	size = small
+	icon = "GFX_ship_part_bioship_thruster_3"
+	icon_frame = 1
+	power = -40
+	resources = {
+		category = ship_components
+		cost = {
+			food = 18
+			mult = @alloy_to_food_cost_ratio
+		}
+	}
+	modifier = {
+		ship_base_speed_mult = 0.50
+		ship_evasion_add = 8
+	}
+	prerequisites = { "tech_thrusters_3" }
+	component_set = "thruster_components"
+	potential = {
+		is_arkship_ship = no
+		from = {
+			country_uses_bio_ships = yes
+		}
+		is_ship_size = rb_st_destroyer
+	}
+	upgrades_to = "RB_ST_DESTROYER_BIO_SHIP_THRUSTER_4"
+	ai_weight = {
+		weight = 3
+	}
+}
+
+utility_component_template = {
+	key = "RB_ST_CRUISER_BIO_SHIP_THRUSTER_3"
+	size = small
+	icon = "GFX_ship_part_bioship_thruster_3"
+	icon_frame = 1
+	power = -80
+	resources = {
+		category = ship_components
+		cost = {
+			food = 36
+			mult = @alloy_to_food_cost_ratio
+		}
+	}
+	modifier = {
+		ship_base_speed_mult = 0.50
+		ship_evasion_add = 6
+	}
+	prerequisites = { "tech_thrusters_3" }
+	component_set = "thruster_components"
+	potential = {
+		is_arkship_ship = no
+		from = {
+			country_uses_bio_ships = yes
+		}
+		is_ship_size = rb_st_cruiser
+	}
+	upgrades_to = "RB_ST_CRUISER_BIO_SHIP_THRUSTER_4"
+	ai_weight = {
+		weight = 3
+	}
+}
+
+utility_component_template = {
+	key = "RB_ST_BATTLESHIP_BIO_SHIP_THRUSTER_3"
+	size = small
+	icon = "GFX_ship_part_bioship_thruster_3"
+	icon_frame = 1
+	power = -160
+	resources = {
+		category = ship_components
+		cost = {
+			food = 72
+			mult = @alloy_to_food_cost_ratio
+		}
+	}
+	modifier = {
+		ship_base_speed_mult = 0.50
+		ship_evasion_add = 4
+	}
+	prerequisites = { "tech_thrusters_3" }
+	component_set = "thruster_components"
+	potential = {
+		is_arkship_ship = no
+		from = {
+			country_uses_bio_ships = yes
+		}
+		is_ship_size = rb_st_battleship
+	}
+	upgrades_to = "RB_ST_BATTLESHIP_BIO_SHIP_THRUSTER_4"
+	ai_weight = {
+		weight = 3
+	}
+}
+
+utility_component_template = {
+	key = "RB_ST_TITAN_BIO_SHIP_THRUSTER_3"
+	size = small
+	icon = "GFX_ship_part_bioship_thruster_3"
+	icon_frame = 1
+	power = -320
+	resources = {
+		category = ship_components
+		cost = {
+			food = 144
+			mult = @alloy_to_food_cost_ratio
+		}
+	}
+	modifier = {
+		ship_base_speed_mult = 0.50
+		ship_evasion_add = 2
+	}
+	prerequisites = { "tech_thrusters_3" }
+	component_set = "thruster_components"
+	potential = {
+		is_arkship_ship = no
+		from = {
+			country_uses_bio_ships = yes
+		}
+		is_ship_size = rb_st_titan
+	}
+	upgrades_to = "RB_ST_TITAN_BIO_SHIP_THRUSTER_4"
+	ai_weight = {
+		weight = 3
+	}
+}
+
+utility_component_template = {
+	key = "RB_ST_COLOSSUS_BIO_SHIP_THRUSTER_3"
+	size = small
+	icon = "GFX_ship_part_bioship_thruster_3"
+	icon_frame = 1
+	power = -400
+	resources = {
+		category = ship_components
+		cost = {
+			food = 180
+			mult = @alloy_to_food_cost_ratio
+		}
+	}
+	modifier = {
+		ship_base_speed_mult = 0.50
+	}
+	prerequisites = { "tech_thrusters_3" }
+	component_set = "thruster_components"
+	potential = {
+		is_arkship_ship = no
+		from = {
+			country_uses_bio_ships = yes
+		}
+		OR = {
+			is_ship_size = rb_st_juggernaut
+			is_ship_size = rb_st_colossus
+		}
+	}
+	upgrades_to = "RB_ST_COLOSSUS_BIO_SHIP_THRUSTER_4"
+	ai_weight = {
+		weight = 3
+	}
+}
+
+utility_component_template = {
+	key = "RB_ST_BIO_SHIP_THRUSTER_4"
+	size = small
+	icon = "GFX_ship_part_bioship_thruster_4"
+	icon_frame = 1
+	power = -25
+	resources = {
+		category = ship_components
+		cost = {
+			food = 12
+			mult = @alloy_to_food_cost_ratio
+		}
+	}
+	modifier = {
+		ship_base_speed_mult = 0.75
+		ship_evasion_add = 15
+	}
+	prerequisites = { "tech_thrusters_4" }
+	component_set = "thruster_components"
+	potential = {
+		is_arkship_ship = no
+		from = {
+			country_uses_bio_ships = yes
+		}
+		OR = {
+			is_ship_size = rb_st_corvette
+			is_ship_size = rb_st_frigate
+		}
+	}
+	upgrades_to = "RB_ST_BIO_SHIP_THRUSTER_5"
+	ai_weight = {
+		weight = 4
+	}
+}
+
+utility_component_template = {
+	key = "RB_ST_DESTROYER_BIO_SHIP_THRUSTER_4"
+	size = small
+	icon = "GFX_ship_part_bioship_thruster_4"
+	icon_frame = 1
+	power = -50
+	resources = {
+		category = ship_components
+		cost = {
+			food = 24
+			mult = @alloy_to_food_cost_ratio
+		}
+	}
+	modifier = {
+		ship_base_speed_mult = 0.75
+		ship_evasion_add = 12
+	}
+	prerequisites = { "tech_thrusters_4" }
+	component_set = "thruster_components"
+	potential = {
+		is_arkship_ship = no
+		from = {
+			country_uses_bio_ships = yes
+		}
+		is_ship_size = rb_st_destroyer
+	}
+	upgrades_to = "RB_ST_DESTROYER_BIO_SHIP_THRUSTER_5"
+	ai_weight = {
+		weight = 4
+	}
+}
+
+utility_component_template = {
+	key = "RB_ST_CRUISER_BIO_SHIP_THRUSTER_4"
+	size = small
+	icon = "GFX_ship_part_bioship_thruster_4"
+	icon_frame = 1
+	power = -100
+	resources = {
+		category = ship_components
+		cost = {
+			food = 48
+			mult = @alloy_to_food_cost_ratio
+		}
+	}
+	modifier = {
+		ship_base_speed_mult = 0.75
+		ship_evasion_add = 9
+	}
+	prerequisites = { "tech_thrusters_4" }
+	component_set = "thruster_components"
+	potential = {
+		is_arkship_ship = no
+		from = {
+			country_uses_bio_ships = yes
+		}
+		is_ship_size = rb_st_cruiser
+	}
+	upgrades_to = "RB_ST_CRUISER_BIO_SHIP_THRUSTER_5"
+	ai_weight = {
+		weight = 4
+	}
+}
+
+utility_component_template = {
+	key = "RB_ST_BATTLESHIP_BIO_SHIP_THRUSTER_4"
+	size = small
+	icon = "GFX_ship_part_bioship_thruster_4"
+	icon_frame = 1
+	power = -200
+	resources = {
+		category = ship_components
+		cost = {
+			food = 96
+			mult = @alloy_to_food_cost_ratio
+		}
+	}
+	modifier = {
+		ship_base_speed_mult = 0.75
+		ship_evasion_add = 6
+	}
+	prerequisites = { "tech_thrusters_4" }
+	component_set = "thruster_components"
+	potential = {
+		is_arkship_ship = no
+		from = {
+			country_uses_bio_ships = yes
+		}
+		is_ship_size = rb_st_battleship
+	}
+	upgrades_to = "RB_ST_BATTLESHIP_BIO_SHIP_THRUSTER_5"
+	ai_weight = {
+		weight = 4
+	}
+}
+
+utility_component_template = {
+	key = "RB_ST_TITAN_BIO_SHIP_THRUSTER_4"
+	size = small
+	icon = "GFX_ship_part_bioship_thruster_4"
+	icon_frame = 1
+	power = -400
+	resources = {
+		category = ship_components
+		cost = {
+			food = 192
+			mult = @alloy_to_food_cost_ratio
+		}
+	}
+	modifier = {
+		ship_base_speed_mult = 0.75
+		ship_evasion_add = 3
+	}
+	prerequisites = { "tech_thrusters_4" }
+	component_set = "thruster_components"
+	potential = {
+		is_arkship_ship = no
+		from = {
+			country_uses_bio_ships = yes
+		}
+		is_ship_size = rb_st_titan
+	}
+	upgrades_to = "RB_ST_TITAN_BIO_SHIP_THRUSTER_5"
+	ai_weight = {
+		weight = 4
+	}
+}
+
+utility_component_template = {
+	key = "RB_ST_COLOSSUS_BIO_SHIP_THRUSTER_4"
+	size = small
+	icon = "GFX_ship_part_bioship_thruster_4"
+	icon_frame = 1
+	power = -500
+	resources = {
+		category = ship_components
+		cost = {
+			food = 240
+			mult = @alloy_to_food_cost_ratio
+		}
+	}
+	modifier = {
+		ship_base_speed_mult = 0.75
+	}
+	prerequisites = { "tech_thrusters_4" }
+	component_set = "thruster_components"
+	potential = {
+		is_arkship_ship = no
+		from = {
+			country_uses_bio_ships = yes
+		}
+		OR = {
+			is_ship_size = rb_st_juggernaut
+			is_ship_size = rb_st_colossus
+		}
+	}
+	upgrades_to = "RB_ST_COLOSSUS_BIO_SHIP_THRUSTER_5"
+	ai_weight = {
+		weight = 4
+	}
+}
+
+utility_component_template = {
+	key = "RB_ST_BIO_SHIP_THRUSTER_5"
+	size = small
+	icon = "GFX_ship_part_bioship_thruster_5"
+	icon_frame = 1
+	power = -30
+	resources = {
+		category = ship_components
+		cost = {
+			food = 12
+			mult = @alloy_to_food_cost_ratio
+		}
+		cost = {
+			sr_dark_matter = 1
+		}
+	}
+	modifier = {
+		ship_base_speed_mult = 1.25
+		ship_evasion_add = 20
+	}
+	prerequisites = { "tech_dark_matter_propulsion" }
+	component_set = "thruster_components"
+	potential = {
+		is_arkship_ship = no
+		from = {
+			country_uses_bio_ships = yes
+		}
+		OR = {
+			is_ship_size = rb_st_corvette
+			is_ship_size = rb_st_frigate
+		}
+	}
+	ai_weight = {
+		weight = 5
+		modifier = {
+			factor = 0.0
+			no_resource_for_component = {
+				RESOURCE = sr_dark_matter
+			}
+		}
+		modifier = {
+			factor = 0.0
+			is_ai = yes
+		}
+	}
+}
+
+utility_component_template = {
+	key = "RB_ST_DESTROYER_BIO_SHIP_THRUSTER_5"
+	size = small
+	icon = "GFX_ship_part_bioship_thruster_5"
+	icon_frame = 1
+	power = -60
+	resources = {
+		category = ship_components
+		cost = {
+			food = 24
+			mult = @alloy_to_food_cost_ratio
+		}
+		cost = {
+			sr_dark_matter = 2
+		}
+	}
+	modifier = {
+		ship_base_speed_mult = 1.25
+		ship_evasion_add = 16
+	}
+	prerequisites = { "tech_dark_matter_propulsion" }
+	component_set = "thruster_components"
+	potential = {
+		is_arkship_ship = no
+		from = {
+			country_uses_bio_ships = yes
+		}
+		is_ship_size = rb_st_destroyer
+	}
+	ai_weight = {
+		weight = 5
+		modifier = {
+			factor = 0.0
+			no_resource_for_component = {
+				RESOURCE = sr_dark_matter
+			}
+		}
+		modifier = {
+			factor = 0.0
+			is_ai = yes
+		}
+	}
+}
+
+utility_component_template = {
+	key = "RB_ST_CRUISER_BIO_SHIP_THRUSTER_5"
+	size = small
+	icon = "GFX_ship_part_bioship_thruster_5"
+	icon_frame = 1
+	power = -120
+	resources = {
+		category = ship_components
+		cost = {
+			food = 48
+			mult = @alloy_to_food_cost_ratio
+		}
+		cost = {
+			sr_dark_matter = 4
+		}
+	}
+	modifier = {
+		ship_base_speed_mult = 1.25
+		ship_evasion_add = 12
+	}
+	prerequisites = { "tech_dark_matter_propulsion" }
+	component_set = "thruster_components"
+	potential = {
+		is_arkship_ship = no
+		from = {
+			country_uses_bio_ships = yes
+		}
+		is_ship_size = rb_st_cruiser
+	}
+	ai_weight = {
+		weight = 5
+		modifier = {
+			factor = 0.0
+			no_resource_for_component = {
+				RESOURCE = sr_dark_matter
+			}
+		}
+		modifier = {
+			factor = 0.0
+			is_ai = yes
+		}
+	}
+}
+
+utility_component_template = {
+	key = "RB_ST_BATTLESHIP_BIO_SHIP_THRUSTER_5"
+	size = small
+	icon = "GFX_ship_part_bioship_thruster_5"
+	icon_frame = 1
+	power = -240
+	resources = {
+		category = ship_components
+		cost = {
+			food = 96
+			mult = @alloy_to_food_cost_ratio
+		}
+		cost = {
+			sr_dark_matter = 8
+		}
+	}
+	modifier = {
+		ship_base_speed_mult = 1.25
+		ship_evasion_add = 8
+	}
+	prerequisites = { "tech_dark_matter_propulsion" }
+	component_set = "thruster_components"
+	potential = {
+		is_arkship_ship = no
+		from = {
+			country_uses_bio_ships = yes
+		}
+		is_ship_size = rb_st_battleship
+	}
+	ai_weight = {
+		weight = 5
+		modifier = {
+			factor = 0.0
+			no_resource_for_component = {
+				RESOURCE = sr_dark_matter
+			}
+		}
+		modifier = {
+			factor = 0.0
+			is_ai = yes
+		}
+	}
+}
+
+utility_component_template = {
+	key = "RB_ST_TITAN_BIO_SHIP_THRUSTER_5"
+	size = small
+	icon = "GFX_ship_part_bioship_thruster_5"
+	icon_frame = 1
+	power = -480
+	resources = {
+		category = ship_components
+		cost = {
+			food = 192
+			mult = @alloy_to_food_cost_ratio
+		}
+		cost = {
+			sr_dark_matter = 16
+		}
+	}
+	modifier = {
+		ship_base_speed_mult = 1.25
+		ship_evasion_add = 4
+	}
+	prerequisites = { "tech_dark_matter_propulsion" }
+	component_set = "thruster_components"
+	potential = {
+		is_arkship_ship = no
+		from = {
+			country_uses_bio_ships = yes
+		}
+		is_ship_size = rb_st_titan
+	}
+	ai_weight = {
+		weight = 5
+		modifier = {
+			factor = 0.0
+			no_resource_for_component = {
+				RESOURCE = sr_dark_matter
+			}
+		}
+		modifier = {
+			factor = 0.0
+			is_ai = yes
+		}
+	}
+}
+
+utility_component_template = {
+	key = "RB_ST_COLOSSUS_BIO_SHIP_THRUSTER_5"
+	size = small
+	icon = "GFX_ship_part_bioship_thruster_5"
+	icon_frame = 1
+	power = -600
+	resources = {
+		category = ship_components
+		cost = {
+			food = 300
+			mult = @alloy_to_food_cost_ratio
+		}
+		cost = {
+			sr_dark_matter = 32
+		}
+	}
+	modifier = {
+		ship_base_speed_mult = 1.25
+	}
+	prerequisites = { "tech_dark_matter_propulsion" }
+	component_set = "thruster_components"
+	potential = {
+		is_arkship_ship = no
+		from = {
+			country_uses_bio_ships = yes
+		}
+		OR = {
+			is_ship_size = rb_st_juggernaut
+			is_ship_size = rb_st_colossus
+		}
+	}
+	ai_weight = {
+		weight = 5
+		modifier = {
+			factor = 0.0
+			no_resource_for_component = {
+				RESOURCE = sr_dark_matter
+			}
+		}
+		modifier = {
+			factor = 0.0
+			is_ai = yes
+		}
+	}
+}

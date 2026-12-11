@@ -1,0 +1,86 @@
+ship_section_template = {
+	key = "RB_ST_DEEP_SPACE_CITADEL_STAGE_1"
+	ship_size = rb_st_starbase_deep_space_citadel_1
+	ai_tags = { citadel }
+	fits_on_slot = "core"
+	should_draw_components = no
+	entity = "deep_space_01_starbase_citadel_section_1_entity"
+	icon = "GFX_ship_part_core_mid"
+	component_slot = {
+		name = "SMALL_GUN_01"
+		template = "citadel_point_defence_turret"
+		locatorname = "point_defence_turret1"
+	}
+	component_slot = {
+		name = "SMALL_GUN_02"
+		template = "citadel_point_defence_turret"
+		locatorname = "point_defence_turret2"
+	}
+	component_slot = {
+		name = "SMALL_GUN_03"
+		template = "citadel_point_defence_turret"
+		locatorname = "point_defence_turret3"
+	}
+	component_slot = {
+		name = "SMALL_GUN_04"
+		template = "citadel_point_defence_turret"
+		locatorname = "point_defence_turret4"
+	}
+	component_slot = {
+		name = "SMALL_GUN_05"
+		template = "citadel_point_defence_turret"
+		locatorname = "point_defence_turret5"
+	}
+	component_slot = {
+		name = "SMALL_GUN_06"
+		template = "citadel_point_defence_turret"
+		locatorname = "point_defence_turret6"
+	}
+	component_slot = {
+		name = "SMALL_GUN_07"
+		template = "citadel_point_defence_turret"
+		locatorname = "point_defence_turret7"
+	}
+	component_slot = {
+		name = "SMALL_GUN_08"
+		template = "citadel_point_defence_turret"
+		locatorname = "point_defence_turret8"
+	}
+	component_slot = {
+		name = "SMALL_GUN_09"
+		template = "citadel_point_defence_turret"
+		locatorname = "point_defence_turret9"
+	}
+	component_slot = {
+		name = "LARGE_GUN_01"
+		template = "citadel_large_turret"
+		locatorname = "large_turret1"
+	}
+	component_slot = {
+		name = "LARGE_GUN_02"
+		template = "citadel_large_turret"
+		locatorname = "large_turret2"
+	}
+	component_slot = {
+		name = "LARGE_GUN_03"
+		template = "citadel_large_turret"
+		locatorname = "large_turret3"
+	}
+	component_slot = {
+		name = "STRIKE_CRAFT_01"
+		template = "large_strike_craft"
+		locatorname = "STRIKE_CRAFT_01"
+	}
+	component_slot = {
+		name = "STRIKE_CRAFT_02"
+		template = "large_strike_craft"
+		locatorname = "STRIKE_CRAFT_02"
+	}
+	component_slot = {
+		name = "STRIKE_CRAFT_03"
+		template = "large_strike_craft"
+		locatorname = "STRIKE_CRAFT_03"
+	}
+	large_utility_slots = 15
+	aux_utility_slots = 60
+}

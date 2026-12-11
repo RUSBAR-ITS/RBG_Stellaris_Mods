@@ -1,0 +1,162 @@
+weapon_component_template = {
+	key = "RB_ST_PERDITION_BEAM_TITAN"
+	size = titanic
+	type = instant
+	prio_projectile = yes
+	icon = "GFX_ship_part_perdition_beam"
+	icon_frame = 1
+	use_ship_main_target = no
+	tags = { weapon_type_energy weapon_role_artillery t_slot }
+	ai_tags = { weapon_role_artillery artillery artillery_stealth }
+	prerequisites = { "tech_titans" }
+	component_set = "PERDITION_BEAM"
+	projectile_gfx = "perdition_beam"
+	potential = {
+		is_ship_size = rb_st_titan
+	}
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = @titanic_t6_cost
+			rare_crystals = @titanic_t6_rare
+		}
+		upkeep = {
+			alloys = @titanic_t6_upkeep_alloys
+		}
+		upkeep = {
+			trigger = {
+				from = {
+					country_uses_bio_ships = no
+				}
+			}
+			energy = @titanic_t6_upkeep_energy
+		}
+		upkeep = {
+			trigger = {
+				from = {
+					country_uses_bio_ships = yes
+				}
+			}
+			food = @titanic_t6_upkeep_energy
+		}
+	}
+	collateral_damage = @perdition_beam_fleet_damage
+	collateral_range = @perdition_beam_collateral_range
+	target_weights = {
+		titan = 3
+		battleship = 2
+		stinger_stage_1 = 1.5
+		stinger_stage_2 = 2
+		stinger_stage_3 = 2
+	}
+	ai_weight = {
+		weight = 1
+		modifier = {
+			factor = 0.0
+			no_resource_for_component = {
+				RESOURCE = rare_crystals
+			}
+		}
+	}
+	power = -500.00
+	range = 250.00
+	accuracy = 0.85
+	tracking = 0.00
+	hull_damage = 1.25
+	armor_damage = 1.50
+	shield_damage = 0.75
+	shield_penetration = 0.00
+	armor_penetration = 0.00
+	size_damage_factor = 0.00
+	military_power_multiplier = 1.00
+	damage = {
+		min = 5000.00
+		max = 10000.00
+	}
+	windup = {
+		min = 30.00
+		max = 120.00
+	}
+	total_fire_time = 180.00
+}
+
+weapon_component_template = {
+	key = "RB_ST_PERDITION_BEAM_ION"
+	size = titanic
+	type = instant
+	prio_projectile = yes
+	icon = "GFX_ship_part_perdition_beam"
+	icon_frame = 1
+	use_ship_main_target = no
+	tags = { weapon_type_energy weapon_role_artillery t_slot }
+	ai_tags = { weapon_role_artillery artillery artillery_stealth }
+	prerequisites = { "tech_titans" }
+	component_set = "PERDITION_BEAM"
+	projectile_gfx = "ion_cannon"
+	potential = {
+		OR = {
+			is_ship_size = rb_st_ion_cannon
+			is_ship_size = rb_st_starbase_deep_space_citadel_1
+			is_ship_size = rb_st_starbase_deep_space_citadel_2
+			is_ship_size = rb_st_starbase_deep_space_citadel_3
+		}
+	}
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = @titanic_t6_cost
+			rare_crystals = @titanic_t6_rare
+		}
+		upkeep = {
+			alloys = @titanic_t6_upkeep_alloys
+		}
+		upkeep = {
+			trigger = {
+				from = {
+					country_uses_bio_ships = no
+				}
+			}
+			energy = @titanic_t6_upkeep_energy
+		}
+		upkeep = {
+			trigger = {
+				from = {
+					country_uses_bio_ships = yes
+				}
+			}
+			food = @titanic_t6_upkeep_energy
+		}
+	}
+	collateral_damage = @ion_cannon_fleet_damage
+	collateral_range = @ion_cannon_collateral_range
+	target_weights = {
+		titan = 3
+		battleship = 2
+		stinger_stage_1 = 1.5
+		stinger_stage_2 = 2
+		stinger_stage_3 = 2
+	}
+	ai_weight = {
+		weight = 1
+	}
+	power = -500.00
+	range = 250.00
+	accuracy = 0.85
+	tracking = 0.00
+	hull_damage = 1.25
+	armor_damage = 1.50
+	shield_damage = 0.75
+	shield_penetration = 0.00
+	armor_penetration = 0.00
+	size_damage_factor = 0.00
+	military_power_multiplier = 1.00
+	damage = {
+		min = 5000.00
+		max = 10000.00
+	}
+	windup = {
+		min = 30.00
+		max = 120.00
+	}
+	total_fire_time = 180.00
+}
