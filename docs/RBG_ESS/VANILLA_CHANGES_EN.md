@@ -2,6 +2,9 @@
 
 ## Contents
 
+- [Version 0.0.13](#version-0013)
+- [Version 0.0.12](#version-0012)
+- [Version 0.0.11](#version-0011)
 - [Version 0.0.10](#version-0010)
 - [Version 0.0.9](#version-009)
 - [Version 0.0.8](#version-008)
@@ -12,6 +15,18 @@
 - [Version 0.0.3](#version-003)
 - [Version 0.0.2](#version-002)
 - [Version 0.0.1](#version-001)
+
+## Version 0.0.13
+
+In `interface/starbase_view.gui`, the module, building and deep space citadel design panels are wider. The construction side panel starts at x = 993, and the other starbase tabs are centered. In `interface/waystation_view.gui`, the waystation stockpile and module panels are wider. Both windows anchor modifiers and the build queue to the right edge.
+
+## Version 0.0.12
+
+The Bureau buttons in `interface/starbase_view.gui` and `interface/waystation_view.gui` use the coupler sprite. It uses the vanilla `buttonstate_onlydisable.shader`, `button_automation_small_mask.dds` mask and `close_texture.dds` animation texture. The three event sprites use the vanilla `gfx/interface/situation_log/event_mask.dds` mask. [Sprite definitions](../../RBG_ESS/mod/interface/rbg_ess_bureau.gfx)
+
+## Version 0.0.11
+
+The Bureau buttons in `interface/starbase_view.gui` and `interface/waystation_view.gui` now use the `rbg_ess_button_tooltip` tooltip. Both capacity calculations use hulls from the same four vanilla files, owner capacity modifiers and the `count_starbase_modules` and `count_starbase_buildings` triggers with queued items included. The four chains’ terminal ceiling and the ESS technical hulls share one constant. [Capacity calculations](../../RBG_ESS/mod/common/script_values/rbg_ess_capacity.txt)
 
 ## Version 0.0.10
 

@@ -1,5 +1,10 @@
 option = {
-	name = CLOSE
+	name = rbg_ess_exit
 	default_hide_option = yes
-	hidden_effect = { remove_country_flag = rbg_ess_session_open }
+	hidden_effect = {
+		clear_variable = rbg_ess_module_bonus
+		clear_variable = rbg_ess_building_bonus
+		clear_variable = rbg_ess_available
+		remove_country_flag = rbg_ess_session_open
+	}
 }

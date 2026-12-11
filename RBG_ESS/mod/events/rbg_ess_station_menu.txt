@@ -1,6 +1,6 @@
 namespace = rbg_ess
 
-# The entry locks one RB_SDM session per player and initializes previously unseen stations.
+# One player session holds a local event target across all Bureau screens.
 country_event = {
 	id = rbg_ess.1
 	hide_window = yes
@@ -22,99 +22,41 @@ country_event = {
 					limit = { NOT = { is_variable_set = rbg_ess_added_slots } }
 					set_variable = { which = rbg_ess_added_slots value = 0 }
 				}
+				if = {
+					limit = { NOT = { is_variable_set = rbg_ess_added_modules } }
+					set_variable = { which = rbg_ess_added_modules value = 0 }
+				}
 			}
 		}
 		country_event = { id = rbg_ess.2 }
 	}
 }
 
-# Keep the local station target across refreshes. Recheck ownership when executing a click.
 country_event = {
 	id = rbg_ess.2
 	title = rbg_ess_menu_title
-	desc = {
-		trigger = {
-			rbg_ess_has_station_target = yes
-			event_target:rbg_ess_station = { is_waystation_starbase = no }
-		}
-		text = rbg_ess_building_desc
-	}
-	desc = {
-		trigger = {
-			rbg_ess_has_station_target = yes
-			event_target:rbg_ess_station = { is_waystation_starbase = yes }
-		}
-		text = rbg_ess_module_desc
-	}
-	desc = {
-		trigger = { rbg_ess_has_station_target = no }
-		text = rbg_ess_station_unavailable
-	}
-	picture = GFX_evt_space_station
+	inline_script = { script = rbg_ess/rbg_ess_description TEXT = rbg_ess_header }
+	picture = GFX_rbg_ess_evt_bureau
 	is_triggered_only = yes
 	trigger = { has_country_flag = rbg_ess_session_open }
-	immediate = {
-		if = {
-			limit = { rbg_ess_has_station_target = yes }
-			event_target:rbg_ess_station_ship = {
-				set_variable = { which = rbg_ess_base value = starbase.value:rbg_ess_base_capacity }
-				set_variable = { which = rbg_ess_used value = starbase.value:rbg_ess_committed_slots }
-				set_variable = { which = rbg_ess_attached value = 0 }
-				if = {
-					limit = {
-						starbase = {
-							OR = { has_modifier = rbg_ess_building_slots has_modifier = rbg_ess_module_slots }
-						}
-					}
-					set_variable = { which = rbg_ess_attached value = 1 }
-				}
-				log = "RBG_ESS capacity: station=[rbg_ess_station.GetName] base=[This.rbg_ess_base] bonus=[This.rbg_ess_added_slots] used=[This.rbg_ess_used] attached=[This.rbg_ess_attached]"
-				clear_variable = rbg_ess_base
-				clear_variable = rbg_ess_used
-				clear_variable = rbg_ess_attached
-			}
-		}
+	immediate = { rbg_ess_refresh_header = yes }
+	option = {
+		name = rbg_ess_manage_module
+		trigger = { rbg_ess_can_manage_module = yes }
+		hidden_effect = { country_event = { id = rbg_ess.3 } }
 	}
 	option = {
-		name = rbg_ess_add_slot
-		trigger = { rbg_ess_has_station_target = yes }
-		hidden_effect = {
-			if = {
-				limit = { rbg_ess_has_station_target = yes }
-				event_target:rbg_ess_station = { rbg_ess_change_capacity = { DELTA = 1 } }
-			}
-			country_event = { id = rbg_ess.2 }
-		}
-	}
-	option = {
-		name = rbg_ess_remove_slot
-		trigger = { rbg_ess_has_station_target = yes }
-		allow = {
-			custom_tooltip = {
-				fail_text = rbg_ess_remove_requires_bonus
-				event_target:rbg_ess_station_ship = { rbg_ess_has_added_slots = yes }
-			}
-			if = {
-				limit = { event_target:rbg_ess_station_ship = { rbg_ess_has_added_slots = yes } }
-				custom_tooltip = {
-					fail_text = rbg_ess_remove_requires_spare
-					event_target:rbg_ess_station_ship = { rbg_ess_has_spare_capacity = yes }
-				}
-			}
-		}
-		hidden_effect = {
-			if = {
-				limit = {
-					rbg_ess_has_station_target = yes
-					event_target:rbg_ess_station_ship = {
-						rbg_ess_has_added_slots = yes
-						rbg_ess_has_spare_capacity = yes
-					}
-				}
-				event_target:rbg_ess_station = { rbg_ess_change_capacity = { DELTA = -1 } }
-			}
-			country_event = { id = rbg_ess.2 }
-		}
+		name = rbg_ess_manage_building
+		trigger = { rbg_ess_can_manage_building = yes }
+		hidden_effect = { country_event = { id = rbg_ess.4 } }
 	}
 	inline_script = rbg_ess/rbg_ess_close
 }
+
+inline_script = { script = rbg_ess/rbg_ess_section KIND = module SCREEN = rbg_ess.3 ADD = rbg_ess.5 REMOVE = rbg_ess.6 }
+inline_script = { script = rbg_ess/rbg_ess_section KIND = building SCREEN = rbg_ess.4 ADD = rbg_ess.7 REMOVE = rbg_ess.8 }
+
+inline_script = { script = rbg_ess/rbg_ess_quantity KIND = module MODE = add CHANGE = change_variable SCREEN = rbg_ess.5 PARENT = rbg_ess.3 }
+inline_script = { script = rbg_ess/rbg_ess_quantity KIND = module MODE = remove CHANGE = subtract_variable SCREEN = rbg_ess.6 PARENT = rbg_ess.3 }
+inline_script = { script = rbg_ess/rbg_ess_quantity KIND = building MODE = add CHANGE = change_variable SCREEN = rbg_ess.7 PARENT = rbg_ess.4 }
+inline_script = { script = rbg_ess/rbg_ess_quantity KIND = building MODE = remove CHANGE = subtract_variable SCREEN = rbg_ess.8 PARENT = rbg_ess.4 }

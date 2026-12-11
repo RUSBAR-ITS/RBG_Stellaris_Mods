@@ -1,34 +1,57 @@
-# Starbase scope owns the modifier. Its station ship stores the numeric multiplier.
+# Only the ship's two counters persist. Changing a pool replaces its own station modifier.
 rbg_ess_update_capacity_modifier = {
-	event_target:rbg_ess_station_ship = {
-		change_variable = { which = rbg_ess_added_slots value = $DELTA$ }
-	}
+	ship = { $CHANGE$ = { which = $COUNTER$ value = $N$ } }
 	if = {
 		limit = { has_modifier = $MODIFIER$ }
 		remove_modifier = $MODIFIER$
 	}
 	if = {
-		limit = { event_target:rbg_ess_station_ship = { rbg_ess_has_added_slots = yes } }
+		limit = { ship = { check_variable = { which = $COUNTER$ value > 0 } } }
 		add_modifier = {
 			modifier = $MODIFIER$
-			multiplier = event_target:rbg_ess_station_ship.rbg_ess_added_slots
+			multiplier = event_target:rbg_ess_station_ship.$COUNTER$
 			days = -1
 		}
 	}
+	log = "RBG_ESS capacity: station=[This.GetName] modifier=$MODIFIER$ operation=$CHANGE$ amount=$N$ bonus=[rbg_ess_station_ship.$COUNTER$]"
 }
 
-rbg_ess_change_capacity = {
+rbg_ess_change_module = {
 	if = {
 		limit = { is_waystation_starbase = yes }
 		rbg_ess_update_capacity_modifier = {
-			MODIFIER = rbg_ess_module_slots
-			DELTA = $DELTA$
+			COUNTER = rbg_ess_added_slots MODIFIER = rbg_ess_module_slots CHANGE = $CHANGE$ N = $N$
 		}
 	}
 	else = {
 		rbg_ess_update_capacity_modifier = {
-			MODIFIER = rbg_ess_building_slots
-			DELTA = $DELTA$
+			COUNTER = rbg_ess_added_modules MODIFIER = rbg_ess_module_slots CHANGE = $CHANGE$ N = $N$
+		}
+	}
+}
+
+rbg_ess_change_building = {
+	rbg_ess_update_capacity_modifier = {
+		COUNTER = rbg_ess_added_slots MODIFIER = rbg_ess_building_slots CHANGE = $CHANGE$ N = $N$
+	}
+}
+
+# Country scope. Values displayed by one open session are kept on its owner.
+rbg_ess_refresh_header = {
+	if = {
+		limit = { rbg_ess_has_station_target = yes }
+		set_variable = { which = rbg_ess_module_bonus value = event_target:rbg_ess_station.value:rbg_ess_bonus_module }
+		set_variable = { which = rbg_ess_building_bonus value = event_target:rbg_ess_station.value:rbg_ess_bonus_building }
+	}
+}
+
+rbg_ess_refresh_screen = {
+	rbg_ess_refresh_header = yes
+	if = {
+		limit = { rbg_ess_can_manage_$KIND$ = yes }
+		set_variable = {
+			which = rbg_ess_available
+			value = event_target:rbg_ess_station.value:rbg_ess_available_$MODE$|KIND|$KIND$|
 		}
 	}
 }

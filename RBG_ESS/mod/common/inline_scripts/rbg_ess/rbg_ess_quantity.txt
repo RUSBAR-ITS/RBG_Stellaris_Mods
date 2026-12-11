@@ -1,0 +1,20 @@
+country_event = {
+	id = $SCREEN$
+	title = rbg_ess_$MODE$_$KIND$_title
+	inline_script = { script = rbg_ess/rbg_ess_description TEXT = rbg_ess_$MODE$_$KIND$_desc }
+	picture = GFX_rbg_ess_evt_$KIND$
+	is_triggered_only = yes
+	trigger = { has_country_flag = rbg_ess_session_open }
+	immediate = { rbg_ess_refresh_screen = { KIND = $KIND$ MODE = $MODE$ } }
+	inline_script = { script = rbg_ess/rbg_ess_quantity_option N = 1 KIND = $KIND$ MODE = $MODE$ CHANGE = $CHANGE$ SCREEN = $SCREEN$ }
+	inline_script = { script = rbg_ess/rbg_ess_quantity_option N = 2 KIND = $KIND$ MODE = $MODE$ CHANGE = $CHANGE$ SCREEN = $SCREEN$ }
+	inline_script = { script = rbg_ess/rbg_ess_quantity_option N = 3 KIND = $KIND$ MODE = $MODE$ CHANGE = $CHANGE$ SCREEN = $SCREEN$ }
+	inline_script = { script = rbg_ess/rbg_ess_quantity_option N = 4 KIND = $KIND$ MODE = $MODE$ CHANGE = $CHANGE$ SCREEN = $SCREEN$ }
+	inline_script = { script = rbg_ess/rbg_ess_quantity_option N = 5 KIND = $KIND$ MODE = $MODE$ CHANGE = $CHANGE$ SCREEN = $SCREEN$ }
+	inline_script = { script = rbg_ess/rbg_ess_quantity_option N = 6 KIND = $KIND$ MODE = $MODE$ CHANGE = $CHANGE$ SCREEN = $SCREEN$ }
+	inline_script = { script = rbg_ess/rbg_ess_quantity_option N = 7 KIND = $KIND$ MODE = $MODE$ CHANGE = $CHANGE$ SCREEN = $SCREEN$ }
+	inline_script = { script = rbg_ess/rbg_ess_quantity_option N = 8 KIND = $KIND$ MODE = $MODE$ CHANGE = $CHANGE$ SCREEN = $SCREEN$ }
+	inline_script = { script = rbg_ess/rbg_ess_quantity_option N = 9 KIND = $KIND$ MODE = $MODE$ CHANGE = $CHANGE$ SCREEN = $SCREEN$ }
+	inline_script = { script = rbg_ess/rbg_ess_quantity_option N = 10 KIND = $KIND$ MODE = $MODE$ CHANGE = $CHANGE$ SCREEN = $SCREEN$ }
+	inline_script = { script = rbg_ess/rbg_ess_navigation PARENT = $PARENT$ }
+}

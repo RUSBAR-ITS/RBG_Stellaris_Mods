@@ -11,6 +11,7 @@ rbg_ess_owned_station = {
 
 # Country event scope.
 rbg_ess_has_station_target = {
+	is_ai = no
 	exists = event_target:rbg_ess_station.ship
 	exists = event_target:rbg_ess_station_ship
 	event_target:rbg_ess_station = {
@@ -19,17 +20,39 @@ rbg_ess_has_station_target = {
 	}
 }
 
-# Ship scope.
-rbg_ess_has_added_slots = {
-	check_variable = { which = rbg_ess_added_slots value > 0 }
+# Country scope. Keep both counters visible on the main screen, independent of its actions.
+rbg_ess_can_manage_building = {
+	rbg_ess_has_station_target = yes
+	event_target:rbg_ess_station = { is_waystation_starbase = no }
 }
 
-# Ship scope. Leave room for everything installed or queued after removing one slot.
-rbg_ess_has_spare_capacity = {
-	check_variable_arithmetic = {
-		which = rbg_ess_added_slots
-		add = starbase.value:rbg_ess_base_capacity
-		value > starbase.value:rbg_ess_committed_slots
+rbg_ess_can_manage_module = {
+	rbg_ess_has_station_target = yes
+	event_target:rbg_ess_station = { is_space_citadel = no }
+}
+
+rbg_ess_can_change = {
+	rbg_ess_can_manage_$KIND$ = yes
+	event_target:rbg_ess_station_ship = {
+		check_variable_arithmetic = {
+			which = starbase.value:rbg_ess_available_$MODE$|KIND|$KIND$|
+			value >= $N$
+		}
+	}
+}
+
+# Include exactly the playable chains ending at an ESS technical hull.
+rbg_ess_uses_expanded_chain = {
+	OR = {
+		is_ship_size = starbase_outpost
+		is_ship_size = starbase_fe_outpost
+		is_ship_size = starbase_starport
+		is_ship_size = starbase_starhold
+		is_ship_size = starbase_starfortress
+		is_ship_size = starbase_citadel
+		is_orbital_ring = yes
+		is_space_citadel = yes
+		is_waystation_starbase = yes
 	}
 }
 

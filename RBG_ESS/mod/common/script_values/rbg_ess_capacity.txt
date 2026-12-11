@@ -1,6 +1,5 @@
-# Starbase scope. Hull contributions from the four vanilla ship size definitions.
-# Outposts and tier I orbital rings have zero building slots.
-rbg_ess_base_capacity = {
+# Starbase scope. Hull contributions match the playable Stellaris 4.6.2 hulls.
+rbg_ess_hull_building = {
 	base = 0
 	modifier = {
 		OR = {
@@ -27,24 +26,71 @@ rbg_ess_base_capacity = {
 		}
 		add = 4
 	}
+}
+
+rbg_ess_hull_module = {
+	base = 0
+	modifier = {
+		OR = { is_ship_size = starbase_starport is_ship_size = orbital_ring_tier_1 }
+		add = 2
+	}
+	modifier = { is_ship_size = orbital_ring_tier_2 add = 3 }
+	modifier = {
+		OR = { is_ship_size = starbase_starhold is_ship_size = orbital_ring_tier_3 }
+		add = 4
+	}
+	modifier = {
+		OR = { is_ship_size = starbase_starfortress is_ship_size = starbase_citadel is_ship_size = starbase_hatchery }
+		add = 6
+	}
 	modifier = { is_ship_size = starbase_waystation_1 add = @waystation_modules_2 }
 	modifier = { is_ship_size = starbase_waystation_2 add = @waystation_modules_4 }
 	modifier = { is_ship_size = starbase_waystation_3 add = @waystation_modules_6 }
-	modifier = { is_waystation_starbase = yes add = owner.modifier:starbase_module_capacity_add }
-	modifier = { is_waystation_starbase = no add = owner.modifier:starbase_building_capacity_add }
 }
 
-# Starbase scope. Count only the slot type controlled by this menu.
-rbg_ess_committed_slots = {
+# The original counter belongs to modules on waystations and to buildings elsewhere.
+rbg_ess_bonus_module = {
 	base = 0
+	add = ship.rbg_ess_added_modules
+	modifier = { is_waystation_starbase = yes set = ship.rbg_ess_added_slots }
+}
+
+rbg_ess_bonus_building = {
+	base = 0
+	modifier = { is_waystation_starbase = no add = ship.rbg_ess_added_slots }
+}
+
+rbg_ess_capacity = {
+	base = 0
+	add = value:rbg_ess_hull_$KIND$
+	add = owner.modifier:starbase_$KIND$_capacity_add
+	add = value:rbg_ess_bonus_$KIND$
+}
+
+rbg_ess_ceiling = {
+	base = 0
+	add = value:rbg_ess_hull_$KIND$
 	modifier = {
-		is_waystation_starbase = yes
-		add = value:rbg_ess_count_committed|COUNT|count_starbase_modules|
+		rbg_ess_uses_expanded_chain = yes
+		set = @rbg_ess_technical_capacity
 	}
-	modifier = {
-		is_waystation_starbase = no
-		add = value:rbg_ess_count_committed|COUNT|count_starbase_buildings|
-	}
+}
+
+rbg_ess_available_add = {
+	base = 0
+	add = value:rbg_ess_ceiling|KIND|$KIND$|
+	subtract = value:rbg_ess_capacity|KIND|$KIND$|
+	min = 0
+	floor = yes
+}
+
+rbg_ess_available_remove = {
+	base = 0
+	add = value:rbg_ess_capacity|KIND|$KIND$|
+	subtract = value:rbg_ess_count_committed|COUNT|count_starbase_$KIND$s|
+	max = value:rbg_ess_bonus_$KIND$
+	min = 0
+	floor = yes
 }
 
 rbg_ess_count_committed = {

@@ -2,6 +2,12 @@
 
 ## Contents
 
+- [Approved artwork](#approved-artwork)
+- [Version 1.0.0](#version-100)
+- [Version 0.0.14](#version-0014)
+- [Version 0.0.13](#version-0013)
+- [Version 0.0.12](#version-0012)
+- [Version 0.0.11](#version-0011)
 - [Version 0.0.10](#version-0010)
 - [Version 0.0.9](#version-009)
 - [Version 0.0.8](#version-008)
@@ -12,6 +18,38 @@
 - [Version 0.0.3](#version-003)
 - [Version 0.0.2](#version-002)
 - [Version 0.0.1](#version-001)
+
+## Approved artwork
+
+10 December 2026. The automatic coupler emblem was approved for the Bureau button. The [source image](artwork/interface/rbg_ess_bureau_mark.png) and [24 × 24 button](artwork/interface/rbg_ess_bureau_button_24.png) are available.
+
+The approved panorama for the Bureau’s main window shows a dispatcher guiding a freighter into an open dock. [Source image](artwork/interface/rbg_ess_bureau.png) · [450 × 150 in-game size](artwork/interface/rbg_ess_bureau_450x150.png)
+
+The approved Manage Module Docking panorama shows a tug positioning a multi-deck module at the station’s docking collar. [Source image](artwork/interface/rbg_ess_module_docking.png) · [450 × 150 in-game size](artwork/interface/rbg_ess_module_docking_450x150.png)
+
+The approved Manage Compartments panorama shows a new compartment under construction. Beyond the open bulkhead, a crane lowers a deck plate as an engineer connects the power supply. [Source image](artwork/interface/rbg_ess_compartments.png) · [450 × 150 in-game size](artwork/interface/rbg_ess_compartments_450x150.png)
+
+## Version 1.0.0
+
+The Russian and English tooltips explain that the button opens the Bureau menu for the selected station. The tooltip omits the internal event call. Only players can use the Bureau. If the AI takes over an empire with a menu already open, its only available option is Exit.
+
+Prepared version 1.0.0 with the Growing Station cover and Steam Workshop descriptions. The player confirmed the mod worked in Stellaris 4.6.2. All 1,357 entries in the latest error log matched the 10 December baseline after removing timestamps. [Cover](artwork/rbg_ess_workshop_cover.png) · [Workshop description](WORKSHOP_DESCRIPTION_EN.txt)
+
+## Version 0.0.14
+
+Revised the Bureau descriptions in Russian and English. The module screen describes docking a finished hull. The compartment screen describes adding a room alongside a deck.
+
+## Version 0.0.13
+
+The Command tab fits ten module or building slots per row. On waystations, the stockpile panel matches the width of the module grid panel. The construction picker now sits beside the wider window. [Specification and checks](TZ_0_0_13_EN.md)
+
+## Version 0.0.12
+
+Both Command windows now open the Bureau with the coupler button. The main menu shows the dispatch room, the module section shows a tug docking a module, and the compartment section shows a deck under construction. Quantity screens keep their section’s picture. [Specification and checks](TZ_0_0_12_EN.md)
+
+## Version 0.0.11
+
+10 December 2026. Added the Bureau with a shared header, two independent counters and sections for the station’s supported slot types. Quantity screens show only valid numbers from 1 through 10. Queued construction reserves space when removing slots. A completed operation refreshes the same screen and retains the selected station. Added Back, Exit and the Bureau button tooltip. [Specification and in-game checks](TZ_0_0_11_EN.md#verification)
 
 ## Version 0.0.10
 
