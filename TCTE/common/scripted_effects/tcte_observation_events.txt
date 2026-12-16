@@ -1,0 +1,32 @@
+# Player country scope. Only shorten an existing cooldown above the cap.
+tcte_cap_observation_delay = {
+	every_observed_pre_ftl_within_border = {
+		limit = { tcte_observation_event_target = yes }
+		every_situation = {
+			limit = {
+				tcte_observation_event_situation = yes
+				has_situation_flag = had_recent_observation_event
+				timed_flag_days_left = { flag = had_recent_observation_event value > $DAYS$ }
+			}
+			remove_situation_flag = had_recent_observation_event
+			set_timed_situation_flag = { flag = had_recent_observation_event days = $DAYS$ }
+		}
+	}
+}
+
+# Pick a single eligible civilization for the empire before rolling.
+tcte_roll_observation_event = {
+	random_observed_pre_ftl_within_border = {
+		limit = {
+			tcte_observation_event_target = yes
+			any_situation = { tcte_observation_event_ready = yes }
+		}
+		random_situation = {
+			limit = { tcte_observation_event_ready = yes }
+			random = {
+				chance = $CHANCE$
+				situation_event = { id = preftl.50 }
+			}
+		}
+	}
+}

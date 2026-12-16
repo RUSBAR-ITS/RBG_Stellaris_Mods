@@ -1,0 +1,38 @@
+namespace = tcte_constructor_speed
+
+country_event = {
+	id = tcte_constructor_speed.1
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		last_changed_policy = tcte_constructor_speed
+		is_ai = no
+	}
+
+	immediate = {
+		every_owned_ship = {
+			limit = {
+				tcte_is_construction_ship = yes
+				is_owned_by = root
+			}
+			tcte_refresh_constructor_speed = yes
+		}
+	}
+}
+
+ship_event = {
+	id = tcte_constructor_speed.2
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		tcte_is_construction_ship = yes
+		exists = owner
+		owner = { is_ai = no }
+	}
+
+	immediate = {
+		tcte_refresh_constructor_speed = yes
+	}
+}

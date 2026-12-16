@@ -7,6 +7,8 @@
 - [Hulls and sections](#hulls-and-sections)
 - [Equipment](#equipment)
 - [Component and modifier localization](#component-and-modifier-localization)
+- [Ship upgrade time](#ship-upgrade-time)
+- [Fleet limits](#fleet-limits)
 - [Acceptance checks](#acceptance-checks)
 
 ## Status and scope
@@ -64,6 +66,16 @@ Supply Russian and English modifier labels for the ten Soviet hulls. Cover the k
 Prefix the stock names of all 278 hull-specific components with the appropriate Russian form of “Soviet” or the English “Soviet”. Preserve grammatical gender and number in Russian, capitalization of proper nouns, quotation marks and role qualifiers. Keep the original localization references for component descriptions and section names.
 
 Verify resolved names in both languages, registry coverage and the five startup lookup keys per hull. In game, check component lists and tooltips and inspect the new `setup.log` after restart.
+
+## Ship upgrade time
+
+Set the global `NEconomy.FLEET_UPGRADE_TIME_COST_MULT` to `0.01`. In game, compare the upgrade duration for one ship and the same target design at `0.50` and `0.01`, with an idle shipyard and sufficient resources.
+
+## Fleet limits
+
+Set the maximum command limit of a single fleet to `COMMAND_LIMIT_MAX = 5000` and the maximum naval capacity of one empire to `NAVAL_CAPACITY_MAX = 40000` in `NGameplay`. Both values apply to all empires whether the edict is active or inactive. The standard rules determine starting values.
+
+For the in-game check, use an empire with sufficient bonuses. Confirm that available fleet command limit can exceed 1,000 and empire naval capacity can exceed 9,999. With additional bonuses, check that the two values cap at 5,000 and 40,000 respectively.
 
 ## Acceptance checks
 

@@ -3,6 +3,10 @@
 ## Оглавление
 
 - [Текущее состояние](#текущее-состояние)
+- [Лимиты роёв Дайсона и дуговых печей](#лимиты-роёв-дайсона-и-дуговых-печей)
+- [Скорость строителей](#скорость-строителей)
+- [Озарение от наблюдения](#озарение-от-наблюдения)
+- [События наблюдения](#события-наблюдения)
 - [Триггер модификации видов](#триггер-модификации-видов)
 - [Влияние версии 0.0.1](#влияние-версии-001)
 - [Список общих ключей](#список-общих-ключей)
@@ -17,6 +21,39 @@
 В версии 0.0.2 состав общих ключей сохранён. Пять кнопок предтеч в локализации Tass теперь ссылаются на существующие `precursor.1.name`, `precursor.500.name`, `precursor.1000.name`, `precursor.1500.name` и `precursor.2000.name`. Эти ванильные ключи только используются, их определения не переопределяются.
 
 Версия 0.0.8 не добавляет ванильных переопределений: меню послов использует собственную `tcte_tech_extra_envoys` и штатные `give_technology`, `while`, `envoys_add`. Ванильные технологии, класс посла и defines не меняются.
+
+## Лимиты роёв Дайсона и дуговых печей
+
+В 0.0.15 [пункт 07](TZ_MEGASTRUCTURE_LIMITS_RU.md) использует два модификатора государства из `common/scripted_modifiers/00_scripted_modifiers.txt`. Значения из `common/script_values/04_script_values_machine_age.txt` учитывают их при проверке места строительства.
+
+| Модификатор | Лимит | Файл в `common/megastructures/` |
+| --- | --- | --- |
+| `dyson_swarm_limit_add` | `dyson_swarm_limit` | `18_dyson_swarm.txt` |
+| `arc_furnace_limit_add` | `arc_furnace_limit` | `17_orbital_arc_furnace.txt` |
+
+Подсказки используют ключи `MOD_MEGASTRUCTURE_BUILD_SPEED_MULT`, `MOD_COUNTRY_MEGASTRUCTURE_BUILD_CAP_ADD`, `mod_dyson_swarm_limit_add` и `mod_arc_furnace_limit_add`. Формулы, названия и определения сооружений остаются ванильными.
+
+## Скорость строителей
+
+Для корабельного модификатора движок запрашивает `mod_relay_bypass_ship_windup_mult`. В файлах `overlord_mega_l_russian.yml` и `overlord_mega_l_english.yml` тот же модификатор подписан ключом `mod_relay_bypass_windup_ship_mult`. Начиная с 0.0.13 обе локализации TCTE связывают запрошенный ключ с этой строкой. Значение модификатора не меняется.
+
+Версия 0.0.11 добавляет обработчики двух штатных действий из `common/on_actions/00_on_actions.txt` собственным файлом `common/on_actions/tcte_constructor_speed.txt`. При `on_policy_changed` проверяется `last_changed_policy` и перебираются принадлежащие игроку корабли через `every_owned_ship`. При `on_ship_built` проверяется только новый корабль. Обработчики игры сохранены.
+
+Фильтр `is_ship_size` использует четыре типа из `common/ship_sizes/00_ship_sizes.txt`, `00_first_contact.txt` и `29_nomads_dlc_ships.txt`. По флагу политики владельца `remove_modifier` и `add_modifier` обновляют бонус корабля. В него входят `ship_speed_mult`, `ship_windup_mult` и `relay_bypass_ship_windup_mult`. Значения из `common/defines/00_defines.txt` и `common/bypass/00_bypasses.txt` используются только для расчётов. [ТЗ и проверка](TZ_CONSTRUCTOR_SPEED_RU.md)
+
+Для подписей использованы ссылки на `constructor_plural`, `MOD_SHIP_SPEED_MULT`, `concept_hyperlane` и `hyper_relay`. Значок берётся из `gfx/interface/icons/modifiers/mod_ship_speed_mult.dds`. Новых переопределений ванильных файлов нет.
+
+## Озарение от наблюдения
+
+В 0.0.14 [политика озарения](TZ_OBSERVATION_INSIGHT_RU.md) использует `on_monthly_pulse_country`. Событие `tcte_observation_insight.1` отбирает активные `situation_observation_insight` через `every_situation` и применяет `add_situation_progress` по флагу политики владельца.
+
+Определение в `common/situations/04_first_contact_dlc_situations.txt` сохраняет естественный прирост и порог 100. Событие `fircon.11` в `events/first_contact_dlc_events.txt` устанавливает `pending_insight_tech` и завершает ситуацию. Обе функции остаются ванильными. Название берётся по ключу `situation_observation_insight` из локализации First Contact.
+
+## События наблюдения
+
+В 0.0.16 [пункты 07 и 08](TZ_OBSERVATION_EVENTS_RU.md) используют `on_monthly_pulse_country` из `common/on_actions/00_on_actions.txt`. Собственное событие `tcte_observation_events.1` проверяет `pending_insight_tech` и владельца наблюдательного форпоста. Штатные ежемесячные проверки в `common/situations/03_AI_empire_situations.txt` сохраняются.
+
+Пункт 07 проверяет `timed_flag_days_left` у `pre_ftl_tech_progress_situation` и заменяет только слишком длинный `had_recent_observation_event` через `remove_situation_flag` и `set_timed_situation_flag`. Пункт 08 выбирает одну доступную цивилизацию и может вызвать `preftl.50` из `events/first_contact_dlc_situation_events.txt`. Этот обработчик выбирает штатную цепочку и задаёт новую паузу. Выдача варианта исследования и снятие флага ожидания остаются в `add_observation_insight_effect` из `common/scripted_effects/first_contact_dlc_effects.txt`. Файлы игры и глобальные параметры не переопределяются.
 
 ## Триггер модификации видов
 
@@ -102,10 +139,11 @@
 | `mod_shipclass_research_station_build_speed_mult` | Не найден |
 | `mod_shipclass_observation_station_build_speed_mult` | Не найден |
 | `mod_shipclass_starbase_build_speed_mult` | Не найден |
+| `mod_relay_bypass_ship_windup_mult` | Ссылка на `mod_relay_bypass_windup_ship_mult` (`overlord_mega_l_russian.yml:138`) |
 
 ## Границы изменений
 
-Все 55 ключей являются переопределениями или дополнениями локализации общих модификаторов, а не новыми функциями TCTE. Для `mod_fleet_command_limit_add` неверная ссылка заменена на `$MOD_COMMAND_LIMIT_ADD$`; сам ключ `MOD_COMMAND_LIMIT_ADD` не переопределяется.
+Все 56 ключей являются переопределениями или дополнениями локализации общих модификаторов, а не новыми функциями TCTE. Для `mod_fleet_command_limit_add` неверная ссылка заменена на `$MOD_COMMAND_LIMIT_ADD$`; сам ключ `MOD_COMMAND_LIMIT_ADD` не переопределяется.
 
 Остальные 1 612 исходных ключей Tass не пересекаются с явно определёнными ключами просмотренной ванильной локализации. Дополнительный `TASS_CHEAT_WORMHOLE` обслуживает уже существующий тип обходного пути базового мода и ссылается на `$BYPASS_TASS_CHEAT_WORMHOLE$`.
 

@@ -1,0 +1,24 @@
+# Pre-FTL country scope. ROOT is the player receiving the monthly event.
+tcte_observation_event_target = {
+	NOR = {
+		has_origin = origin_fear_of_the_dark
+		has_country_flag = solarpunk_country
+	}
+	capital_scope = {
+		has_observation_outpost = yes
+		exists = observation_outpost_owner
+		observation_outpost_owner = { is_same_value = root }
+		NOT = { has_carrier_flag = has_on_going_observation_situation }
+	}
+}
+
+# Situation scope. Both policies respect ongoing chains.
+tcte_observation_event_situation = {
+	is_situation_type = pre_ftl_tech_progress_situation
+	NOT = { has_situation_flag = has_ongoing_observation_event_chain }
+}
+
+tcte_observation_event_ready = {
+	tcte_observation_event_situation = yes
+	NOT = { has_situation_flag = had_recent_observation_event }
+}

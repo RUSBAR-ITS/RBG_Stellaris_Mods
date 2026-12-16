@@ -1,0 +1,30 @@
+tcte_observation_insight = {
+	category = tass_cheat_technique
+	potential = { is_ai = no }
+	allow = {}
+
+	option = {
+		name = "tcte_observation_insight_1"
+		ai_weight = { weight = 1000 }
+	}
+	option = {
+		name = "tcte_observation_insight_2"
+		policy_flags = { tcte_observation_insight_2 }
+		ai_weight = { weight = 0 }
+	}
+	option = {
+		name = "tcte_observation_insight_3"
+		policy_flags = { tcte_observation_insight_3 }
+		ai_weight = { weight = 0 }
+	}
+	option = {
+		name = "tcte_observation_insight_4"
+		policy_flags = { tcte_observation_insight_4 }
+		ai_weight = { weight = 0 }
+	}
+	option = {
+		name = "tcte_observation_insight_5"
+		policy_flags = { tcte_observation_insight_5 }
+		ai_weight = { weight = 0 }
+	}
+}

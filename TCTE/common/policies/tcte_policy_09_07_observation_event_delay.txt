@@ -1,0 +1,30 @@
+tcte_observation_event_delay = {
+	category = tass_cheat_technique
+	potential = { is_ai = no }
+	allow = {}
+
+	option = {
+		name = "tcte_observation_event_delay_1"
+		ai_weight = { weight = 1000 }
+	}
+	option = {
+		name = "tcte_observation_event_delay_2"
+		policy_flags = { tcte_observation_event_delay_2 }
+		ai_weight = { weight = 0 }
+	}
+	option = {
+		name = "tcte_observation_event_delay_3"
+		policy_flags = { tcte_observation_event_delay_3 }
+		ai_weight = { weight = 0 }
+	}
+	option = {
+		name = "tcte_observation_event_delay_4"
+		policy_flags = { tcte_observation_event_delay_4 }
+		ai_weight = { weight = 0 }
+	}
+	option = {
+		name = "tcte_observation_event_delay_5"
+		policy_flags = { tcte_observation_event_delay_5 }
+		ai_weight = { weight = 0 }
+	}
+}

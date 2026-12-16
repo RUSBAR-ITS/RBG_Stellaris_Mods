@@ -2,6 +2,15 @@
 
 ## Contents
 
+- [0.0.16 — 2026-12-16](#0016--2026-12-16)
+- [0.0.15 — 2026-12-15](#0015--2026-12-15)
+- [2026-12-15 — Swarm and furnace capacity draft specification](#2026-12-15--swarm-and-furnace-capacity-draft-specification)
+- [0.0.14 — 2026-12-15](#0014--2026-12-15)
+- [2026-12-15 — Observation Insights draft specification](#2026-12-15--observation-insights-draft-specification)
+- [0.0.13 — 2026-12-15](#0013--2026-12-15)
+- [0.0.12 — 2026-12-15](#0012--2026-12-15)
+- [0.0.11 — 2026-12-15](#0011--2026-12-15)
+- [2026-12-15 — Construction Ship Speed draft specification](#2026-12-15--construction-ship-speed-draft-specification)
 - [0.0.10 — 2026-12-10](#0010--2026-12-10)
 - [2026-12-10 — Force of Will correction proposal](#2026-12-10--force-of-will-correction-proposal)
 - [0.0.9 — 2026-11-24](#009--2026-11-24)
@@ -19,6 +28,60 @@
 - [0.0.1 — 2026-11-14](#001--2026-11-14)
 - [Specification extension: descriptions and substitutions — 2026-11-14](#specification-extension-descriptions-and-substitutions--2026-11-14)
 - [Specification preparation — 2026-11-14](#specification-preparation--2026-11-14)
+
+## 0.0.16 — 2026-12-16
+
+Added [two independent observation policies](TZ_OBSERVATION_EVENTS_EN.md) for human players. Item 07 caps the remaining cooldown for each eligible civilization. Item 08 gives the empire at most one extra attempt per month via `preftl.50`. Each setting has five levels. Level I preserves standard behavior. Both apply only while a reward is pending. Policy 06 and the Tass edict are unchanged.
+
+Updated both descriptors, Russian and English localization, glossary, README files and impact lists. The README includes two separate commands for existing saves. [Synthetic checks](../../TMP/TCTE/observation_events_validation_0.0.16.json) covered 3,827 scenarios. The [archive](../../TMP/TCTE/TCTE_0.0.16.zip) contains 139 files. In-game verification is pending.
+
+## 0.0.15 — 2026-12-15
+
+[Construction → 07. Megastructure](TZ_MEGASTRUCTURE_LIMITS_EN.md) now increases Dyson Swarm and Arc Furnace capacity separately. Levels I–X add between +5 and +1,000 to each limit. The construction speed and simultaneous construction bonuses are unchanged. Unmodified removes the policy bonuses.
+
+Updated Russian and English descriptions for the policy and all ten levels. Added six glossary terms with 13 sources. Updated both descriptors, the README and the lists of affected features. The [release archive](../../TMP/TCTE/TCTE_0.0.15.zip) contains 131 runtime files.
+
+[Static checks](../../TMP/TCTE/megastructure_limits_validation_0.0.15.json) covered all 11 options in item 07, the other 95 policies and both languages. Capacity checks in game remain with the user.
+
+## 2026-12-15 — Swarm and furnace capacity draft specification
+
+Prepared a [draft specification](TZ_MEGASTRUCTURE_LIMITS_EN.md) to add Dyson Swarm and Arc Furnace capacity bonuses to the existing 07. Megastructure policy. Runtime files remain at version 0.0.14.
+
+## 0.0.14 — 2026-12-15
+
+Added [06. Observation Insights](TZ_OBSERVATION_INSIGHT_EN.md) under Technique. With the Tass edict active, human players gain a total bonus of +5, +10, +20, +50 or +100 points per month. The default and saves without the policy retain +5. Disabling the edict preserves the level. Natural progress and technology acquisition remain unchanged.
+
+Added separate policy, monthly event and on-action files. Supplied names and tooltips in both languages, updated the edict description and corrected the English source line for `situation_observation_insight` in the glossary. Updated both descriptors, documentation and the [130-file archive](../../TMP/TCTE/TCTE_0.0.14.zip).
+
+[Static and model checks](../../TMP/TCTE/observation_insight_validation_0.0.14.json) covered 96 scenarios and 1,225 policy options. The menu and monthly progress still require in-game testing by the user.
+
+## 2026-12-15 — Observation Insights draft specification
+
+Prepared a [draft specification](TZ_OBSERVATION_INSIGHT_EN.md) for “06. Observation Insights” under Technique. The proposal provides five monthly bonus levels from +5 to +100 with the TASS edict active. Runtime files remain at version 0.0.13.
+
+## 0.0.13 — 2026-12-15
+
+Added Russian and English labels for the five Construction Ship Speed policy flags and the Hyper Relay preparation modifier. All six keys reported by the game reference existing text. Policy visibility conditions and effects remain unchanged.
+
+The [archive](../../TMP/TCTE/TCTE_0.0.13.zip) updates two localization files and the descriptor version. The external `TCTE.mod` version was updated as well. All 125 runtime files were verified. Policy visibility in an existing save still requires in-game testing. [Validation for 0.0.13](../../TMP/TCTE/constructor_localization_0.0.13.json)
+
+## 0.0.12 — 2026-12-15
+
+Removed the extra closing brace at the end of the [fleet evasion policy override](../common/policies/tass_cheat_policy_06_08_fleet_evasion.txt). All 11 options retain their conditions and values. Updated both descriptors and the [release archive](../../TMP/TCTE/TCTE_0.0.12.zip).
+
+[Validation for 0.0.12](../../TMP/TCTE/evasion_validation_0.0.12.json) covered all 95 policies without exclusions. The parser recognized 1,220 unique options. In-game verification by the user is pending.
+
+## 0.0.11 — 2026-12-15
+
+Added “10. Construction Ship Speed” under Construction. Five levels increase player construction ships’ sublight speed and shorten the preparation time for hyperlanes and Hyper Relays. Selecting a level updates existing ships. New ships receive the bonus on completion. Unmodified removes it. [Specification](TZ_CONSTRUCTOR_SPEED_EN.md)
+
+Added 22 keys per language, expanded the glossary with three terms and 11 sources, and updated the English source line for Sublight Speed. Updated both descriptors and the documentation. The archive contains 125 runtime files. All 94 existing policies are byte-identical to the previous release.
+
+The model checked 144 level transitions. The existing evasion policy file retains a trailing extra closing brace inherited from Tass. In-game verification of the bonuses, especially Hyper Relay preparation, is pending. [Report](../../TMP/TCTE/constructor_speed_validation.json)
+
+## 2026-12-15 — Construction Ship Speed draft specification
+
+Prepared a [draft specification](TZ_CONSTRUCTOR_SPEED_EN.md) for the new policy “10. Construction Ship Speed” under Construction. Its five levels adjust sublight speed and preparation times for hyperlanes and Hyper Relays. The game files remain at version 0.0.10.
 
 ## 0.0.10 — 2026-12-10
 

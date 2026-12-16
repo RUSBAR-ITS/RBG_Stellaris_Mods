@@ -3,6 +3,10 @@
 ## Contents
 
 - [Current state](#current-state)
+- [Dyson Swarm and Arc Furnace capacity](#dyson-swarm-and-arc-furnace-capacity)
+- [Construction Ship Speed](#construction-ship-speed)
+- [Observation Insights](#observation-insights)
+- [Observation events](#observation-events)
 - [Species modification trigger](#species-modification-trigger)
 - [Version 0.0.1 impact](#version-001-impact)
 - [Shared key list](#shared-key-list)
@@ -17,6 +21,39 @@ Version 0.0.1, implemented on 2026-11-14 under the approved [specification](TZ_E
 Version 0.0.2 retains the same shared-key set. Five Tass precursor buttons now reference existing `precursor.1.name`, `precursor.500.name`, `precursor.1000.name`, `precursor.1500.name`, and `precursor.2000.name`. These vanilla keys are referenced only; their definitions are not overridden.
 
 Version 0.0.8 introduces no additional vanilla overrides: the envoy menu uses its own `tcte_tech_extra_envoys` and standard `give_technology`, `while`, and `envoys_add`. Vanilla technologies, the envoy class, and defines are unchanged.
+
+## Dyson Swarm and Arc Furnace capacity
+
+In 0.0.15 [item 07](TZ_MEGASTRUCTURE_LIMITS_EN.md) uses two country modifiers from `common/scripted_modifiers/00_scripted_modifiers.txt`. Values in `common/script_values/04_script_values_machine_age.txt` include these bonuses in placement checks.
+
+| Modifier | Capacity | File in `common/megastructures/` |
+| --- | --- | --- |
+| `dyson_swarm_limit_add` | `dyson_swarm_limit` | `18_dyson_swarm.txt` |
+| `arc_furnace_limit_add` | `arc_furnace_limit` | `17_orbital_arc_furnace.txt` |
+
+Tooltips reference `MOD_MEGASTRUCTURE_BUILD_SPEED_MULT`, `MOD_COUNTRY_MEGASTRUCTURE_BUILD_CAP_ADD`, `mod_dyson_swarm_limit_add` and `mod_arc_furnace_limit_add`. Formulas, labels and megastructure definitions remain unchanged.
+
+## Construction Ship Speed
+
+The engine requests `mod_relay_bypass_ship_windup_mult` for the ship modifier. The vanilla `overlord_mega_l_english.yml` and `overlord_mega_l_russian.yml` files use `mod_relay_bypass_windup_ship_mult` for the same label. Since 0.0.13 both TCTE localizations map the requested key to that label. The modifier value remains unchanged.
+
+Version 0.0.11 adds handlers for two actions from `common/on_actions/00_on_actions.txt` through a separate `common/on_actions/tcte_constructor_speed.txt` file. The `on_policy_changed` handler checks `last_changed_policy` and iterates over the player's ships using `every_owned_ship`. The `on_ship_built` handler checks only the completed ship. Both actions retain their vanilla handlers.
+
+The `is_ship_size` filter uses four types from `common/ship_sizes/00_ship_sizes.txt`, `00_first_contact.txt` and `29_nomads_dlc_ships.txt`. The owner's policy flag determines which ship bonus to apply using `remove_modifier` and `add_modifier`. It includes `ship_speed_mult`, `ship_windup_mult` and `relay_bypass_ship_windup_mult`. Values from `common/defines/00_defines.txt` and `common/bypass/00_bypasses.txt` serve only as calculation inputs. [Specification and verification](TZ_CONSTRUCTOR_SPEED_EN.md)
+
+The labels reference `constructor_plural`, `MOD_SHIP_SPEED_MULT`, `concept_hyperlane` and `hyper_relay`. The icon comes from `gfx/interface/icons/modifiers/mod_ship_speed_mult.dds`. No new vanilla files are overridden.
+
+## Observation Insights
+
+In 0.0.14 the [Observation Insights policy](TZ_OBSERVATION_INSIGHT_EN.md) uses `on_monthly_pulse_country`. Event `tcte_observation_insight.1` selects active `situation_observation_insight` instances with `every_situation` and applies `add_situation_progress` according to the owner's policy flag.
+
+The definition in `common/situations/04_first_contact_dlc_situations.txt` retains natural progress and the 100-point threshold. Event `fircon.11` in `events/first_contact_dlc_events.txt` sets `pending_insight_tech` and ends the situation. Both vanilla functions remain unchanged. The name comes from the `situation_observation_insight` key in First Contact localization.
+
+## Observation events
+
+In 0.0.16 [items 07 and 08](TZ_OBSERVATION_EVENTS_EN.md) use `on_monthly_pulse_country` from `common/on_actions/00_on_actions.txt`. Event `tcte_observation_events.1` checks `pending_insight_tech` and observation post ownership. Regular monthly rolls in `common/situations/03_AI_empire_situations.txt` remain in place.
+
+Item 07 checks `timed_flag_days_left` on `pre_ftl_tech_progress_situation` and replaces only an excessive `had_recent_observation_event` duration via `remove_situation_flag` and `set_timed_situation_flag`. Item 08 selects one eligible civilization and may call `preftl.50` from `events/first_contact_dlc_situation_events.txt`. That handler selects the standard chain and sets the next cooldown. The research option and pending flag removal remain with `add_observation_insight_effect` in `common/scripted_effects/first_contact_dlc_effects.txt`. No game files or global parameters are overridden.
 
 ## Species modification trigger
 
@@ -102,10 +139,11 @@ English sources reside in `E:/SteamLibrary/steamapps/common/Stellaris/localisati
 | `mod_shipclass_research_station_build_speed_mult` | Not found |
 | `mod_shipclass_observation_station_build_speed_mult` | Not found |
 | `mod_shipclass_starbase_build_speed_mult` | Not found |
+| `mod_relay_bypass_ship_windup_mult` | Reference to `mod_relay_bypass_windup_ship_mult` (`overlord_mega_l_russian.yml:138`) |
 
 ## Change boundaries
 
-All 55 keys override or add localization for shared modifiers; they are not new TCTE functions. `mod_fleet_command_limit_add` replaces its unresolved reference with `$MOD_COMMAND_LIMIT_ADD$`; `MOD_COMMAND_LIMIT_ADD` itself is not overridden.
+All 56 keys override or add localization for shared modifiers; they are not new TCTE functions. `mod_fleet_command_limit_add` replaces its unresolved reference with `$MOD_COMMAND_LIMIT_ADD$`; `MOD_COMMAND_LIMIT_ADD` itself is not overridden.
 
 The other 1,612 source Tass keys do not overlap explicitly defined keys in the inspected vanilla localization. The additional `TASS_CHEAT_WORMHOLE` serves an existing base-mod bypass type and references `$BYPASS_TASS_CHEAT_WORMHOLE$`.
 

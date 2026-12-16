@@ -1,0 +1,9 @@
+# Ship scope. Other ships can also use the constructor class.
+tcte_is_construction_ship = {
+	OR = {
+		is_ship_size = constructor
+		is_ship_size = engineer_vessel
+		is_ship_size = nomads_constructor
+		is_ship_size = nomads_engineer_vessel
+	}
+}

@@ -1,0 +1,29 @@
+# Ship scope. The unmodified option has no level flag.
+tcte_refresh_constructor_speed = {
+	remove_modifier = tcte_constructor_speed_bonus_1
+	remove_modifier = tcte_constructor_speed_bonus_2
+	remove_modifier = tcte_constructor_speed_bonus_3
+	remove_modifier = tcte_constructor_speed_bonus_4
+	remove_modifier = tcte_constructor_speed_bonus_5
+
+	owner = {
+		switch = {
+			trigger = has_policy_flag
+			tcte_constructor_speed_1 = {
+				prev = { add_modifier = { modifier = tcte_constructor_speed_bonus_1 days = -1 } }
+			}
+			tcte_constructor_speed_2 = {
+				prev = { add_modifier = { modifier = tcte_constructor_speed_bonus_2 days = -1 } }
+			}
+			tcte_constructor_speed_3 = {
+				prev = { add_modifier = { modifier = tcte_constructor_speed_bonus_3 days = -1 } }
+			}
+			tcte_constructor_speed_4 = {
+				prev = { add_modifier = { modifier = tcte_constructor_speed_bonus_4 days = -1 } }
+			}
+			tcte_constructor_speed_5 = {
+				prev = { add_modifier = { modifier = tcte_constructor_speed_bonus_5 days = -1 } }
+			}
+		}
+	}
+}

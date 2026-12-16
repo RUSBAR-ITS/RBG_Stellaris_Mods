@@ -2,11 +2,43 @@
 
 ## Contents
 
+- [Vivarium capacity](#vivarium-capacity)
+- [Conquest focus tasks](#conquest-focus-tasks)
+- [Fleet limits](#fleet-limits)
+- [Ship upgrade time](#ship-upgrade-time)
 - [Soviet hulls and equipment](#soviet-hulls-and-equipment)
 - [Deep Space Citadels](#deep-space-citadels)
 - [Ship designer interface](#ship-designer-interface)
   - [Dimensions and fill order](#dimensions-and-fill-order)
   - [Boundary cases and verification](#boundary-cases-and-verification)
+
+## Vivarium capacity
+
+RB_ST 1.0.4 raises the limit from 1,000 to 100,000 in both the engine and the game scripts. [Specification and checks](TZ_VIVARIUM_EN.md)
+
+| Stellaris 4.6.2 file | Use |
+|---|---|
+| `common/defines/00_defines.txt` | The [RB_ST override](../../RB_ST/mod/common/defines/rb_st_vivarium.txt) sets `NGameplay.MAX_VIVARIUM_CAPACITY = 100000`. |
+| `common/scripted_variables/07_scripted_variables_grand_archive.txt` | The [RB_ST variable file](../../RB_ST/mod/common/scripted_variables/000_rb_st_vivarium.txt) sorts before the vanilla file and sets only `@max_vivarium_capacity = 100000`. The value of `@grand_archive_vivarium_capacity` remains 250. |
+| `common/script_values/05_script_values_grand_archive.txt` | The standard `get_vivarium_capacity` calculation applies the new limit after bonuses and rounding down. `get_vivarium_slots_left` uses that result to calculate free capacity. Both functions remain unchanged. |
+
+## Conquest focus tasks
+
+In RB_ST 1.0.3 the [mod's on-action file](../../RB_ST/mod/common/on_actions/rb_st_focus.txt) adds [event `rb_st_focus.1`](../../RB_ST/mod/events/rb_st_focus_events.txt) to `on_ship_built` from `common/on_actions/00_on_actions.txt`. It handles only the [six Soviet hulls](TZ_FOCUS_COUNTERS_EN.md#counters). This feature leaves all vanilla files intact.
+
+| Stellaris 4.6.2 file | Use |
+|---|---|
+| `events/focus_events_1.txt` | Vanilla counter initialization in `focus.5` and eligibility conditions from `focus.15`, `focus.605`, `focus.625`, `focus.705`, `focus.710`, `focus.715`. Vanilla events handle ordinary hulls. |
+| `common/country_focus/focus_cards/00_conquest_focus_cards.txt` | The mod checks and increments the variables read by cards 110, 115, 210, 525, 530 and 535. For titans and juggernauts it uses the card variable names because the checks in events `focus.710` and `focus.715` use different names. |
+| `common/scripted_variables/09_scripted_variables_focus.txt` | The `@focus_goal_built_*` thresholds cap progress when construction finishes. |
+
+## Fleet limits
+
+RB_ST overrides two entries in the `NGameplay` block of the game's `common/defines/00_defines.txt`. It raises `COMMAND_LIMIT_MAX` from 1,000 to 5,000 and `NAVAL_CAPACITY_MAX` from 9,999 to 40,000. [Mod definition](../../RB_ST/mod/common/defines/rb_st_fleet_limits.txt)
+
+## Ship upgrade time
+
+The game sets `NEconomy.FLEET_UPGRADE_TIME_COST_MULT` to `0.50` in `common/defines/00_defines.txt`. RB_ST sets it to `0.01` for all empires. [Mod definition](../../RB_ST/mod/common/defines/rb_st_fleet_upgrade_time.txt)
 
 ## Soviet hulls and equipment
 

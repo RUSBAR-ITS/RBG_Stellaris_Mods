@@ -2,11 +2,43 @@
 
 ## Оглавление
 
+- [Вместимость вивария](#вместимость-вивария)
+- [Военные цели приоритетов](#военные-цели-приоритетов)
+- [Пределы флота](#пределы-флота)
+- [Переоснащение кораблей](#переоснащение-кораблей)
 - [Советские корпуса и оснащение](#советские-корпуса-и-оснащение)
 - [Цитадели в дальнем космосе](#цитадели-в-дальнем-космосе)
 - [Интерфейс конструктора](#интерфейс-конструктора)
   - [Размеры и порядок заполнения](#размеры-и-порядок-заполнения)
   - [Граничные случаи и проверка](#граничные-случаи-и-проверка)
+
+## Вместимость вивария
+
+В RB_ST 1.0.4 предел в движке и в скриптах повышен с 1 000 до 100 000. [ТЗ и проверки](TZ_VIVARIUM_RU.md)
+
+| Файл Stellaris 4.6.2 | Использование |
+|---|---|
+| `common/defines/00_defines.txt` | [Переопределение RB_ST](../../RB_ST/mod/common/defines/rb_st_vivarium.txt) задаёт `NGameplay.MAX_VIVARIUM_CAPACITY = 100000`. |
+| `common/scripted_variables/07_scripted_variables_grand_archive.txt` | [Файл переменной RB_ST](../../RB_ST/mod/common/scripted_variables/000_rb_st_vivarium.txt) идёт перед ванильным по имени и задаёт только `@max_vivarium_capacity = 100000`. Значение `@grand_archive_vivarium_capacity` остаётся равным 250. |
+| `common/script_values/05_script_values_grand_archive.txt` | Штатный расчёт `get_vivarium_capacity` применяет новый предел после учёта бонусов и округления вниз. `get_vivarium_slots_left` использует результат для расчёта свободных мест. Обе функции остаются без изменений. |
+
+## Военные цели приоритетов
+
+В RB_ST 1.0.3 [обработчик мода](../../RB_ST/mod/common/on_actions/rb_st_focus.txt) добавляет [событие `rb_st_focus.1`](../../RB_ST/mod/events/rb_st_focus_events.txt) к `on_ship_built` из `common/on_actions/00_on_actions.txt`. Событие обрабатывает только [шесть советских корпусов](TZ_FOCUS_COUNTERS_RU.md#счётчики). Все файлы игры сохраняются без переопределений для этих целей.
+
+| Файл Stellaris 4.6.2 | Использование |
+|---|---|
+| `events/focus_events_1.txt` | Штатная инициализация счётчиков в `focus.5` и условия событий `focus.15`, `focus.605`, `focus.625`, `focus.705`, `focus.710`, `focus.715`. Обычные корпуса учитывают штатные события. |
+| `common/country_focus/focus_cards/00_conquest_focus_cards.txt` | Мод проверяет и увеличивает переменные, которые читают карточки 110, 115, 210, 525, 530 и 535. Для титанов и джаггернаутов используются имена из карточек, поскольку в проверках событий `focus.710` и `focus.715` имена отличаются. |
+| `common/scripted_variables/09_scripted_variables_focus.txt` | Пороги `@focus_goal_built_*` ограничивают начисление прогресса при завершении строительства. |
+
+## Пределы флота
+
+RB_ST переопределяет два параметра блока `NGameplay` из игрового `common/defines/00_defines.txt`. Параметр `COMMAND_LIMIT_MAX` повышен с 1 000 до 5 000, а `NAVAL_CAPACITY_MAX` — с 9 999 до 40 000. [Определение мода](../../RB_ST/mod/common/defines/rb_st_fleet_limits.txt)
+
+## Переоснащение кораблей
+
+В `common/defines/00_defines.txt` игры для `NEconomy.FLEET_UPGRADE_TIME_COST_MULT` задано `0.50`. RB_ST задаёт `0.01` для всех государств. [Определение мода](../../RB_ST/mod/common/defines/rb_st_fleet_upgrade_time.txt)
 
 ## Советские корпуса и оснащение
 

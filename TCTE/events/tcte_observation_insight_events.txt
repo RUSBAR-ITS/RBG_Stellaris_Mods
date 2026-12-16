@@ -1,0 +1,28 @@
+namespace = tcte_observation_insight
+
+country_event = {
+	id = tcte_observation_insight.1
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_ai = no
+		has_edict = tass_edict_cheat_situation_observation_insight
+	}
+
+	immediate = {
+		every_situation = {
+			limit = { is_situation_type = situation_observation_insight }
+			# TASS grants the first 5 points, including at level I or without a policy.
+			owner = {
+				switch = {
+					trigger = has_policy_flag
+					tcte_observation_insight_2 = { prev = { add_situation_progress = 5 } }
+					tcte_observation_insight_3 = { prev = { add_situation_progress = 15 } }
+					tcte_observation_insight_4 = { prev = { add_situation_progress = 45 } }
+					tcte_observation_insight_5 = { prev = { add_situation_progress = 95 } }
+				}
+			}
+		}
+	}
+}

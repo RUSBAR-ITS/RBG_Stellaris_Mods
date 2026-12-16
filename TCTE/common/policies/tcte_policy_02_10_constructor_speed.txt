@@ -1,0 +1,35 @@
+tcte_constructor_speed = {
+	category = tass_cheat_construction
+	potential = { is_ai = no }
+	allow = {}
+
+	option = {
+		name = "tcte_constructor_speed_0"
+		ai_weight = { weight = 1000 }
+	}
+	option = {
+		name = "tcte_constructor_speed_1"
+		policy_flags = { tcte_constructor_speed_1 }
+		ai_weight = { weight = 0 }
+	}
+	option = {
+		name = "tcte_constructor_speed_2"
+		policy_flags = { tcte_constructor_speed_2 }
+		ai_weight = { weight = 0 }
+	}
+	option = {
+		name = "tcte_constructor_speed_3"
+		policy_flags = { tcte_constructor_speed_3 }
+		ai_weight = { weight = 0 }
+	}
+	option = {
+		name = "tcte_constructor_speed_4"
+		policy_flags = { tcte_constructor_speed_4 }
+		ai_weight = { weight = 0 }
+	}
+	option = {
+		name = "tcte_constructor_speed_5"
+		policy_flags = { tcte_constructor_speed_5 }
+		ai_weight = { weight = 0 }
+	}
+}

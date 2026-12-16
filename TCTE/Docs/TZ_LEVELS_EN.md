@@ -86,6 +86,8 @@ Update both README and changelog languages; separately list overridden base-mod 
 
 ## 6. Validation and acceptance
 
+Version 0.0.12 fixes a syntax error in the fleet evasion policy override. Comparison with the 0.0.11 archive confirmed that only the final brace was removed from this file. All 11 options were preserved. [Validation for 0.0.12](../../TMP/TCTE/evasion_validation_0.0.12.json)
+
 Synthetic checks after implementation:
 
 1. Recheck source SHA-256 hashes; if Tass has changed, repeat analysis of affected files.

@@ -1,0 +1,30 @@
+namespace = tcte_observation_events
+
+country_event = {
+	id = tcte_observation_events.1
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_ai = no
+		has_country_flag = pending_insight_tech
+	}
+
+	immediate = {
+		# Level I and missing policies have no flag and leave their own step inactive.
+		switch = {
+			trigger = has_policy_flag
+			tcte_observation_event_delay_2 = { tcte_cap_observation_delay = { DAYS = 900 } }
+			tcte_observation_event_delay_3 = { tcte_cap_observation_delay = { DAYS = 360 } }
+			tcte_observation_event_delay_4 = { tcte_cap_observation_delay = { DAYS = 180 } }
+			tcte_observation_event_delay_5 = { tcte_cap_observation_delay = { DAYS = 30 } }
+		}
+		switch = {
+			trigger = has_policy_flag
+			tcte_observation_event_chance_2 = { tcte_roll_observation_event = { CHANCE = 10 } }
+			tcte_observation_event_chance_3 = { tcte_roll_observation_event = { CHANCE = 25 } }
+			tcte_observation_event_chance_4 = { tcte_roll_observation_event = { CHANCE = 50 } }
+			tcte_observation_event_chance_5 = { tcte_roll_observation_event = { CHANCE = 100 } }
+		}
+	}
+}

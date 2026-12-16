@@ -2,6 +2,10 @@
 
 ## Contents
 
+- [Version 1.0.4](#version-104)
+- [Version 1.0.3](#version-103)
+- [Version 1.0.2](#version-102)
+- [Version 1.0.1](#version-101)
 - [Version 1.0.0](#version-100)
 - [Version 0.0.13](#version-0013)
 - [Version 0.0.12](#version-0012)
@@ -16,6 +20,23 @@
 - [Version 0.0.3](#version-003)
 - [Version 0.0.2](#version-002)
 - [Version 0.0.1](#version-001)
+
+## Version 1.0.4
+
+- Raised the Vivarium capacity limit from 1,000 to 100,000 for all empires whether the “Switch to a Planned Economy” edict is active or inactive. The Grand Archive still provides 250 capacity. Structures and modifiers provide additional capacity. [Specification](TZ_VIVARIUM_EN.md)
+
+## Version 1.0.3
+
+- Conquest focus tasks now count completed Soviet corvettes, defense platforms, destroyers, battleships, titans and juggernauts. Vanilla and Soviet hulls share the same counters. Toggling the edict during construction preserves progress.
+- In existing campaigns, new completions count toward the goals. Loading a save leaves progress unchanged and does not recount existing ships or platforms. [Specification](TZ_FOCUS_COUNTERS_EN.md)
+
+## Version 1.0.2
+
+- Raised the maximum command limit of a single fleet from 1,000 to 5,000 and the maximum naval capacity of each empire from 9,999 to 40,000.
+
+## Version 1.0.1
+
+- Lowered the global ship upgrade time multiplier from `0.50` to `0.01` for all empires, whether the planned economy edict is active or inactive.
 
 ## Version 1.0.0
 
