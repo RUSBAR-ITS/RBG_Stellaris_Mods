@@ -1,0 +1,8 @@
+set_variable = { which = rb_le_trait_slot_$SLOT$ value = 0 }
+if = {
+	limit = {
+		rb_le_has_selected = yes
+		event_target:rb_le_selected_leader = { rb_le_has_$FOLDER$ = yes }
+	}
+	set_variable = { which = rb_le_trait_slot_$SLOT$ value = 1 }
+}

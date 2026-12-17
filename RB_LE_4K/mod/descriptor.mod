@@ -1,0 +1,12 @@
+name="Leader Editor 4K"
+version="1.1.0"
+picture="thumbnail.png"
+tags={
+    "Utilities"
+}
+dependencies={
+    "UI Overhaul Dynamic"
+    "UI Overhaul Dynamic - Improved Text"
+    "Proper 4K UI (x1.8) for UIOD"
+}
+supported_version="v4.6.*"

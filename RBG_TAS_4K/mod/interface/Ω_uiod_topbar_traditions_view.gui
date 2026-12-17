@@ -1,0 +1,547 @@
+# UIOD - Traditions & Ascension Slots 4K
+# Override only the 80-category add-on's window. Proper 4K UI supplies ap_* and entry templates.
+guiTypes = {
+	@rbg_tas_4k_categories = 80
+	@rbg_tas_4k_category_h = 479
+	@rbg_tas_4k_perks = 100
+	@rbg_tas_4k_perk_pitch = 88
+
+	containerWindowType = {
+		name = "traditions_view"
+		size = { width = 2808 height = 1836 }
+		show_position = { x = 81 y = 90 }
+		hide_position = { x = -100% y = 90 }
+		animation_time = 200
+		animation_type = decelerated
+		if_scaled_resolution = {
+			min_width = 4608
+			show_position = { x = 99 y = 90 }
+		}
+		clipping = no
+		show_sound = "interface"
+		background = {
+			name = "background"
+			spriteType = "GFX_tile_large_bg_plain"
+		}
+		iconType = {
+			name = "hex_bg"
+			spriteType = "GFX_hex_bg"
+			position = { x = 0 y = -22 }
+			if_scaled_resolution = {
+				min_width = 4608
+				position = { x = -18 y = -22 }
+			}
+			alwaysTransparent = yes
+		}
+		iconType = {
+			name = "header_line"
+			quadTextureSprite = "GFX_line_long"
+			position = { x = 11 y = 38 }
+		}
+		instantTextBoxType = {
+			name = "header"
+			font = "font_header_20"
+			text = "TRADITIONS"
+			position = { x = 63 y = 4 }
+			if_scaled_resolution = {
+				min_width = 4608
+				position = { x = 45 y = 4 }
+			}
+			maxWidth = 540
+			maxHeight = 54
+			fixedSize = yes
+			format = left
+			vertical_alignment = center
+		}
+		buttonType = {
+			name = "close"
+			spriteType = "GFX_close"
+			position = { x = -81 y = 13 }
+			orientation = upper_right
+			shortcut = "ESCAPE"
+			clicksound = "back_click"
+			pdx_tooltip = "CLOSE_TITLE"
+		}
+		########################
+		# TABS
+		########################
+		buttonType = {
+			name = "tab_traditions"
+			quadTextureSprite = "GFX_ui_tab_1_long_inactive"
+			position = { x = 0 y = 0 }
+			orientation = lower_left
+			buttonFont = "font_text_16"
+			buttonText = "TRADITIONS"
+			borderSize = { x = 36 y = 0 }
+			multiline = yes
+			shortcut = "z"
+			clicksound = "tab_click"
+		}
+		buttonType = {
+			name = "tab_crisis"
+			quadTextureSprite = "GFX_ui_tab_2_crisis_long_inactive"
+			position = { x = 297 y = -4 }
+			orientation = lower_left
+			buttonFont = "font_text_16"
+			buttonText = "CRISIS_TAB"
+			borderSize = { x = 36 y = 0 }
+			multiline = yes
+			shortcut = "c"
+			clicksound = "tab_click"
+		}
+		buttonType = {
+			name = "tab_traditions_active"
+			quadTextureSprite = "GFX_ui_tab_1_long_active"
+			position = { x = 0 y = 0 }
+			orientation = lower_left
+			buttonFont = "font_text_16"
+			buttonText = "TRADITIONS"
+			borderSize = { x = 36 y = 0 }
+			multiline = yes
+			shortcut = "z"
+			clicksound = "tab_click"
+		}
+		buttonType = {
+			name = "tab_crisis_active"
+			quadTextureSprite = "GFX_ui_tab_2_crisis_long_active"
+			position = { x = 297 y = -4 }
+			orientation = lower_left
+			buttonFont = "font_text_16"
+			buttonText = "CRISIS_TAB"
+			borderSize = { x = 36 y = 0 }
+			multiline = yes
+			shortcut = "c"
+			clicksound = "tab_click"
+		}
+		################################################################
+		# TRADITION TAB
+		################################################################
+		containerWindowType = {
+			name = "traditions_window"
+			size = { width = 100% height = 100%% }
+			position = { x = 0 y = 90 }
+			verticalScrollbar = "right_vertical_slider_thick"
+			smooth_scrolling = yes
+			margin = { top = 0 bottom = 18 }
+			background = {
+				name = "traditions_window"
+				spriteType = "GFX_invisible"
+			}
+			containerWindowType = {
+				name = "tradition_box"
+				size = { width = 1096 height = 61 }
+				position = { x = 587 y = 22 }
+				iconType = {
+					name = "progress"
+					spriteType = "GFX_ui_progressbar_609"
+					position = { x = 0 y = 0 }
+				}
+				instantTextBoxType = {
+					name = "tradition_cost"
+					font = "font_header_20"
+					position = { x = -270 y = 0 }
+					orientation = center_up
+					maxWidth = 540
+					maxHeight = 61
+					fixedSize = yes
+					format = center
+					vertical_alignment = center
+				}
+				instantTextBoxType = {
+					name = "time_to_next_tradition"
+					font = "font_header_20"
+					text = "11 months"
+					position = { x = -236 y = 0 }
+					orientation = upper_right
+					maxWidth = 216
+					maxHeight = 61
+					fixedSize = yes
+					format = right
+					vertical_alignment = center
+				}
+			}
+			containerWindowType = {
+				name = "tradition_category_container"
+				position = { x = 10 y = 108 }
+				size = { width = 2250 height = @[ rbg_tas_4k_categories / 4 * rbg_tas_4k_category_h + 7 ] }
+				background = {
+					name = "tradition_category_container"
+					spriteType = "GFX_tiles_dark_area_cut_8"
+				}
+			}
+			gridBoxType = {
+				name = "tradition_category_gridbox"
+				position = { x = 11 y = 115 }
+				size = { width = 2250 height = @[ rbg_tas_4k_categories / 4 * rbg_tas_4k_category_h ] }
+				slotSize = { width = 562 height = @rbg_tas_4k_category_h }
+				max_slots_horizontal = 4
+				format = "UPPER_LEFT"
+			}
+			################################################################
+			# TRADITION ASCENSION PERKS
+			################################################################
+			containerWindowType = {
+				name = "ascension_perks_fake_background"
+				# Both column backgrounds end at the bottom of the category grid.
+				size = { width = 504 height = @[ rbg_tas_4k_categories / 4 * rbg_tas_4k_category_h + 115 ] }
+				position = { x = 2267 y = 0 }
+				background = {
+					name = "fake_background"
+					spriteType = "GFX_plain_bg_tile"
+					alwaysTransparent = yes
+				}
+				iconType = {
+					name = "hex_bg"
+					spriteType = "GFX_hex_bg"
+					position = { x = -27 y = -27 }
+					alwaysTransparent = yes
+				}
+				instantTextBoxType = {
+					name = "ascension_perks_label"
+					font = "font_header_20"
+					text = "ASCENSION_PERKS"
+					position = { x = 18 y = 0 }
+					maxWidth = 468
+					maxHeight = 63
+					fixedSize = yes
+					format = left
+					vertical_alignment = center
+				}
+			}
+			containerWindowType = {
+				name = "ascension_perks"
+				# The inherited perk button starts 13 units left and 4 units above its anchor.
+				size = { width = 495 height = @[ rbg_tas_4k_perks / 4 * ( rbg_tas_4k_perk_pitch + 2 ) ] }
+				position = { x = 2280 y = 72 }
+				clipping = no
+				background = {
+					name = "background"
+					spriteType = "GFX_invisible"
+				}
+				containerWindowType = {
+					name = "tradition_box"
+					size = { width = 495 height = @[ rbg_tas_4k_perks / 4 * ( rbg_tas_4k_perk_pitch + 2 ) ] }
+					position = { x = 0 y = 0 }
+				}
+			}
+		}
+		###############################
+		# CRISIS TAB
+		###############################
+		containerWindowType = {
+			name = "crisis_window"
+			size = { width = 100% height = 100%% }
+			position = { x = 0 y = 0 }
+			###############################
+			# CRISIS LEVELS AND PERKS
+			###############################
+			containerWindowType = {
+				name = "progression_container"
+				size = { width = 1868 height = 985 }
+				position = { x = 18 y = 77 }
+				background = {
+					name = "bg"
+					spriteType = "GFX_nemesis_path_bg"
+					alwaysTransparent = yes
+				}
+				containerWindowType = {
+					name = "crisis_level_progressbar_box"
+					size = { width = 122 height = 907 }
+					position = { x = 45 y = 25 }
+					background = {
+						name = "bg"
+						quadTextureSprite = "GFX_invisible"
+					}
+					iconType = {
+						name = "crisis_level_progressbar_box_bg"
+						quadTextureSprite = "GFX_nemesis_path_levels_frame"
+						position = { x = 0 y = 0 }
+						alwaysTransparent = yes
+					}
+					iconType = {
+						name = "crisis_level_progressbar"
+						spriteType = "GFX_nemesis_path_progressbar"
+						position = { x = 52 y = 70 }
+						frame = 0
+					}
+					smoothListboxType = {
+						name = "crisis_level_icon_list"
+						position = { x = 0 y = 36 }
+						size = { x = 112 y = 837 }
+						scrollbarType = "standardlistbox_slider_thick"
+						spacing = 95
+					}
+				}
+				containerWindowType = {
+					name = "crisis_level_list_container"
+					size = { width = 1145 height = -36 }
+					position = { x = 216 y = 36 }
+					background = {
+						name = "bg"
+						quadTextureSprite = "GFX_invisible"
+					}
+					smoothListboxType = {
+						name = "crisis_level_list"
+						position = { x = 0 y = 0 }
+						size = { x = 1145 y = 900 }
+						scrollbarType = "standardlistbox_slider_thick"
+						spacing = 0
+					}
+				}
+			}
+			###############################
+			# CRISIS INFORMATION
+			###############################
+			@rbg_tas_4k_info_width = 904
+			containerWindowType = {
+				name = "information_box"
+				size = { width = @rbg_tas_4k_info_width height = 886 }
+				position = { x = -18 y = 176 }
+				orientation = upper_right
+				origo = upper_right
+				background = {
+					name = "bg"
+					quadTextureSprite = "GFX_dark_green_frame_area"
+					alpha = 0.7
+				}
+				buttonType = {
+					name = "crisis_objectives_button"
+					quadTextureSprite = "GFX_standard_button_230_34_button"
+					buttonFont = "font_text_14"
+					text = "CRISIS_OBJECTIVES"
+					position = { x = 0 y = -4 }
+					clicksound = "confirm_click"
+				}
+				buttonType = {
+					name = "crisis_effects_button"
+					quadTextureSprite = "GFX_standard_button_230_34_button"
+					buttonFont = "font_text_14"
+					text = "CRISIS_EFFECTS"
+					position = { x = 446 y = -4 }
+					clicksound = "confirm_click"
+				}
+				# OBJECTIVES
+				containerWindowType = {
+					name = "objectives_box"
+					size = { width = @rbg_tas_4k_info_width height = 100%% }
+					position = { x = 0 y = 90 }
+					background = {
+						name = "crisis_objectives_bg"
+						quadTextureSprite = "GFX_framed_area_tile"
+					}
+					instantTextBoxType = {
+						name = "objectives_header"
+						font = "font_text_16"
+						text = "CRISIS_OBJECTIVES"
+						position = { x = 27 y = 11 }
+						maxWidth = 396
+						maxHeight = 61
+						fixedSize = yes
+						format = left
+						vertical_alignment = center
+					}
+					instantTextBoxType = {
+						name = "objectives_desc"
+						font = "font_text_14"
+						text = "CRISIS_OBJECTIVE_GAINED"
+						position = { x = 468 y = 11 }
+						maxWidth = 396
+						maxHeight = 61
+						fixedSize = yes
+						format = right
+						vertical_alignment = center
+					}
+					iconType = {
+						name = "crisis_objectives_header_line"
+						quadTextureSprite = "GFX_line_crisis"
+						position = { x = 11 y = 61 }
+						alwaysTransparent = yes
+					}
+					smoothListboxType = {
+						name = "objectives_list"
+						position = { x = 18 y = 90 }
+						size = { x = 864 y = 684 }
+						scrollbarType = "standardlistbox_slider_thick"
+						borderSize = { x = 0 y = 0 }
+						spacing = 4
+					}
+				}
+				# EFFECTS
+				containerWindowType = {
+					name = "effects_box"
+					size = { width = @rbg_tas_4k_info_width height = 100%% }
+					position = { x = 0 y = 90 }
+					background = {
+						name = "crisis_effects_bg"
+						quadTextureSprite = "GFX_framed_area_tile"
+					}
+					# DESCRIPTIONS
+					containerWindowType = {
+						name = "effects_descriptions"
+						size = { width = 832 height = 243 }
+						position = { x = 0 y = 0 }
+						instantTextBoxType = {
+							name = "crisis_description_title"
+							font = "font_text_18"
+							text = "CRISIS_DESCRIPTION_TITLE"
+							position = { x = 27 y = 18 }
+							maxWidth = 832
+							maxHeight = 43
+							fixedSize = yes
+							format = left
+							vertical_alignment = center
+							text_color_code = "H"
+						}
+						instantTextBoxType = {
+							name = "crisis_description"
+							font = "font_text_14"
+							text = "CRISIS_DESCRIPTION"
+							position = { x = 36 y = 63 }
+							maxWidth = 832
+							maxHeight = 432
+							format = left
+							scrollbarType = "standardlistbox_slider_thick_small"
+						}
+						instantTextBoxType = {
+							name = "crisis_howto_title"
+							font = "font_text_18"
+							text = "CRISIS_HOWTO_TITLE"
+							position = { x = 27 y = 531 }
+							maxWidth = 832
+							maxHeight = 43
+							format = left
+							text_color_code = "H"
+						}
+						instantTextBoxType = {
+							name = "crisis_howto"
+							font = "font_text_14"
+							text = "CRISIS_HOWTO"
+							position = { x = 36 y = 576 }
+							maxWidth = 832
+							maxHeight = 198
+							format = left
+							scrollbarType = "standardlistbox_slider_thick_small"
+						}
+					}
+					# TOP BAR
+					containerWindowType = {
+						name = "effects_top_bar"
+						size = { width = @rbg_tas_4k_info_width height = 81 }
+						position = { x = 0 y = 0 }
+						instantTextBoxType = {
+							name = "effects_header"
+							font = "font_text_14"
+							#text = "EFFECTS_CLEAN"
+							position = { x = 36 y = 347 }
+							format = left
+						}
+						iconType = {
+							name = "crisis_objectives_header_line"
+							quadTextureSprite = "GFX_line_crisis"
+							position = { x = 11 y = 495 }
+							alwaysTransparent = yes
+						}
+					}
+					# CONTENT
+					containerWindowType = {
+						name = "effects_content"
+						size = { width = 864 height = 385 }
+						position = { x = 18 y = 360 }
+						verticalScrollbar = "right_vertical_slider_thick"
+						smooth_scrolling = yes
+						margin = { top = 0 bottom = 27 }
+						background = {
+							name = "bg"
+							quadTextureSprite = "GFX_invisible"
+						}
+						instantTextBoxType = {
+							name = "effects_desc"
+							font = "font_text_14"
+							position = { x = 18 y = 18 }
+						}
+					}
+				}
+			}
+			###############################
+			# CRISIS TITLE BOX
+			###############################
+			containerWindowType = {
+				name = "crisis_level_bar"
+				size = { width = @rbg_tas_4k_info_width height = 99 }
+				position = { x = -18 y = 77 }
+				orientation = upper_right
+				origo = upper_right
+				background = {
+					name = "crisis_level_bar"
+					quadTextureSprite = "GFX_invisible"
+				}
+				iconType = {
+					name = "crisis_title_box"
+					quadTextureSprite = "GFX_nemesis_path_title_box"
+					position = { x = 0 y = 2 }
+					orientation = center
+					centerPosition = yes
+					alwaysTransparent = yes
+				}
+				iconType = {
+					name = "crisis_title_separate"
+					quadTextureSprite = "GFX_crisis_title_separate"
+					position = { x = 18 y = 29 }
+					alwaysTransparent = yes
+				}
+				instantTextBoxType = {
+					name = "crisis_title_text"
+					font = "font_text_14"
+					text = "CRISIS_TITLE_TXT"
+					position = { x = 18 y = 25 }
+					maxWidth = 207
+					maxHeight = 61
+					fixedSize = yes
+					format = right
+					vertical_alignment = center
+					text_color_code = "W"
+				}
+				instantTextBoxType = {
+					name = "crisis_level_number"
+					font = "font_text_14"
+					text = "crisis_level_1"
+					position = { x = 234 y = 25 }
+					maxWidth = 252
+					maxHeight = 61
+					fixedSize = yes
+					format = left
+					vertical_alignment = center
+				}
+				# MENACE
+				containerWindowType = {
+					name = "crisis_currency_container"
+					size = { width = 432 height = 117 }
+					position = { x = 513 y = 25 }
+					instantTextBoxType = {
+						name = "crisis_currency_text"
+						font = "font_text_14"
+						text = "menace_name"
+						position = { x = 9 y = 0 }
+						maxWidth = 216
+						maxHeight = 61
+						fixedSize = yes
+						format = left
+						vertical_alignment = center
+						text_color_code = "W"
+					}
+					instantTextBoxType = {
+						name = "crisis_currency_value"
+						font = "font_text_14"
+						text = "MENACE_VALUE"
+						position = { x = 189 y = 0 }
+						maxWidth = 162
+						maxHeight = 61
+						fixedSize = yes
+						format = right
+						vertical_alignment = center
+					}
+				}
+			}
+		}
+	}
+}

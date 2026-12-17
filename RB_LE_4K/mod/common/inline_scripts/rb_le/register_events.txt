@@ -1,0 +1,29 @@
+country_event = {
+	id = rb_le.$REGISTER$
+	title = rb_le_$GROUP$_title
+	desc = rb_le_$GROUP$_desc
+	picture = $PICTURE$
+	is_triggered_only = yes
+	immediate = {
+		set_variable = { which = rb_le_register_id value = $REGISTER$ }
+		rb_le_prepare_page = { MATCH = rb_le_$GROUP$_member }
+	}
+
+	inline_script = { script = rb_le/leader_button N = 1 GROUP = $GROUP$ LIST = rb_le.$REGISTER$ }
+	inline_script = { script = rb_le/leader_button N = 2 GROUP = $GROUP$ LIST = rb_le.$REGISTER$ }
+	inline_script = { script = rb_le/leader_button N = 3 GROUP = $GROUP$ LIST = rb_le.$REGISTER$ }
+	inline_script = { script = rb_le/leader_button N = 4 GROUP = $GROUP$ LIST = rb_le.$REGISTER$ }
+	inline_script = { script = rb_le/leader_button N = 5 GROUP = $GROUP$ LIST = rb_le.$REGISTER$ }
+	inline_script = { script = rb_le/leader_button N = 6 GROUP = $GROUP$ LIST = rb_le.$REGISTER$ }
+	inline_script = { script = rb_le/leader_button N = 7 GROUP = $GROUP$ LIST = rb_le.$REGISTER$ }
+	inline_script = { script = rb_le/leader_button N = 8 GROUP = $GROUP$ LIST = rb_le.$REGISTER$ }
+	inline_script = { script = rb_le/leader_button N = 9 GROUP = $GROUP$ LIST = rb_le.$REGISTER$ }
+	inline_script = { script = rb_le/leader_button N = 10 GROUP = $GROUP$ LIST = rb_le.$REGISTER$ }
+
+	inline_script = { script = rb_le/page_navigation PAGE = rb_le_page PAGES = rb_le_pages EVENT = rb_le.$REGISTER$ }
+	option = {
+		name = BACK
+		hidden_effect = { country_event = { id = rb_le.1 } }
+	}
+	inline_script = rb_le/exit
+}

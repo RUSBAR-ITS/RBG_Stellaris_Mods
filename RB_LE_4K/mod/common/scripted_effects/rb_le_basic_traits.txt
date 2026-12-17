@@ -1,0 +1,3979 @@
+rb_le_store_trait_index = {
+	if = {
+		limit = { check_variable = { which = rb_le_trait_slot value = 1 } }
+		set_variable = { which = rb_le_trait_slot_1 value = $INDEX$ }
+	}
+	else_if = {
+		limit = { check_variable = { which = rb_le_trait_slot value = 2 } }
+		set_variable = { which = rb_le_trait_slot_2 value = $INDEX$ }
+	}
+	else_if = {
+		limit = { check_variable = { which = rb_le_trait_slot value = 3 } }
+		set_variable = { which = rb_le_trait_slot_3 value = $INDEX$ }
+	}
+	else_if = {
+		limit = { check_variable = { which = rb_le_trait_slot value = 4 } }
+		set_variable = { which = rb_le_trait_slot_4 value = $INDEX$ }
+	}
+	else_if = {
+		limit = { check_variable = { which = rb_le_trait_slot value = 5 } }
+		set_variable = { which = rb_le_trait_slot_5 value = $INDEX$ }
+	}
+	else_if = {
+		limit = { check_variable = { which = rb_le_trait_slot value = 6 } }
+		set_variable = { which = rb_le_trait_slot_6 value = $INDEX$ }
+	}
+	else_if = {
+		limit = { check_variable = { which = rb_le_trait_slot value = 7 } }
+		set_variable = { which = rb_le_trait_slot_7 value = $INDEX$ }
+	}
+	else_if = {
+		limit = { check_variable = { which = rb_le_trait_slot value = 8 } }
+		set_variable = { which = rb_le_trait_slot_8 value = $INDEX$ }
+	}
+	else_if = {
+		limit = { check_variable = { which = rb_le_trait_slot value = 9 } }
+		set_variable = { which = rb_le_trait_slot_9 value = $INDEX$ }
+	}
+	else_if = {
+		limit = { check_variable = { which = rb_le_trait_slot value = 10 } }
+		set_variable = { which = rb_le_trait_slot_10 value = $INDEX$ }
+	}
+}
+
+rb_le_reset_trait_slots = {
+	set_variable = { which = rb_le_trait_slot_1 value = 0 }
+	set_variable = { which = rb_le_trait_slot_2 value = 0 }
+	set_variable = { which = rb_le_trait_slot_3 value = 0 }
+	set_variable = { which = rb_le_trait_slot_4 value = 0 }
+	set_variable = { which = rb_le_trait_slot_5 value = 0 }
+	set_variable = { which = rb_le_trait_slot_6 value = 0 }
+	set_variable = { which = rb_le_trait_slot_7 value = 0 }
+	set_variable = { which = rb_le_trait_slot_8 value = 0 }
+	set_variable = { which = rb_le_trait_slot_9 value = 0 }
+	set_variable = { which = rb_le_trait_slot_10 value = 0 }
+}
+
+rb_le_clear_trait_slots = {
+	clear_variable = rb_le_trait_slot_1
+	clear_variable = rb_le_trait_slot_2
+	clear_variable = rb_le_trait_slot_3
+	clear_variable = rb_le_trait_slot_4
+	clear_variable = rb_le_trait_slot_5
+	clear_variable = rb_le_trait_slot_6
+	clear_variable = rb_le_trait_slot_7
+	clear_variable = rb_le_trait_slot_8
+	clear_variable = rb_le_trait_slot_9
+	clear_variable = rb_le_trait_slot_10
+}
+
+rb_le_scan_level_up_traits = {
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_adaptable = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 1 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_resilient = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 2 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_roamer = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 3 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_roamer_2 = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 4 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_whispering_mind = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 5 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_whispering_mind_2 = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 6 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_whispering_mind_3 = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 7 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_bureaucrat = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 8 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_environmental_engineer = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 9 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_void_tracker = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 10 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_void_tracker_2 = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 11 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_archaeologist = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 12 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_archaeologist_2 = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 13 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_void_hunter = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 14 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_void_hunter_2 = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 15 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_fleet_logistician = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 16 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_engineer = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 17 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_enlister = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 18 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_iron_fist = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 19 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_iron_fist_2 = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 20 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_architectural_interest = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 21 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_righteous = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 22 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_righteous_2 = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 23 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_trade_focus = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 24 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_trade_focus_2 = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 25 }
+		}
+	}
+	set_variable = { which = rb_le_trait_group_size value = 0 }
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_carefree = yes } }
+		change_variable = { which = rb_le_trait_group_size value = 1 }
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_carefree_2 = yes } }
+		change_variable = { which = rb_le_trait_group_size value = 1 }
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_meticulous = yes } }
+		change_variable = { which = rb_le_trait_group_size value = 1 }
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_meticulous_2 = yes } }
+		change_variable = { which = rb_le_trait_group_size value = 1 }
+	}
+	rb_le_fit_trait_group = yes
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_carefree = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 26 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_carefree_2 = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 27 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_meticulous = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 28 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_meticulous_2 = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 29 }
+		}
+	}
+	set_variable = { which = rb_le_trait_group_size value = 0 }
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_custom_AI_assistant = yes } }
+		change_variable = { which = rb_le_trait_group_size value = 1 }
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_sapient_AI_assistant = yes } }
+		change_variable = { which = rb_le_trait_group_size value = 1 }
+	}
+	rb_le_fit_trait_group = yes
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_custom_AI_assistant = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 30 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_sapient_AI_assistant = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 31 }
+		}
+	}
+	set_variable = { which = rb_le_trait_group_size value = 0 }
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_aggressive = yes } }
+		change_variable = { which = rb_le_trait_group_size value = 1 }
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_cautious = yes } }
+		change_variable = { which = rb_le_trait_group_size value = 1 }
+	}
+	rb_le_fit_trait_group = yes
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_aggressive = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 32 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_cautious = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 33 }
+		}
+	}
+	set_variable = { which = rb_le_trait_group_size value = 0 }
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_trickster = yes } }
+		change_variable = { which = rb_le_trait_group_size value = 1 }
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_unyielding = yes } }
+		change_variable = { which = rb_le_trait_group_size value = 1 }
+	}
+	rb_le_fit_trait_group = yes
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_trickster = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 34 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_unyielding = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 35 }
+		}
+	}
+	set_variable = { which = rb_le_trait_group_size value = 0 }
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_butcher = yes } }
+		change_variable = { which = rb_le_trait_group_size value = 1 }
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_restrained = yes } }
+		change_variable = { which = rb_le_trait_group_size value = 1 }
+	}
+	rb_le_fit_trait_group = yes
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_butcher = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 36 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_restrained = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 37 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_trait_ruler_eye_for_talent = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 38 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_trait_ruler_eye_for_talent_2 = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 39 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_politician = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 40 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_trait_ruler_charismatic = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 41 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_trait_ruler_charismatic_2 = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 42 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_principled = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 43 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_principled_2 = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 44 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_trait_ruler_champion_of_the_people = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 45 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_trait_ruler_champion_of_the_people_2 = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 46 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_trait_ruler_feedback_loop = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 47 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_trait_ruler_feedback_loop_2 = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 48 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_spycraft = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 49 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_spycraft_2 = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 50 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_ideologue_authoritarian = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 51 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_ideologue_egalitarian = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 52 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_ideologue_materialist = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 53 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_ideologue_spiritualist = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 54 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_ideologue_militarist = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 55 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_ideologue_pacifist = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 56 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_ideologue_xenophile = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 57 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_ideologue_xenophobe = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 58 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_spark_of_genius = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 59 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_spark_of_genius_2 = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 60 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_planar_theorist = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 61 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_planar_theorist_2 = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 62 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_trait_ruler_frontier_spirit = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 63 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_trait_ruler_fertility_preacher = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 64 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_trait_ruler_industrialist = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 65 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_trait_ruler_industrialist_2 = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 66 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_trait_ruler_space_miner = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 67 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_trait_ruler_warlike = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 68 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_trait_ruler_warlike_2 = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 69 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_skirmisher = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 70 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_fleet_organizer = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 71 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_fleet_organizer_2 = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 72 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_trait_ruler_logistic_understanding = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 73 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_trait_ruler_logistic_understanding_2 = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 74 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_shipwright = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 75 }
+		}
+	}
+	set_variable = { which = rb_le_trait_group_size value = 0 }
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_trait_ruler_corvette_focus = yes } }
+		change_variable = { which = rb_le_trait_group_size value = 1 }
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_trait_ruler_destroyer_focus = yes } }
+		change_variable = { which = rb_le_trait_group_size value = 1 }
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_trait_ruler_cruiser_focus = yes } }
+		change_variable = { which = rb_le_trait_group_size value = 1 }
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_trait_ruler_battleship_focus = yes } }
+		change_variable = { which = rb_le_trait_group_size value = 1 }
+	}
+	rb_le_fit_trait_group = yes
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_trait_ruler_corvette_focus = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 76 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_trait_ruler_destroyer_focus = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 77 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_trait_ruler_cruiser_focus = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 78 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_trait_ruler_battleship_focus = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 79 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_defence_engineer = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 80 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_trait_ruler_home_in_the_sky = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 81 }
+		}
+	}
+	set_variable = { which = rb_le_trait_group_size value = 0 }
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_capitalist = yes } }
+		change_variable = { which = rb_le_trait_group_size value = 1 }
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_capitalist_2 = yes } }
+		change_variable = { which = rb_le_trait_group_size value = 1 }
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_private_mines = yes } }
+		change_variable = { which = rb_le_trait_group_size value = 1 }
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_private_mines_2 = yes } }
+		change_variable = { which = rb_le_trait_group_size value = 1 }
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_homesteader = yes } }
+		change_variable = { which = rb_le_trait_group_size value = 1 }
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_homesteader_2 = yes } }
+		change_variable = { which = rb_le_trait_group_size value = 1 }
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_entrepreneur = yes } }
+		change_variable = { which = rb_le_trait_group_size value = 1 }
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_entrepreneur_2 = yes } }
+		change_variable = { which = rb_le_trait_group_size value = 1 }
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_scrapper = yes } }
+		change_variable = { which = rb_le_trait_group_size value = 1 }
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_scrapper_2 = yes } }
+		change_variable = { which = rb_le_trait_group_size value = 1 }
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_venerated = yes } }
+		change_variable = { which = rb_le_trait_group_size value = 1 }
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_venerated_2 = yes } }
+		change_variable = { which = rb_le_trait_group_size value = 1 }
+	}
+	rb_le_fit_trait_group = yes
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_capitalist = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 82 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_capitalist_2 = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 83 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_private_mines = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 84 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_private_mines_2 = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 85 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_homesteader = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 86 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_homesteader_2 = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 87 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_entrepreneur = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 88 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_entrepreneur_2 = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 89 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_scrapper = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 90 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_scrapper_2 = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 91 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_venerated = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 92 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_venerated_2 = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 93 }
+		}
+	}
+	clear_variable = rb_le_trait_group_size
+	clear_variable = rb_le_trait_group_end
+	clear_variable = rb_le_trait_group_page_end
+}
+
+rb_le_reopen_level_up_traits = {
+	if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { rb_le_has_level_up_traits = yes } }
+		country_event = { id = rb_le.101 }
+	}
+	else_if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { rb_le_has_basic = yes } }
+		country_event = { id = rb_le.100 }
+	}
+	else_if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { OR = { rb_le_has_veteran = yes rb_le_has_destiny = yes rb_le_has_negative = yes } } }
+		country_event = { id = rb_le.31 }
+	}
+	else = { country_event = { id = rb_le.30 } }
+}
+
+rb_le_scan_recruitment_pool_traits = {
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_eager = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 1 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_gifted = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 2 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_gifted_2 = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 3 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_emotional_support_pet = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 4 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_agrarian_upbringing = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 5 }
+		}
+	}
+	set_variable = { which = rb_le_trait_group_size value = 0 }
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_army_veteran = yes } }
+		change_variable = { which = rb_le_trait_group_size value = 1 }
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_retired_fleet_officer = yes } }
+		change_variable = { which = rb_le_trait_group_size value = 1 }
+	}
+	rb_le_fit_trait_group = yes
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_army_veteran = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 6 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_retired_fleet_officer = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 7 }
+		}
+	}
+	clear_variable = rb_le_trait_group_size
+	clear_variable = rb_le_trait_group_end
+	clear_variable = rb_le_trait_group_page_end
+}
+
+rb_le_reopen_recruitment_pool_traits = {
+	if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { rb_le_has_recruitment_pool_traits = yes } }
+		country_event = { id = rb_le.102 }
+	}
+	else_if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { rb_le_has_basic = yes } }
+		country_event = { id = rb_le.100 }
+	}
+	else_if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { OR = { rb_le_has_veteran = yes rb_le_has_destiny = yes rb_le_has_negative = yes } } }
+		country_event = { id = rb_le.31 }
+	}
+	else = { country_event = { id = rb_le.30 } }
+}
+
+rb_le_scan_starting_ruler_only = {
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_buccaneer = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 1 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_buccaneer_2 = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 2 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_buccaneer_3 = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 3 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_trailblazer = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 4 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_trailblazer_2 = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 5 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_trailblazer_3 = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 6 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_treasure_hoarder = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 7 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_treasure_hoarder_2 = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 8 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_treasure_hoarder_3 = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 9 }
+		}
+	}
+}
+
+rb_le_reopen_starting_ruler_only = {
+	if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { rb_le_has_starting_ruler_only = yes } }
+		country_event = { id = rb_le.103 }
+	}
+	else_if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { rb_le_has_basic = yes } }
+		country_event = { id = rb_le.100 }
+	}
+	else_if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { OR = { rb_le_has_veteran = yes rb_le_has_destiny = yes rb_le_has_negative = yes } } }
+		country_event = { id = rb_le.31 }
+	}
+	else = { country_event = { id = rb_le.30 } }
+}
+
+rb_le_scan_genetics_and_cloning = {
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_erudite = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 1 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_trait_leader_genetic_purist = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 2 }
+			rb_le_prepare_tip_trait_leader_genetic_purist = yes
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_has_backup_clone = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 3 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_trait_leader_second_chanced = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 4 }
+		}
+	}
+}
+
+rb_le_reopen_genetics_and_cloning = {
+	if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { rb_le_has_genetics_and_cloning = yes } }
+		country_event = { id = rb_le.105 }
+	}
+	else_if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { rb_le_has_species_and_ascension_traits = yes } }
+		country_event = { id = rb_le.104 }
+	}
+	else_if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { rb_le_has_basic = yes } }
+		country_event = { id = rb_le.100 }
+	}
+	else_if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { OR = { rb_le_has_veteran = yes rb_le_has_destiny = yes rb_le_has_negative = yes } } }
+		country_event = { id = rb_le.31 }
+	}
+	else = { country_event = { id = rb_le.30 } }
+}
+
+rb_le_scan_cybernetics = {
+	set_variable = { which = rb_le_trait_group_size value = 0 }
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_limited_cyborg = yes } }
+		change_variable = { which = rb_le_trait_group_size value = 1 }
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_cyborg = yes } }
+		change_variable = { which = rb_le_trait_group_size value = 1 }
+	}
+	rb_le_fit_trait_group = yes
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_limited_cyborg = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 1 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_cyborg = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 2 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_firewalled = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 3 }
+		}
+	}
+	clear_variable = rb_le_trait_group_size
+	clear_variable = rb_le_trait_group_end
+	clear_variable = rb_le_trait_group_page_end
+}
+
+rb_le_reopen_cybernetics = {
+	if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { rb_le_has_cybernetics = yes } }
+		country_event = { id = rb_le.106 }
+	}
+	else_if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { rb_le_has_species_and_ascension_traits = yes } }
+		country_event = { id = rb_le.104 }
+	}
+	else_if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { rb_le_has_basic = yes } }
+		country_event = { id = rb_le.100 }
+	}
+	else_if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { OR = { rb_le_has_veteran = yes rb_le_has_destiny = yes rb_le_has_negative = yes } } }
+		country_event = { id = rb_le.31 }
+	}
+	else = { country_event = { id = rb_le.30 } }
+}
+
+rb_le_scan_synthetics_and_virtuality = {
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_synthetic = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 1 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_virtual = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 2 }
+		}
+	}
+}
+
+rb_le_reopen_synthetics_and_virtuality = {
+	if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { rb_le_has_synthetics_and_virtuality = yes } }
+		country_event = { id = rb_le.107 }
+	}
+	else_if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { rb_le_has_species_and_ascension_traits = yes } }
+		country_event = { id = rb_le.104 }
+	}
+	else_if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { rb_le_has_basic = yes } }
+		country_event = { id = rb_le.100 }
+	}
+	else_if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { OR = { rb_le_has_veteran = yes rb_le_has_destiny = yes rb_le_has_negative = yes } } }
+		country_event = { id = rb_le.31 }
+	}
+	else = { country_event = { id = rb_le.30 } }
+}
+
+rb_le_scan_psionics = {
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_psionic = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 1 }
+			rb_le_prepare_tip_leader_trait_psionic = yes
+		}
+	}
+}
+
+rb_le_reopen_psionics = {
+	if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { rb_le_has_psionics = yes } }
+		country_event = { id = rb_le.108 }
+	}
+	else_if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { rb_le_has_species_and_ascension_traits = yes } }
+		country_event = { id = rb_le.104 }
+	}
+	else_if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { rb_le_has_basic = yes } }
+		country_event = { id = rb_le.100 }
+	}
+	else_if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { OR = { rb_le_has_veteran = yes rb_le_has_destiny = yes rb_le_has_negative = yes } } }
+		country_event = { id = rb_le.31 }
+	}
+	else = { country_event = { id = rb_le.30 } }
+}
+
+rb_le_scan_under_one_rule = {
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_legendary_leader = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 1 }
+			rb_le_prepare_tip_leader_trait_legendary_leader = yes
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_legendary_offspring = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 2 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_legendary_delusional = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 3 }
+			rb_le_prepare_tip_leader_trait_legendary_delusional = yes
+		}
+	}
+	set_variable = { which = rb_le_trait_group_size value = 0 }
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_legendary_bad_meritocracy = yes } }
+		change_variable = { which = rb_le_trait_group_size value = 1 }
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_legendary_dreamlike = yes } }
+		change_variable = { which = rb_le_trait_group_size value = 1 }
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_legendary_harsh_ruler = yes } }
+		change_variable = { which = rb_le_trait_group_size value = 1 }
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_legendary_hoplofobia = yes } }
+		change_variable = { which = rb_le_trait_group_size value = 1 }
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_legendary_too_open = yes } }
+		change_variable = { which = rb_le_trait_group_size value = 1 }
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_legendary_unfriendly = yes } }
+		change_variable = { which = rb_le_trait_group_size value = 1 }
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_legendary_warmonger = yes } }
+		change_variable = { which = rb_le_trait_group_size value = 1 }
+	}
+	rb_le_fit_trait_group = yes
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_legendary_bad_meritocracy = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 4 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_legendary_dreamlike = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 5 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_legendary_harsh_ruler = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 6 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_legendary_hoplofobia = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 7 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_legendary_too_open = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 8 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_legendary_unfriendly = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 9 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_legendary_warmonger = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 10 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_the_apparatus_luminary = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 11 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_the_cybernetic_luminary = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 12 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_the_synth_luminary = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 13 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_the_genetic_luminary = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 14 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_the_psionic_luminary = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 15 }
+		}
+	}
+	clear_variable = rb_le_trait_group_size
+	clear_variable = rb_le_trait_group_end
+	clear_variable = rb_le_trait_group_page_end
+}
+
+rb_le_reopen_under_one_rule = {
+	if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { rb_le_has_under_one_rule = yes } }
+		country_event = { id = rb_le.110 }
+	}
+	else_if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { rb_le_has_origin_traits = yes } }
+		country_event = { id = rb_le.109 }
+	}
+	else_if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { rb_le_has_basic = yes } }
+		country_event = { id = rb_le.100 }
+	}
+	else_if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { OR = { rb_le_has_veteran = yes rb_le_has_destiny = yes rb_le_has_negative = yes } } }
+		country_event = { id = rb_le.31 }
+	}
+	else = { country_event = { id = rb_le.30 } }
+}
+
+rb_le_scan_fear_of_the_dark = {
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_fotd_commander = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 1 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_fotd_scientist = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 2 }
+		}
+	}
+}
+
+rb_le_reopen_fear_of_the_dark = {
+	if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { rb_le_has_fear_of_the_dark = yes } }
+		country_event = { id = rb_le.111 }
+	}
+	else_if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { rb_le_has_origin_traits = yes } }
+		country_event = { id = rb_le.109 }
+	}
+	else_if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { rb_le_has_basic = yes } }
+		country_event = { id = rb_le.100 }
+	}
+	else_if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { OR = { rb_le_has_veteran = yes rb_le_has_destiny = yes rb_le_has_negative = yes } } }
+		country_event = { id = rb_le.31 }
+	}
+	else = { country_event = { id = rb_le.30 } }
+}
+
+rb_le_scan_golden_generation = {
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_golden_generation = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 1 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_golden_cooperator = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 2 }
+			rb_le_prepare_tip_leader_trait_golden_cooperator = yes
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_golden_exclusivist = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 3 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_elite_alumnus = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 4 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_organ_transplant = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 5 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_spark_of_genius_other_classes = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 6 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_shipwright_scientist = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 7 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_defence_engineer_scientist = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 8 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_fleet_organizer_official = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 9 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_trait_ruler_warlike_all_classes = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 10 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_spycraft_commander = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 11 }
+		}
+	}
+}
+
+rb_le_reopen_golden_generation = {
+	if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { rb_le_has_golden_generation = yes } }
+		country_event = { id = rb_le.112 }
+	}
+	else_if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { rb_le_has_origin_traits = yes } }
+		country_event = { id = rb_le.109 }
+	}
+	else_if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { rb_le_has_basic = yes } }
+		country_event = { id = rb_le.100 }
+	}
+	else_if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { OR = { rb_le_has_veteran = yes rb_le_has_destiny = yes rb_le_has_negative = yes } } }
+		country_event = { id = rb_le.31 }
+	}
+	else = { country_event = { id = rb_le.30 } }
+}
+
+rb_le_scan_clone_army = {
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_clone_army_commander = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 1 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_clone_army_fertile_commander = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 2 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_clone_army_full_commander = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 3 }
+		}
+	}
+}
+
+rb_le_reopen_clone_army = {
+	if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { rb_le_has_clone_army = yes } }
+		country_event = { id = rb_le.113 }
+	}
+	else_if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { rb_le_has_origin_traits = yes } }
+		country_event = { id = rb_le.109 }
+	}
+	else_if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { rb_le_has_basic = yes } }
+		country_event = { id = rb_le.100 }
+	}
+	else_if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { OR = { rb_le_has_veteran = yes rb_le_has_destiny = yes rb_le_has_negative = yes } } }
+		country_event = { id = rb_le.31 }
+	}
+	else = { country_event = { id = rb_le.30 } }
+}
+
+rb_le_scan_storm_chasers = {
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_storm_rider_commander = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 1 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_storm_rider_official = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 2 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_storm_rider_scientist = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 3 }
+		}
+	}
+}
+
+rb_le_reopen_storm_chasers = {
+	if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { rb_le_has_storm_chasers = yes } }
+		country_event = { id = rb_le.114 }
+	}
+	else_if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { rb_le_has_origin_traits = yes } }
+		country_event = { id = rb_le.109 }
+	}
+	else_if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { rb_le_has_basic = yes } }
+		country_event = { id = rb_le.100 }
+	}
+	else_if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { OR = { rb_le_has_veteran = yes rb_le_has_destiny = yes rb_le_has_negative = yes } } }
+		country_event = { id = rb_le.31 }
+	}
+	else = { country_event = { id = rb_le.30 } }
+}
+
+rb_le_scan_scion = {
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_ancient_knowledge = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 1 }
+		}
+	}
+}
+
+rb_le_reopen_scion = {
+	if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { rb_le_has_scion = yes } }
+		country_event = { id = rb_le.115 }
+	}
+	else_if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { rb_le_has_origin_traits = yes } }
+		country_event = { id = rb_le.109 }
+	}
+	else_if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { rb_le_has_basic = yes } }
+		country_event = { id = rb_le.100 }
+	}
+	else_if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { OR = { rb_le_has_veteran = yes rb_le_has_destiny = yes rb_le_has_negative = yes } } }
+		country_event = { id = rb_le.31 }
+	}
+	else = { country_event = { id = rb_le.30 } }
+}
+
+rb_le_scan_hard_reset = {
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_unplugged_cybernetic_positives_1 = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 1 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_unplugged_cybernetic_positives_2 = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 2 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_unplugged_cybernetic_positives_3 = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 3 }
+		}
+	}
+}
+
+rb_le_reopen_hard_reset = {
+	if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { rb_le_has_hard_reset = yes } }
+		country_event = { id = rb_le.116 }
+	}
+	else_if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { rb_le_has_origin_traits = yes } }
+		country_event = { id = rb_le.109 }
+	}
+	else_if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { rb_le_has_basic = yes } }
+		country_event = { id = rb_le.100 }
+	}
+	else_if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { OR = { rb_le_has_veteran = yes rb_le_has_destiny = yes rb_le_has_negative = yes } } }
+		country_event = { id = rb_le.31 }
+	}
+	else = { country_event = { id = rb_le.30 } }
+}
+
+rb_le_scan_cybernetic_creed = {
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_ritualistic_implants_cyborg = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 1 }
+		}
+	}
+}
+
+rb_le_reopen_cybernetic_creed = {
+	if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { rb_le_has_cybernetic_creed = yes } }
+		country_event = { id = rb_le.117 }
+	}
+	else_if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { rb_le_has_origin_traits = yes } }
+		country_event = { id = rb_le.109 }
+	}
+	else_if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { rb_le_has_basic = yes } }
+		country_event = { id = rb_le.100 }
+	}
+	else_if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { OR = { rb_le_has_veteran = yes rb_le_has_destiny = yes rb_le_has_negative = yes } } }
+		country_event = { id = rb_le.31 }
+	}
+	else = { country_event = { id = rb_le.30 } }
+}
+
+rb_le_scan_synthetic_fertility = {
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_robotic_surrogate = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 1 }
+		}
+	}
+}
+
+rb_le_reopen_synthetic_fertility = {
+	if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { rb_le_has_synthetic_fertility = yes } }
+		country_event = { id = rb_le.118 }
+	}
+	else_if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { rb_le_has_origin_traits = yes } }
+		country_event = { id = rb_le.109 }
+	}
+	else_if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { rb_le_has_basic = yes } }
+		country_event = { id = rb_le.100 }
+	}
+	else_if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { OR = { rb_le_has_veteran = yes rb_le_has_destiny = yes rb_le_has_negative = yes } } }
+		country_event = { id = rb_le.31 }
+	}
+	else = { country_event = { id = rb_le.30 } }
+}
+
+rb_le_scan_shroud_forged = {
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_guided = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 1 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_shroud_prophet = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 2 }
+		}
+	}
+}
+
+rb_le_reopen_shroud_forged = {
+	if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { rb_le_has_shroud_forged = yes } }
+		country_event = { id = rb_le.119 }
+	}
+	else_if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { rb_le_has_origin_traits = yes } }
+		country_event = { id = rb_le.109 }
+	}
+	else_if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { rb_le_has_basic = yes } }
+		country_event = { id = rb_le.100 }
+	}
+	else_if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { OR = { rb_le_has_veteran = yes rb_le_has_destiny = yes rb_le_has_negative = yes } } }
+		country_event = { id = rb_le.31 }
+	}
+	else = { country_event = { id = rb_le.30 } }
+}
+
+rb_le_scan_rulers_and_heirs = {
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_ruler_hive_mind = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 1 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_ruler_machine_intelligence = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 2 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_trait_imperial_heir = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 3 }
+			rb_le_prepare_tip_trait_imperial_heir = yes
+		}
+	}
+}
+
+rb_le_reopen_rulers_and_heirs = {
+	if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { rb_le_has_rulers_and_heirs = yes } }
+		country_event = { id = rb_le.121 }
+	}
+	else_if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { rb_le_has_empire_and_position_traits = yes } }
+		country_event = { id = rb_le.120 }
+	}
+	else_if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { rb_le_has_basic = yes } }
+		country_event = { id = rb_le.100 }
+	}
+	else_if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { OR = { rb_le_has_veteran = yes rb_le_has_destiny = yes rb_le_has_negative = yes } } }
+		country_event = { id = rb_le.31 }
+	}
+	else = { country_event = { id = rb_le.30 } }
+}
+
+rb_le_scan_specialist_subjects = {
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_bulwark_retaliator = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 1 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_bulwark_sentinel = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 2 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_bulwark_watcher = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 3 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_prospectorium_extractor = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 4 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_prospectorium_optimizer = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 5 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_prospectorium_refiner = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 6 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_scholarium_explorer = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 7 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_scholarium_investigator = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 8 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_scholarium_observer = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 9 }
+		}
+	}
+}
+
+rb_le_reopen_specialist_subjects = {
+	if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { rb_le_has_specialist_subjects = yes } }
+		country_event = { id = rb_le.122 }
+	}
+	else_if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { rb_le_has_empire_and_position_traits = yes } }
+		country_event = { id = rb_le.120 }
+	}
+	else_if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { rb_le_has_basic = yes } }
+		country_event = { id = rb_le.100 }
+	}
+	else_if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { OR = { rb_le_has_veteran = yes rb_le_has_destiny = yes rb_le_has_negative = yes } } }
+		country_event = { id = rb_le.31 }
+	}
+	else = { country_event = { id = rb_le.30 } }
+}
+
+rb_le_scan_cultural_envoys = {
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_cultural_envoy_negotiator = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 1 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_cultural_envoy_persuasive_luminary = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 2 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_cultural_envoy_indoctrinator = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 3 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_cultural_envoy_zealot = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 4 }
+		}
+	}
+}
+
+rb_le_reopen_cultural_envoys = {
+	if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { rb_le_has_cultural_envoys = yes } }
+		country_event = { id = rb_le.123 }
+	}
+	else_if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { rb_le_has_empire_and_position_traits = yes } }
+		country_event = { id = rb_le.120 }
+	}
+	else_if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { rb_le_has_basic = yes } }
+		country_event = { id = rb_le.100 }
+	}
+	else_if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { OR = { rb_le_has_veteran = yes rb_le_has_destiny = yes rb_le_has_negative = yes } } }
+		country_event = { id = rb_le.31 }
+	}
+	else = { country_event = { id = rb_le.30 } }
+}
+
+rb_le_scan_paladins = {
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_paladin = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 1 }
+			rb_le_prepare_tip_leader_trait_paladin = yes
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_paladin_knight = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 2 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_paladin_spearhead = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 3 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_paladin_ambusher = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 4 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_paladin_ace = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 5 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_paladin_defender = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 6 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_paladin_strategist = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 7 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_paladin_logistician = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 8 }
+		}
+	}
+}
+
+rb_le_reopen_paladins = {
+	if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { rb_le_has_paladins = yes } }
+		country_event = { id = rb_le.124 }
+	}
+	else_if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { rb_le_has_empire_and_position_traits = yes } }
+		country_event = { id = rb_le.120 }
+	}
+	else_if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { rb_le_has_basic = yes } }
+		country_event = { id = rb_le.100 }
+	}
+	else_if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { OR = { rb_le_has_veteran = yes rb_le_has_destiny = yes rb_le_has_negative = yes } } }
+		country_event = { id = rb_le.31 }
+	}
+	else = { country_event = { id = rb_le.30 } }
+}
+
+rb_le_scan_the_shroud = {
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_shroud_age = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 1 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_shroud_warped = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 2 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_shroudshaper = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 3 }
+			rb_le_prepare_tip_leader_trait_shroudshaper = yes
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_chosen = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 4 }
+			rb_le_prepare_tip_leader_trait_chosen = yes
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_composer_chosen = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 5 }
+			rb_le_prepare_tip_leader_trait_composer_chosen = yes
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_cradle_chosen = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 6 }
+			rb_le_prepare_tip_leader_trait_cradle_chosen = yes
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_eater_chosen = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 7 }
+			rb_le_prepare_tip_leader_trait_eater_chosen = yes
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_instrument_chosen = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 8 }
+			rb_le_prepare_tip_leader_trait_instrument_chosen = yes
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_whisperers_chosen = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 9 }
+			rb_le_prepare_tip_leader_trait_whisperers_chosen = yes
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_admiral_mind_wipe_01 = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 10 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_admiral_mind_wipe_02 = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 11 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_gestalt_trait_commander_mind_wipe_01 = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 12 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_gestalt_trait_commander_mind_wipe_02 = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 13 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_general_mind_wipe_01 = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 14 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_general_mind_wipe_02 = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 15 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_gestalt_trait_general_mind_wipe_01 = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 16 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_gestalt_trait_general_mind_wipe_02 = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 17 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_scientist_mind_wipe_01 = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 18 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_scientist_mind_wipe_02 = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 19 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_gestalt_trait_scientist_mind_wipe_02 = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 20 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_ruler_mind_wipe_01 = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 21 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_ruler_mind_wipe_02 = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 22 }
+		}
+	}
+}
+
+rb_le_reopen_the_shroud = {
+	if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { rb_le_has_the_shroud = yes } }
+		country_event = { id = rb_le.126 }
+	}
+	else_if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { rb_le_has_event_traits = yes } }
+		country_event = { id = rb_le.125 }
+	}
+	else_if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { rb_le_has_basic = yes } }
+		country_event = { id = rb_le.100 }
+	}
+	else_if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { OR = { rb_le_has_veteran = yes rb_le_has_destiny = yes rb_le_has_negative = yes } } }
+		country_event = { id = rb_le.31 }
+	}
+	else = { country_event = { id = rb_le.30 } }
+}
+
+rb_le_scan_anomalies_and_exploration = {
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_altered_metabolism = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 1 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_brainslug = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 2 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_intemporal = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 3 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_percussive_maintainer = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 4 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_towel = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 5 }
+		}
+	}
+}
+
+rb_le_reopen_anomalies_and_exploration = {
+	if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { rb_le_has_anomalies_and_exploration = yes } }
+		country_event = { id = rb_le.127 }
+	}
+	else_if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { rb_le_has_event_traits = yes } }
+		country_event = { id = rb_le.125 }
+	}
+	else_if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { rb_le_has_basic = yes } }
+		country_event = { id = rb_le.100 }
+	}
+	else_if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { OR = { rb_le_has_veteran = yes rb_le_has_destiny = yes rb_le_has_negative = yes } } }
+		country_event = { id = rb_le.31 }
+	}
+	else = { country_event = { id = rb_le.30 } }
+}
+
+rb_le_scan_astral_rifts = {
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_rift_warped = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 1 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_sanitary_drone = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 2 }
+		}
+	}
+}
+
+rb_le_reopen_astral_rifts = {
+	if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { rb_le_has_astral_rifts = yes } }
+		country_event = { id = rb_le.128 }
+	}
+	else_if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { rb_le_has_event_traits = yes } }
+		country_event = { id = rb_le.125 }
+	}
+	else_if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { rb_le_has_basic = yes } }
+		country_event = { id = rb_le.100 }
+	}
+	else_if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { OR = { rb_le_has_veteran = yes rb_le_has_destiny = yes rb_le_has_negative = yes } } }
+		country_event = { id = rb_le.31 }
+	}
+	else = { country_event = { id = rb_le.30 } }
+}
+
+rb_le_scan_leviathans = {
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_dragonslayer = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 1 }
+		}
+	}
+}
+
+rb_le_reopen_leviathans = {
+	if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { rb_le_has_leviathans = yes } }
+		country_event = { id = rb_le.129 }
+	}
+	else_if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { rb_le_has_event_traits = yes } }
+		country_event = { id = rb_le.125 }
+	}
+	else_if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { rb_le_has_basic = yes } }
+		country_event = { id = rb_le.100 }
+	}
+	else_if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { OR = { rb_le_has_veteran = yes rb_le_has_destiny = yes rb_le_has_negative = yes } } }
+		country_event = { id = rb_le.31 }
+	}
+	else = { country_event = { id = rb_le.30 } }
+}
+
+rb_le_scan_arkship_adventures = {
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_circuit_champion = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 1 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_sable_pilot = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 2 }
+		}
+	}
+}
+
+rb_le_reopen_arkship_adventures = {
+	if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { rb_le_has_arkship_adventures = yes } }
+		country_event = { id = rb_le.130 }
+	}
+	else_if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { rb_le_has_event_traits = yes } }
+		country_event = { id = rb_le.125 }
+	}
+	else_if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { rb_le_has_basic = yes } }
+		country_event = { id = rb_le.100 }
+	}
+	else_if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { OR = { rb_le_has_veteran = yes rb_le_has_destiny = yes rb_le_has_negative = yes } } }
+		country_event = { id = rb_le.31 }
+	}
+	else = { country_event = { id = rb_le.30 } }
+}
+
+rb_le_scan_other_story_chains = {
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_caravan_counter = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 1 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_preftl_haggler = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 2 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_intellectual = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 3 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_zealot = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 4 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_plague_hardened = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 5 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_foredoomed_to_a_rendezvous = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 6 }
+		}
+	}
+}
+
+rb_le_reopen_other_story_chains = {
+	if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { rb_le_has_other_story_chains = yes } }
+		country_event = { id = rb_le.131 }
+	}
+	else_if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { rb_le_has_event_traits = yes } }
+		country_event = { id = rb_le.125 }
+	}
+	else_if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { rb_le_has_basic = yes } }
+		country_event = { id = rb_le.100 }
+	}
+	else_if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { OR = { rb_le_has_veteran = yes rb_le_has_destiny = yes rb_le_has_negative = yes } } }
+		country_event = { id = rb_le.31 }
+	}
+	else = { country_event = { id = rb_le.30 } }
+}
+
+rb_le_scan_unique_traits = {
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_gorky = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 1 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_governor_gray = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 2 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_governor_oracle = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 3 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_governor_psionic_communion = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 4 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_legendary_ancestors_knowledge = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 5 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_legendary_far_from_home = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 6 }
+		}
+	}
+}
+
+rb_le_reopen_unique_traits = {
+	if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { rb_le_has_unique_traits = yes } }
+		country_event = { id = rb_le.133 }
+	}
+	else_if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { rb_le_has_special_leader_traits = yes } }
+		country_event = { id = rb_le.132 }
+	}
+	else_if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { rb_le_has_basic = yes } }
+		country_event = { id = rb_le.100 }
+	}
+	else_if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { OR = { rb_le_has_veteran = yes rb_le_has_destiny = yes rb_le_has_negative = yes } } }
+		country_event = { id = rb_le.31 }
+	}
+	else = { country_event = { id = rb_le.30 } }
+}
+
+rb_le_scan_enclaves_and_caravaneers = {
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_curator = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 1 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_shroudwalker = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 2 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_master_salvager = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 3 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_waste_management_specialist = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 4 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_mercenary_warrior = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 5 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_muutagan_liaison = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 6 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_riggan_liaison = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 7 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_xuracorp_liaison = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 8 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_nuumismatic_priest = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 9 }
+		}
+	}
+}
+
+rb_le_reopen_enclaves_and_caravaneers = {
+	if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { rb_le_has_enclaves_and_caravaneers = yes } }
+		country_event = { id = rb_le.134 }
+	}
+	else_if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { rb_le_has_special_leader_traits = yes } }
+		country_event = { id = rb_le.132 }
+	}
+	else_if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { rb_le_has_basic = yes } }
+		country_event = { id = rb_le.100 }
+	}
+	else_if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { OR = { rb_le_has_veteran = yes rb_le_has_destiny = yes rb_le_has_negative = yes } } }
+		country_event = { id = rb_le.31 }
+	}
+	else = { country_event = { id = rb_le.30 } }
+}
+
+rb_le_scan_crises_and_special_factions = {
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_ruler_great_khan = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 1 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_sentinel = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 2 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_cybrex = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 3 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_dimensional_stutter = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 4 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_ethereal = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 5 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_void_swimmer = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 6 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_hive_affinity = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 7 }
+		}
+	}
+}
+
+rb_le_reopen_crises_and_special_factions = {
+	if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { rb_le_has_crises_and_special_factions = yes } }
+		country_event = { id = rb_le.135 }
+	}
+	else_if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { rb_le_has_special_leader_traits = yes } }
+		country_event = { id = rb_le.132 }
+	}
+	else_if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { rb_le_has_basic = yes } }
+		country_event = { id = rb_le.100 }
+	}
+	else_if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { OR = { rb_le_has_veteran = yes rb_le_has_destiny = yes rb_le_has_negative = yes } } }
+		country_event = { id = rb_le.31 }
+	}
+	else = { country_event = { id = rb_le.30 } }
+}
+
+rb_le_scan_special_traits = {
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_inspired_surveyor = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 1 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_inspired_archaeologist = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 2 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_inspired_researcher = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 3 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_enclave_trader = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 4 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_gestalt_trait_ruler_mind_wipe_01 = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 5 }
+		}
+	}
+	if = {
+		limit = { event_target:rb_le_selected_leader = { rb_le_can_gestalt_trait_ruler_mind_wipe_02 = yes } }
+		change_variable = { which = rb_le_trait_count value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rb_le_trait_count value >= rb_le_trait_start_at }
+				check_variable = { which = rb_le_trait_count value <= rb_le_trait_end_at }
+			}
+			change_variable = { which = rb_le_trait_slot value = 1 }
+			rb_le_store_trait_index = { INDEX = 6 }
+		}
+	}
+}
+
+rb_le_reopen_special_traits = {
+	if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { rb_le_has_special_traits = yes } }
+		country_event = { id = rb_le.136 }
+	}
+	else_if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { rb_le_has_basic = yes } }
+		country_event = { id = rb_le.100 }
+	}
+	else_if = {
+		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { OR = { rb_le_has_veteran = yes rb_le_has_destiny = yes rb_le_has_negative = yes } } }
+		country_event = { id = rb_le.31 }
+	}
+	else = { country_event = { id = rb_le.30 } }
+}

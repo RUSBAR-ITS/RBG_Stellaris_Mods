@@ -29,6 +29,7 @@ if __name__ == "__main__":
     parser.add_argument("--game", type=Path, default=Path("E:/SteamLibrary/steamapps/common/Stellaris"))
     parser.add_argument("--inputs", type=Path, required=True)
     parser.add_argument("--mod", type=Path, default=MOD)
+    parser.add_argument("--trait-icon-size", type=int, choices=(24, 43), default=24)
     args = parser.parse_args()
     from inputs import GameData
     game = GameData(args.inputs, args.game)
@@ -415,7 +416,7 @@ def check_removal(definitions):
         assert scalar(one(destination, "country_event").items, "id") == ("rb_le.32" if held else "rb_le.30")
 
 
-def check_icons(keys):
+def check_icons(keys, icon_size=24):
     ru, en = labels("russian"), labels("english")
     assert ru.keys() == en.keys()
     assert {k[10:] for k in ru if k.startswith("rb_le_row_")} == keys
@@ -425,7 +426,7 @@ def check_icons(keys):
         key = scalar(sprite.items, "name").removeprefix("GFX_text_")
         path = MOD / scalar(sprite.items, "texturefile")
         with Image.open(path) as img:
-            assert img.format == "DDS" and img.size == (24, 24) and img.convert("RGBA").getbbox(), path
+            assert img.format == "DDS" and img.size == (icon_size, icon_size) and img.convert("RGBA").getbbox(), path
         assert key not in sprites
         sprites[key] = path
     present = {s for text in ru.values() for s in re.findall(r"£(\w+)£", text)}
@@ -888,7 +889,7 @@ if __name__ == "__main__":
     check_events(catalog, definitions, game)
     all_traits = leader_trait_fields(game)
     check_removal(all_traits)
-    images = check_icons(all_traits.keys())
+    images = check_icons(all_traits.keys(), args.trait_icon_size)
     definitions = {k: {f: (v,p) for f,v,p in d} for k,d in all_traits.items()}
     veterans = Veterans(definitions, game)
     check_veterans(veterans)

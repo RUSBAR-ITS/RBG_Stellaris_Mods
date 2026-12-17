@@ -53,15 +53,17 @@ def copy_authored(target):
     (target / descriptor).write_bytes(raw)
 
 
-def component(which, action, game, inputs, target):
+def component(which, action, game, inputs, target, trait_icon_size=24):
     command = [sys.executable, "-B", str(HERE.parent / COMPONENTS[which] / (action + ".py")),
                "--game", str(game), "--mod", str(target)]
     command.extend(["--inputs", str(inputs)])
+    if which == "traits":
+        command.extend(["--trait-icon-size", str(trait_icon_size)])
     result = subprocess.run(command, text=True, capture_output=True, errors="replace")
     return {"ok": result.returncode == 0, "message": (result.stdout + result.stderr).strip()}
 
 
-def run(game, work, replay=None, baseline=None, verify=True):
+def run(game, work, replay=None, baseline=None, verify=True, trait_icon_size=24):
     work.mkdir(parents=True, exist_ok=False)
     inputs = replay or work / "inputs"
     if replay is None:
@@ -75,14 +77,14 @@ def run(game, work, replay=None, baseline=None, verify=True):
     copy_authored(target)
     checks = {}
     for which in COMPONENTS:
-        checks[which] = component(which, "build", game, inputs, target)
+        checks[which] = component(which, "build", game, inputs, target, trait_icon_size)
         if not checks[which]["ok"]:
             review["review"].append({"reason": "Generation failed", "component": which,
                                      "source": COMPONENTS[which], "items": [checks[which]["message"]]})
     if verify:
         for which in COMPONENTS:
             if checks[which]["ok"]:
-                checks[which + " checks"] = component(which, "verify", game, inputs, target)
+                checks[which + " checks"] = component(which, "verify", game, inputs, target, trait_icon_size)
         if all(checks[which]["ok"] for which in COMPONENTS):
             try:
                 checks["package"] = {"ok": True, "message": verify_package(data, target)}
@@ -122,9 +124,12 @@ if __name__ == "__main__":
     cli.add_argument("--work", type=Path)
     cli.add_argument("--from-json", type=Path)
     cli.add_argument("--baseline", type=Path)
+    cli.add_argument("--trait-icon-size", type=int, choices=(24, 43), default=24,
+                     help="Render and verify trait icons in pixels (24 for regular, 43 for Proper 4K UI)")
     args = cli.parse_args()
-    workspace = (args.work or ROOT / "TMP/RB_LE" / datetime.now().strftime("build_%Y%m%d_%H%M%S_%f")).resolve()
-    if not workspace.is_relative_to(ROOT / "TMP/RB_LE"):
-        cli.error("--work must be a fresh directory under TMP/RB_LE")
-    result = run(args.game.resolve(), workspace, args.from_json, args.baseline)
+    base = ROOT / "TMP" / ("RB_LE_4K" if args.trait_icon_size == 43 else "RB_LE")
+    workspace = (args.work or base / datetime.now().strftime("build_%Y%m%d_%H%M%S_%f")).resolve()
+    if not workspace.is_relative_to(base):
+        cli.error(f"--work must be a fresh directory under {base}")
+    result = run(args.game.resolve(), workspace, args.from_json, args.baseline, trait_icon_size=args.trait_icon_size)
     sys.exit(2 if result["status"] == "incomplete" else 0)

@@ -199,11 +199,11 @@ def branch_outputs(catalog, preparations, branch, number):
             f"common/scripted_triggers/rb_le_{branch}_traits.txt": rules}
 
 
-def build(game):
+def build(game, icon_size=24):
     defs = basic_traits(game)
     catalog = Catalog(defs, game)
     files = {}
-    icons = TraitIcons(game, files)
+    icons = TraitIcons(game, files, icon_size)
     loc = localization_keys(game)
     shared = {}
     events = ["namespace = rb_le"]
@@ -346,9 +346,12 @@ def main():
     parser.add_argument("--check", action="store_true")
     parser.add_argument("--inputs", type=Path, required=True)
     parser.add_argument("--mod", type=Path, default=MOD)
+    parser.add_argument("--trait-icon-size", type=int, choices=(24, 43), default=24)
     args = parser.parse_args()
+    if args.trait_icon_size == 43 and args.mod.resolve() == MOD.resolve():
+        parser.error("Use --mod with a separate 4K candidate directory")
     from inputs import GameData
-    files = build(GameData(args.inputs, args.game))
+    files = build(GameData(args.inputs, args.game), args.trait_icon_size)
     for relative, data in files.items():
         path = args.mod / relative
         if args.check:

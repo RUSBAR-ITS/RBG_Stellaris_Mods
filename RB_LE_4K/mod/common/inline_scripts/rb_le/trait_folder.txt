@@ -1,0 +1,11 @@
+option = {
+	name = $LABEL$
+	trigger = {
+		rb_le_has_selected = yes
+		check_variable = { which = rb_le_trait_slot_$SLOT$ value = 1 }
+	}
+	hidden_effect = {
+		set_variable = { which = rb_le_trait_page value = 1 }
+		country_event = { id = $EVENT$ }
+	}
+}

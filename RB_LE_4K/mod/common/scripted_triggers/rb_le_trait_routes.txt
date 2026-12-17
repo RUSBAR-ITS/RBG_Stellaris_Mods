@@ -1,0 +1,66 @@
+# Leader scope. Each alternative represents a present-day recipient and grant route.
+rb_le_backup_clone_route = {
+	OR = {
+		leader_can_have_backup_clone = yes
+		AND = {
+			is_gestalt_node = no
+			NOT = { has_leader_flag = ignore_country_clone_pulse }
+			owner = { is_cloning_authority = yes has_cloning_biochemical_composure_tradition = yes }
+		}
+		AND = {
+			is_ruler = no
+			NOT = { has_leader_flag = renowned_leader }
+			owner = {
+				NOR = { has_origin = origin_legendary_leader has_origin = origin_clone_army }
+				any_situation = {
+					OR = { is_situation_type = genetic_ascension_situation is_situation_type = genetic_ascension_situation_hive }
+					has_situation_flag = cloning_approach_selected
+				}
+			}
+		}
+		AND = {
+			has_trait = leader_trait_golden_generation
+			owner = {
+				has_origin = origin_golden_generation
+				has_genetic_stage_3_tradition = no
+				is_cloning_authority = no
+				resource_stockpile_compare = { resource = energy value >= 2000 }
+				OR = {
+					NOR = { is_dictatorial_authority = yes is_imperial_authority = yes }
+					ruler = { NOT = { has_trait = leader_trait_golden_generation } }
+					event_target:rb_le_selected_leader = { is_ruler = yes }
+				}
+			}
+		}
+	}
+}
+
+rb_le_synthetic_route = {
+	OR = {
+		AND = {
+			OR = { is_leader_tier = leader_tier_default has_leader_flag = leader_golden_generation }
+			has_any_chosen_one_leader_trait = no
+			species = { NOT = { has_trait = trait_robot_psionic } has_virtual_species_trait = no }
+			owner = {
+				NOT = { has_country_flag = driven_cybernetics }
+				OR = { has_country_flag = synthetic_empire has_tradition = tr_synthetics_finish has_tradition = tr_modularity_finish }
+			}
+		}
+		AND = {
+			is_leader_tier = leader_tier_default
+			species = { has_trait = trait_machine_unit }
+			owner = { is_machine_empire = yes has_tradition = tr_synthetics_finish }
+		}
+		AND = {
+			owner = {
+				has_origin = origin_synthetic_fertility
+				has_technology = tech_synthetic_workers
+				any_situation = { is_situation_type = situation_synthetic_fertility_synthesization }
+			}
+			OR = {
+				has_trait = leader_trait_robotic_surrogate
+				AND = { is_ruler = yes NOT = { has_trait = leader_trait_intemporal } }
+			}
+		}
+	}
+}

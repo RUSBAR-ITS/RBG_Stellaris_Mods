@@ -9,6 +9,8 @@
 
 The full build supplies definition and localisation JSON and a separate candidate directory. JSON rules define placement, eligibility and order. Vanilla definitions supply classes, rank chains, opposites and icon layers. Identical stacks share a texture. [Running the build](../RB_LE_Build_Support/README_EN.md)
 
+The [4K build](../RB_LE_Build_Support/README_EN.md#trait-icons-for-4k) passes `--trait-icon-size 43`. The compositor combines the original layers on the shared 40 × 40 canvas and resizes once to 43 × 43. When calling `build.py` and `verify.py` directly, pass the same size and a separate `--mod` directory to both. Without a size argument both commands expect 24 × 24.
+
 ## Verification
 
 `negative.py` reads family order from `rules/negative.json` and reconciles it with vanilla IDs and rank chains. Verification covers classes and ranks per family, direct opposites and special recipients. [Negative trait catalog](../../docs/RB_LE/NEGATIVE_TRAIT_MENU_REQUIREMENTS_4_6_1_EN.md)

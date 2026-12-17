@@ -1,0 +1,88 @@
+namespace = pce
+
+carrier_event = {
+	id = pce.1
+	title = pce_menu_title
+	desc = pce_main_desc
+	picture = GFX_evt_pce_capacity_extension
+	show_sound = event_administrative_work
+	is_triggered_only = yes
+	trigger = { pce_valid_session = yes }
+	immediate = {
+		if = { limit = { pce_has_capacity = yes } pce_reconcile_features = yes }
+	}
+
+	option = {
+		name = pce_open_add
+		hidden_effect = {
+			if = { limit = { pce_valid_session = yes } carrier_event = { id = pce.2 } }
+		}
+	}
+	option = {
+		name = pce_open_remove
+		trigger = { pce_has_capacity = yes }
+		hidden_effect = {
+			if = { limit = { pce_valid_session = yes } carrier_event = { id = pce.3 } }
+		}
+	}
+	option = { name = EXIT }
+}
+
+carrier_event = {
+	id = pce.2
+	title = pce_open_add
+	desc = pce_add_desc
+	picture = GFX_evt_pce_capacity_extension
+	show_sound = event_administrative_work
+	is_triggered_only = yes
+	trigger = { pce_valid_session = yes }
+	immediate = {
+		if = { limit = { pce_has_capacity = yes } pce_reconcile_features = yes }
+	}
+
+	inline_script = { script = pce/amounts OP = add INCREASE = yes SCREEN = pce.2 }
+	option = {
+		name = BACK
+		hidden_effect = {
+			if = { limit = { pce_valid_session = yes } carrier_event = { id = pce.1 } }
+		}
+	}
+	option = { name = EXIT }
+}
+
+carrier_event = {
+	id = pce.3
+	title = pce_open_remove
+	desc = pce_remove_desc
+	picture = GFX_evt_pce_capacity_extension
+	show_sound = event_administrative_work
+	is_triggered_only = yes
+	trigger = { pce_valid_session = yes }
+	immediate = {
+		if = { limit = { pce_has_capacity = yes } pce_reconcile_features = yes }
+	}
+
+	inline_script = { script = pce/amounts OP = remove INCREASE = no SCREEN = pce.3 }
+	option = {
+		name = pce_remove_all
+		trigger = { pce_valid_session = yes pce_has_capacity = yes }
+		custom_tooltip_with_params = {
+			description = pce_remove_tt
+			description_parameters = { RESULT = pce_result_zero }
+		}
+		hidden_effect = {
+			if = {
+				limit = { pce_valid_session = yes }
+				pce_apply_change = { OP = remove INCREASE = no AMOUNT = pce_extra_districts }
+				carrier_event = { id = pce.1 }
+			}
+		}
+	}
+	option = {
+		name = BACK
+		hidden_effect = {
+			if = { limit = { pce_valid_session = yes } carrier_event = { id = pce.1 } }
+		}
+	}
+	option = { name = EXIT }
+}

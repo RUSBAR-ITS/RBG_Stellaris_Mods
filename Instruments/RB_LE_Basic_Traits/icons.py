@@ -10,9 +10,10 @@ from vanilla import Assignment, Block, Scalar, layers, nodes
 
 
 class TraitIcons:
-    def __init__(self, game, files):
+    def __init__(self, game, files, size=24):
         self.game = game
         self.files = files
+        self.size = size
         self.sprites = {}
         for path in [*game.files("interface/icons/traits"), "interface/leaders.gfx"]:
             for group in game.nodes(path):
@@ -58,7 +59,7 @@ class TraitIcons:
         for sprite, tint in stack:
             img = self.texture(sprite, tint)
             canvas.alpha_composite(img, ((40-img.width)//2, (40-img.height)//2))
-        img = canvas.resize((24, 24), Image.Resampling.LANCZOS)
+        img = canvas.resize((self.size, self.size), Image.Resampling.LANCZOS)
         assert img.getbbox(), name
         stream = io.BytesIO()
         img.save(stream, format="DDS")

@@ -1,0 +1,27 @@
+decision_cdpd_open_editor = {
+	owned_planets_only = no
+	sound = event_administrative_work
+	icon = decision_cdpd_editor
+	enactment_time = 0
+	resources = { category = decisions }
+
+	potential = {
+		from = { is_ai = no }
+		cdpd_target_in_borders = { COUNTRY = from }
+	}
+	allow = { from = { NOT = { has_country_flag = cdpd_session_open } } }
+	effect = {
+		custom_tooltip = cdpd_open_editor_effect
+		hidden_effect = {
+			if = {
+				limit = {
+					from = { is_ai = no NOT = { has_country_flag = cdpd_session_open } }
+					cdpd_target_in_borders = { COUNTRY = from }
+				}
+				save_event_target_as = cdpd_target
+				from = { country_event = { id = CDPD.1 } }
+			}
+		}
+	}
+	ai_weight = { weight = 0 }
+}
