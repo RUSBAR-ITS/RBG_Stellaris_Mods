@@ -1,0 +1,1294 @@
+@rbg_ess_4k_side_view_list_width = 774
+guiTypes = {
+	containerWindowType = {
+		name = "starbase_view"
+		size = { width = 1782 height = 1584 }
+		position = { x = 81 y = -164 }
+		if_scaled_resolution = {
+			min_width = 4608
+			position = { x = 99 y = -164 }
+		}
+		orientation = lower_left
+		origo = lower_left
+		moveable = yes
+		clipping = no
+		show_sound = "select_starbase"
+		background = {
+			name = "starbase_bg"
+			quadTextureSprite = "GFX_tile_large_center_bg"
+			pdx_tooltip = "UIO_MOVEABLE_WINDOW"
+		}
+		containerWindowType = {
+			name = "planet_view_module_spaceport_portrait"
+			size = { width = 1188 height = 266 }
+			position = { x = 0 y = 247 }
+			orientation = center_up
+			origo = center_up
+			clipping = no
+			iconType = {
+				name = "spaceport_portrait_portrait"
+				spriteType = "GFX_starbase_background"
+				position = { x = 0 y = 0 }
+				orientation = center_up
+				centerPosition = yes
+				alwaysTransparent = yes
+			}
+			iconType = {
+				name = "black_frame"
+				spriteType = "GFX_planetview_black_frame"
+				position = { x = 0 y = 0 }
+				orientation = center_up
+				centerPosition = yes
+				alwaysTransparent = yes
+			}
+			iconType = {
+				name = "stripes_1"
+				spriteType = "GFX_planetview_stripes_1"
+				position = { x = 0 y = 0 }
+				orientation = center_up
+				centerPosition = yes
+				alwaysTransparent = yes
+			}
+			iconType = {
+				name = "city_frame"
+				spriteType = "GFX_city_frame"
+				position = { x = 0 y = 4 }
+				orientation = center_up
+				centerPosition = yes
+				alwaysTransparent = yes
+			}
+		}
+		iconType = {
+			name = "hex_bg_left"
+			spriteType = "GFX_hex_center_bg"
+			position = { x = -117 y = 40 }
+			orientation = center_up
+			centerPosition = yes
+			alwaysTransparent = yes
+		}
+		iconType = {
+			name = "hex_bg_right"
+			spriteType = "GFX_hex_center_bg"
+			position = { x = 117 y = 40 }
+			orientation = center_up
+			centerPosition = yes
+			alwaysTransparent = yes
+		}
+		iconType = {
+			name = "header_line"
+			spriteType = "GFX_line_center"
+			position = { x = 0 y = 68 }
+			orientation = center_up
+			centerPosition = yes
+			alwaysTransparent = yes
+		}
+		instantTextBoxType = {
+			name = "name"
+			font = "font_header_20"
+			text = "Starbase"
+			position = { x = -450 y = 13 }
+			orientation = center_up
+			maxWidth = 900
+			maxHeight = 43
+			fixedSize = yes
+			format = center
+			alwaysTransparent = yes
+		}
+		buttonType = {
+			name = "starbase_rename_button"
+			quadTextureSprite = "GFX_invisible"
+			size = { x = 900 y = 43 }
+			position = { x = -450 y = 13 }
+			orientation = center_up
+			pdx_tooltip = "RENAME_STARBASE_TOOLTIP"
+		}
+		containerWindowType = {
+			name = "starbase_tab"
+			position = { x = 0 y = 418 }
+			size = { width = 100% height = 100%% }
+			iconType = {
+				name = "hex_bg_left"
+				spriteType = "GFX_hex_center_bg"
+				position = { x = -117 y = 27 }
+				orientation = center_up
+				centerPosition = yes
+				alwaysTransparent = yes
+			}
+			iconType = {
+				name = "hex_bg_right"
+				spriteType = "GFX_hex_center_bg"
+				position = { x = 117 y = 27 }
+				orientation = center_up
+				centerPosition = yes
+				alwaysTransparent = yes
+			}
+			instantTextBoxType = {
+				name = "starbase_tab_header"
+				font = "font_header_20"
+				text = "STARBASE_STARBASE_TAB"
+				position = { x = -450 y = 0 }
+				orientation = center_up
+				maxWidth = 900
+				maxHeight = 43
+				fixedSize = yes
+				format = center
+				alwaysTransparent = yes
+			}
+			containerWindowType = {
+				name = "class_info"
+				position = { x = 18 y = 72 }
+				size = { width = -18 height = 133 }
+				background = {
+					name = "class_info"
+					spriteType = "GFX_rbg_ess_class_panel"
+				}
+				iconType = {
+					name = "title_hex"
+					quadTextureSprite = "GFX_small_hex_bg"
+					position = { x = -16 y = -23 }
+					alwaysTransparent = yes
+				}
+				iconType = {
+					name = "name_underline"
+					spriteType = "GFX_line_medium"
+					position = { x = -2 y = 47 }
+					alwaysTransparent = yes
+				}
+				instantTextBoxType = {
+					name = "current_class_name"
+					font = "font_header_20"
+					text = "STARBASE_MODULES"
+					position = { x = 34 y = 0 }
+					maxWidth = 648
+					maxHeight = 65
+					fixedSize = yes
+					format = left
+					vertical_alignment = center
+				}
+				buttonType = {
+					name = "details"
+					quadTextureSprite = "GFX_starbase_details"
+					position = { x = 7 y = -63 }
+					orientation = lower_left
+					pdx_tooltip = "STARBASE_DETAILS"
+					shortcut = "K"
+				}
+				effectButtonType = {
+					name = "rbg_ess_station_menu"
+					quadTextureSprite = "GFX_rbg_ess_bureau_button"
+					position = { x = 72 y = -63 }
+					orientation = lower_left
+					tooltipText = "rbg_ess_button_tooltip"
+					effect = rbg_ess_open_station_menu
+				}
+				buttonType = {
+					name = "dismantle"
+					quadTextureSprite = "GFX_starbase_downgrade"
+					position = { x = -63 y = 70 }
+					orientation = upper_right
+					shortcut = "del"
+				}
+			}
+			containerWindowType = {
+				name = "upgrade_info"
+				position = { x = -18 y = 72 }
+				size = { width = 450 height = 65 }
+				orientation = upper_right
+				origo = upper_right
+				instantTextBoxType = {
+					name = "next_class_name"
+					font = "font_text_16"
+					text = "STARBASE_MODULES"
+					position = { x = 0 y = 7 }
+					maxWidth = 369
+					maxHeight = 56
+					fixedSize = yes
+					format = right
+					vertical_alignment = center
+				}
+				buttonType = {
+					name = "upgrade"
+					quadTextureSprite = "GFX_starbase_upgrade"
+					position = { x = -63 y = 7 }
+					orientation = upper_right
+					clicksound = "click_upgrade_starbase"
+					shortcut = "U"
+				}
+				effectButtonType = {
+					name = "rbg_ess_technical_upgrade_cover"
+					quadTextureSprite = "GFX_rbg_ess_command_panel_fill"
+					position = { x = -450 y = 7 }
+					orientation = upper_right
+					size = { x = 443 y = 56 }
+					no_clicksound = yes
+					oversound = no_sound
+					effect = rbg_ess_technical_upgrade_cover
+				}
+			}
+			containerWindowType = {
+				name = "modules_info_header"
+				position = { x = 18 y = 223 }
+				size = { width = 1188 height = 463 }
+				background = {
+					name = "modules_info_header"
+					spriteType = "GFX_tiles_dark_area_cut_8"
+				}
+				iconType = {
+					name = "header_hex_bg"
+					spriteType = "GFX_hex_center_bg"
+					position = { x = 0 y = 36 }
+					orientation = center_up
+					centerPosition = yes
+					alwaysTransparent = yes
+				}
+				iconType = {
+					name = "line_title"
+					spriteType = "GFX_ui_line_center_tiny"
+					position = { x = 0 y = 65 }
+					centerPosition = yes
+					orientation = center_up
+					alwaysTransparent = yes
+				}
+				instantTextBoxType = {
+					name = "modules_label"
+					font = "font_header_20"
+					text = "STARBASE_MODULES"
+					position = { x = 18 y = 11 }
+					maxWidth = 1152
+					maxHeight = 43
+					fixedSize = yes
+					format = center
+					alwaysTransparent = yes
+				}
+			}
+			containerWindowType = {
+				name = "modules_info"
+				position = { x = 18 y = 295 }
+				size = { width = 1188 height = 391 }
+				margin = { bottom = 4 }
+				clipping = yes
+				verticalScrollbar = "right_vertical_slider_thick"
+				smooth_scrolling = yes
+				background = {
+					name = "modules_info"
+					spriteType = "GFX_invisible"
+				}
+				gridBoxType = {
+					name = "modules_grid"
+					position = { x = 54 y = 7 }
+					size = { width = 1080 height = -9 }
+					format = "UPPER_LEFT"
+					slotSize = { width = 108 height = 108 }
+					add_horizontal = yes
+					max_slots_horizontal = 10
+				}
+			}
+			containerWindowType = {
+				name = "design_info"
+				position = { x = 18 y = 295 }
+				size = { width = 1188 height = 391 }
+				background = {
+					name = "design_background"
+					spriteType = "GFX_invisible"
+				}
+				instantTextBoxType = {
+					name = "design"
+					font = "font_text_16"
+					text = "STARBASE_DESIGN"
+					appendText = ":"
+					position = { x = 324 y = 36 }
+					maxWidth = 270
+					maxHeight = 72
+					fixedSize = yes
+					format = center
+					vertical_alignment = center
+					#alwaysTransparent = yes
+				}
+				#UIOD_WIP
+				instantTextBoxType = {
+					name = "design_name"
+					font = "font_text_16"
+					text = ""
+					position = { x = 594 y = 36 }
+					maxWidth = 270
+					maxHeight = 72
+					fixedSize = yes
+                    format = center
+					vertical_alignment = center
+					#alwaysTransparent = yes
+				}
+				buttonType = {
+					name = "retrofit"
+					quadTextureSprite = "GFX_button_dark_job"
+					size = { x = 324 y = 115 }
+					position = { x = 0 y = 72 }
+					orientation = center
+					centerPosition = yes
+					buttonFont = "font_text_16"
+					buttonText = "RETROFIT"
+				}
+			}
+			containerWindowType = {
+				name = "buildings_info_header"
+				position = { x = 18 y = 704 }
+				size = { width = 1188 height = -18 }
+				background = {
+					name = "buildings_info_header"
+					spriteType = "GFX_tiles_dark_area_cut_8"
+				}
+				iconType = {
+					name = "header_hex_bg"
+					spriteType = "GFX_hex_center_bg"
+					position = { x = 0 y = 36 }
+					orientation = center_up
+					centerPosition = yes
+					alwaysTransparent = yes
+				}
+				iconType = {
+					name = "line_title"
+					spriteType = "GFX_ui_line_center_tiny"
+					position = { x = 0 y = 65 }
+					centerPosition = yes
+					orientation = center_up
+					alwaysTransparent = yes
+				}
+				instantTextBoxType = {
+					name = "buildings_label"
+					font = "font_header_20"
+					text = "STARBASE_BUILDINGS"
+					position = { x = 18 y = 11 }
+					maxWidth = 1152
+					maxHeight = 43
+					fixedSize = yes
+					format = center
+					alwaysTransparent = yes
+				}
+			}
+			containerWindowType = {
+				name = "buildings_info"
+				position = { x = 18 y = 776 }
+				size = { width = 1188 height = -18 }
+				margin = { bottom = 4 }
+				clipping = yes
+				verticalScrollbar = "right_vertical_slider_thick"
+				smooth_scrolling = yes
+				background = {
+					name = "buildings_info"
+					spriteType = "GFX_invisible"
+				}
+				gridBoxType = {
+					name = "buildings_grid"
+					position = { x = 54 y = 7 }
+					size = { width = 1080 height = -9 }
+					format = "UPPER_LEFT"
+					slotSize = { width = 108 height = 108 }
+					add_horizontal = yes
+					max_slots_horizontal = 10
+				}
+			}
+			containerWindowType = {
+				name = "starbase_modifiers_info"
+				position = { x = -18 y = 223 }
+				size = { width = 540 height = 225 }
+				orientation = upper_right
+				origo = upper_right
+				background = {
+					name = "starbase_modifiers_info_background"
+					spriteType = "GFX_tiles_dark_area_cut_8"
+				}
+				iconType = {
+					name = "header_hex_bg"
+					spriteType = "GFX_hex_center_bg"
+					position = { x = 0 y = 36 }
+					orientation = center_up
+					centerPosition = yes
+					alwaysTransparent = yes
+				}
+				iconType = {
+					name = "line_title"
+					spriteType = "GFX_ui_line_center_tiny"
+					position = { x = 0 y = 65 }
+					centerPosition = yes
+					orientation = center_up
+					alwaysTransparent = yes
+				}
+				instantTextBoxType = {
+					name = "stats_label"
+					font = "font_header_20"
+					text = "STARBASE_MODIFIERS"
+					position = { x = 18 y = 11 }
+					maxWidth = 504
+					maxHeight = 43
+					fixedSize = yes
+					format = center
+					alwaysTransparent = yes
+				}
+				containerWindowType = {
+					name = "starbase_modifiers"
+					position = { x = 18 y = 81 }
+					size = { width = -18 height = 100%% }
+					instantTextBoxType = {
+						name = "hyperlane_detection"
+						text = "STARBASE_MODIFIER_HYPERLANE_RANGE"
+						font = "font_text_14"
+						position = { x = 0 y = 0 }
+						maxWidth = 432
+						maxHeight = 36
+						fixedSize = yes
+						format = left
+						vertical_alignment = center
+					}
+					instantTextBoxType = {
+						name = "hyperlane_detection_value"
+						text = "100"
+						font = "font_text_14"
+						position = { x = -72 y = 0 }
+						orientation = upper_right
+						maxWidth = 72
+						maxHeight = 36
+						fixedSize = yes
+						format = right
+						vertical_alignment = center
+					}
+					instantTextBoxType = {
+						name = "sensor_range"
+						text = "STARBASE_MODIFIER_SENSOR_RANGE"
+						font = "font_text_14"
+						position = { x = 0 y = 45 }
+						maxWidth = 432
+						maxHeight = 36
+						fixedSize = yes
+						format = left
+						vertical_alignment = center
+					}
+					instantTextBoxType = {
+						name = "sensor_range_value"
+						text = "100"
+						font = "font_text_14"
+						position = { x = -72 y = 45 }
+						orientation = upper_right
+						maxWidth = 72
+						maxHeight = 36
+						fixedSize = yes
+						format = right
+						vertical_alignment = center
+					}
+					instantTextBoxType = {
+						name = "cloaking"
+						text = "SHIP_STAT_CLOAKING_DETECTION_INLINE"
+						font = "font_text_14"
+						position = { x = 0 y = 90 }
+						maxWidth = 396
+						maxHeight = 36
+						fixedSize = yes
+						format = left
+						vertical_alignment = center
+					}
+					iconType = {
+						name = "cloaking_level"
+						spriteType = "GFX_cloaking_level_0"
+						position = { x = -94 y = 90 }
+						orientation = upper_right
+					}
+				}
+			}
+			containerWindowType = {
+				name = "build_queue_info"
+				position = { x = -18 y = 466 }
+				size = { width = 540 height = -18 }
+				orientation = upper_right
+				origo = upper_right
+				background = {
+					name = "build_queue_background"
+					spriteType = "GFX_tiles_dark_area_cut_8"
+				}
+				iconType = {
+					name = "header_hex_bg"
+					spriteType = "GFX_hex_center_bg"
+					position = { x = 0 y = 36 }
+					orientation = center_up
+					centerPosition = yes
+					alwaysTransparent = yes
+				}
+				iconType = {
+					name = "line_title"
+					spriteType = "GFX_ui_line_center_tiny"
+					position = { x = 0 y = 65 }
+					centerPosition = yes
+					orientation = center_up
+					alwaysTransparent = yes
+				}
+				instantTextBoxType = {
+					name = "no_constructions"
+					font = "font_header_20"
+					text = "STARBASE_QUEUE"
+					position = { x = 18 y = 11 }
+					maxWidth = 504
+					maxHeight = 43
+					fixedSize = yes
+					format = center
+					alwaysTransparent = yes
+				}
+				smoothListBoxType = {
+					name = "build_queue_list"
+					position = { x = 18 y = 81 }
+					size = { x = 504 y = 589 }
+					borderSize = { x = 0 y = 0 }
+					scrollbarType = "standardlistbox_slider_thick"
+					autohide_scrollbar = no
+					spacing = 5
+					offset = { x = -2 y = 0 }
+				}
+			}
+		}
+		containerWindowType = {
+			name = "defenses_tab"
+			position = { x = 0 y = 418 }
+			size = { width = 1188 height = 100%% }
+			orientation = center_up
+			origo = center_up
+			iconType = {
+				name = "hex_bg_left"
+				spriteType = "GFX_hex_center_bg"
+				position = { x = -117 y = 27 }
+				orientation = center_up
+				centerPosition = yes
+				alwaysTransparent = yes
+			}
+			iconType = {
+				name = "hex_bg_right"
+				spriteType = "GFX_hex_center_bg"
+				position = { x = 117 y = 27 }
+				orientation = center_up
+				centerPosition = yes
+				alwaysTransparent = yes
+			}
+			instantTextBoxType = {
+				name = "starbase_tab_header"
+				font = "font_header_20"
+				text = "STARBASE_DEFENSES_TAB"
+				position = { x = -450 y = 0 }
+				orientation = center_up
+				maxWidth = 900
+				maxHeight = 43
+				fixedSize = yes
+				format = center
+				alwaysTransparent = yes
+			}
+			containerWindowType = {
+				name = "capacity_info"
+				position = { x = 18 y = 72 }
+				size = { width = 594 height = 79 }
+				clipping = no
+				background = {
+					name = "defense_platforms_capacity"
+					spriteType = "GFX_tiles_dark_area_cut_8"
+				}
+				instantTextBoxType = {
+					name = "defense_platform_capacity"
+					font = "font_text_16"
+					text = "STARBASE_DEFENSE_PLATFORM_CAPACITY"
+					position = { x = 18 y = 0 }
+					maxWidth = 432
+					maxHeight = 79
+					fixedSize = yes
+					vertical_alignment = center
+					pdx_tooltip = "STARBASE_DEFENSE_PLATFORM_CAPACITY_DESC"
+				}
+				buttonType = {
+					name = "upgrade"
+					quadTextureSprite = "GFX_fleet_action_button_upgrade"
+					position = { x = -142 y = 5 }
+					orientation = upper_right
+					buttonFont = "font_text_14"
+					shortcut = "U"
+				}
+				buttonType = {
+					name = "disband_all"
+					quadTextureSprite = "GFX_fleetview_destroy_fleet"
+					position = { x = -79 y = 5 }
+					orientation = upper_right
+					buttonFont = "font_text_14"
+					pdx_tooltip = "DISBAND_ALL"
+					shortcut = "DEL"
+				}
+			}
+			containerWindowType = {
+				name = "defense_platforms_info"
+				position = { x = 18 y = 169 }
+				size = { width = 594 height = -18 }
+				background = {
+					name = "defense_platforms_info"
+					spriteType = "GFX_tiles_dark_area_cut_8"
+				}
+				instantTextBoxType = {
+					name = "orbitals_label"
+					font = "font_header_20"
+					text = "DOCKED"
+					position = { x = 18 y = -54 }
+					maxWidth = 558
+					maxHeight = 36
+					fixedSize = yes
+					format = center
+					alwaysTransparent = yes
+				}
+				instantTextBoxType = {
+					name = "no_orbitals"
+					font = "font_text_16"
+					text = "STARBASE_NO_PLATFORMS"
+					position = { x = 18 y = 22 }
+					maxWidth = 558
+					maxHeight = 43
+					fixedSize = yes
+					format = center
+					vertical_alignment = center
+					alwaysTransparent = yes
+				}
+				smoothListBoxType = {
+					name = "platforms_list"
+					position = { x = 18 y = 18 }
+					size = { x = 558 y = 949 }
+					borderSize = { x = 0 y = 0 }
+					scrollbarType = "standardlistbox_slider_thick"
+					autohide_scrollbar = no
+					spacing = 5
+				}
+			}
+			containerWindowType = {
+				name = "build_queue_info"
+				position = { x = -18 y = 72 }
+				size = { width = 540 height = -18 }
+				orientation = upper_right
+				origo = upper_right
+				background = {
+					name = "build_queue_background"
+					spriteType = "GFX_tiles_dark_area_cut_8"
+				}
+				iconType = {
+					name = "header_hex_bg"
+					spriteType = "GFX_hex_center_bg"
+					position = { x = 0 y = 36 }
+					orientation = center_up
+					centerPosition = yes
+					alwaysTransparent = yes
+				}
+				iconType = {
+					name = "line_title"
+					spriteType = "GFX_ui_line_center_tiny"
+					position = { x = 0 y = 65 }
+					centerPosition = yes
+					orientation = center_up
+					alwaysTransparent = yes
+				}
+				instantTextBoxType = {
+					name = "no_constructions"
+					font = "font_header_20"
+					text = "DEFENSE_QUEUE"
+					position = { x = 18 y = 11 }
+					maxWidth = 504
+					maxHeight = 43
+					fixedSize = yes
+					format = center
+					alwaysTransparent = yes
+				}
+				smoothListBoxType = {
+					name = "build_queue_list"
+					position = { x = 18 y = 81 }
+					size = { x = 504 y = 887 }
+					borderSize = { x = 0 y = 0 }
+					scrollbarType = "standardlistbox_slider_thick"
+					autohide_scrollbar = no
+					spacing = 5
+					offset = { x = -2 y = 0 }
+				}
+				buttonType = {
+					name = "open_defense_designs"
+					spriteType = "GFX_standard_button_240_34_button"
+					buttonText = "STARBASE_OPEN_DEFENSE_DESIGNS"
+					buttonFont = "font_text_14"
+					position = { x = -238 y = -108 }
+					orientation = center_down
+					pdx_tooltip = "STARBASE_DEFENSE_DESIGNS_TITLE"
+				}
+			}
+		}
+		containerWindowType = {
+			name = "macro_builder_tab"
+			position = { x = 0 y = 418 }
+			size = { width = 1188 height = 100%% }
+			orientation = center_up
+			origo = center_up
+			clipping = no
+			background = {
+				name = "macro_builder_tab"
+				spriteType = "GFX_invisible"
+				pdx_tooltip = "MACRO_BUILDER_DESC"
+			}
+			iconType = {
+				name = "hex_bg_left"
+				spriteType = "GFX_hex_center_bg"
+				position = { x = -117 y = 27 }
+				orientation = center_up
+				centerPosition = yes
+				alwaysTransparent = yes
+			}
+			iconType = {
+				name = "hex_bg_right"
+				spriteType = "GFX_hex_center_bg"
+				position = { x = 117 y = 27 }
+				orientation = center_up
+				centerPosition = yes
+				alwaysTransparent = yes
+			}
+			instantTextBoxType = {
+				name = "macro_builder_title"
+				font = "font_header_20"
+				text = "MACRO_BUILDER_TITLE"
+				position = { x = -450 y = 0 }
+				orientation = center_up
+				maxWidth = 900
+				maxHeight = 43
+				fixedSize = yes
+				format = center
+				alwaysTransparent = yes
+			}
+			containerWindowType = {
+				name = "capacity_info"
+				position = { x = 18 y = 72 }
+				size = { width = -18 height = 79 }
+				clipping = no
+				background = {
+					name = "orbitals_background"
+					spriteType = "GFX_tiles_dark_area_cut_8"
+				}
+				instantTextBoxType = {
+					name = "macro_builder_capacity"
+					font = "font_header_20"
+					text = "MACRO_BUILDER_CAPACITY"
+					position = { x = 0 y = 0 }
+					maxWidth = 1152
+					maxHeight = 79
+					fixedSize = yes
+					format = center
+					vertical_alignment = center
+					pdx_tooltip = "MACRO_BUILDER_CAPACITY_DESC"
+				}
+			}
+			containerWindowType = {
+				name = "fleets_info"
+				position = { x = 18 y = 169 }
+				size = { width = 594 height = -18 }
+				background = {
+					name = "orbitals_background"
+					spriteType = "GFX_tiles_dark_area_cut_8"
+				}
+				iconType = {
+					name = "header_hex_bg"
+					spriteType = "GFX_hex_center_bg"
+					position = { x = 0 y = 36 }
+					orientation = center_up
+					centerPosition = yes
+					alwaysTransparent = yes
+				}
+				iconType = {
+					name = "line_title"
+					spriteType = "GFX_ui_line_center_tiny"
+					position = { x = 0 y = 65 }
+					centerPosition = yes
+					orientation = center_up
+					alwaysTransparent = yes
+				}
+				instantTextBoxType = {
+					name = "orbitals_title"
+					font = "font_header_20"
+					text = "ARMIES_IN_ORBIT"
+					position = { x = 18 y = 11 }
+					maxWidth = 558
+					maxHeight = 43
+					fixedSize = yes
+					format = center
+					alwaysTransparent = yes
+				}
+				instantTextBoxType = {
+					name = "no_orbitals"
+					font = "font_text_16"
+					text = "MACROBUILDER_NO_DOCKED"
+					position = { x = 18 y = 112 }
+					maxWidth = 558
+					maxHeight = 43
+					fixedSize = yes
+					format = center
+					vertical_alignment = center
+					alwaysTransparent = yes
+					text_color_code = "g"
+				}
+				smoothListBoxType = {
+					name = "fleets_list"
+					position = { x = 18 y = 81 }
+					size = { x = 558 y = 886 }
+					borderSize = { x = 0 y = 0 }
+					scrollbarType = "standardlistbox_slider_thick"
+					autohide_scrollbar = no
+					spacing = 5
+				}
+			}
+			containerWindowType = {
+				name = "build_queue_info"
+				position = { x = -18 y = 169 }
+				size = { width = 540 height = -18 }
+				orientation = upper_right
+				origo = upper_right
+				background = {
+					name = "build_queue_background"
+					spriteType = "GFX_tiles_dark_area_cut_8"
+				}
+				iconType = {
+					name = "header_hex_bg"
+					spriteType = "GFX_hex_center_bg"
+					position = { x = 0 y = 36 }
+					orientation = center_up
+					centerPosition = yes
+					alwaysTransparent = yes
+				}
+				iconType = {
+					name = "line_title"
+					spriteType = "GFX_ui_line_center_tiny"
+					position = { x = 0 y = 65 }
+					centerPosition = yes
+					orientation = center_up
+					alwaysTransparent = yes
+				}
+				instantTextBoxType = {
+					name = "no_constructions"
+					font = "font_header_20"
+					text = "MACRO_BUILDER_QUEUE"
+					position = { x = 18 y = 11 }
+					maxWidth = 504
+					maxHeight = 43
+					fixedSize = yes
+					format = center
+					alwaysTransparent = yes
+				}
+				smoothListBoxType = {
+					name = "build_queue_list"
+					position = { x = 18 y = 81 }
+					size = { x = 504 y = 880 }
+					borderSize = { x = 0 y = 0 }
+					scrollbarType = "standardlistbox_slider_thick"
+					autohide_scrollbar = no
+					spacing = 5
+					offset = { x = -2 y = 0 }
+				}
+			}
+		}
+		containerWindowType = {
+			name = "ship_build_queue_tab"
+			position = { x = 0 y = 418 }
+			size = { width = 1188 height = 100%% }
+			orientation = center_up
+			origo = center_up
+			iconType = {
+				name = "hex_bg_left"
+				spriteType = "GFX_hex_center_bg"
+				position = { x = -117 y = 27 }
+				orientation = center_up
+				centerPosition = yes
+				alwaysTransparent = yes
+			}
+			iconType = {
+				name = "hex_bg_right"
+				spriteType = "GFX_hex_center_bg"
+				position = { x = 117 y = 27 }
+				orientation = center_up
+				centerPosition = yes
+				alwaysTransparent = yes
+			}
+			instantTextBoxType = {
+				name = "starbase_tab_header"
+				font = "font_header_20"
+				text = "STARBASE_SHIPYARD_TAB"
+				position = { x = -450 y = 0 }
+				orientation = center_up
+				maxWidth = 900
+				maxHeight = 43
+				fixedSize = yes
+				format = center
+				alwaysTransparent = yes
+			}
+			containerWindowType = {
+				name = "capacity_info"
+				position = { x = 18 y = 72 }
+				size = { width = 594 height = 133 }
+				clipping = no
+				background = {
+					name = "capacity_info"
+					spriteType = "GFX_tiles_dark_area_cut_8"
+				}
+				iconType = {
+					name = "title_hex"
+					quadTextureSprite = "GFX_small_hex_bg"
+					position = { x = 79 y = 9 }
+					alwaysTransparent = yes
+				}
+				iconType = {
+					name = "module_icon"
+					spriteType = "GFX_starbase_shipyard"
+					position = { x = 14 y = 14 }
+				}
+				instantTextBoxType = {
+					name = "module_capacity"
+					font = "font_text_20"
+					text = "STARBASE_SHIPYARD_CAPACITY"
+					position = { x = 135 y = 0 }
+					maxWidth = 360
+					maxHeight = 133
+					fixedSize = yes
+					format = left
+					vertical_alignment = center
+				}
+			}
+			containerWindowType = {
+				name = "fleets_info"
+				position = { x = 18 y = 223 }
+				size = { width = 594 height = -18 }
+				background = {
+					name = "fleets_info"
+					spriteType = "GFX_tiles_dark_area_cut_8"
+				}
+				iconType = {
+					name = "header_hex_bg"
+					spriteType = "GFX_hex_center_bg"
+					position = { x = 0 y = 36 }
+					orientation = center_up
+					centerPosition = yes
+					alwaysTransparent = yes
+				}
+				iconType = {
+					name = "line_title"
+					spriteType = "GFX_ui_line_center_tiny"
+					position = { x = 0 y = 65 }
+					centerPosition = yes
+					orientation = center_up
+					alwaysTransparent = yes
+				}
+				instantTextBoxType = {
+					name = "orbitals_label"
+					font = "font_header_20"
+					text = "DOCKED"
+					position = { x = 18 y = 11 }
+					maxWidth = 558
+					maxHeight = 43
+					fixedSize = yes
+					format = center
+					alwaysTransparent = yes
+				}
+				instantTextBoxType = {
+					name = "no_orbitals"
+					font = "font_text_16"
+					text = "PLANETVIEW_NO_DOCKED"
+					position = { x = 18 y = 112 }
+					maxWidth = 558
+					maxHeight = 43
+					fixedSize = yes
+					format = center
+					vertical_alignment = center
+					alwaysTransparent = yes
+				}
+				smoothListBoxType = {
+					name = "fleets_list"
+					position = { x = 18 y = 81 }
+					size = { x = 558 y = 832 }
+					borderSize = { x = 0 y = 0 }
+					scrollbarType = "standardlistbox_slider_thick"
+					autohide_scrollbar = no
+					spacing = 5
+				}
+			}
+			containerWindowType = {
+				name = "modifiers_info"
+				position = { x = -18 y = 72 }
+				size = { width = 540 height = 133 }
+				orientation = upper_right
+				origo = upper_right
+				background = {
+					name = "modifiers_info"
+					spriteType = "GFX_tiles_dark_area_cut_8"
+				}
+				iconType = {
+					name = "header_hex_bg"
+					spriteType = "GFX_hex_center_bg"
+					position = { x = 0 y = 36 }
+					orientation = center_up
+					centerPosition = yes
+					alwaysTransparent = yes
+				}
+				instantTextBoxType = {
+					name = "title"
+					font = "font_text_14"
+					text = "STARBASE_MODIFIER_EFFECTS"
+					position = { x = 0 y = 0 }
+					maxWidth = 540
+					maxHeight = 61
+					fixedSize = yes
+					format = center
+					vertical_alignment = center
+					alwaysTransparent = yes
+				}
+				gridBoxType = {
+					name = "modifiers_grid"
+					position = { x = 29 y = 61 }
+					size = { width = 446 height = 54 }
+					format = "UPPER_LEFT"
+					slotSize = { width = 164 height = 54 }
+					add_horizontal = yes
+					max_slots_horizontal = 3
+				}
+			}
+			containerWindowType = {
+				name = "build_queue_info"
+				position = { x = -18 y = 223 }
+				size = { width = 540 height = -18 }
+				orientation = upper_right
+				origo = upper_right
+				background = {
+					name = "build_queue_background"
+					spriteType = "GFX_tiles_dark_area_cut_8"
+				}
+				iconType = {
+					name = "header_hex_bg"
+					spriteType = "GFX_hex_center_bg"
+					position = { x = 0 y = 36 }
+					orientation = center_up
+					centerPosition = yes
+					alwaysTransparent = yes
+				}
+				iconType = {
+					name = "line_title"
+					spriteType = "GFX_ui_line_center_tiny"
+					position = { x = 0 y = 65 }
+					centerPosition = yes
+					orientation = center_up
+					alwaysTransparent = yes
+				}
+				instantTextBoxType = {
+					name = "no_constructions"
+					font = "font_header_20"
+					text = "SHIPYARD_QUEUE"
+					position = { x = 18 y = 11 }
+					maxWidth = 504
+					maxHeight = 43
+					fixedSize = yes
+					format = center
+					alwaysTransparent = yes
+				}
+				smoothListBoxType = {
+					name = "build_queue_list"
+					position = { x = 18 y = 81 }
+					size = { x = 504 y = 736 }
+					borderSize = { x = 0 y = 0 }
+					scrollbarType = "standardlistbox_slider_thick"
+					autohide_scrollbar = no
+					spacing = 5
+					offset = { x = -2 y = 0 }
+				}
+				buttonType = {
+					name = "open_ship_designs"
+					spriteType = "GFX_standard_button_240_34_button"
+					buttonText = "STARBASE_OPEN_SHIP_DESIGNS"
+					buttonFont = "font_text_14"
+					position = { x = -238 y = -108 }
+					orientation = center_down
+					pdx_tooltip = "STARBASE_SHIP_DESIGNS_TITLE"
+				}
+			}
+		}
+		containerWindowType = {
+			name = "header_actions"
+			position = { x = 0 y = 29 }
+			size = { width = 100% height = 68 }
+			buttonType = {
+				name = "open_planet"
+				quadTextureSprite = "GFX_button_planet"
+				position = { x = 13 y = 63 }
+				clicksound = "click"
+				pdx_tooltip = "OPEN_PLANET_VIEW"
+			}
+			buttonType = {
+				name = "previous_starbase_extra_shortcut"
+				quadTextureSprite = "gfx_transparency_button"
+				position = { x = 0 y = 0 }
+				shortcut = "SHIFT+TAB"
+				clicksound = "click"
+			}
+			buttonType = {
+				name = "previous_starbase"
+				quadTextureSprite = "GFX_button_left_solid"
+				position = { x = 13 y = 0 }
+				shortcut = "CTRL+TAB"
+				clicksound = "click"
+				pdx_tooltip = "PREV"
+			}
+			buttonType = {
+				name = "next_starbase"
+				quadTextureSprite = "GFX_button_right_solid"
+				position = { x = 76 y = 0 }
+				shortcut = "TAB"
+				clicksound = "click"
+				pdx_tooltip = "NEXT"
+			}
+			buttonType = {
+				name = "goto"
+				quadTextureSprite = "GFX_fleetview_focus"
+				position = { x = -144 y = 0 }
+				orientation = upper_right
+				pdx_tooltip = "GOTO"
+				shortcut = "Q"
+			}
+			buttonType = {
+				name = "close"
+				quadTextureSprite = "GFX_close_square"
+				position = { x = -81 y = 0 }
+				orientation = upper_right
+				pdx_tooltip = "CLOSE"
+				shortcut = "ESCAPE"
+			}
+		}
+		containerWindowType = {
+			name = "tabs"
+			position = { x = 297 y = 0 }
+			size = { width = 1188 height = 76 }
+			orientation = lower_left
+			buttonType = {
+				name = "starbase_tab"
+				quadTextureSprite = "GFX_ui_tab_1_starbase_inactive"
+				position = { x = 0 y = 0 }
+				buttonFont = "font_text_16"
+				buttonText = "STARBASE_STARBASE_TAB"
+				borderSize = { x = 36 y = 0 }
+				multiline = yes
+				clicksound = "tab_click"
+				shortcut = "z"
+			}
+			buttonType = {
+				name = "starbase_tab_active"
+				quadTextureSprite = "GFX_ui_tab_1_starbase_active"
+				position = { x = 0 y = 0 }
+				buttonFont = "font_text_16"
+				buttonText = "STARBASE_STARBASE_TAB"
+				borderSize = { x = 36 y = 0 }
+				multiline = yes
+				clicksound = "tab_click"
+				shortcut = "z"
+			}
+			buttonType = {
+				name = "defenses_tab"
+				quadTextureSprite = "GFX_ui_tab_2_starbase_inactive"
+				position = { x = 239 y = 0 }
+				buttonFont = "font_text_16"
+				buttonText = "STARBASE_DEFENSES_TAB"
+				borderSize = { x = 36 y = 0 }
+				multiline = yes
+				clicksound = "tab_click"
+				shortcut = "x"
+			}
+			buttonType = {
+				name = "defenses_tab_active"
+				quadTextureSprite = "GFX_ui_tab_2_starbase_active"
+				position = { x = 239 y = 0 }
+				buttonFont = "font_text_16"
+				buttonText = "STARBASE_DEFENSES_TAB"
+				borderSize = { x = 36 y = 0 }
+				multiline = yes
+				clicksound = "tab_click"
+				shortcut = "x"
+			}
+			buttonType = {
+				name = "macro_builder_tab"
+				quadTextureSprite = "GFX_ui_tab_2_starbase_inactive"
+				position = { x = 520 y = 0 }
+				buttonFont = "font_text_16"
+				buttonText = "MACRO_BUILDER_TAB"
+				borderSize = { x = 36 y = 0 }
+				multiline = yes
+				clicksound = "tab_click"
+				shortcut = "c"
+			}
+			buttonType = {
+				name = "macro_builder_tab_active"
+				quadTextureSprite = "GFX_ui_tab_2_starbase_active"
+				position = { x = 520 y = 0 }
+				buttonFont = "font_text_16"
+				buttonText = "MACRO_BUILDER_TAB"
+				borderSize = { x = 36 y = 0 }
+				multiline = yes
+				clicksound = "tab_click"
+				shortcut = "c"
+			}
+			buttonType = {
+				name = "shipyard_tab"
+				quadTextureSprite = "GFX_ui_tab_2_starbase_inactive"
+				position = { x = 801 y = 0 }
+				buttonFont = "font_text_16"
+				buttonText = "STARBASE_SHIPYARD_TAB"
+				borderSize = { x = 36 y = 0 }
+				multiline = yes
+				clicksound = "tab_click"
+				shortcut = "v"
+			}
+			buttonType = {
+				name = "shipyard_tab_active"
+				quadTextureSprite = "GFX_ui_tab_2_starbase_active"
+				position = { x = 801 y = 0 }
+				buttonFont = "font_text_16"
+				buttonText = "STARBASE_SHIPYARD_TAB"
+				borderSize = { x = 36 y = 0 }
+				multiline = yes
+				clicksound = "tab_click"
+				shortcut = "v"
+			}
+		}
+	}
+	containerWindowType = {
+		name = "starbase_side_view"
+		position = { x = 1787 y = 16 }
+		size = { width = 810 height = 1568 }
+		background = {
+			name = "planet_view_spaceport_construction_panel_background"
+			quadTextureSprite = "GFX_ui_tile_large_bg_plain"
+		}
+		iconType = {
+			name = "header_hex_bg"
+			spriteType = "GFX_hex_center_bg"
+			position = { x = 0 y = 47 }
+			orientation = center_up
+			centerPosition = yes
+			alwaysTransparent = yes
+		}
+		iconType = {
+			name = "header_line"
+			spriteType = "GFX_line_center_short"
+			position = { x = 0 y = 72 }
+			orientation = center_up
+			centerPosition = yes
+			alwaysTransparent = yes
+		}
+		instantTextBoxType = {
+			name = "title"
+			font = "font_header_20"
+			text = "hello"
+			position = { x = -342 y = 18 }
+			orientation = center_up
+			maxWidth = 684
+			maxHeight = 43
+			fixedSize = yes
+			format = center
+		}
+		smoothListboxType = {
+			name = "entries_list"
+			position = { x = 18 y = 95 }
+			size = { x = @rbg_ess_4k_side_view_list_width y = 1451 }
+			scrollbarType = "standardlistbox_slider_thick"
+			spacing = 2
+		}
+	}
+}

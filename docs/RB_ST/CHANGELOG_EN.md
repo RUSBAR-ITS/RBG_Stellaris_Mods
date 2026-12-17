@@ -2,6 +2,7 @@
 
 ## Contents
 
+- [Version 2.0.0](#version-200)
 - [Version 1.0.4](#version-104)
 - [Version 1.0.3](#version-103)
 - [Version 1.0.2](#version-102)
@@ -20,6 +21,13 @@
 - [Version 0.0.3](#version-003)
 - [Version 0.0.2](#version-002)
 - [Version 0.0.1](#version-001)
+
+## Version 2.0.0
+
+- Replaced the main mod with the tested [RB_ST_EXP 0.0.11 build](../RB_ST_EXP/CHANGELOG_EN.md#version-0011). Kept the Soviet Technologies name, cover, local path and Workshop ID `3854381620`. Both descriptors now use version 2.0.0. UI Overhaul Dynamic is the only dependency.
+- The one-time Soviet Sections edict grants Soviet Shipbuilding for the rest of the campaign. Standard sections remain available alongside [43 variants for 13 types](VANILLA_CHANGES_EN.md#ship-and-station-sections). The designer uses 11 × 11 grids and a smaller component icon above and to the left of the pointer tip.
+- Removed hull switching, separate equipment, double-output reactors, the custom citadel construction path and old hull event handlers. Fleet, Vivarium and upgrade settings are unchanged. Start a new game for 2.0.0. There is no save migration from 1.x or RB_ST_EXP.
+- Updated the Workshop descriptions. Moved the original 1.0.4 section data into the [generator directory](../../Instruments/RB_ST_EXP_Sections/README_EN.md) outside the release. Checked the package, 406 technology combinations, 47 strings per language and a byte-for-byte match of the designer with 0.0.11. A new campaign still needs in-game verification.
 
 ## Version 1.0.4
 

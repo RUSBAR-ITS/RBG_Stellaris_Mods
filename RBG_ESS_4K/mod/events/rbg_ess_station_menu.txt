@@ -1,0 +1,62 @@
+namespace = rbg_ess
+
+# One player session holds a local event target across all Bureau screens.
+country_event = {
+	id = rbg_ess.1
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = {
+		is_ai = no
+		NOT = { has_country_flag = rbg_ess_session_open }
+	}
+	immediate = {
+		set_country_flag = rbg_ess_session_open
+		if = {
+			limit = {
+				exists = event_target:rbg_ess_station.ship
+				event_target:rbg_ess_station = { rbg_ess_owned_station = { OWNER = root } }
+			}
+			event_target:rbg_ess_station.ship = {
+				save_event_target_as = rbg_ess_station_ship
+				if = {
+					limit = { NOT = { is_variable_set = rbg_ess_added_slots } }
+					set_variable = { which = rbg_ess_added_slots value = 0 }
+				}
+				if = {
+					limit = { NOT = { is_variable_set = rbg_ess_added_modules } }
+					set_variable = { which = rbg_ess_added_modules value = 0 }
+				}
+			}
+		}
+		country_event = { id = rbg_ess.2 }
+	}
+}
+
+country_event = {
+	id = rbg_ess.2
+	title = rbg_ess_menu_title
+	inline_script = { script = rbg_ess/rbg_ess_description TEXT = rbg_ess_header }
+	picture = GFX_rbg_ess_evt_bureau
+	is_triggered_only = yes
+	trigger = { has_country_flag = rbg_ess_session_open }
+	immediate = { rbg_ess_refresh_header = yes }
+	option = {
+		name = rbg_ess_manage_module
+		trigger = { rbg_ess_can_manage_module = yes }
+		hidden_effect = { country_event = { id = rbg_ess.3 } }
+	}
+	option = {
+		name = rbg_ess_manage_building
+		trigger = { rbg_ess_can_manage_building = yes }
+		hidden_effect = { country_event = { id = rbg_ess.4 } }
+	}
+	inline_script = rbg_ess/rbg_ess_close
+}
+
+inline_script = { script = rbg_ess/rbg_ess_section KIND = module SCREEN = rbg_ess.3 ADD = rbg_ess.5 REMOVE = rbg_ess.6 }
+inline_script = { script = rbg_ess/rbg_ess_section KIND = building SCREEN = rbg_ess.4 ADD = rbg_ess.7 REMOVE = rbg_ess.8 }
+
+inline_script = { script = rbg_ess/rbg_ess_quantity KIND = module MODE = add CHANGE = change_variable SCREEN = rbg_ess.5 PARENT = rbg_ess.3 }
+inline_script = { script = rbg_ess/rbg_ess_quantity KIND = module MODE = remove CHANGE = subtract_variable SCREEN = rbg_ess.6 PARENT = rbg_ess.3 }
+inline_script = { script = rbg_ess/rbg_ess_quantity KIND = building MODE = add CHANGE = change_variable SCREEN = rbg_ess.7 PARENT = rbg_ess.4 }
+inline_script = { script = rbg_ess/rbg_ess_quantity KIND = building MODE = remove CHANGE = subtract_variable SCREEN = rbg_ess.8 PARENT = rbg_ess.4 }

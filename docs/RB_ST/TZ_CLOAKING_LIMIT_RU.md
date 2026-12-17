@@ -14,7 +14,7 @@
 
 ## Изменения
 
-В [генераторе корпусов](../../Instruments/RB_ST_Hulls/build.py) подставлять в списки `blocked_by` советских ГМС идентификаторы соответствующих копий `RB_ST_*`. Сейчас эти списки ссылаются на ванильные компоненты. Пересобрать [файл ГМС](../../RB_ST/mod/common/component_templates/rb_st_utilities_aux_first_contact.txt) по установленному `common/component_templates/00_utilities_aux_first_contact.txt`. Сохранить `ship_limit = 1` и цепочки `upgrades_to`.
+В [генераторе корпусов](../../Instruments/RB_ST_Hulls/build.py) подставлять в списки `blocked_by` советских ГМС идентификаторы соответствующих копий `RB_ST_*`. Сейчас эти списки ссылаются на ванильные компоненты. Пересобрать файл ГМС `rb_st_utilities_aux_first_contact.txt` по установленному `common/component_templates/00_utilities_aux_first_contact.txt`. Сохранить `ship_limit = 1` и цепочки `upgrades_to`.
 
 Сохранить характеристики, технологии, доступность по корпусам и штатную фильтрацию устаревших компонентов. Оставить без изменений остальные компоненты, интерфейс, файлы игры и сохранения. Автоматическую переделку старых проектов не добавлять.
 

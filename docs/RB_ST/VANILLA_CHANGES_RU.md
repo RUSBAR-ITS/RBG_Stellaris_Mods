@@ -2,29 +2,99 @@
 
 ## Оглавление
 
-- [Вместимость вивария](#вместимость-вивария)
-- [Военные цели приоритетов](#военные-цели-приоритетов)
-- [Пределы флота](#пределы-флота)
-- [Переоснащение кораблей](#переоснащение-кораблей)
-- [Советские корпуса и оснащение](#советские-корпуса-и-оснащение)
-- [Цитадели в дальнем космосе](#цитадели-в-дальнем-космосе)
-- [Интерфейс конструктора](#интерфейс-конструктора)
-  - [Размеры и порядок заполнения](#размеры-и-порядок-заполнения)
-  - [Граничные случаи и проверка](#граничные-случаи-и-проверка)
+- [Секции кораблей и станций](#секции-кораблей-и-станций)
+- [Указ, технология и локализация](#указ-технология-и-локализация)
+- [Штатные корпуса и компоненты](#штатные-корпуса-и-компоненты)
+- [Конструктор и загрузка](#конструктор-и-загрузка)
+- [Общие настройки](#общие-настройки)
+- [История версий до 2.0.0](#история-версий-до-200)
+  - [Вместимость вивария](#вместимость-вивария)
+  - [Военные цели приоритетов](#военные-цели-приоритетов)
+  - [Пределы флота](#пределы-флота)
+  - [Переоснащение кораблей](#переоснащение-кораблей)
+  - [Советские корпуса и оснащение](#советские-корпуса-и-оснащение)
+  - [Цитадели в дальнем космосе](#цитадели-в-дальнем-космосе)
+  - [Интерфейс конструктора](#интерфейс-конструктора)
+    - [Размеры и порядок заполнения](#размеры-и-порядок-заполнения)
+    - [Граничные случаи и проверка](#граничные-случаи-и-проверка)
 
-## Вместимость вивария
+## Секции кораблей и станций
+
+Версия 2.0.0 для Stellaris 4.6.2 (`v4.6.*`). [English version](VANILLA_CHANGES_EN.md)
+
+Мод добавляет 43 секции с префиксом `RB_ST_` к 13 штатным типам. Ванильные секции остаются доступны. Позиции сверены с файлами `00_ship_sizes.txt`, `00_starbases.txt`, `01_colossi.txt`, `18_juggernauts.txt` и `00_space_citadel.txt` в `common/ship_sizes/`.
+
+| Тип и файл мода | Файл в `common/section_templates/` | Секций | Позиции и нижние ячейки каждой секции |
+|---|---|---:|---|
+| [`corvette`](../../RB_ST/mod/common/section_templates/rb_st_corvette.txt) | `corvette.txt` | 2 | `mid` — 10 S + 80 A |
+| [`frigate`](../../RB_ST/mod/common/section_templates/rb_st_frigate.txt) | `corvette.txt` | 1 | `mid` — 10 S + 80 A |
+| [`destroyer`](../../RB_ST/mod/common/section_templates/rb_st_destroyer.txt) | `destroyer.txt` | 6 | `bow` — 15 S<br>`stern` — 80 A |
+| [`cruiser`](../../RB_ST/mod/common/section_templates/rb_st_cruiser.txt) | `cruiser.txt` | 9 | `bow` — 10 M<br>`mid` — 10 M<br>`stern` — 80 A |
+| [`battleship`](../../RB_ST/mod/common/section_templates/rb_st_battleship.txt) | `battleship.txt` | 10 | `bow` — 10 L<br>`mid` — 10 L<br>`stern` — 80 A |
+| [`titan`](../../RB_ST/mod/common/section_templates/rb_st_titan.txt) | `titan.txt` | 3 | `bow` — 15 L<br>`mid` — 15 L<br>`stern` — 80 A |
+| [`juggernaut`](../../RB_ST/mod/common/section_templates/rb_st_juggernaut.txt) | `juggernaut.txt` | 1 | `core` — 35 L + 80 A |
+| [`military_station_small`](../../RB_ST/mod/common/section_templates/rb_st_military_station_small.txt) | `other.txt` | 6 | `west`, `east` — 10 M + 80 A |
+| [`ion_cannon`](../../RB_ST/mod/common/section_templates/rb_st_ion_cannon.txt) | `starbase.txt` | 1 | `ship` — 15 L + 80 A |
+| [`colossus`](../../RB_ST/mod/common/section_templates/rb_st_colossus.txt) | `colossus.txt` | 1 | `ship` — 15 L |
+| [`starbase_deep_space_citadel_1`](../../RB_ST/mod/common/section_templates/rb_st_starbase_deep_space_citadel_1.txt) | `space_citadel.txt` | 1 | `core` — 15 L + 80 A |
+| [`starbase_deep_space_citadel_2`](../../RB_ST/mod/common/section_templates/rb_st_starbase_deep_space_citadel_2.txt) | `space_citadel.txt` | 1 | `core` — 20 L + 80 A |
+| [`starbase_deep_space_citadel_3`](../../RB_ST/mod/common/section_templates/rb_st_starbase_deep_space_citadel_3.txt) | `space_citadel.txt` | 1 | `core` — 30 L + 80 A |
+
+Исходный ключ `CORVETTE_MID_M1S1` относится к фрегату. У платформы каждый вариант подходит для обеих сторон. Две советские секции дают в сумме 160 A. У цитаделей добавлены секции для трёх штатных уровней. Строительство, события, корпуса и реакторы остаются штатными.
+
+Сохранены модели, значки, теги, 170 верхних ячеек с креплениями и условия расчёта стоимости. У платформы используются `@defense_platform_section_cost` и `@halved_alloy_to_food_cost_ratio` из `common/scripted_variables/03_scripted_variables_ships.txt` и `common/scripted_variables/08_scripted_variables_biogenesis.txt`. Вес выбора ИИ равен нулю. В 22 секциях с 60 A в версии 1.0.4 доступно по 80 A. У остальных 21 секции ячеек A нет.
+
+## Указ, технология и локализация
+
+[Указ](../../RB_ST/mod/common/edicts/rb_st_edicts.txt) `rb_st_soviet_sections` доступен игроку без технологии `rb_st_soviet_technology`. При принятии `give_technology` выдаёт её государству. Все 43 секции требуют эту технологию в `prerequisites`. Доступ сохраняется после истечения однодневного указа.
+
+У четырёх вариантов `AND` объединяет технологию указа со штатным условием. Для `CRUISER_BOW_M1S2` и `CRUISER_MID_M2S2` нужна `tech_torpedoes_1`. У `BATTLESHIP_BOW_M2S4` сохранён выбор из семи технологий через `OR`. У `MISSILE_MILITARY_STATION_SECTION` сохранено исходное дерево `OR` и `AND`. Доступ к самим корпусам определяется игрой.
+
+[Технология](../../RB_ST/mod/common/technology/rb_st_technology.txt) использует `@tier1cost1` из `common/scripted_variables/00_scripted_variables.txt` и `gfx/interface/icons/technologies/tech_corvettes.dds`. Стартовой выдачи нет, вес исследования равен нулю, обратная разработка отключена. Значок указа `GFX_edict_type_policy` определён в `interface/main.gfx`.
+
+Описания [на русском](../../RB_ST/mod/localisation/russian/rb_st_l_russian.yml) и [английском](../../RB_ST/mod/localisation/english/rb_st_l_english.yml) ссылаются на `SHIP_DESIGNER` из `main_1_l_*.yml`. Красные [русские](../../RB_ST/mod/localisation/russian/rb_st_sections_l_russian.yml) и [английские](../../RB_ST/mod/localisation/english/rb_st_sections_l_english.yml) названия содержат ссылки на ключи из `ship_sections_l_*.yml`, `apocalypse_l_*.yml` и `biogenesis_l_*.yml`. Форма слова «Советский» согласована с исходным названием.
+
+## Штатные корпуса и компоненты
+
+В 2.0.0 мод использует штатные размеры из `common/ship_sizes/00_ship_sizes.txt` и `common/scripted_variables/03_scripted_variables_ships.txt`. Значения `size_multiplier` для корвета, фрегата и эсминца равны 5, 8 и 10. Боевые компьютеры и маскировка используют `common/component_templates/00_utilities_roles.txt` и `common/component_templates/00_utilities_aux_first_contact.txt`. Собственных копий оснащения, реакторов или цепочек улучшения цитаделей в поставке нет. Строительство и военные цели обрабатывает игра.
+
+## Конструктор и загрузка
+
+[Конструктор](../../RB_ST/mod/interface/ship_designer.gui) заменяет `interface/ship_designer.gui` и побайтно совпадает с RB_ST_EXP 0.0.11. В секции две [сетки 11 × 11](../RB_ST_EXP/TZ_SECTION_GRID_11_RU.md) без прокрутки. Масштаб `grabbed_icon` для обоих слоёв равен 0,5, [смещение](../RB_ST_EXP/TZ_GRABBED_ICON_OFFSET_RU.md) по каждой оси равно −16.
+
+Загрузить UI Overhaul Dynamic, затем Soviet Technologies. Отключить RB_ST_EXP. В новой партии проверить список до и после указа, сочетание обычных и советских секций, сохранение проекта, повторное открытие и `error.log`. Отдельно проверить обе стороны платформы, джаггернаут, колосс и три уровня цитадели при доступных корпусах.
+
+## Общие настройки
+
+[Файлы в common/defines](../../RB_ST/mod/common/defines/) меняют четыре значения из `common/defines/00_defines.txt`. [Отдельная переменная](../../RB_ST/mod/common/scripted_variables/000_rb_st_vivarium.txt) задаёт второй предел вивария до загрузки `common/scripted_variables/07_scripted_variables_grand_archive.txt`.
+
+| Параметр | Stellaris | RB_ST |
+|---|---:|---:|
+| `NGameplay.COMMAND_LIMIT_MAX` | 1 000 | 8 000 |
+| `NGameplay.NAVAL_CAPACITY_MAX` | 9 999 | 80 000 |
+| `NEconomy.FLEET_UPGRADE_TIME_COST_MULT` | 0.50 | 0.01 |
+| `NGameplay.MAX_VIVARIUM_CAPACITY` | 1 000 | 100 000 |
+| `@max_vivarium_capacity` | 1 000 | 100 000 |
+
+Настройки действуют для всех государств независимо от указа. Повышение пределов само по себе не добавляет вместимость. Великий архив по-прежнему даёт 250 единиц (`@grand_archive_vivarium_capacity`). В `common/script_values/05_script_values_grand_archive.txt` функция `get_vivarium_capacity` округляет значение вниз и применяет предел. Функция `get_vivarium_slots_left` использует результат для расчёта свободных мест. Обе функции сохранены без изменений.
+
+## История версий до 2.0.0
+
+Ниже описана прежняя реализация. Пути к её файлам относятся к соответствующим выпускам.
+
+### Вместимость вивария
 
 В RB_ST 1.0.4 предел в движке и в скриптах повышен с 1 000 до 100 000. [ТЗ и проверки](TZ_VIVARIUM_RU.md)
 
 | Файл Stellaris 4.6.2 | Использование |
 |---|---|
-| `common/defines/00_defines.txt` | [Переопределение RB_ST](../../RB_ST/mod/common/defines/rb_st_vivarium.txt) задаёт `NGameplay.MAX_VIVARIUM_CAPACITY = 100000`. |
-| `common/scripted_variables/07_scripted_variables_grand_archive.txt` | [Файл переменной RB_ST](../../RB_ST/mod/common/scripted_variables/000_rb_st_vivarium.txt) идёт перед ванильным по имени и задаёт только `@max_vivarium_capacity = 100000`. Значение `@grand_archive_vivarium_capacity` остаётся равным 250. |
+| `common/defines/00_defines.txt` | Переопределение RB_ST (`common/defines/rb_st_vivarium.txt`) задаёт `NGameplay.MAX_VIVARIUM_CAPACITY = 100000`. |
+| `common/scripted_variables/07_scripted_variables_grand_archive.txt` | Файл переменной RB_ST (`common/scripted_variables/000_rb_st_vivarium.txt`) идёт перед ванильным по имени и задаёт только `@max_vivarium_capacity = 100000`. Значение `@grand_archive_vivarium_capacity` остаётся равным 250. |
 | `common/script_values/05_script_values_grand_archive.txt` | Штатный расчёт `get_vivarium_capacity` применяет новый предел после учёта бонусов и округления вниз. `get_vivarium_slots_left` использует результат для расчёта свободных мест. Обе функции остаются без изменений. |
 
-## Военные цели приоритетов
+### Военные цели приоритетов
 
-В RB_ST 1.0.3 [обработчик мода](../../RB_ST/mod/common/on_actions/rb_st_focus.txt) добавляет [событие `rb_st_focus.1`](../../RB_ST/mod/events/rb_st_focus_events.txt) к `on_ship_built` из `common/on_actions/00_on_actions.txt`. Событие обрабатывает только [шесть советских корпусов](TZ_FOCUS_COUNTERS_RU.md#счётчики). Все файлы игры сохраняются без переопределений для этих целей.
+В RB_ST 1.0.3 обработчик мода (`common/on_actions/rb_st_focus.txt`) добавляет событие `rb_st_focus.1` (`events/rb_st_focus_events.txt`) к `on_ship_built` из `common/on_actions/00_on_actions.txt`. Событие обрабатывает только [шесть советских корпусов](TZ_FOCUS_COUNTERS_RU.md#счётчики). Все файлы игры сохраняются без переопределений для этих целей.
 
 | Файл Stellaris 4.6.2 | Использование |
 |---|---|
@@ -32,17 +102,17 @@
 | `common/country_focus/focus_cards/00_conquest_focus_cards.txt` | Мод проверяет и увеличивает переменные, которые читают карточки 110, 115, 210, 525, 530 и 535. Для титанов и джаггернаутов используются имена из карточек, поскольку в проверках событий `focus.710` и `focus.715` имена отличаются. |
 | `common/scripted_variables/09_scripted_variables_focus.txt` | Пороги `@focus_goal_built_*` ограничивают начисление прогресса при завершении строительства. |
 
-## Пределы флота
+### Пределы флота
 
-RB_ST переопределяет два параметра блока `NGameplay` из игрового `common/defines/00_defines.txt`. Параметр `COMMAND_LIMIT_MAX` повышен с 1 000 до 5 000, а `NAVAL_CAPACITY_MAX` — с 9 999 до 40 000. [Определение мода](../../RB_ST/mod/common/defines/rb_st_fleet_limits.txt)
+RB_ST переопределяет два параметра блока `NGameplay` из игрового `common/defines/00_defines.txt`. Параметр `COMMAND_LIMIT_MAX` повышен с 1 000 до 5 000, а `NAVAL_CAPACITY_MAX` — с 9 999 до 40 000. Определение мода (`common/defines/rb_st_fleet_limits.txt`)
 
-## Переоснащение кораблей
+### Переоснащение кораблей
 
-В `common/defines/00_defines.txt` игры для `NEconomy.FLEET_UPGRADE_TIME_COST_MULT` задано `0.50`. RB_ST задаёт `0.01` для всех государств. [Определение мода](../../RB_ST/mod/common/defines/rb_st_fleet_upgrade_time.txt)
+В `common/defines/00_defines.txt` игры для `NEconomy.FLEET_UPGRADE_TIME_COST_MULT` задано `0.50`. RB_ST задаёт `0.01` для всех государств. Определение мода (`common/defines/rb_st_fleet_upgrade_time.txt`)
 
-## Советские корпуса и оснащение
+### Советские корпуса и оснащение
 
-Начиная с 0.0.7 указ `rb_st_planned_economy` использует штатные обработчики `effect` и `on_disabled` по образцу `auto_hunker_down` из `common/edicts/00_edicts.txt`. Флаг `rb_st_soviet_tech` входит в условие `potential_country` всех десяти новых корпусов. [Определение указа](../../RB_ST/mod/common/edicts/rb_st_edicts.txt) · [Корпуса](../../RB_ST/mod/common/ship_sizes/rb_st_hulls.txt)
+Начиная с 0.0.7 указ `rb_st_planned_economy` использует штатные обработчики `effect` и `on_disabled` по образцу `auto_hunker_down` из `common/edicts/00_edicts.txt`. Флаг `rb_st_soviet_tech` входит в условие `potential_country` всех десяти новых корпусов. Определение указа (`common/edicts/rb_st_edicts.txt`) · Корпуса (`common/ship_sizes/rb_st_hulls.txt`)
 
 | Исходные данные в `common/` | Как их использует RB_ST |
 |---|---|
@@ -58,9 +128,9 @@ RB_ST переопределяет два параметра блока `NGamepl
 
 Начиная с 0.0.8 локализация использует реестр `shipsize_*` из игрового `logs/script_documentation/modifiers.log` и пять форм ключей из `setup.log`. Исходные названия характеристик берутся из локализации установленной игры, в том числе из `localisation/english/modifiers_1_l_english.yml` и его русского аналога. [Перечень суффиксов и правила согласования](../../Instruments/RB_ST_Hulls/localization_rules.json)
 
-В 0.0.9 файл `common/ship_sizes/rb_st_vanilla_hulls.txt` переопределяет десять исходных ключей из четырёх перечисленных файлов `ship_sizes`. В каждом определении к `potential_country` добавлено условие отсутствия флага `rb_st_soviet_tech`. Имя файла идёт после исходных имён в порядке загрузки. При диагностике сообщения о повторном ключе следует сверять с путём реально выбранного определения. [Переопределения RB_ST](../../RB_ST/mod/common/ship_sizes/rb_st_vanilla_hulls.txt)
+В 0.0.9 файл `common/ship_sizes/rb_st_vanilla_hulls.txt` переопределяет десять исходных ключей из четырёх перечисленных файлов `ship_sizes`. В каждом определении к `potential_country` добавлено условие отсутствия флага `rb_st_soviet_tech`. Имя файла идёт после исходных имён в порядке загрузки. При диагностике сообщения о повторном ключе следует сверять с путём реально выбранного определения. Переопределения RB_ST (`common/ship_sizes/rb_st_vanilla_hulls.txt`)
 
-## Цитадели в дальнем космосе
+### Цитадели в дальнем космосе
 
 | Исходные файлы в `common/` | Что использует или переопределяет RB_ST 0.0.13 |
 |---|---|
@@ -73,11 +143,11 @@ RB_ST переопределяет два параметра блока `NGamepl
 
 [Условия приёмки](TZ_DEEP_SPACE_CITADELS_RU.md#приёмка)
 
-## Интерфейс конструктора
+### Интерфейс конструктора
 
 В версиях 0.0.3 и 0.0.4 файл `interface/ship_designer.gui` загружался из UI Overhaul Dynamic (Workshop ID `1623423360`). В шаблоне `section_instance_entry` игра запрашивает непосредственно дочернюю сетку `gridBoxType` с именем `utility_slots`. Фон с контурами пустых ячеек рисуется отдельным элементом `ship_designer_black_fade_lower`.
 
-В 0.0.5 RB_ST поставляет копию этого файла из UI Overhaul Dynamic. В шаблон обычной секции `section_instance_entry` добавлены горизонтальная полоса `right_horizontal_slider_thick`, плавная прокрутка, отсечение по границам окна и прозрачный фон `GFX_invisible`. Полосу определяет зависимость в `interface/ui_overhaul_qhd-gfx/ui_overhaul_qhd_scrollbar.gui`. Обе сетки остались непосредственными дочерними элементами секции. [Разметка RB_ST](../../RB_ST/mod/interface/ship_designer.gui) · [ТЗ опыта](TZ_SECTION_NAVIGATION_RU.md)
+В 0.0.5 RB_ST поставляет копию этого файла из UI Overhaul Dynamic. В шаблон обычной секции `section_instance_entry` добавлены горизонтальная полоса `right_horizontal_slider_thick`, плавная прокрутка, отсечение по границам окна и прозрачный фон `GFX_invisible`. Полосу определяет зависимость в `interface/ui_overhaul_qhd-gfx/ui_overhaul_qhd_scrollbar.gui`. Обе сетки остались непосредственными дочерними элементами секции. Разметка RB_ST (`interface/ship_designer.gui`) · [ТЗ опыта](TZ_SECTION_NAVIGATION_RU.md)
 
 В ванильной разметке у нижней сетки заданы `max_slots_horizontal = 3` и `max_slots_vertical = 5`. Исходная разметка UI Overhaul Dynamic задаёт только `max_slots_horizontal = 5`, а у отдельного параметра `min_component_slots` обе координаты равны 5.
 
@@ -87,7 +157,7 @@ RB_ST переопределяет два параметра блока `NGamepl
 
 В 0.0.7 для 95 слотов джаггернаута расчётный диапазон нижней сетки расширен до 19 столбцов. При шаге 44, 49 и 56 начальная граница равна −308, −343 и −392 соответственно. Доступ к обоим крайним столбцам проверяется в игре.
 
-### Размеры и порядок заполнения
+#### Размеры и порядок заполнения
 
 При выборе секции движок обрабатывает две группы. Верхняя сетка получает вооружение, нижняя — защиту и вспомогательные системы вместе. Для каждой группы конструктор сначала считает подходящие слоты `N`, включая свободные, затем ещё раз обходит слоты секции с тем же фильтром и создаёт ячейки. Установленный компонент нужен на этапе заполнения ячейки. В опыте 0.0.3 нижняя сетка советского перехватчика получала 45 позиций даже в пустом проекте, а три орудийных крепления учитываются отдельно.
 
@@ -99,7 +169,7 @@ RB_ST переопределяет два параметра блока `NGamepl
 
 В сборке 4.6.2 (9281) разбор `gridBoxType` (RVA `0x1E23300`) передаёт поля `verticalScrollbar` и `horizontalScrollbar` общему обработчику (RVA `0x1DC9840`). Ни он, ни дополнительный игровой обработчик не привязывают полосу к сетке. В разметке UI Overhaul Dynamic рабочий пример вертикальной прокрутки списка классов кораблей задаёт полосу у контейнера `ship_grid_window`, внутри которого находится сетка `ship_sizes_grid`. Для сетки оснащения аналогичная вложенность в прототипе 0.0.2 нарушила привязку слотов.
 
-### Граничные случаи и проверка
+#### Граничные случаи и проверка
 
 Для установленного UI Overhaul Dynamic (`x = y = 5`, заполнение по строкам) получаются следующие размеры. Последний столбец таблицы перечисляет рабочие ячейки по рядам от нижнего края.
 

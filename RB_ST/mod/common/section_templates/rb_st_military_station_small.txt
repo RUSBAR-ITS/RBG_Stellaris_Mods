@@ -1,6 +1,6 @@
 ship_section_template = {
 	key = "RB_ST_LIGHT_MILITARY_STATION_SECTION"
-	ship_size = rb_st_military_station_small
+	ship_size = military_station_small
 	ai_tags = { gunship gunship_stealth }
 	fits_on_slot = "west"
 	fits_on_slot = "east"
@@ -30,7 +30,7 @@ ship_section_template = {
 		is_side_slot = no
 	}
 	medium_utility_slots = 10
-	aux_utility_slots = 60
+	aux_utility_slots = 80
 	resources = {
 		category = ship_sections
 		cost = {
@@ -61,17 +61,14 @@ ship_section_template = {
 		}
 	}
 	ai_weight = {
-		factor = 1
-		modifier = {
-			factor = 10
-			is_preferred_platform_weapons = weapon_type_kinetic
-		}
+		weight = 0
 	}
+	prerequisites = { rb_st_soviet_technology }
 }
 
 ship_section_template = {
 	key = "RB_ST_PD_MILITARY_STATION_SECTION"
-	ship_size = rb_st_military_station_small
+	ship_size = military_station_small
 	ai_tags = { screen screen_stealth }
 	fits_on_slot = "west"
 	fits_on_slot = "east"
@@ -101,7 +98,7 @@ ship_section_template = {
 		is_side_slot = no
 	}
 	medium_utility_slots = 10
-	aux_utility_slots = 60
+	aux_utility_slots = 80
 	resources = {
 		category = ship_sections
 		cost = {
@@ -132,13 +129,14 @@ ship_section_template = {
 		}
 	}
 	ai_weight = {
-		factor = 1
+		weight = 0
 	}
+	prerequisites = { rb_st_soviet_technology }
 }
 
 ship_section_template = {
 	key = "RB_ST_MEDIUM_MILITARY_STATION_SECTION"
-	ship_size = rb_st_military_station_small
+	ship_size = military_station_small
 	ai_tags = { gunship gunship_stealth }
 	fits_on_slot = "west"
 	fits_on_slot = "east"
@@ -156,7 +154,7 @@ ship_section_template = {
 		locatorname = "medium_gun_02"
 	}
 	medium_utility_slots = 10
-	aux_utility_slots = 60
+	aux_utility_slots = 80
 	resources = {
 		category = ship_sections
 		cost = {
@@ -187,20 +185,14 @@ ship_section_template = {
 		}
 	}
 	ai_weight = {
-		factor = 1
-		modifier = {
-			factor = 10
-			OR = {
-				is_preferred_platform_weapons = weapon_type_energy
-				is_preferred_platform_weapons = weapon_type_kinetic
-			}
-		}
+		weight = 0
 	}
+	prerequisites = { rb_st_soviet_technology }
 }
 
 ship_section_template = {
 	key = "RB_ST_MISSILE_MILITARY_STATION_SECTION"
-	ship_size = rb_st_military_station_small
+	ship_size = military_station_small
 	ai_tags = { explosive explosive_stealth energy_torpedoes energy_torpedoes_stealth }
 	fits_on_slot = "west"
 	fits_on_slot = "east"
@@ -208,11 +200,14 @@ ship_section_template = {
 	entity = "military_station_section_medium_entity"
 	icon = "GFX_ship_part_core_mid"
 	prerequisites = {
-		OR = {
-			tech_torpedoes_1
-			AND = {
-				tech_harbingers
-				OR = { tech_swarmer_missiles_1 tech_energy_torpedoes_1 tech_zro_launcher }
+		AND = {
+			rb_st_soviet_technology
+			OR = {
+				tech_torpedoes_1
+				AND = {
+					tech_harbingers
+					OR = { tech_swarmer_missiles_1 tech_energy_torpedoes_1 tech_zro_launcher }
+				}
 			}
 		}
 	}
@@ -227,7 +222,7 @@ ship_section_template = {
 		locatorname = "medium_gun_02"
 	}
 	medium_utility_slots = 10
-	aux_utility_slots = 60
+	aux_utility_slots = 80
 	resources = {
 		category = ship_sections
 		cost = {
@@ -258,17 +253,13 @@ ship_section_template = {
 		}
 	}
 	ai_weight = {
-		factor = 1
-		modifier = {
-			factor = 10
-			is_preferred_platform_weapons = weapon_type_explosive
-		}
+		weight = 0
 	}
 }
 
 ship_section_template = {
 	key = "RB_ST_HEAVY_MILITARY_STATION_SECTION"
-	ship_size = rb_st_military_station_small
+	ship_size = military_station_small
 	ai_tags = { artillery artillery_stealth }
 	fits_on_slot = "west"
 	fits_on_slot = "east"
@@ -281,7 +272,7 @@ ship_section_template = {
 		locatorname = "large_gun_01"
 	}
 	medium_utility_slots = 10
-	aux_utility_slots = 60
+	aux_utility_slots = 80
 	resources = {
 		category = ship_sections
 		cost = {
@@ -312,13 +303,14 @@ ship_section_template = {
 		}
 	}
 	ai_weight = {
-		factor = 1
+		weight = 0
 	}
+	prerequisites = { rb_st_soviet_technology }
 }
 
 ship_section_template = {
 	key = "RB_ST_HANGAR_MILITARY_STATION_SECTION"
-	ship_size = rb_st_military_station_small
+	ship_size = military_station_small
 	ai_tags = { carrier carrier_stealth }
 	fits_on_slot = "west"
 	fits_on_slot = "east"
@@ -332,13 +324,9 @@ ship_section_template = {
 		locatorname = "large_gun_01"
 	}
 	medium_utility_slots = 10
-	aux_utility_slots = 60
+	aux_utility_slots = 80
 	ai_weight = {
-		factor = 1
-		modifier = {
-			factor = 10
-			is_preferred_platform_weapons = weapon_type_strike_craft
-		}
+		weight = 0
 	}
 	resources = {
 		category = ship_sections
@@ -369,4 +357,5 @@ ship_section_template = {
 			mult = @halved_alloy_to_food_cost_ratio
 		}
 	}
+	prerequisites = { rb_st_soviet_technology }
 }

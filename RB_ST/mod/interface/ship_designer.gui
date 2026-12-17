@@ -142,8 +142,8 @@ guiTypes = {
 		position = { x = 10 y = 360 } # X decides how many weapon components needed for text to move. Will also move when "Select a Section" is visible
 	}
 	positionType = {
-		name = "min_component_slots" # min slots for utilities and weapons ???
-		position = { x = 5 y = 5 }
+		name = "min_component_slots"
+		position = { x = 11 y = 11 }
 	}
 	positionType = {
 		name = "mutation_slot_size_icon_position"
@@ -1383,13 +1383,19 @@ guiTypes = {
 		iconType = {
 			name = "icon_bg"
 			spriteType = "GFX_ship_part_background"
-			position = { x = 0 y = 0 }
+			position = { x = -16 y = -16 }
+			orientation = center
+			centerPosition = yes
+			scale = 0.5
 			alwaysTransparent = yes
 		}
 		iconType = {
 			name = "icon"
 			spriteType = "GFX_ship_part_background"
-			position = { x = 0 y = 0 }
+			position = { x = -16 y = -16 }
+			orientation = center
+			centerPosition = yes
+			scale = 0.5
 			alwaysTransparent = yes
 		}
 	}
@@ -1406,14 +1412,15 @@ guiTypes = {
 	containerWindowType = {
 		name = "component_slot"
 		position = { x = 0 y = 0 }
-		size = { width = 36 height = 36 }
+		size = { width = 18 height = 18 }
 		if_scaled_resolution = {
 			min_width = 1920
-			size = { width = 45 height = 45 }
+			size = { width = 22 height = 22 }
 		}
 		if_scaled_resolution = {
 			min_width = 2560
-			size = { width = 54 height = 54 }
+			min_height = 1440
+			size = { width = 27 height = 27 }
 		}
 		iconType = {
 			name = "slot_bg"
@@ -1421,15 +1428,15 @@ guiTypes = {
 			position = { x = 0 y = 0 }
 			orientation = center
 			centerPosition = yes
-			scale = 0.8
+			scale = 0.40
 			if_scaled_resolution = {
 				min_width = 1920
-				scale = 0.9
+				scale = 0.45
 			}
 			if_scaled_resolution = {
 				min_width = 2560
 				min_height = 1440
-				scale = 1
+				scale = 0.50
 			}
 		}
 		iconType = {
@@ -1438,15 +1445,15 @@ guiTypes = {
 			position = { x = 0 y = 0 }
 			orientation = center
 			centerPosition = yes
-			scale = 0.8
+			scale = 0.40
 			if_scaled_resolution = {
 				min_width = 1920
-				scale = 0.9
+				scale = 0.45
 			}
 			if_scaled_resolution = {
 				min_width = 2560
 				min_height = 1440
-				scale = 1
+				scale = 0.50
 			}
 		}
 		buttonType = {
@@ -1457,15 +1464,15 @@ guiTypes = {
 			centerPosition = yes
 			clicksound = "tab_click"
 			oversound = "no_sound"
-			scale = 0.8
+			scale = 0.40
 			if_scaled_resolution = {
 				min_width = 1920
-				scale = 0.9
+				scale = 0.45
 			}
 			if_scaled_resolution = {
 				min_width = 2560
 				min_height = 1440
-				scale = 1
+				scale = 0.50
 			}
 		}
 		iconType = {
@@ -1475,15 +1482,15 @@ guiTypes = {
 			orientation = center
 			centerPosition = yes
 			frame = 1
-			scale = 0.8
+			scale = 0.40
 			if_scaled_resolution = {
 				min_width = 1920
-				scale = 0.9
+				scale = 0.45
 			}
 			if_scaled_resolution = {
 				min_width = 2560
 				min_height = 1440
-				scale = 1
+				scale = 0.50
 			}
 		}
 		iconType = {
@@ -1492,15 +1499,15 @@ guiTypes = {
 			position = { x = 0 y = 0 }
 			orientation = center
 			centerPosition = yes
-			scale = 0.8
+			scale = 0.40
 			if_scaled_resolution = {
 				min_width = 1920
-				scale = 0.9
+				scale = 0.45
 			}
 			if_scaled_resolution = {
 				min_width = 2560
 				min_height = 1440
-				scale = 1
+				scale = 0.50
 			}
 		}
 	}
@@ -1701,13 +1708,7 @@ guiTypes = {
 	}
 	containerWindowType = {
 		name = "section_instance_entry"
-		horizontalScrollbar = "right_horizontal_slider_thick"
-		smooth_scrolling = yes
 		clipping = yes
-		background = {
-			name = "rb_st_section_scroll_background"
-			spriteType = "GFX_invisible"
-		}
 		size = { width = 266 height = @section_height_1050 }
 		if_scaled_resolution = {
 			min_height = 1080
@@ -1757,73 +1758,56 @@ guiTypes = {
 			name = "change_section"
 			quadTextureSprite = "GFX_interface_list_light"
 			buttonFont = "font_text_14"
-			position = { x = 20 y = 10 }
+			position = { x = 31 y = 10 }
 			orientation = upper_left
 			size = { x = 204 y = 34 }
 			if_scaled_resolution = {
 				min_width = 1920
+				position = { x = 35 y = 10 }
+				size = { x = 224 y = 34 }
+			}
+			if_scaled_resolution = {
+				min_width = 2560
+				min_height = 1440
+				position = { x = 54 y = 10 }
 				size = { x = 224 y = 34 }
 			}
 			multiline = yes
 			clicksound = "confirm_click"
 		}
+		# Keep both named anchors without drawing a fixed five-column grid over live slots.
 		iconType = {
 			name = "ship_designer_black_fade_upper"
-			spriteType = "GFX_ui_ship_designer_grid_5_2_upper"
+			spriteType = "GFX_invisible"
 			position = { x = 0 y = 129 }
 			orientation = center_up
 			centerPosition = yes
-			scale = 0.79
-			if_scaled_resolution = {
-				min_width = 1920
-				position = { x = 0 y = 138 }
-				scale = 0.88
-			}
-			if_scaled_resolution = {
-				min_width = 2560
-				min_height = 1440
-				position = { x = 0 y = 148 }
-				scale = 1
-			}
 			alwaysTransparent = yes
 		}
 		iconType = {
 			name = "ship_designer_black_fade_lower"
-			spriteType = "GFX_ui_ship_designer_grid_5_2_lower"
-			position = { x = -11 y = -95 }
-			scale = 0.79
+			spriteType = "GFX_invisible"
+			position = { x = 0 y = -95 }
 			orientation = center_down
 			centerPosition = yes
-			if_scaled_resolution = {
-				min_width = 1920
-				position = { x = -13 y = -103 }
-				scale = 0.88
-			}
-			if_scaled_resolution = {
-				min_width = 2560
-				min_height = 1440
-				position = { x = -14 y = -113 }
-				scale = 1
-			}
 			alwaysTransparent = yes
 		}
 		gridBoxType = {
 			name = "weapon_slots"
-			position = { x = 23 y = 60 }
-			size = { width = 1 height = 1 }
-			slotSize = { width = 44 height = 44 }
-			format = "UPPER_LEFT"
-			max_slots_horizontal = 5
+			position = { x = 0 y = 60 }
+			size = { width = 100% height = 1 }
+			slotSize = { width = 22 height = 22 }
+			format = "CENTERED_UP_BY_LINE"
+			max_slots_horizontal = 11
 			if_scaled_resolution = {
 				min_width = 1920
-				position = { x = 25 y = 60 }
-				slotSize = { width = 49 height = 49 }
+				slotSize = { width = 24 height = 24 }
 			}
 			if_scaled_resolution = {
 				min_width = 2560
 				min_height = 1440
-				position = { x = 26 y = 57 }
-				slotSize = { width = 56 height = 56 }
+				position = { x = 0 y = 57 }
+				slotSize = { width = 27 height = 27 }
 			}
 		}
 		containerWindowType = {
@@ -1845,25 +1829,24 @@ guiTypes = {
 		}
 		gridBoxType = {
 			name = "utility_slots"
-			# Reserve the left bound of the juggernaut's 19-column utility grid.
-			# The five-column reference for compact sections is preserved at each cell pitch.
-			position = { x = -308 y = -21 }
+			# Keep the 11-column reference centered on the section at each resolution.
+			# The designer subtracts half the live grid width from this reference center.
+			position = { x = 12 y = -21 }
 			orientation = lower_left
 			size = { width = 1 height = 1 }
-			padding = { left = 12 right = 12 }
-			slotSize = { width = 44 height = 44 }
+			slotSize = { width = 22 height = 22 }
 			format = "LOWER_LEFT"
-			max_slots_horizontal = 19
+			max_slots_horizontal = 11
 			if_scaled_resolution = {
 				min_width = 1920
-				position = { x = -343 y = -21 }
-				slotSize = { width = 49 height = 49 }
+				position = { x = 15 y = -21 }
+				slotSize = { width = 24 height = 24 }
 			}
 			if_scaled_resolution = {
 				min_width = 2560
 				min_height = 1440
-				position = { x = -392 y = -21 }
-				slotSize = { width = 56 height = 56 }
+				position = { x = 18 y = -21 }
+				slotSize = { width = 27 height = 27 }
 			}
 		}
 		containerWindowType = {

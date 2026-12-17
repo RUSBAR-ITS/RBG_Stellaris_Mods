@@ -1,6 +1,6 @@
 ship_section_template = {
 	key = "RB_ST_SHIP_COLOSSUS_SECTION"
-	ship_size = rb_st_colossus
+	ship_size = colossus
 	fits_on_slot = "ship"
 	entity = "colossus_ship_entity"
 	icon = "GFX_ship_part_core_mid"
@@ -12,5 +12,9 @@ ship_section_template = {
 	large_utility_slots = 15
 	resources = {
 		category = ship_sections
+	}
+	prerequisites = { rb_st_soviet_technology }
+	ai_weight = {
+		weight = 0
 	}
 }

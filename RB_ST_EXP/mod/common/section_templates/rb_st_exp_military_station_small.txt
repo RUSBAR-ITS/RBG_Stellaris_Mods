@@ -1,0 +1,361 @@
+ship_section_template = {
+	key = "RB_ST_EXP_LIGHT_MILITARY_STATION_SECTION"
+	ship_size = military_station_small
+	ai_tags = { gunship gunship_stealth }
+	fits_on_slot = "west"
+	fits_on_slot = "east"
+	should_draw_components = yes
+	entity = "military_station_section_light_entity"
+	icon = "GFX_ship_part_core_mid"
+	component_slot = {
+		name = "SMALL_GUN_01"
+		template = "small_turret"
+		locatorname = "small_gun_01"
+	}
+	component_slot = {
+		name = "SMALL_GUN_02"
+		template = "small_turret"
+		locatorname = "small_gun_02"
+	}
+	component_slot = {
+		name = "SMALL_GUN_03"
+		template = "small_turret"
+		locatorname = "small_gun_03"
+		is_side_slot = no
+	}
+	component_slot = {
+		name = "SMALL_GUN_04"
+		template = "small_turret"
+		locatorname = "small_gun_04"
+		is_side_slot = no
+	}
+	medium_utility_slots = 10
+	aux_utility_slots = 80
+	resources = {
+		category = ship_sections
+		cost = {
+			trigger = {
+				from = {
+					country_uses_bio_ships = no
+				}
+			}
+			alloys = @defense_platform_section_cost
+		}
+		cost = {
+			trigger = {
+				from = {
+					country_uses_bio_ships = yes
+				}
+			}
+			alloys = @defense_platform_section_cost
+			mult = 0.5
+		}
+		cost = {
+			trigger = {
+				from = {
+					country_uses_bio_ships = yes
+				}
+			}
+			food = @defense_platform_section_cost
+			mult = @halved_alloy_to_food_cost_ratio
+		}
+	}
+	ai_weight = {
+		weight = 0
+	}
+	prerequisites = { rb_st_exp_soviet_technology }
+}
+
+ship_section_template = {
+	key = "RB_ST_EXP_PD_MILITARY_STATION_SECTION"
+	ship_size = military_station_small
+	ai_tags = { screen screen_stealth }
+	fits_on_slot = "west"
+	fits_on_slot = "east"
+	should_draw_components = yes
+	entity = "military_station_section_light_entity"
+	icon = "GFX_ship_part_core_mid"
+	component_slot = {
+		name = "SMALL_GUN_01"
+		template = "point_defence_turret"
+		locatorname = "small_gun_01"
+	}
+	component_slot = {
+		name = "SMALL_GUN_02"
+		template = "point_defence_turret"
+		locatorname = "small_gun_02"
+	}
+	component_slot = {
+		name = "SMALL_GUN_03"
+		template = "point_defence_turret"
+		locatorname = "small_gun_03"
+		is_side_slot = no
+	}
+	component_slot = {
+		name = "SMALL_GUN_04"
+		template = "point_defence_turret"
+		locatorname = "small_gun_04"
+		is_side_slot = no
+	}
+	medium_utility_slots = 10
+	aux_utility_slots = 80
+	resources = {
+		category = ship_sections
+		cost = {
+			trigger = {
+				from = {
+					country_uses_bio_ships = no
+				}
+			}
+			alloys = @defense_platform_section_cost
+		}
+		cost = {
+			trigger = {
+				from = {
+					country_uses_bio_ships = yes
+				}
+			}
+			alloys = @defense_platform_section_cost
+			mult = 0.5
+		}
+		cost = {
+			trigger = {
+				from = {
+					country_uses_bio_ships = yes
+				}
+			}
+			food = @defense_platform_section_cost
+			mult = @halved_alloy_to_food_cost_ratio
+		}
+	}
+	ai_weight = {
+		weight = 0
+	}
+	prerequisites = { rb_st_exp_soviet_technology }
+}
+
+ship_section_template = {
+	key = "RB_ST_EXP_MEDIUM_MILITARY_STATION_SECTION"
+	ship_size = military_station_small
+	ai_tags = { gunship gunship_stealth }
+	fits_on_slot = "west"
+	fits_on_slot = "east"
+	should_draw_components = yes
+	entity = "military_station_section_medium_entity"
+	icon = "GFX_ship_part_core_mid"
+	component_slot = {
+		name = "MEDIUM_GUN_01"
+		template = "medium_turret"
+		locatorname = "medium_gun_01"
+	}
+	component_slot = {
+		name = "MEDIUM_GUN_02"
+		template = "medium_turret"
+		locatorname = "medium_gun_02"
+	}
+	medium_utility_slots = 10
+	aux_utility_slots = 80
+	resources = {
+		category = ship_sections
+		cost = {
+			trigger = {
+				from = {
+					country_uses_bio_ships = no
+				}
+			}
+			alloys = @defense_platform_section_cost
+		}
+		cost = {
+			trigger = {
+				from = {
+					country_uses_bio_ships = yes
+				}
+			}
+			alloys = @defense_platform_section_cost
+			mult = 0.5
+		}
+		cost = {
+			trigger = {
+				from = {
+					country_uses_bio_ships = yes
+				}
+			}
+			food = @defense_platform_section_cost
+			mult = @halved_alloy_to_food_cost_ratio
+		}
+	}
+	ai_weight = {
+		weight = 0
+	}
+	prerequisites = { rb_st_exp_soviet_technology }
+}
+
+ship_section_template = {
+	key = "RB_ST_EXP_MISSILE_MILITARY_STATION_SECTION"
+	ship_size = military_station_small
+	ai_tags = { explosive explosive_stealth energy_torpedoes energy_torpedoes_stealth }
+	fits_on_slot = "west"
+	fits_on_slot = "east"
+	should_draw_components = yes
+	entity = "military_station_section_medium_entity"
+	icon = "GFX_ship_part_core_mid"
+	prerequisites = {
+		AND = {
+			rb_st_exp_soviet_technology
+			OR = {
+				tech_torpedoes_1
+				AND = {
+					tech_harbingers
+					OR = { tech_swarmer_missiles_1 tech_energy_torpedoes_1 tech_zro_launcher }
+				}
+			}
+		}
+	}
+	component_slot = {
+		name = "TORPEDO_01"
+		template = "medium_missile_turret"
+		locatorname = "medium_gun_01"
+	}
+	component_slot = {
+		name = "TORPEDO_02"
+		template = "medium_missile_turret"
+		locatorname = "medium_gun_02"
+	}
+	medium_utility_slots = 10
+	aux_utility_slots = 80
+	resources = {
+		category = ship_sections
+		cost = {
+			trigger = {
+				from = {
+					country_uses_bio_ships = no
+				}
+			}
+			alloys = @defense_platform_section_cost
+		}
+		cost = {
+			trigger = {
+				from = {
+					country_uses_bio_ships = yes
+				}
+			}
+			alloys = @defense_platform_section_cost
+			mult = 0.5
+		}
+		cost = {
+			trigger = {
+				from = {
+					country_uses_bio_ships = yes
+				}
+			}
+			food = @defense_platform_section_cost
+			mult = @halved_alloy_to_food_cost_ratio
+		}
+	}
+	ai_weight = {
+		weight = 0
+	}
+}
+
+ship_section_template = {
+	key = "RB_ST_EXP_HEAVY_MILITARY_STATION_SECTION"
+	ship_size = military_station_small
+	ai_tags = { artillery artillery_stealth }
+	fits_on_slot = "west"
+	fits_on_slot = "east"
+	should_draw_components = yes
+	entity = "military_station_section_heavy_entity"
+	icon = "GFX_ship_part_core_mid"
+	component_slot = {
+		name = "LARGE_GUN_01"
+		template = "large_turret"
+		locatorname = "large_gun_01"
+	}
+	medium_utility_slots = 10
+	aux_utility_slots = 80
+	resources = {
+		category = ship_sections
+		cost = {
+			trigger = {
+				from = {
+					country_uses_bio_ships = no
+				}
+			}
+			alloys = @defense_platform_section_cost
+		}
+		cost = {
+			trigger = {
+				from = {
+					country_uses_bio_ships = yes
+				}
+			}
+			alloys = @defense_platform_section_cost
+			mult = 0.5
+		}
+		cost = {
+			trigger = {
+				from = {
+					country_uses_bio_ships = yes
+				}
+			}
+			food = @defense_platform_section_cost
+			mult = @halved_alloy_to_food_cost_ratio
+		}
+	}
+	ai_weight = {
+		weight = 0
+	}
+	prerequisites = { rb_st_exp_soviet_technology }
+}
+
+ship_section_template = {
+	key = "RB_ST_EXP_HANGAR_MILITARY_STATION_SECTION"
+	ship_size = military_station_small
+	ai_tags = { carrier carrier_stealth }
+	fits_on_slot = "west"
+	fits_on_slot = "east"
+	should_draw_components = yes
+	entity = "military_station_section_hangar_entity"
+	icon = "GFX_ship_part_core_mid"
+	component_slot = {
+		name = "STRIKE_CRAFT_01"
+		template = "large_strike_craft"
+		rotation = 90
+		locatorname = "large_gun_01"
+	}
+	medium_utility_slots = 10
+	aux_utility_slots = 80
+	ai_weight = {
+		weight = 0
+	}
+	resources = {
+		category = ship_sections
+		cost = {
+			trigger = {
+				from = {
+					country_uses_bio_ships = no
+				}
+			}
+			alloys = @defense_platform_section_cost
+		}
+		cost = {
+			trigger = {
+				from = {
+					country_uses_bio_ships = yes
+				}
+			}
+			alloys = @defense_platform_section_cost
+			mult = 0.5
+		}
+		cost = {
+			trigger = {
+				from = {
+					country_uses_bio_ships = yes
+				}
+			}
+			food = @defense_platform_section_cost
+			mult = @halved_alloy_to_food_cost_ratio
+		}
+	}
+	prerequisites = { rb_st_exp_soviet_technology }
+}

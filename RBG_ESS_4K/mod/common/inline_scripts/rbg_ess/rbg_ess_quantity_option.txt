@@ -1,0 +1,13 @@
+option = {
+	name = rbg_ess_amount_$N$
+	trigger = { rbg_ess_can_change = { KIND = $KIND$ MODE = $MODE$ N = $N$ } }
+	hidden_effect = {
+		if = {
+			limit = { rbg_ess_can_change = { KIND = $KIND$ MODE = $MODE$ N = $N$ } }
+			event_target:rbg_ess_station = {
+				rbg_ess_change_$KIND$ = { CHANGE = $CHANGE$ N = $N$ }
+			}
+		}
+		country_event = { id = $SCREEN$ }
+	}
+}

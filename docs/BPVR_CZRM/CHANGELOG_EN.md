@@ -2,6 +2,7 @@
 
 ## Contents
 
+- [4K edition proposal](#4k-edition-proposal)
 - [2.0.1](#201)
 - [2.0.0](#200)
 - [1.1.10](#1110)
@@ -15,6 +16,10 @@
 - [1.1.2](#112)
 - [1.1.1](#111)
 - [Earlier versions](#earlier-versions)
+
+## 4K edition proposal
+
+- 17 December 2026. Moved the [draft specification](../BPVR_CZRM_4K/TZ_EN.md) to the documentation for the separate **BPV Reborn - Configure Zone Rows Mode 4K** mod. The specification fixes the folder name as `BPVR_CZRM_4K` and covers only the planet view and its 500 presets. The 2.0.1 package remains unchanged.
 
 ## 2.0.1
 

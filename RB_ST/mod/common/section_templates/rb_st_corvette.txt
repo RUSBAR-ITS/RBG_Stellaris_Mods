@@ -1,6 +1,6 @@
 ship_section_template = {
 	key = "RB_ST_CORVETTE_MID_S3"
-	ship_size = rb_st_corvette
+	ship_size = corvette
 	fits_on_slot = mid
 	should_draw_components = yes
 	entity = "corvette_S3_entity"
@@ -22,9 +22,9 @@ ship_section_template = {
 		locatorname = "small_gun_03"
 	}
 	small_utility_slots = 10
-	aux_utility_slots = 60
+	aux_utility_slots = 80
 	ai_weight = {
-		weight = 10
+		weight = 0
 	}
 	resources = {
 		category = ship_sections
@@ -32,18 +32,19 @@ ship_section_template = {
 			alloys = 40
 		}
 	}
+	prerequisites = { rb_st_soviet_technology }
 }
 
 ship_section_template = {
 	key = "RB_ST_CORVETTE_MID_S2PD1"
-	ship_size = rb_st_corvette
+	ship_size = corvette
 	fits_on_slot = mid
 	should_draw_components = yes
 	entity = "corvette_S3_entity"
 	icon = "GFX_ship_part_core_mid"
 	ai_tags = { screen screen_stealth }
 	ai_weight = {
-		weight = 10
+		weight = 0
 	}
 	component_slot = {
 		name = "SMALL_GUN_01"
@@ -61,11 +62,12 @@ ship_section_template = {
 		locatorname = "small_gun_03"
 	}
 	small_utility_slots = 10
-	aux_utility_slots = 60
+	aux_utility_slots = 80
 	resources = {
 		category = ship_sections
 		cost = {
 			alloys = 40
 		}
 	}
+	prerequisites = { rb_st_soviet_technology }
 }

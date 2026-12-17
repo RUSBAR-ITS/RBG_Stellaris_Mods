@@ -1,0 +1,20 @@
+country_event = {
+	id = $SCREEN$
+	title = rbg_ess_manage_$KIND$
+	inline_script = { script = rbg_ess/rbg_ess_description TEXT = rbg_ess_$KIND$_desc }
+	picture = GFX_rbg_ess_evt_$KIND$
+	is_triggered_only = yes
+	trigger = { has_country_flag = rbg_ess_session_open }
+	immediate = { rbg_ess_refresh_screen = { KIND = $KIND$ MODE = remove } }
+	option = {
+		name = rbg_ess_add_$KIND$
+		trigger = { rbg_ess_can_change = { KIND = $KIND$ MODE = add N = 1 } }
+		hidden_effect = { country_event = { id = $ADD$ } }
+	}
+	option = {
+		name = rbg_ess_remove_$KIND$
+		trigger = { rbg_ess_can_change = { KIND = $KIND$ MODE = remove N = 1 } }
+		hidden_effect = { country_event = { id = $REMOVE$ } }
+	}
+	inline_script = { script = rbg_ess/rbg_ess_navigation PARENT = rbg_ess.2 }
+}

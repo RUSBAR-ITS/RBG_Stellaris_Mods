@@ -196,7 +196,7 @@
 
 **Маскировка.** Генераторы маскировочного поля (ГМС) для эсминцев пока недоступны. После исследования второй технологии маскировки установим по одному ГМС на каждый эсминец. Первыми оснастим корабли боевой разведки.
 
-[Секции эсминца в RB_ST](../../RB_ST/mod/common/section_templates/rb_st_destroyer.txt) · [Боевые компьютеры в RB_ST](../../RB_ST/mod/common/component_templates/rb_st_utilities_roles.txt)
+[Секции эсминца в RB_ST](../../RB_ST/mod/common/section_templates/rb_st_destroyer.txt) · [Боевые компьютеры в RB_ST](../RB_ST/VANILLA_CHANGES_RU.md#штатные-корпуса-и-компоненты)
 
 ### Эсминец эскорта «Ленинград»
 

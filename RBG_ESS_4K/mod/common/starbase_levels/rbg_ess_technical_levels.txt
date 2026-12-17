@@ -1,0 +1,35 @@
+rbg_ess_level_citadel = {
+	ship_size = rbg_ess_hull_citadel
+	level_weight = 5
+	upgrade_possible = { always = no }
+	inline_script = { script = rbg_ess/rbg_ess_slot_keys SLOT_LIST = module_slots }
+	inline_script = { script = rbg_ess/rbg_ess_slot_keys SLOT_LIST = building_slots }
+}
+
+rbg_ess_level_orbital_ring = {
+	ship_size = rbg_ess_hull_orbital_ring
+	level_weight = 3
+	picture = "GFX_orbital_ring_background"
+	upgrade_possible = { always = no }
+	inline_script = { script = rbg_ess/rbg_ess_slot_keys SLOT_LIST = module_slots }
+	inline_script = { script = rbg_ess/rbg_ess_slot_keys SLOT_LIST = building_slots }
+}
+
+rbg_ess_level_deep_space_citadel = {
+	ship_size = rbg_ess_hull_deep_space_citadel
+	level_weight = 4
+	picture = "GFX_deep_space_citadel_background"
+	upgrade_possible = { always = no }
+	inline_script = { script = rbg_ess/rbg_ess_slot_keys SLOT_LIST = module_slots }
+	inline_script = { script = rbg_ess/rbg_ess_slot_keys SLOT_LIST = building_slots }
+}
+
+rbg_ess_level_waystation = {
+	ship_size = rbg_ess_hull_waystation
+	level_weight = 4
+	is_waystation = yes
+	picture = "GFX_waystation_background"
+	upgrade_possible = { always = no }
+	inline_script = { script = rbg_ess/rbg_ess_slot_keys SLOT_LIST = module_slots }
+	inline_script = { script = rbg_ess/rbg_ess_slot_keys SLOT_LIST = building_slots }
+}

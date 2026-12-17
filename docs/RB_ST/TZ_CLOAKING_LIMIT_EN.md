@@ -14,7 +14,7 @@ The rule covers corvettes and frigates (5 shared models), destroyers (4), cruise
 
 ## Changes
 
-Update the [hull generator](../../Instruments/RB_ST_Hulls/build.py) to use the corresponding `RB_ST_*` identifiers in the `blocked_by` lists of Soviet cloaking devices. These lists currently reference the vanilla components. Regenerate the [cloaking component file](../../RB_ST/mod/common/component_templates/rb_st_utilities_aux_first_contact.txt) from the installed `common/component_templates/00_utilities_aux_first_contact.txt`. Preserve `ship_limit = 1` and the `upgrades_to` chains.
+Update the [hull generator](../../Instruments/RB_ST_Hulls/build.py) to use the corresponding `RB_ST_*` identifiers in the `blocked_by` lists of Soviet cloaking devices. These lists currently reference the vanilla components. Regenerate the cloaking component file `rb_st_utilities_aux_first_contact.txt` from the installed `common/component_templates/00_utilities_aux_first_contact.txt`. Preserve `ship_limit = 1` and the `upgrades_to` chains.
 
 Preserve stats, technology requirements, hull eligibility and the standard obsolete component filter. Leave other components, the interface, game files and saves unchanged. Do not add automatic migration for old designs.
 

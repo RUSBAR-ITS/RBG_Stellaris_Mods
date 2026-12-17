@@ -1,0 +1,16 @@
+rb_st_exp_test_sections = {
+	length = 1
+	icon = "GFX_edict_type_policy"
+	resources = { category = edicts }
+	potential = {
+		is_ai = no
+		NOT = { has_technology = rb_st_exp_soviet_technology }
+	}
+	effect = {
+		give_technology = {
+			tech = rb_st_exp_soviet_technology
+			message = no
+		}
+	}
+	ai_weight = { weight = 0 }
+}

@@ -1,6 +1,6 @@
 ship_section_template = {
 	key = "RB_ST_DEEP_SPACE_CITADEL_STAGE_1"
-	ship_size = rb_st_starbase_deep_space_citadel_1
+	ship_size = starbase_deep_space_citadel_1
 	ai_tags = { citadel }
 	fits_on_slot = "core"
 	should_draw_components = no
@@ -82,5 +82,9 @@ ship_section_template = {
 		locatorname = "STRIKE_CRAFT_03"
 	}
 	large_utility_slots = 15
-	aux_utility_slots = 60
+	aux_utility_slots = 80
+	prerequisites = { rb_st_soviet_technology }
+	ai_weight = {
+		weight = 0
+	}
 }

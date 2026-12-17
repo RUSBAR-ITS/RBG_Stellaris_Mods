@@ -4,6 +4,7 @@
 
 - [VANILLA-001 — CLASS arguments in trait templates](#vanilla-001--class-arguments-in-trait-templates)
 - [VANILLA-002 — RELIC parameter in Grand Archive rewards](#vanilla-002--relic-parameter-in-grand-archive-rewards)
+- [UI-4K-001 — bottom padding in event windows](#ui-4k-001--bottom-padding-in-event-windows)
 
 ## VANILLA-001 — CLASS arguments in trait templates
 
@@ -33,3 +34,11 @@ Status: deferred; implementation has not started. Affects chains originating in 
 The proposed fix is `$RELIC$` → `$SELECTED_RELIC$`; confirm the check's purpose throughout the template and its callers before implementation. Deliver the fix separately without modifying the installed game.
 
 Future verification: both event chains expand without the `RELIC` error; the user checks reward availability, the selected relic award, and duplicate-award prevention in-game.
+
+## UI-4K-001 — bottom padding in event windows
+
+- [ ] Fix the bottom padding of event descriptions with Proper 4K UI (x1.8) for UIOD. This task is deferred.
+
+In the PDE main menu (`CDPD.2`), the final line showing the system name touches the bottom border. The user also reports this in other events. In `interface/eventwindow.gui`, the text starts at `y = 27` inside `description_frame`. Both `leader_story_event_window.gui` and `leader_conversation_event_window.gui` use the same offset. The cause still needs in-game verification.
+
+When preparing a separate patch, test whether moving the text to `y = 14` gives it equal top and bottom margins. Compare short and multiline descriptions in PDE and vanilla events, then check leader windows separately. When scrolled to the end, the last line should remain fully visible with a gap above the bottom border.

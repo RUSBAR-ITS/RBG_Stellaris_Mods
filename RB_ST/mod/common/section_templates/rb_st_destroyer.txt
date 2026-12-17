@@ -1,13 +1,13 @@
 ship_section_template = {
 	key = "RB_ST_DESTROYER_BOW_M1S2"
-	ship_size = rb_st_destroyer
+	ship_size = destroyer
 	fits_on_slot = bow
 	should_draw_components = yes
 	entity = "destroyer_bow_M1S2_entity"
 	icon = "GFX_ship_part_core_bow"
 	ai_tags = { gunship gunship_stealth brawler brawler_stealth }
 	ai_weight = {
-		weight = 10
+		weight = 0
 	}
 	component_slot = {
 		name = "MEDIUM_GUN_01"
@@ -31,18 +31,19 @@ ship_section_template = {
 			alloys = 120
 		}
 	}
+	prerequisites = { rb_st_soviet_technology }
 }
 
 ship_section_template = {
 	key = "RB_ST_DESTROYER_BOW_S3"
-	ship_size = rb_st_destroyer
+	ship_size = destroyer
 	fits_on_slot = bow
 	should_draw_components = yes
 	entity = "destroyer_bow_S3_entity"
 	icon = "GFX_ship_part_core_bow"
 	ai_tags = { screen screen_stealth }
 	ai_weight = {
-		weight = 10
+		weight = 0
 	}
 	component_slot = {
 		name = "SMALL_GUN_01"
@@ -66,18 +67,19 @@ ship_section_template = {
 			alloys = 120
 		}
 	}
+	prerequisites = { rb_st_soviet_technology }
 }
 
 ship_section_template = {
 	key = "RB_ST_DESTROYER_BOW_L1"
-	ship_size = rb_st_destroyer
+	ship_size = destroyer
 	fits_on_slot = bow
 	should_draw_components = yes
 	entity = "destroyer_bow_L1_entity"
 	icon = "GFX_ship_part_core_bow"
 	ai_tags = { artillery artillery_stealth }
 	ai_weight = {
-		weight = 10
+		weight = 0
 	}
 	component_slot = {
 		name = "LARGE_GUN_01"
@@ -91,18 +93,19 @@ ship_section_template = {
 			alloys = 120
 		}
 	}
+	prerequisites = { rb_st_soviet_technology }
 }
 
 ship_section_template = {
 	key = "RB_ST_DESTROYER_STERN_PD2"
-	ship_size = rb_st_destroyer
+	ship_size = destroyer
 	fits_on_slot = stern
 	should_draw_components = yes
 	entity = "destroyer_stern_S2_entity"
 	icon = "GFX_ship_part_core_stern"
 	ai_tags = { screen screen_stealth }
 	ai_weight = {
-		weight = 10
+		weight = 0
 	}
 	component_slot = {
 		name = "SMALL_GUN_01"
@@ -114,25 +117,26 @@ ship_section_template = {
 		template = "point_defence_turret"
 		locatorname = "small_gun_02"
 	}
-	aux_utility_slots = 60
+	aux_utility_slots = 80
 	resources = {
 		category = ship_sections
 		cost = {
 			alloys = 120
 		}
 	}
+	prerequisites = { rb_st_soviet_technology }
 }
 
 ship_section_template = {
 	key = "RB_ST_DESTROYER_STERN_S2"
-	ship_size = rb_st_destroyer
+	ship_size = destroyer
 	fits_on_slot = stern
 	should_draw_components = yes
 	entity = "destroyer_stern_S2_entity"
 	icon = "GFX_ship_part_core_stern"
 	ai_tags = { gunship gunship_stealth brawler brawler_stealth }
 	ai_weight = {
-		weight = 10
+		weight = 0
 	}
 	component_slot = {
 		name = "SMALL_GUN_01"
@@ -144,36 +148,38 @@ ship_section_template = {
 		template = "small_turret"
 		locatorname = "small_gun_02"
 	}
-	aux_utility_slots = 60
+	aux_utility_slots = 80
 	resources = {
 		category = ship_sections
 		cost = {
 			alloys = 120
 		}
 	}
+	prerequisites = { rb_st_soviet_technology }
 }
 
 ship_section_template = {
 	key = "RB_ST_DESTROYER_STERN_M1"
-	ship_size = rb_st_destroyer
+	ship_size = destroyer
 	fits_on_slot = stern
 	should_draw_components = yes
 	entity = "destroyer_stern_M1_entity"
 	icon = "GFX_ship_part_core_stern"
 	ai_tags = { artillery artillery_stealth }
 	ai_weight = {
-		weight = 10
+		weight = 0
 	}
 	component_slot = {
 		name = "MEDIUM_GUN_01"
 		template = "medium_turret"
 		locatorname = "medium_gun_01"
 	}
-	aux_utility_slots = 60
+	aux_utility_slots = 80
 	resources = {
 		category = ship_sections
 		cost = {
 			alloys = 120
 		}
 	}
+	prerequisites = { rb_st_soviet_technology }
 }
