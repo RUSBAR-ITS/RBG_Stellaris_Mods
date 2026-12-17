@@ -2,15 +2,16 @@
 
 ## Contents
 
-- [Version 0.0.16 scope](#version-0016-scope)
+- [Version 0.0.17 scope](#version-0017-scope)
 - [Files and policies](#files-and-policies)
 - [Resource menu](#resource-menu)
 - [Species modification](#species-modification)
 - [Extra envoys](#extra-envoys)
 - [Preserved behavior and validation](#preserved-behavior-and-validation)
 
-## Version 0.0.16 scope
+## Version 0.0.17 scope
 
+In 0.0.17 the [leader menu](TZ_LEADER_BONUSES_EN.md) adds one Tass override. In [event](../events/tass_cheat_events_2_leader.txt) `tass_cheat.2`, the single-use `tass_cheat.2.leader_cap` action is replaced by links to [two submenus](../events/tcte_leader_bonus_events.txt), `tcte_leader_bonuses.1` and `tcte_leader_bonuses.2`. The other 12 actions remain intact. The `has_modifier` check controls only an extra description line. The `modifier_tass_leader_cap` definition and any bonus already granted are unchanged.
 In 0.0.16 [items 07 and 08](TZ_OBSERVATION_EVENTS_EN.md) use the Tass category `tass_cheat_technique`. No new Tass overrides are introduced. Policy 06 keeps its edict requirement. Processing a pending insight is independent of the edict.
 
 In 0.0.15 [07. Megastructure](TZ_MEGASTRUCTURE_LIMITS_EN.md) gains two capacity bonuses in the existing [policy file](../common/policies/tass_cheat_policy_02_07_mega_construction.txt). The change covers five active Tass options and five TCTE options. All 11 option IDs, availability requirements and both prior construction effects are preserved.
@@ -27,7 +28,7 @@ Version 0.0.12 removes one trailing extra brace inherited from Tass 20261124 in 
 
 Version 0.0.11 adds [Construction Ship Speed](TZ_CONSTRUCTOR_SPEED_EN.md) in a separate file under the existing `tass_cheat_construction` category. It uses the `tass_no_buff` and `tass_enhance` labels. The set of Tass overrides remains unchanged.
 
-TCTE overrides 98 Tass files, including 94 policy files, three event files and one static-modifier file. The standalone override of one vanilla trigger is recorded separately in [VANILLA_CHANGES_EN.md](VANILLA_CHANGES_EN.md).
+TCTE overrides 99 Tass files, including 94 policy files, four event files and one static-modifier file. The standalone override of one vanilla trigger is recorded separately in [VANILLA_CHANGES_EN.md](VANILLA_CHANGES_EN.md).
 
 Version 0.0.10 adds `events/tass_cheat_events_6_ascension.txt`. It removes the authoritarian ideology check and its obsolete `fail_text` from the Force of Will option in `tass_cheat.6`. [Specification](TZ_FORCE_OF_WILL_EN.md)
 
@@ -163,7 +164,7 @@ Navigation, amounts, 176 modeled scenarios, sources, and localization were check
 
 ## Preserved behavior and validation
 
-Preserved all 585 original options, categories, policy and option conditions, AI weights, and neutral options. Regular and monthly options remain mutually exclusive within one policy. Differences between track restrictions are preserved, including consumer goods and minor artifacts. In 0.0.6, all 94 policy files match 0.0.4 byte for byte, and the resource menu matches 0.0.5. Apart from the main and resource menus, Tass events are not overridden; edict, decision, and GUI code remains intact.
+Preserved all 585 original options, categories, policy and option conditions, AI weights, and neutral options. Regular and monthly options remain mutually exclusive within one policy. Differences between track restrictions are preserved, including consumer goods and minor artifacts. In 0.0.6, all 94 policy files match 0.0.4 byte for byte, and the resource menu matches 0.0.5. That version changed only the main and resource menus among Tass events. Edicts, decisions and GUI code remain intact.
 
 During the original extension to ten levels, structural comparison confirmed that previous options were unchanged. Checked 1200 numeric components of new options and their localization. The user must verify loading overrides after Tass and applying modifiers in-game. Report: [level validation](../../TMP/TCTE/level_validation_report.json).
 

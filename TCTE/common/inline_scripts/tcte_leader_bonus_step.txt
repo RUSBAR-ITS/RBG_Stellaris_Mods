@@ -1,0 +1,23 @@
+# KIND selects the country variable and the effect for this menu.
+option = {
+	name = tcte_leader_add_$STEP$
+	ai_chance = { factor = 0 }
+	hidden_effect = {
+		change_variable = { which = tcte_leader_$KIND$_amount value = $STEP$ }
+		tcte_apply_leader_$KIND$ = yes
+	}
+}
+option = {
+	name = tcte_leader_subtract_$STEP$
+	ai_chance = { factor = 0 }
+	allow = {
+		custom_tooltip = {
+			fail_text = tcte_leader_not_enough
+			check_variable = { which = tcte_leader_$KIND$_amount value >= $STEP$ }
+		}
+	}
+	hidden_effect = {
+		subtract_variable = { which = tcte_leader_$KIND$_amount value = $STEP$ }
+		tcte_apply_leader_$KIND$ = yes
+	}
+}

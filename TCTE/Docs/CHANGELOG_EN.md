@@ -2,6 +2,8 @@
 
 ## Contents
 
+- [0.0.17 — 2026-12-18](#0017--2026-12-18)
+- [2026-12-18 — Leader bonus draft specification](#2026-12-18--leader-bonus-draft-specification)
 - [0.0.16 — 2026-12-16](#0016--2026-12-16)
 - [0.0.15 — 2026-12-15](#0015--2026-12-15)
 - [2026-12-15 — Swarm and furnace capacity draft specification](#2026-12-15--swarm-and-furnace-capacity-draft-specification)
@@ -28,6 +30,18 @@
 - [0.0.1 — 2026-11-14](#001--2026-11-14)
 - [Specification extension: descriptions and substitutions — 2026-11-14](#specification-extension-descriptions-and-substitutions--2026-11-14)
 - [Specification preparation — 2026-11-14](#specification-preparation--2026-11-14)
+
+## 0.0.17 — 2026-12-18
+
+The [leader menus](TZ_LEADER_BONUSES_EN.md) let players increase, decrease and reset recruitment pool and leader capacity bonuses independently. Both directions offer steps of 5, 10, 25, 50, 100 and 500. Each description displays the current TCTE bonus. Changing the pool refreshes candidates once. Capacity changes preserve candidates and hired leaders. Any existing Tass bonus is shown separately and survives a reset.
+
+Updated both descriptors, guides and lists of Tass and Stellaris changes. Added 27 keys per language and 4 glossary terms with 9 sources. The [0.0.17 archive](../../TMP/TCTE/TCTE_0.0.17.zip) adds 7 files. The 138 previous runtime files other than the updated descriptor match 0.0.16.
+
+[Validation for 0.0.17](../../TMP/TCTE/leader_bonuses_validation_0.0.17.json) covered 122 scripts and 3024 modeled button scenarios. Both languages and all 146 archive files were checked. The user performs in-game testing.
+
+## 2026-12-18 — Leader bonus draft specification
+
+Prepared a [draft specification](TZ_LEADER_BONUSES_EN.md) for two menus to increase and decrease leader pool and capacity bonuses independently. Game files and version 0.0.16 remain unchanged.
 
 ## 0.0.16 — 2026-12-16
 

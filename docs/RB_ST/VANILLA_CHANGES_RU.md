@@ -20,7 +20,7 @@
 
 ## Секции кораблей и станций
 
-Версия 2.0.0 для Stellaris 4.6.2 (`v4.6.*`). [English version](VANILLA_CHANGES_EN.md)
+Версия 2.0.1 для Stellaris 4.6.2 (`v4.6.*`). [English version](VANILLA_CHANGES_EN.md)
 
 Мод добавляет 43 секции с префиксом `RB_ST_` к 13 штатным типам. Ванильные секции остаются доступны. Позиции сверены с файлами `00_ship_sizes.txt`, `00_starbases.txt`, `01_colossi.txt`, `18_juggernauts.txt` и `00_space_citadel.txt` в `common/ship_sizes/`.
 
@@ -56,13 +56,17 @@
 
 ## Штатные корпуса и компоненты
 
-В 2.0.0 мод использует штатные размеры из `common/ship_sizes/00_ship_sizes.txt` и `common/scripted_variables/03_scripted_variables_ships.txt`. Значения `size_multiplier` для корвета, фрегата и эсминца равны 5, 8 и 10. Боевые компьютеры и маскировка используют `common/component_templates/00_utilities_roles.txt` и `common/component_templates/00_utilities_aux_first_contact.txt`. Собственных копий оснащения, реакторов или цепочек улучшения цитаделей в поставке нет. Строительство и военные цели обрабатывает игра.
+В 2.0.1 мод использует штатные размеры из `common/ship_sizes/00_ship_sizes.txt` и `common/scripted_variables/03_scripted_variables_ships.txt`. Значения `size_multiplier` для корвета, фрегата и эсминца равны 5, 8 и 10. Боевые компьютеры и маскировка используют `common/component_templates/00_utilities_roles.txt` и `common/component_templates/00_utilities_aux_first_contact.txt`. Собственных копий оснащения, реакторов или цепочек улучшения цитаделей в поставке нет. Строительство и военные цели обрабатывает игра.
 
 ## Конструктор и загрузка
 
-[Конструктор](../../RB_ST/mod/interface/ship_designer.gui) заменяет `interface/ship_designer.gui` и побайтно совпадает с RB_ST_EXP 0.0.11. В секции две [сетки 11 × 11](../RB_ST_EXP/TZ_SECTION_GRID_11_RU.md) без прокрутки. Масштаб `grabbed_icon` для обоих слоёв равен 0,5, [смещение](../RB_ST_EXP/TZ_GRABBED_ICON_OFFSET_RU.md) по каждой оси равно −16.
+[Конструктор](../../RB_ST/mod/interface/ship_designer.gui) заменяет `interface/ship_designer.gui`. Основа — Proper 4K UI 0.1. При ширине 3840 значение `section_entries_per_row` равно 4. Счётчики при ширине строки 1944, 2610 и 3249 равны 3, 4 и 5. Список проектов, обязательные компоненты и 3D-вид сохраняют разметку зависимости.
 
-Загрузить UI Overhaul Dynamic, затем Soviet Technologies. Отключить RB_ST_EXP. В новой партии проверить список до и после указа, сочетание обычных и советских секций, сохранение проекта, повторное открытие и `error.log`. Отдельно проверить обе стороны платформы, джаггернаут, колосс и три уровня цитадели при доступных корпусах.
+В `sections` блок смещён вправо на 120 пикселей. Ширина `section_instance_entry` равна 530. Сетки `weapon_slots` и `utility_slots` используют `min_component_slots` 11 × 11, шаг 44 и обходятся без прокрутки. Скрыты две декоративные подложки на пять столбцов. Общий `component_slot` имеет размер 42 × 42 и масштаб слоёв 0,40. Это затрагивает штатные секции и фауну. Шаг отдельных сеток фауны сохранён.
+
+У обоих слоёв `grabbed_icon` масштаб 0,5 и смещение (−29, −29). Размеры спрайтов задаются в `interface/ship_designer.gfx` и текстурах Proper 4K UI. Мод не заменяет эти файлы. [Размеры и привязки](TZ_PROPER_4K_UI_RU.md#сетки-и-указатель)
+
+Порядок загрузки — UI Overhaul Dynamic → UI Overhaul Dynamic - Improved Text → Proper 4K UI (x1.8) for UIOD → Soviet Technologies. Масштаб интерфейса 100%. Отключить RB_ST_EXP. [Проверки в игре](TZ_PROPER_4K_UI_RU.md#приёмка-в-игре).
 
 ## Общие настройки
 

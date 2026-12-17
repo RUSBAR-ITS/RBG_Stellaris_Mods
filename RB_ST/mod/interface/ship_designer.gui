@@ -1,85 +1,85 @@
 guiTypes = {
 	# main window
-	@main_width = 1560
-	@main_width_1680 = 1640
-	@main_width_1920 = 1880
-	@main_width_2560 = 2180
-	@main_height = 940
-	@main_height_1200 = 1075
-	@main_height_1440 = 1130
+	@main_width = 2808
+	@main_width_1680 = 2952
+	@main_width_1920 = 3384
+	@main_width_2560 = 3924
+	@main_height = 1692
+	@main_height_1200 = 1935
+	@main_height_1440 = 2034
 	# designs list - horizontal
-	@designs_height = 112
-	@designs_y = 810
-	@designs_y_1200 = 945
-	@designs_y_1440 = 1000
+	@designs_height = 202
+	@designs_y = 1458
+	@designs_y_1200 = 1701
+	@designs_y_1440 = 1800
 	# 3d view size
-	@content_width = 1220
-	@content_width_1680 = 1300
-	@content_width_1920 = 1540
-	@content_width_2560 = 1840
-	@content_height_1050 = 735
-	@content_height_1080 = 735
-	@content_height_1200 = 870
-	@content_height_1440 = 925
+	@content_width = 2196
+	@content_width_1680 = 2340
+	@content_width_1920 = 2772
+	@content_width_2560 = 3312
+	@content_height_1050 = 1323
+	@content_height_1080 = 1323
+	@content_height_1200 = 1566
+	@content_height_1440 = 1665
 	# required slots
-	@required_width = 1175
-	@required_width_1680 = 1255
-	@required_width_1920 = 1490
-	@required_width_2560 = 1780
-	@required_height_1050 = 335
-	@required_height_1080 = 420
-	@required_height_1200 = 488
-	@required_height_1440 = 520
+	@required_width = 2115
+	@required_width_1680 = 2259
+	@required_width_1920 = 2682
+	@required_width_2560 = 3204
+	@required_height_1050 = 603
+	@required_height_1080 = 756
+	@required_height_1200 = 878
+	@required_height_1440 = 936
 	# sections gridbox
-	@section_height_1050 = 785
-	@section_height_1080 = 785
-	@section_height_1200 = 920
-	@section_height_1440 = 975
+	@section_height_1050 = 1413
+	@section_height_1080 = 1413
+	@section_height_1200 = 1656
+	@section_height_1440 = 1755
 	# this controls the size of the 3d viewport ui element
 	positionType = {
 		name = "ship_designer_3d_view_size"
 		position = { x = @content_width y = @content_height_1050 }
 		if_scaled_resolution = {
-			min_height = 1080
+			min_height = 1944
 			position = { x = @content_width y = @content_height_1080 }
 		}
 		if_scaled_resolution = {
-			min_height = 1200
+			min_height = 2160
 			position = { x = @content_width y = @content_height_1200 }
 		}
 		if_scaled_resolution = {
-			min_width = 1680
+			min_width = 3024
 			position = { x = @content_width_1680 y = @content_height_1050 }
 			if_scaled_resolution = {
-				min_height = 1080
+				min_height = 1944
 				position = { x = @content_width_1680 y = @content_height_1080 }
 			}
 			if_scaled_resolution = {
-				min_height = 1200
+				min_height = 2160
 				position = { x = @content_width_1680 y = @content_height_1200 }
 			}
 		}
 		if_scaled_resolution = {
-			min_width = 1920
+			min_width = 3456
 			position = { x = @content_width_1920 y = @content_height_1080 }
 			if_scaled_resolution = {
-				min_height = 1200
+				min_height = 2160
 				position = { x = @content_width_1920 y = @content_height_1200 }
 			}
 			if_scaled_resolution = {
-				min_height = 1440
+				min_height = 2592
 				position = { x = @content_width_1920 y = @content_height_1440 }
 			}
 		}
 		if_scaled_resolution = {
-			min_width = 2560
+			min_width = 4608
 			position = { x = @content_width_2560 y = @content_height_1080 }
 			if_scaled_resolution = {
-				min_height = 1200
+				min_height = 2160
 				position = { x = @content_width_2560 y = @content_height_1200 }
 			}
 			if_scaled_resolution = {
-				min_height = 1440
+				min_height = 2592
 				position = { x = @content_width_2560 y = @content_height_1440 }
 			}
 		}
@@ -89,57 +89,57 @@ guiTypes = {
 		name = "required_slots_position"
 		position = { x = @required_width y = @required_height_1050 }
 		if_scaled_resolution = {
-			min_height = 1080
+			min_height = 1944
 			position = { x = @required_width y = @required_height_1080 }
 		}
 		if_scaled_resolution = {
-			min_height = 1200
+			min_height = 2160
 			position = { x = @required_width y = @required_height_1200 }
 		}
 		if_scaled_resolution = {
-			min_width = 1680
+			min_width = 3024
 				position = { x = @required_width_1680 y = @required_height_1080 }
 			if_scaled_resolution = {
-				min_height = 1080
+				min_height = 1944
 				position = { x = @required_width_1680 y = @required_height_1080 }
 			}
 			if_scaled_resolution = {
-				min_height = 1200
+				min_height = 2160
 				position = { x = @required_width_1680 y = @required_height_1200 }
 			}
 		}
 		if_scaled_resolution = {
-			min_width = 1920
+			min_width = 3456
 			position = { x = @required_width_1920 y = @required_height_1080 }
 			if_scaled_resolution = {
-				min_height = 1200
+				min_height = 2160
 				position = { x = @required_width_1920 y = @required_height_1200 }
 			}
 			if_scaled_resolution = {
-				min_height = 1440
+				min_height = 2592
 				position = { x = @required_width_1920 y = @required_height_1440 }
 			}
 		}
 		if_scaled_resolution = {
-			min_width = 2560
+			min_width = 4608
 			position = { x = @required_width_2560 y = @required_height_1080 }
 			if_scaled_resolution = {
-				min_height = 1200
+				min_height = 2160
 				position = { x = @required_width_2560 y = @required_height_1200 }
 			}
 			if_scaled_resolution = {
-				min_height = 1440
+				min_height = 2592
 				position = { x = @required_width_2560 y = @required_height_1440 }
 			}
 		}
 	}
 	positionType = {
 		name = "utilities_help_text_high_y"
-		position = { x = 10 y = -640 } # X decides how many utility components needed for text to move
+		position = { x = 10 y = -1152 } # X decides how many utility components needed for text to move
 	}
 	positionType = {
 		name = "weapons_help_text_high_y"
-		position = { x = 10 y = 360 } # X decides how many weapon components needed for text to move. Will also move when "Select a Section" is visible
+		position = { x = 10 y = 648 } # X decides how many weapon components needed for text to move. Will also move when "Select a Section" is visible
 	}
 	positionType = {
 		name = "min_component_slots"
@@ -147,15 +147,15 @@ guiTypes = {
 	}
 	positionType = {
 		name = "mutation_slot_size_icon_position"
-		position = { x = 323 y = 9 } # Position of the first slot size icon for mutation entries
+		position = { x = 581 y = 16 } # Position of the first slot size icon for mutation entries
 	}
 	positionType = {
 		name = "mutation_slot_size_icon_offset"
-		position = { x = -26 y = 0 } # Offset for each slot size icon for mutation entries
+		position = { x = -47 y = 0 } # Offset for each slot size icon for mutation entries
 	}
 	positionType = {
 		name = "first_stat_position"
-		position = { x = 10 y = 10 }
+		position = { x = 18 y = 18 }
 	}
 	positionType = {
 		name = "info_bioship_pos"
@@ -163,7 +163,7 @@ guiTypes = {
 	}
 	positionType = {
 		name = "info_background_bioship_size"
-		position = { x = 310 y = 622 }
+		position = { x = 558 y = 1120 }
 	}
 	positionType = {
 		name = "info_mecship_pos"  # mecship for mechanical ship, ie non-bioships. - I wanted a term that was more explicit than "default"
@@ -171,79 +171,79 @@ guiTypes = {
 	}
 	positionType = {
 		name = "info_background_mecship_size" # mecship for mechanical ship, ie non-bioships. - I wanted a term that was more explicit than "default"
-		position = { x = 310 y = 558 }
+		position = { x = 558 y = 1004 }
 	}
 	positionType = {
 		name = "weapons_mask_offset"
-		position = { x = -4 y = -4 }
+		position = { x = -7 y = -7 }
 		if_scaled_resolution = {
-			min_width = 1920
-			position = { x = -4 y = -2 }
+			min_width = 3456
+			position = { x = -7 y = -4 }
 		}
 		if_scaled_resolution = {
-			min_width = 2560
-			position = { x = -1 y = -3 }
+			min_width = 4608
+			position = { x = -2 y = -5 }
 		}
 	}
 	positionType = {
 		name = "utilities_mask_offset"
-		position = { x = -4 y = -6 }
+		position = { x = -7 y = -11 }
 		if_scaled_resolution = {
-			min_width = 1920
-			position = { x = -4 y = -5 }
+			min_width = 3456
+			position = { x = -7 y = -9 }
 		}
 		if_scaled_resolution = {
-			min_width = 2560
-			position = { x = -1 y = -6 }
+			min_width = 4608
+			position = { x = -2 y = -11 }
 		}
 	}
 	containerWindowType = {
 		name = "ship_designer"
-		show_position = { x = 35 y = 50 }
-		hide_position = { x = -100% y = 50 }
+		show_position = { x = 81 y = 90 }
+		hide_position = { x = -100% y = 90 }
 		size = { width = @main_width height = @main_height }
 		if_scaled_resolution = {
-			min_height = 1080
+			min_height = 1944
 			size = { width = @main_width height = @main_height }
 		}
 		if_scaled_resolution = {
-			min_height = 1200
+			min_height = 2160
 			size = { width = @main_width height = @main_height_1200 }
 		}
 		if_scaled_resolution = {
-			min_width = 1680
+			min_width = 3024
 			size = { width = @main_width_1680 height = @main_height }
 			if_scaled_resolution = {
-				min_height = 1080
+				min_height = 1944
 				size = { width = @main_width_1680 height = @main_height }
 			}
 			if_scaled_resolution = {
-				min_height = 1200
+				min_height = 2160
 				size = { width = @main_width_1680 height = @main_height_1200 }
 			}
 		}
 		if_scaled_resolution = {
-			min_width = 1920
+			min_width = 3456
 			size = { width = @main_width_1920 height = @main_height }
 			if_scaled_resolution = {
-				min_height = 1200
+				min_height = 2160
 				size = { width = @main_width_1920 height = @main_height_1200 }
 			}
 			if_scaled_resolution = {
-				min_height = 1440
+				min_height = 2592
 				size = { width = @main_width_1920 height = @main_height_1440 }
 			}
 		}
 		if_scaled_resolution = {
-			min_width = 2560
-			show_position = { x = 55 y = 50 }
+			min_width = 4608
+			show_position = { x = 99 y = 90 }
 			size = { width = @main_width_2560 height = @main_height }
 			if_scaled_resolution = {
-				min_height = 1200
+				min_height = 2160
 				size = { width = @main_width_2560 height = @main_height_1200 }
 			}
 			if_scaled_resolution = {
-				min_height = 1440
+				min_height = 2592
 				size = { width = @main_width_2560 height = @main_height_1440 }
 			}
 		}
@@ -257,10 +257,10 @@ guiTypes = {
 		iconType = {
 			name = "hex_bg"
 			spriteType = "GFX_hex_bg"
-			position = { x = 0 y = -12 }
+			position = { x = 0 y = -22 }
 			if_scaled_resolution = {
-				min_width = 2560
-				position = { x = -10 y = -12 }
+				min_width = 4608
+				position = { x = -18 y = -22 }
 			}
 			alwaysTransparent = yes
 		}
@@ -268,23 +268,23 @@ guiTypes = {
 			name = "ship_designer_header_line"
 			quadTextureSprite = "GFX_line_short"
 			if_scaled_resolution = {
-				min_width = 1920
+				min_width = 3456
 				quadTextureSprite = "GFX_line"
 			}
-			position = { x = 6 y = 21 }
+			position = { x = 11 y = 38 }
 			alwaysTransparent = yes
 		}
 		instantTextBoxType = {
 			name = "design_name"
 			font = "font_header_20"
 			text = "SHIP_DESIGNER"
-			position = { x = 35 y = 2 }
+			position = { x = 63 y = 4 }
 			if_scaled_resolution = {
-				min_width = 2560
-				position = { x = 25 y = 2 }
+				min_width = 4608
+				position = { x = 45 y = 4 }
 			}
-			maxWidth = 300
-			maxHeight = 30
+			maxWidth = 540
+			maxHeight = 54
 			fixedSize = yes
 			format = left
 			vertical_alignment = center
@@ -296,7 +296,7 @@ guiTypes = {
 			orientation = lower_left
 			buttonFont = "font_text_16"
 			buttonText = "FLEET_MANAGER_VIEW"
-			borderSize = { x = 20 y = 0 }
+			borderSize = { x = 36 y = 0 }
 			multiline = yes
 			shortcut = "z"
 			clicksound = "tab_click"
@@ -304,11 +304,11 @@ guiTypes = {
 		buttonType = {
 			name = "ship_designer_tab_active"
 			quadTextureSprite = "GFX_ui_tab_2_long_active"
-			position = { x = 155 y = 0 }
+			position = { x = 279 y = 0 }
 			orientation = lower_left
 			buttonFont = "font_text_16"
 			buttonText = "SHIP_DESIGNER"
-			borderSize = { x = 20 y = 0 }
+			borderSize = { x = 36 y = 0 }
 			multiline = yes
 			shortcut = "x"
 			clicksound = "tab_click"
@@ -316,11 +316,11 @@ guiTypes = {
 		buttonType = {
 			name = "ship_designer_tab_inactive"
 			quadTextureSprite = "GFX_ui_tab_2_long_inactive"
-			position = { x = 155 y = 0 }
+			position = { x = 279 y = 0 }
 			orientation = lower_left
 			buttonFont = "font_text_16"
 			buttonText = "SHIP_DESIGNER"
-			borderSize = { x = 20 y = 0 }
+			borderSize = { x = 36 y = 0 }
 			multiline = yes
 			shortcut = "x"
 			clicksound = "tab_click"
@@ -328,11 +328,11 @@ guiTypes = {
 		buttonType = {
 			name = "creature_designer_tab_active"
 			quadTextureSprite = "GFX_ui_tab_2_long_active"
-			position = { x = 330 y = 0 }
+			position = { x = 594 y = 0 }
 			orientation = lower_left
 			buttonFont = "font_text_16"
 			buttonText = "CREATURE_DESIGNER"
-			borderSize = { x = 20 y = 0 }
+			borderSize = { x = 36 y = 0 }
 			multiline = yes
 			shortcut = "c"
 			clicksound = "tab_click"
@@ -340,31 +340,31 @@ guiTypes = {
 		buttonType = {
 			name = "creature_designer_tab_inactive"
 			quadTextureSprite = "GFX_ui_tab_2_long_inactive"
-			position = { x = 330 y = 0 }
+			position = { x = 594 y = 0 }
 			orientation = lower_left
 			buttonFont = "font_text_16"
 			buttonText = "CREATURE_DESIGNER"
-			borderSize = { x = 20 y = 0 }
+			borderSize = { x = 36 y = 0 }
 			multiline = yes
 			shortcut = "c"
 			clicksound = "tab_click"
 		}
 		containerWindowType = {
 			name = "3d_view_frame"
-			size = { width = -329 height = -149 }
+			size = { width = -592 height = -268 }
 			if_scaled_resolution = {
-				min_height = 1440
-				size = { width = -329 height = 927 }
+				min_height = 2592
+				size = { width = -592 height = 1669 }
 			}
 			if_scaled_resolution = {
-				min_width = 2560
-				size = { width = -329 height = -149 }
+				min_width = 4608
+				size = { width = -592 height = -268 }
 				if_scaled_resolution = {
-					min_height = 1440
-					size = { width = 1842 height = 927 }
+					min_height = 2592
+					size = { width = 3316 height = 1669 }
 				}
 			}
-			position = { x = 9 y = 54 }
+			position = { x = 16 y = 97 }
 			background = {
 				name = "3d_view_frame"
 				spriteType = "GFX_tiles_frame"
@@ -373,75 +373,78 @@ guiTypes = {
 		buttonType = {
 			name = "3d_view"
 			quadTextureSprite = "GFX_dummy_3d_ship_view"
-			position = { x = 10 y = 55 }
+			position = { x = 18 y = 99 }
 			oversound = "no_sound"
 			clicksound = "no_sound"
 		}
 		buttonType = {
 			name = "3d_view_creature_designer"
 			quadTextureSprite = "GFX_dummy_3d_creature_designer_view"
-			position = { x = 10 y = 55 }
+			position = { x = 18 y = 99 }
 			oversound = "no_sound"
 			clicksound = "no_sound"
 		}
 		overlappingElementsBoxType = {
 			name = "sections"
-			size = { x = @content_width y = @content_height_1050 } # same position as 3d_view and same size as 3d_view_size
+			position = { x = 18 y = 9 }
+			size = { x = @content_width y = @content_height_1050 }
 			if_scaled_resolution = {
-				min_height = 1080
+				min_height = 1944
 				size = { x = @content_width y = @content_height_1080 }
 			}
 			if_scaled_resolution = {
-				min_height = 1200
+				min_height = 2160
 				size = { x = @content_width y = @content_height_1200 }
 			}
 			if_scaled_resolution = {
-				min_width = 1680
+				min_width = 3024
 				size = { x = @content_width_1680 y = @content_height_1050 }
 				if_scaled_resolution = {
-					min_height = 1080
+					min_height = 1944
 					size = { x = @content_width_1680 y = @content_height_1080 }
 				}
 				if_scaled_resolution = {
-					min_height = 1200
+					min_height = 2160
 					size = { x = @content_width_1680 y = @content_height_1200 }
 				}
 			}
 			if_scaled_resolution = {
-				min_width = 1920
-				size = { x = @content_width_1920 y = @content_height_1080 }
+				min_width = 3456
+				# Reserve 240 px on the left without moving the 3D view.
+				position = { x = 258 y = 9 }
+				size = { x = 2532 y = @content_height_1080 }
 				if_scaled_resolution = {
-					min_height = 1200
-					size = { x = @content_width_1920 y = @content_height_1200 }
+					min_height = 2160
+					size = { x = 2532 y = @content_height_1200 }
 				}
 				if_scaled_resolution = {
-					min_height = 1440
-					size = { x = @content_width_1920 y = @content_height_1440 }
+					min_height = 2592
+					size = { x = 2532 y = @content_height_1440 }
 				}
 			}
 			if_scaled_resolution = {
-				min_width = 2560
+				min_width = 4608
+				position = { x = 18 y = 9 }
 				size = { x = @content_width_2560 y = @content_height_1080 }
 				if_scaled_resolution = {
-					min_height = 1200
+					min_height = 2160
 					size = { x = @content_width_2560 y = @content_height_1200 }
 				}
 				if_scaled_resolution = {
-					min_height = 1440
+					min_height = 2592
 					size = { x = @content_width_2560 y = @content_height_1440 }
 				}
 			}
-			position = { x = 10 y = 5 }
-			spacing = 16
+			spacing = 28
 			format = center
 		}
 		containerWindowType = {
 			name = "designs_list_background"
-			size = { width = -330 height = 126 }
-			position = { x = 10 y = -10 }
+			size = { width = -594 height = 227 }
+			position = { x = 18 y = -18 }
 			if_scaled_resolution = {
-				min_height = 1440
-				size = { width = -10 height = 126 }
+				min_height = 2592
+				size = { width = -18 height = 227 }
 			}
 			orientation = lower_left
 			origo = lower_left
@@ -451,8 +454,8 @@ guiTypes = {
 			}
 			containerWindowType = {
 				name = "header_background"
-				size = { width = -8 height = 20 }
-				position = { x = 8 y = 6 }
+				size = { width = -14 height = 36 }
+				position = { x = 14 y = 11 }
 				background = {
 					name = "header_background"
 					spriteType = "GFX_tiles_dark_area_cut_8"
@@ -461,69 +464,69 @@ guiTypes = {
 		}
 		smoothListBoxType = {
 			name = "designs_list"
-			size = { x = 1200 y = @designs_height }
-			position = { x = 20 y = @designs_y }
+			size = { x = 2160 y = @designs_height }
+			position = { x = 36 y = @designs_y }
 			if_scaled_resolution = {
-				min_height = 1080
-				position = { x = 20 y = @designs_y }
+				min_height = 1944
+				position = { x = 36 y = @designs_y }
 			}
 			if_scaled_resolution = {
-				min_height = 1200
-				position = { x = 20 y = @designs_y_1200 }
+				min_height = 2160
+				position = { x = 36 y = @designs_y_1200 }
 			}
 			if_scaled_resolution = {
-				min_width = 1680
-				size = { x = 1280 y = @designs_height }
+				min_width = 3024
+				size = { x = 2304 y = @designs_height }
 				if_scaled_resolution = {
-					min_height = 1080
-					position = { x = 20 y = @designs_y }
+					min_height = 1944
+					position = { x = 36 y = @designs_y }
 				}
 				if_scaled_resolution = {
-					min_height = 1200
-					position = { x = 20 y = @designs_y_1200 }
-				}
-			}
-			if_scaled_resolution = {
-				min_width = 1920
-				position = { x = 20 y = @designs_y }
-				size = { x = 1520 y = @designs_height }
-				if_scaled_resolution = {
-					min_height = 1200
-					position = { x = 20 y = @designs_y_1200 }
-				}
-				if_scaled_resolution = {
-					min_height = 1440
-					position = { x = 20 y = @designs_y_1440 }
-					size = { x = 1840 y = @designs_height }
+					min_height = 2160
+					position = { x = 36 y = @designs_y_1200 }
 				}
 			}
 			if_scaled_resolution = {
-				min_width = 2560
-				position = { x = 20 y = @designs_y }
-				size = { x = 1820 y = @designs_height }
+				min_width = 3456
+				position = { x = 36 y = @designs_y }
+				size = { x = 2736 y = @designs_height }
 				if_scaled_resolution = {
-					min_height = 1200
-					position = { x = 20 y = @designs_y_1200 }
+					min_height = 2160
+					position = { x = 36 y = @designs_y_1200 }
 				}
 				if_scaled_resolution = {
-					min_height = 1440
-					position = { x = 20 y = @designs_y_1440 }
-					size = { x = 2140 y = @designs_height }
+					min_height = 2592
+					position = { x = 36 y = @designs_y_1440 }
+					size = { x = 3312 y = @designs_height }
+				}
+			}
+			if_scaled_resolution = {
+				min_width = 4608
+				position = { x = 36 y = @designs_y }
+				size = { x = 3276 y = @designs_height }
+				if_scaled_resolution = {
+					min_height = 2160
+					position = { x = 36 y = @designs_y_1200 }
+				}
+				if_scaled_resolution = {
+					min_height = 2592
+					position = { x = 36 y = @designs_y_1440 }
+					size = { x = 3852 y = @designs_height }
 				}
 			}
 			horizontal = 1
 			scrollbarType = "standardlistbox_slider_horizontal_thick"
 			autohide_scrollbar = no
-			offset = { x = 0 y = -5 }
+			offset = { x = 0 y = -9 }
 		}
 		instantTextBoxType = {
 			name = "weapons_help_text"
 			font = "font_text_14"
 			text = "SHIP_DESIGN_WEAPONS_START_HELP"
-			position = { x = -500 y = 180 }
+			position = { x = -900 y = 324 }
 			orientation = center_up
-			maxWidth = 680
-			maxHeight = 20
+			maxWidth = 1224
+			maxHeight = 36
 			fixedSize = yes
 			format = center
 			vertical_alignment = center
@@ -534,10 +537,10 @@ guiTypes = {
 			name = "utilities_help_text"
 			font = "font_text_14"
 			text = "SHIP_DESIGN_UTILITIES_START_HELP"
-			position = { x = -500 y = -460 }
+			position = { x = -900 y = -828 }
 			orientation = center_down
-			maxWidth = 680
-			maxHeight = 20
+			maxWidth = 1224
+			maxHeight = 36
 			fixedSize = yes
 			format = center
 			vertical_alignment = center
@@ -548,10 +551,10 @@ guiTypes = {
 			name = "component_paint_help_text"
 			font = "font_text_14"
 			text = "SHIP_DESIGN_RIGHT_CLICK_TO_CANCEL_COMPONENT_PAINT"
-			position = { x = -500 y = -620 }
+			position = { x = -900 y = -1116 }
 			orientation = center_down
-			maxWidth = 680
-			maxHeight = 20
+			maxWidth = 1224
+			maxHeight = 36
 			fixedSize = yes
 			format = center
 			vertical_alignment = center
@@ -559,14 +562,14 @@ guiTypes = {
 		}
 		containerWindowType = {
 			name = "ship_label_hex_bg"
-			position = { x = 0 y = 52 }
-			size = { width = 310 height = 50 }
+			position = { x = 0 y = 94 }
+			size = { width = 558 height = 90 }
 			orientation = upper_right
 			origo = upper_right
 			iconType = {
 				name = "hex_bg_top"
 				spriteType = "GFX_hex_center_bg"
-				position = { x = 0 y = -10 }
+				position = { x = 0 y = -18 }
 				orientation = center
 				centerPosition = yes
 				alwaysTransparent = yes
@@ -574,7 +577,7 @@ guiTypes = {
 			iconType = {
 				name = "hex_bg_bottom"
 				spriteType = "GFX_hex_center_bg"
-				position = { x = 0 y = 14 }
+				position = { x = 0 y = 25 }
 				orientation = center
 				centerPosition = yes
 				alwaysTransparent = yes
@@ -584,10 +587,10 @@ guiTypes = {
 			name = "ship_label"
 			font = "font_text_20"
 			text = ""
-			position = { x = -320 y = 52 }
+			position = { x = -576 y = 94 }
 			orientation = upper_right
-			maxWidth = 310
-			maxHeight = 50
+			maxWidth = 558
+			maxHeight = 90
 			fixedSize = yes
 			format = center
 			vertical_alignment = center
@@ -605,8 +608,8 @@ guiTypes = {
 			}
 			containerWindowType = {
 				name = "info_bg_box"
-				size = { width = 310 height = 570 }
-				position = { x = -10 y = 104 }
+				size = { width = 558 height = 1026 }
+				position = { x = -18 y = 187 }
 				orientation = upper_right
 				origo = upper_right
 				background = {
@@ -616,8 +619,8 @@ guiTypes = {
 			}
 			containerWindowType = {
 				name = "content"
-				size = { width = 310 height = 622 }
-				position = { x = -10 y = 104 }
+				size = { width = 558 height = 1120 }
+				position = { x = -18 y = 187 }
 				orientation = upper_right
 				origo = upper_right
 				clipping = no
@@ -627,7 +630,7 @@ guiTypes = {
 				}
 				containerWindowType = {
 					name = "cloaking_values"
-					size = { width = 290 height = 30 }
+					size = { width = 522 height = 54 }
 					position = { x = 0 y = 0 }
 					orientation = center_down
 					origo = center_down
@@ -638,8 +641,8 @@ guiTypes = {
 					}
 					containerWindowType = {
 						name = "cloaking_values"
-						size = { width = 100%% height = 30 }
-						position = { x = 150 y = 0 }
+						size = { width = 100%% height = 54 }
+						position = { x = 270 y = 0 }
 						background = {
 							name = "cloaking_values"
 							spriteType = "GFX_planetview_topright_bg_small"
@@ -654,9 +657,9 @@ guiTypes = {
 						name = "cloaking_label"
 						font = "font_text_14"
 						text = "SHIP_STAT_CLOAKING_STRENGTH"
-						position = { x = 5 y = 0 }
-						maxWidth = 143
-						maxHeight = 30
+						position = { x = 9 y = 0 }
+						maxWidth = 257
+						maxHeight = 54
 						fixedSize = yes
 						format = left
 						vertical_alignment = center
@@ -665,23 +668,23 @@ guiTypes = {
 					iconType = {
 						name = "cloaking_icon"
 						spriteType = "GFX_cloaking_strength_icon"
-						position = { x = 212 y = 4 }
+						position = { x = 382 y = 7 }
 					}
 					iconType = {
 						name = "cloaking_value"
 						spriteType = "GFX_cloaking_level_0"
-						position = { x = 234 y = 4 }
+						position = { x = 421 y = 7 }
 					}
 				}
 			}
 		}
 		containerWindowType = {
 			name = "controls"
-			size = { width = 310 height = 200 }
-			position = { x = -10 y = -10 }
+			size = { width = 558 height = 360 }
+			position = { x = -18 y = -18 }
 			if_scaled_resolution = {
-				min_height = 1440
-				position = { x = -10 y = -146 }
+				min_height = 2592
+				position = { x = -18 y = -263 }
 			}
 			orientation = lower_right
 			origo = lower_right
@@ -692,8 +695,8 @@ guiTypes = {
 			}
 			containerWindowType = {
 				name = "ship_designer_rename_background"
-				position = { x = 8 y = 8 }
-				size = { width = 250 height = 30 }
+				position = { x = 14 y = 14 }
+				size = { width = 450 height = 54 }
 				background = {
 					name = "ship_designer_rename_background"
 					spriteType = "GFX_tiles_frame"
@@ -701,7 +704,7 @@ guiTypes = {
 			}
 			buttonType = {
 				name = "randomize_name"
-				position = { x = 268 y = 4 }
+				position = { x = 482 y = 7 }
 				spriteType = "GFX_button_randomize"
 				pdx_tooltip = "SHIP_DESIGN_NAME_RANDOMIZE_TOOLTIP"
 				clicksound = "randomizer_click"
@@ -710,32 +713,32 @@ guiTypes = {
 				name = "rename_box"
 				font = "font_text_14"
 				text = "select name"
-				size = { x = 250 y = 30 }
-				position = { x = 8 y = 8 }
-				borderSize = { x = 10 y = 6 }
+				size = { x = 450 y = 54 }
+				position = { x = 14 y = 14 }
+				borderSize = { x = 18 y = 11 }
 			}
 			instantTextBoxType = {
 				name = "role_label"
 				font = "font_text_16"
 				text = "SELECT_ROLE"
-				position = { x = 8 y = 43 }
-				maxWidth = 140
-				maxHeight = 40
+				position = { x = 14 y = 77 }
+				maxWidth = 252
+				maxHeight = 72
 				fixedSize = yes
 				vertical_alignment = center
 			}
 			buttonType = {
 				name = "choose_role"
 				quadTextureSprite = "GFX_ui_button_cyan"
-				position = { x = 145 y = 43 }
-				size = { x = 162 y = 40 }
+				position = { x = 261 y = 77 }
+				size = { x = 292 y = 72 }
 				buttonFont = "font_text_14"
 				buttonText = "SELECT_ROLE"
 			}
 			containerWindowType = {
 				name = "controls_bottom"
 				size = { width = 100% height = 100%% }
-				position = { x = 0 y = 84 }
+				position = { x = 0 y = 151 }
 				background = {
 					name = "buttons_bg"
 					spriteType = "GFX_invisible"
@@ -745,32 +748,32 @@ guiTypes = {
 					name = "clear_button"
 					quadTextureSprite = "GFX_button_clear_designs"
 					orientation = upper_right
-					position = { x = -76 y = 0 }
+					position = { x = -137 y = 0 }
 				}
 				buttonType = {
 					name = "complete_button"
 					quadTextureSprite = "GFX_button_complete_designs"
 					orientation = upper_right
-					position = { x = -42 y = 0 }
+					position = { x = -76 y = 0 }
 				}
 				buttonType = {
 					name = "save_button"
 					quadTextureSprite = "GFX_ui_button_save_64"
 					orientation = upper_right
-					position = { x = -76 y = 40 }
+					position = { x = -137 y = 72 }
 				}
 				checkboxType = {
 					name = "upgrade_ship_components"
 					quadTextureSprite = "GFX_checkbox_20_20_01"
-					position = { x = 3 y = 53 }
+					position = { x = 5 y = 95 }
 				}
 				instantTextBoxType = {
 					name = "upgrade_ship_components_label"
 					font = "font_text_14"
 					text = "SHIP_COMPONENTS_AUTO_GENERATE"
-					position = { x = 33 y = 52 }
-					maxWidth = 190
-					maxHeight = 32
+					position = { x = 59 y = 94 }
+					maxWidth = 342
+					maxHeight = 58
 					fixedSize = yes
 					format = left
 					vertical_alignment = center
@@ -780,9 +783,9 @@ guiTypes = {
 				name = "bioship_stage"
 				font = "font_text_16"
 				text = "SHIP_NAME_STATS"
-				position = { x = 38 y = 84 }
-				maxWidth = 154
-				maxHeight = 38
+				position = { x = 68 y = 151 }
+				maxWidth = 277
+				maxHeight = 68
 				fixedSize = yes
 				format = center
 				vertical_alignment = center
@@ -793,17 +796,17 @@ guiTypes = {
 				name = "stage_spinner"
 				leftbutton = "spinner_leftButton"
 				rightbutton = "spinner_rightButton"
-				size = { x = 222 y = 38 }
-				position = { x = 4 y = 84 }
+				size = { x = 400 y = 68 }
+				position = { x = 7 y = 151 }
 				priority = 100
-				borderSize = { x = 16 y = 16 }
+				borderSize = { x = 29 y = 29 }
 				horizontal = 1
 				maxValue = 100
 				startValue = 0
 				guiButtonType = {
 					name = "spinner_leftButton"
 					quadTextureSprite = "GFX_button_left_solid"
-					position = { x = 30 y = 0 }
+					position = { x = 54 y = 0 }
 					clicksound = "interface"
 					pdx_tooltip = "CHANGE_SYSTEM_INITIALZIER"
 					clicksound = "decrement_click"
@@ -811,7 +814,7 @@ guiTypes = {
 				guiButtonType = {
 					name = "spinner_rightButton"
 					quadTextureSprite = "GFX_button_right_solid"
-					position = { x = 30 y = 120 }
+					position = { x = 54 y = 216 }
 					clicksound = "interface"
 					pdx_tooltip = "CHANGE_SYSTEM_INITIALZIER"
 					clicksound = "increment_click"
@@ -820,10 +823,10 @@ guiTypes = {
 		}
 		checkboxType = {
 			name = "auto_design"
-			position = { x = -317 y = -43 }
+			position = { x = -571 y = -77 }
 			if_scaled_resolution = {
-				min_height = 1440
-				position = { x = -317 y = -179 }
+				min_height = 2592
+				position = { x = -571 y = -322 }
 			}
 			quadTextureSprite = "GFX_checkbox_20_20_01"
 			orientation = lower_right
@@ -832,14 +835,14 @@ guiTypes = {
 			name = "auto_design_label"
 			font = "font_text_14"
 			text = "SHIP_DESIGN_AUTO_GENERATE"
-			position = { x = -287 y = -46 }
+			position = { x = -517 y = -83 }
 			if_scaled_resolution = {
-				min_height = 1440
-				position = { x = -287 y = -182 }
+				min_height = 2592
+				position = { x = -517 y = -328 }
 			}
 			orientation = lower_right
-			maxWidth = 190
-			maxHeight = 36
+			maxWidth = 342
+			maxHeight = 65
 			fixedSize = yes
 			format = left
 			vertical_alignment = center
@@ -851,7 +854,7 @@ guiTypes = {
 		buttonType = {
 			name = "close"
 			quadTextureSprite = "GFX_close"
-			position = { x = -45 y = 16 }
+			position = { x = -81 y = 29 }
 			orientation = upper_right
 			shortcut = "ESCAPE"
 			clicksound = "back_click"
@@ -860,10 +863,10 @@ guiTypes = {
 	# Ship Role Selection Action
 	containerWindowType = {
 		name = "ship_role_selection_entry"
-		size = { width = 184 height = 30 }
+		size = { width = 331 height = 54 }
 		buttonType = {
 			name = "select_role_button"
-			position = { x = 0 y = -5 }
+			position = { x = 0 y = -9 }
 			quadTextureSprite = "GFX_button_164_24"
 			buttonFont = "font_text_14"
 		}
@@ -872,7 +875,7 @@ guiTypes = {
 	containerWindowType = {
 		name = "ship_design_save_menu"
 		position = { x = 0 y = 0 }
-		size = { width = 320 height = 130 }
+		size = { width = 576 height = 234 }
 		moveable = yes
 		orientation = center
 		origo = center
@@ -881,7 +884,7 @@ guiTypes = {
 	containerWindowType = {
 		name = "selector"
 		position = { x = 0 y = 0 }
-		size = { width = 830 height = 490 }
+		size = { width = 1494 height = 882 }
 		orientation = center
 		origo = center
 		moveable = yes
@@ -892,14 +895,14 @@ guiTypes = {
 		buttonType = {
 			name = "close"
 			quadTextureSprite = "GFX_close"
-			position = { x = -42 y = 3 }
+			position = { x = -76 y = 5 }
 			orientation = upper_right
 			shortcut = "ESCAPE"
 		}
 		iconType = {
 			name = "hex_bg"
 			spriteType = "GFX_hex_center_bg"
-			position = { x = 0 y = 28 }
+			position = { x = 0 y = 50 }
 			orientation = center_up
 			centerPosition = yes
 			alwaysTransparent = yes
@@ -908,20 +911,20 @@ guiTypes = {
 			name = "title"
 			font = "font_text_20"
 			text = ""
-			position = { x = -160 y = 10 }
+			position = { x = -288 y = 18 }
 			orientation = center_up
-			maxWidth = 320
-			maxHeight = 30
+			maxWidth = 576
+			maxHeight = 54
 			fixedSize = yes
 			format = center
 			vertical_alignment = center
 		}
 		containerWindowType = {
 			name = "ship_grid_window"
-			position = { x = 10 y = 46 }
-			size = { width = -5 height = -10 }
+			position = { x = 18 y = 83 }
+			size = { width = -9 height = -18 }
 			orientation = upper_left
-			margin = { top = 2 bottom = 2 }
+			margin = { top = 4 bottom = 4 }
 			verticalScrollbar = "right_vertical_slider_thick"
 			background = {
 				name = "background"
@@ -931,8 +934,8 @@ guiTypes = {
 				name = "ship_sizes_grid"
 				position = { x = 0 y = 0 }
 				format = "UPPER_LEFT"
-				size = { width = -10 height = -10 }
-				slotSize = { width = 269 height = 104 }
+				size = { width = -18 height = -18 }
+				slotSize = { width = 484 height = 187 }
 				max_slots_horizontal = 3
 			}
 		}
@@ -940,7 +943,7 @@ guiTypes = {
 	containerWindowType = {
 		name = "selector_item"
 		position = { x = 0 y = 0 }
-		size = { width = 264 height = 100 }
+		size = { width = 475 height = 180 }
 		# ship_type_window_background
 		background = {
 			name = "background"
@@ -948,7 +951,7 @@ guiTypes = {
 		}
 		containerWindowType = {
 			name = "title_background"
-			size = { width = 100% height = 20 }
+			size = { width = 100% height = 36 }
 			position = { x = 0 y = 0 }
 			background = {
 				name = "background"
@@ -959,8 +962,8 @@ guiTypes = {
 		containerWindowType = {
 			name = "background"
 			size = { width = 100% height = 100%% }
-			position = { x = 0 y = 21 }
-			margin = { top = 1 right = 1 bottom = 1 left = 1 }
+			position = { x = 0 y = 38 }
+			margin = { top = 2 right = 2 bottom = 2 left = 2 }
 			background = {
 				name = "background"
 				spriteType = "GFX_tiles_frame"
@@ -990,15 +993,15 @@ guiTypes = {
 		buttonType = {
 			name = "choose_ship_type_button"
 			quadTextureSprite = "GFX_dummy_3d_size_entry"
-			position = { x = 7 y = 27 }
-			size = { x = 250 y = 66 }
+			position = { x = 13 y = 49 }
+			size = { x = 450 y = 119 }
 			oversound = "mouse_over"
 			clicksound = "select_click"
 		}
 		containerWindowType = {
 			name = "selected"
-			position = { x = -5 y = 16 }
-			size = { width = 274 height = 89 }
+			position = { x = -9 y = 29 }
+			size = { width = 493 height = 160 }
 			background = {
 				name = "background"
 				spriteType = "GFX_glow_tile_orange"
@@ -1010,8 +1013,8 @@ guiTypes = {
 			font = "font_text_14"
 			text = ""
 			position = { x = 0 y = 0 }
-			maxWidth = 264
-			maxHeight = 20
+			maxWidth = 475
+			maxHeight = 36
 			fixedSize = yes
 			format = center
 			vertical_alignment = center
@@ -1022,7 +1025,7 @@ guiTypes = {
 	containerWindowType = {
 		name = "section_label_entry"
 		position = { x = 0 y = 0 }
-		size = { width = 280 height = 52 }
+		size = { width = 504 height = 94 }
 		buttonType = {
 			name = "background"
 			quadTextureSprite = "GFX_ship_designer_item_bg"
@@ -1031,9 +1034,9 @@ guiTypes = {
 			name = "name"
 			font = "font_header_20"
 			text = ""
-			position = { x = 52 y = 1 }
-			maxWidth = 240
-			maxHeight = 30
+			position = { x = 94 y = 2 }
+			maxWidth = 432
+			maxHeight = 54
 			fixedSize = yes
 			format = left
 		}
@@ -1042,24 +1045,24 @@ guiTypes = {
 		name = "section_entries_per_row"
 		position = { x = 3 y = 0 }
 		if_scaled_resolution = {
-			min_width = 1920
+			min_width = 3456
 			position = { x = 4 y = 0 }
 		}
 		if_scaled_resolution = {
-			min_width = 2560
+			min_width = 4608
 			position = { x = 5 y = 0 }
 		}
 	}
 	containerWindowType = {
 		name = "section_entry_row"
-		size = { width = 1080 height = 185 }
+		size = { width = 1944 height = 333 }
 		if_scaled_resolution = {
-			min_width = 1920
-			size = { width = 1450 height = 185 }
+			min_width = 3456
+			size = { width = 2610 height = 333 }
 		}
 		if_scaled_resolution = {
-			min_width = 2560
-			size = { width = 1805 height = 185 }
+			min_width = 4608
+			size = { width = 3249 height = 333 }
 		}
 		background = {
 			name = "background"
@@ -1068,23 +1071,23 @@ guiTypes = {
 		}
 		overlappingElementsBoxType = {
 			name = "list"
-			position = { x = 6 y = 5 }
-			size = { x = 1080 y = 175 }
+			position = { x = 11 y = 9 }
+			size = { x = 1944 y = 315 }
 			if_scaled_resolution = {
-				min_width = 1920
-				size = { x = 1450 y = 175 }
+				min_width = 3456
+				size = { x = 2610 y = 315 }
 			}
 			if_scaled_resolution = {
-				min_width = 2560
-				size = { x = 1805 y = 175 }
+				min_width = 4608
+				size = { x = 3249 y = 315 }
 			}
-			spacing = 10
+			spacing = 18
 			format = center
 		}
 	}
 	containerWindowType = {
 		name = "section_component_slot_entry"
-		size = { width = 34 height = 30 }
+		size = { width = 61 height = 54 }
 		iconType = {
 			name = "icon"
 			spriteType = "GFX_component_slot_icons"
@@ -1093,9 +1096,9 @@ guiTypes = {
 		instantTextBoxType = {
 			name = "count"
 			font = "font_text_14"
-			position = { x = 20 y = 14 }
-			maxWidth = 18
-			maxHeight = 16
+			position = { x = 36 y = 25 }
+			maxWidth = 32
+			maxHeight = 29
 			fixedSize = yes
 			format = left
 			alwaysTransparent = yes
@@ -1104,15 +1107,15 @@ guiTypes = {
 	containerWindowType = {
 		name = "section_entry"
 		position = { x = 0 y = 0 }
-		size = { width = 350 height = 175 }
+		size = { width = 630 height = 315 }
 		background = {
 			name = "background"
 			spriteType = "GFX_tiles_frame_notrans"
 		}
 		containerWindowType = {
 			name = "section_entry_bg"
-			size = { width = 352 height = 179 }
-			position = { x = -1 y = -1 }
+			size = { width = 634 height = 322 }
+			position = { x = -2 y = -2 }
 			background = {
 				name = "background"
 				spriteType = "GFX_button_light"
@@ -1120,8 +1123,8 @@ guiTypes = {
 		}
 		containerWindowType = {
 			name = "name_background"
-			size = { width = 340 height = 30 }
-			position = { x = 5 y = 5 }
+			size = { width = 612 height = 54 }
+			position = { x = 9 y = 9 }
 			background = {
 				name = "name_background"
 				spriteType = "GFX_tiles_dark_area_cut_8"
@@ -1132,9 +1135,9 @@ guiTypes = {
 			name = "name"
 			font = "font_header_20"
 			text = ""
-			position = { x = 5 y = 5 }
-			maxWidth = 340
-			maxHeight = 30
+			position = { x = 9 y = 9 }
+			maxWidth = 612
+			maxHeight = 54
 			fixedSize = yes
 			format = center
 			vertical_alignment = center
@@ -1142,8 +1145,8 @@ guiTypes = {
 		}
 		containerWindowType = {
 			name = "section_background"
-			size = { width = 172 height = 137 }
-			position = { x = 4 y = 34 }
+			size = { width = 310 height = 247 }
+			position = { x = 7 y = 61 }
 			background = {
 				name = "section_background"
 				spriteType = "GFX_set_focus_bg"
@@ -1153,56 +1156,56 @@ guiTypes = {
 		buttonType = {
 			name = "render_target"
 			quadTextureSprite = "GFX_dummy_3d_section_entry"
-			position = { x = 9 y = 39 }
-			size = { x = 162 y = 127 }
+			position = { x = 16 y = 70 }
+			size = { x = 292 y = 229 }
 			alwaysTransparent = yes
 		}
 		instantTextBoxType = {
 			name = "weapons_label"
 			font = "font_text_14"
 			text = "SECTION_ENTRY_WEAPON_SLOTS"
-			position = { x = 179 y = 53 }
-			maxWidth = 165
-			maxHeight = 16
+			position = { x = 322 y = 95 }
+			maxWidth = 297
+			maxHeight = 29
 			fixedSize = yes
 			format = left
 			alwaysTransparent = yes
 		}
 		overlappingElementsBoxType = {
 			name = "weapon_slots"
-			position = { x = 179 y = 73 }
-			size = { x = 170 y = 30 }
-			spacing = 1
+			position = { x = 322 y = 131 }
+			size = { x = 306 y = 54 }
+			spacing = 2
 			format = left
 		}
 		instantTextBoxType = {
 			name = "utility_label"
 			font = "font_text_14"
 			text = "SECTION_ENTRY_UTILITY_SLOTS"
-			position = { x = 179 y = 109 }
-			maxWidth = 165
-			maxHeight = 16
+			position = { x = 322 y = 196 }
+			maxWidth = 297
+			maxHeight = 29
 			fixedSize = yes
 			format = left
 			alwaysTransparent = yes
 		}
 		overlappingElementsBoxType = {
 			name = "utility_slots"
-			position = { x = 179 y = 129 }
-			size = { x = 170 y = 30 }
-			spacing = 1
+			position = { x = 322 y = 232 }
+			size = { x = 306 y = 54 }
+			spacing = 2
 			format = left
 		}
 	}
 	containerWindowType = {
 		name = "component_set_entry"
 		position = { x = 0 y = 0 }
-		size = { width = 355 height = 42 }
+		size = { width = 639 height = 76 }
 		clipping = yes
 		containerWindowType = {
 			name = "component_entry_bg"
-			position = { x = -5 y = -4 }
-			size = { width = 363 height = 48 }
+			position = { x = -9 y = -7 }
+			size = { width = 653 height = 86 }
 			background = {
 				name = "background"
 				spriteType = "GFX_tiles_frame_light"
@@ -1211,8 +1214,8 @@ guiTypes = {
 		}
 		containerWindowType = {
 			name = "selected_overlay"
-			position = { x = -5 y = -4 }
-			size = { width = 363 height = 48 }
+			position = { x = -9 y = -7 }
+			size = { width = 653 height = 86 }
 			background = {
 				name = "selected_background"
 				quadTextureSprite = "GFX_glow_tile_orange"
@@ -1222,14 +1225,14 @@ guiTypes = {
 		iconType = {
 			name = "icon_bg"
 			spriteType = "GFX_ship_part_background"
-			position = { x = -3 y = -3 }
+			position = { x = -5 y = -5 }
 			scale = 0.63
 			alwaysTransparent = yes
 		}
 		iconType = {
 			name = "icon"
 			spriteType = "GFX_ship_part_background"
-			position = { x = -1 y = 0 }
+			position = { x = -2 y = 0 }
 			scale = 0.70
 			alwaysTransparent = yes
 		}
@@ -1237,18 +1240,18 @@ guiTypes = {
 			name = "name"
 			font = "font_text_14"
 			text = ""
-			position = { x = 45 y = 1 }
-			maxWidth = 220
-			maxHeight = 38
+			position = { x = 81 y = 2 }
+			maxWidth = 396
+			maxHeight = 68
 			fixedSize = yes
 			format = left
 			vertical_alignment = center
 		}
-		@type_icon_y = 9
+		@type_icon_y = 16
 		@type_icon_x_1 = -112
-		@type_icon_x_2 = -86
-		@type_icon_x_3 = -60
-		@type_icon_x_4 = -34
+		@type_icon_x_2 = -155
+		@type_icon_x_3 = -108
+		@type_icon_x_4 = -61
 		iconType = {
 			name = "pd_icon"
 			spriteType = "GFX_component_slot_icons"
@@ -1329,14 +1332,14 @@ guiTypes = {
 		iconType = {
 			name = "unique_mutation_icon"
 			spriteType = "GFX_creature_designer_unique_mutation_icon"
-			position = { x = -16 y = -4 }
+			position = { x = -29 y = -7 }
 			orientation = upper_right
 		}
 	}
 	containerWindowType = {
 		name = "component_entry"
 		position = { x = 0 y = 0 }
-		size = { width = 280 height = 52 }
+		size = { width = 504 height = 94 }
 		buttonType = {
 			name = "background"
 			quadTextureSprite = "GFX_ship_designer_item_bg"
@@ -1357,9 +1360,9 @@ guiTypes = {
 			name = "name"
 			font = "font_text_14"
 			text = ""
-			position = { x = 52 y = 1 }
-			maxWidth = 240
-			maxHeight = 30
+			position = { x = 94 y = 2 }
+			maxWidth = 432
+			maxHeight = 54
 			fixedSize = yes
 			format = left
 			alwaysTransparent = yes
@@ -1368,9 +1371,9 @@ guiTypes = {
 			name = "stats"
 			font = "font_text_14"
 			text = ""
-			position = { x = 52 y = 27 }
-			maxWidth = 240
-			maxHeight = 30
+			position = { x = 94 y = 49 }
+			maxWidth = 432
+			maxHeight = 54
 			fixedSize = yes
 			format = left
 			alwaysTransparent = yes
@@ -1379,11 +1382,11 @@ guiTypes = {
 	containerWindowType = {
 		name = "grabbed_icon"
 		position = { x = 0 y = 0 }
-		size = { width = 48 height = 48 }
+		size = { width = 86 height = 86 }
 		iconType = {
 			name = "icon_bg"
 			spriteType = "GFX_ship_part_background"
-			position = { x = -16 y = -16 }
+			position = { x = -29 y = -29 }
 			orientation = center
 			centerPosition = yes
 			scale = 0.5
@@ -1392,7 +1395,7 @@ guiTypes = {
 		iconType = {
 			name = "icon"
 			spriteType = "GFX_ship_part_background"
-			position = { x = -16 y = -16 }
+			position = { x = -29 y = -29 }
 			orientation = center
 			centerPosition = yes
 			scale = 0.5
@@ -1402,26 +1405,17 @@ guiTypes = {
 	containerWindowType = {
 		name = "slot_indicator"
 		position = { x = 0 y = 0 }
-		size = { width = 48 height = 48 }
+		size = { width = 86 height = 86 }
 		iconType = {
 			name = "icon"
 			spriteType = "GFX_ship_designer_slot_indicator"
-			position = { x = -16 y = -16 }
+			position = { x = -29 y = -29 }
 		}
 	}
 	containerWindowType = {
 		name = "component_slot"
 		position = { x = 0 y = 0 }
-		size = { width = 18 height = 18 }
-		if_scaled_resolution = {
-			min_width = 1920
-			size = { width = 22 height = 22 }
-		}
-		if_scaled_resolution = {
-			min_width = 2560
-			min_height = 1440
-			size = { width = 27 height = 27 }
-		}
+		size = { width = 42 height = 42 }
 		iconType = {
 			name = "slot_bg"
 			spriteType = "GFX_slot_bg"
@@ -1429,15 +1423,6 @@ guiTypes = {
 			orientation = center
 			centerPosition = yes
 			scale = 0.40
-			if_scaled_resolution = {
-				min_width = 1920
-				scale = 0.45
-			}
-			if_scaled_resolution = {
-				min_width = 2560
-				min_height = 1440
-				scale = 0.50
-			}
 		}
 		iconType = {
 			name = "icon"
@@ -1446,15 +1431,6 @@ guiTypes = {
 			orientation = center
 			centerPosition = yes
 			scale = 0.40
-			if_scaled_resolution = {
-				min_width = 1920
-				scale = 0.45
-			}
-			if_scaled_resolution = {
-				min_width = 2560
-				min_height = 1440
-				scale = 0.50
-			}
 		}
 		buttonType = {
 			name = "component_slot_button"
@@ -1465,15 +1441,6 @@ guiTypes = {
 			clicksound = "tab_click"
 			oversound = "no_sound"
 			scale = 0.40
-			if_scaled_resolution = {
-				min_width = 1920
-				scale = 0.45
-			}
-			if_scaled_resolution = {
-				min_width = 2560
-				min_height = 1440
-				scale = 0.50
-			}
 		}
 		iconType = {
 			name = "deselect"
@@ -1483,15 +1450,6 @@ guiTypes = {
 			centerPosition = yes
 			frame = 1
 			scale = 0.40
-			if_scaled_resolution = {
-				min_width = 1920
-				scale = 0.45
-			}
-			if_scaled_resolution = {
-				min_width = 2560
-				min_height = 1440
-				scale = 0.50
-			}
 		}
 		iconType = {
 			name = "allowed"
@@ -1500,29 +1458,20 @@ guiTypes = {
 			orientation = center
 			centerPosition = yes
 			scale = 0.40
-			if_scaled_resolution = {
-				min_width = 1920
-				scale = 0.45
-			}
-			if_scaled_resolution = {
-				min_width = 2560
-				min_height = 1440
-				scale = 0.50
-			}
 		}
 	}
 	containerWindowType = {
 		name = "ship_design_entry"
-		size = { width = 140 height = 111 }
+		size = { width = 252 height = 200 }
 		if_scaled_resolution = {
-			min_width = 2560
-			size = { width = 150 height = 111 }
+			min_width = 4608
+			size = { width = 270 height = 200 }
 		}
 		containerWindowType = {
 			name = "background"
 			size = { width = 100% height = 100%% }
-			position = { x = 0 y = 21 }
-			margin = { top = 1 right = 1 bottom = 1 left = 1 }
+			position = { x = 0 y = 38 }
+			margin = { top = 2 right = 2 bottom = 2 left = 2 }
 			background = {
 				name = "background"
 				spriteType = "GFX_tiles_frame"
@@ -1551,33 +1500,33 @@ guiTypes = {
 		buttonType = {
 			name = "render_target"
 			quadTextureSprite = "GFX_dummy_3d_design_entry"
-			position = { x = 1 y = 42 }
-			size = { x = 138 y = 48 }
+			position = { x = 2 y = 76 }
+			size = { x = 248 y = 86 }
 			if_scaled_resolution = {
-				min_width = 2560
-				position = { x = 1 y = 38 }
-				size = { x = 148 y = 56 }
+				min_width = 4608
+				position = { x = 2 y = 68 }
+				size = { x = 266 y = 101 }
 			}
 			alwaysTransparent = yes
 		}
 		buttonType = {
 			name = "button"
-			position = { x = -1 y = 20 }
+			position = { x = -2 y = 36 }
 			quadTextureSprite = "GFX_button_light"
-			size = { x = 142 y = 92 }
+			size = { x = 256 y = 166 }
 			if_scaled_resolution = {
-				min_width = 2560
-				size = { x = 152 y = 92 }
+				min_width = 4608
+				size = { x = 274 y = 166 }
 			}
 			clicksound = "outliner_click_tab"
 		}
 		containerWindowType = {
 			name = "selected"
-			position = { x = -5 y = 16 }
-			size = { width = 150 height = 100 }
+			position = { x = -9 y = 29 }
+			size = { width = 270 height = 180 }
 			if_scaled_resolution = {
-				min_width = 2560
-				size = { width = 160 height = 100 }
+				min_width = 4608
+				size = { width = 288 height = 180 }
 			}
 			background = {
 				name = "background"
@@ -1589,19 +1538,19 @@ guiTypes = {
 			name = "delete"
 			quadTextureSprite = "GFX_fleet_disband"
 			orientation = upper_right
-			position = { x = -20 y = 25 }
+			position = { x = -36 y = 45 }
 		}
 		instantTextBoxType = {
 			name = "label"
 			font = "font_text_14"
 			text = ""
-			position = { x = 6 y = 24 }
-			maxWidth = 105
+			position = { x = 11 y = 43 }
+			maxWidth = 189
 			if_scaled_resolution = {
-				min_width = 2560
-				maxWidth = 115
+				min_width = 4608
+				maxWidth = 207
 			}
-			maxHeight = 60
+			maxHeight = 108
 			fixedSize = yes
 			format = left
 			vertical_alignment = top
@@ -1612,14 +1561,14 @@ guiTypes = {
 			name = "auto_gen"
 			font = "font_text_14"
 			text = "AUTO_GENERATED_BEST"
-			position = { x = 6 y = -41 }
+			position = { x = 11 y = -74 }
 			orientation = lower_left
-			maxWidth = 130
+			maxWidth = 234
 			if_scaled_resolution = {
-				min_width = 2560
-				maxWidth = 140
+				min_width = 4608
+				maxWidth = 252
 			}
-			maxHeight = 36
+			maxHeight = 65
 			fixedSize = yes
 			format = left
 			vertical_alignment = bottom
@@ -1628,20 +1577,20 @@ guiTypes = {
 		}
 		overlappingElementsBoxType = {
 			name = "icons"
-			position = { x = -52 y = -27 }
+			position = { x = -94 y = -49 }
 			orientation = lower_right
-			size = { x = 50 y = 27 }
-			spacing = 1
+			size = { x = 90 y = 49 }
+			spacing = 2
 			format = right
 		}
 	}
 	containerWindowType = {
 		name = "new_ship_design_entry"
-		size = { width = 110 height = 114 }
+		size = { width = 198 height = 205 }
 		containerWindowType = {
 			name = "background_glow"
-			size = { width = 113 height = 100%% }
-			position = { x = 0 y = 18 }
+			size = { width = 203 height = 100%% }
+			position = { x = 0 y = 32 }
 			background = {
 				name = "background_glow"
 				spriteType = "GFX_glow_tile_cyan"
@@ -1649,17 +1598,17 @@ guiTypes = {
 		}
 		buttonType = {
 			name = "button"
-			position = { x = 2 y = 20 }
+			position = { x = 4 y = 36 }
 			quadTextureSprite = "GFX_button_light"
-			size = { x = 109 y = 92 }
+			size = { x = 196 y = 166 }
 		}
 		instantTextBoxType = {
 			name = "label"
 			font = "font_text_16"
 			text = "NAME HERE"
-			position = { x = 6 y = 20 }
-			maxWidth = 101
-			maxHeight = 92
+			position = { x = 11 y = 36 }
+			maxWidth = 182
+			maxHeight = 166
 			fixedSize = yes
 			format = center
 			vertical_alignment = center
@@ -1668,28 +1617,28 @@ guiTypes = {
 	}
 	containerWindowType = {
 		name = "ship_design_header_entry"
-		size = { width = 20 height = 114 }
+		size = { width = 36 height = 205 }
 		clipping = no
 		instantTextBoxType = {
 			name = "label"
 			font = "font_text_14"
 			text = ""
-			position = { x = 20 y = 0 }
-			maxWidth = 160
-			maxHeight = 20
+			position = { x = 36 y = 0 }
+			maxWidth = 288
+			maxHeight = 36
 			fixedSize = yes
 			format = left
 			vertical_alignment = center
 			if_scaled_resolution = {
-				min_width = 2560
+				min_width = 4608
 				font = "font_text_16"
-				maxWidth = 180
+				maxWidth = 324
 			}
 		}
 		containerWindowType = {
 			name = "background_glow"
 			size = { width = 100% height = 100%% }
-			position = { x = 0 y = 18 }
+			position = { x = 0 y = 32 }
 			background = {
 				name = "background_glow"
 				spriteType = "GFX_glow_tile_cyan"
@@ -1699,7 +1648,7 @@ guiTypes = {
 	}
 	windowType = {
 		name = "design_meta_icon"
-		size = { x = 24 y = 27 }
+		size = { x = 43 y = 49 }
 		iconType = {
 			name = "icon"
 			spriteType = "GFX_ship_class_small"
@@ -1709,77 +1658,58 @@ guiTypes = {
 	containerWindowType = {
 		name = "section_instance_entry"
 		clipping = yes
-		size = { width = 266 height = @section_height_1050 }
+		size = { width = 530 height = @section_height_1050 }
 		if_scaled_resolution = {
-			min_height = 1080
-			size = { width = 266 height = @section_height_1080 }
+			min_height = 1944
+			size = { width = 530 height = @section_height_1080 }
 		}
 		if_scaled_resolution = {
-			min_height = 1200
-			size = { width = 266 height = @section_height_1200 }
+			min_height = 2160
+			size = { width = 530 height = @section_height_1200 }
 		}
 		if_scaled_resolution = {
-			min_width = 1920
-			size = { width = 294 height = @section_height_1080 }
-			if_scaled_resolution = {
-				min_height = 1200
-				size = { width = 294 height = @section_height_1200 }
-			}
-			if_scaled_resolution = {
-				min_height = 1440
-				size = { width = 294 height = @section_height_1440 }
-			}
-		}
-		if_scaled_resolution = {
-			min_width = 2560
-			min_height = 1440
-			size = { width = 332 height = @section_height_1440 }
+			min_height = 2592
+			size = { width = 530 height = @section_height_1440 }
 		}
 		containerWindowType = {
 			name = "is_empty"
-			position = { x = -102 y = 200 }
-			size = { width = 204 height = 16 }
+			position = { x = -252 y = 360 }
+			size = { width = 504 height = 29 }
 			orientation = center_up
 			instantTextBoxType = {
 				name = "label"
 				font = "font_text_14"
 				text = "SELECT_SECTION"
 				position = { x = 0 y = 0 }
-				maxWidth = 204
-				maxHeight = 16
+				maxWidth = 504
+				maxHeight = 29
 				fixedSize = yes
 				format = center
 				alwaysTransparent = yes
 				text_color_code = "H"
 			}
 		}
-		# Anchor the live selector to the same scrolling content as the slots.
+		# This button should only be visible before picking
 		buttonType = {
 			name = "change_section"
 			quadTextureSprite = "GFX_interface_list_light"
 			buttonFont = "font_text_14"
-			position = { x = 31 y = 10 }
-			orientation = upper_left
-			size = { x = 204 y = 34 }
+			position = { x = 0 y = 49 }
+			orientation = center_up
+			centerPosition = yes
+			size = { x = 367 y = 61 }
 			if_scaled_resolution = {
-				min_width = 1920
-				position = { x = 35 y = 10 }
-				size = { x = 224 y = 34 }
-			}
-			if_scaled_resolution = {
-				min_width = 2560
-				min_height = 1440
-				position = { x = 54 y = 10 }
-				size = { x = 224 y = 34 }
+				min_width = 3456
+				size = { x = 403 y = 61 }
 			}
 			multiline = yes
 			clicksound = "confirm_click"
 		}
-		# Keep both named anchors without drawing a fixed five-column grid over live slots.
+		# Keep both anchors without drawing a five-column overlay.
 		iconType = {
 			name = "ship_designer_black_fade_upper"
 			spriteType = "GFX_invisible"
-			position = { x = 0 y = 129 }
+			position = { x = 0 y = 232 }
 			orientation = center_up
 			centerPosition = yes
 			alwaysTransparent = yes
@@ -1787,32 +1717,22 @@ guiTypes = {
 		iconType = {
 			name = "ship_designer_black_fade_lower"
 			spriteType = "GFX_invisible"
-			position = { x = 0 y = -95 }
+			position = { x = 0 y = -140 }
 			orientation = center_down
 			centerPosition = yes
 			alwaysTransparent = yes
 		}
 		gridBoxType = {
 			name = "weapon_slots"
-			position = { x = 0 y = 60 }
+			position = { x = 0 y = 108 }
 			size = { width = 100% height = 1 }
-			slotSize = { width = 22 height = 22 }
+			slotSize = { width = 44 height = 44 }
 			format = "CENTERED_UP_BY_LINE"
 			max_slots_horizontal = 11
-			if_scaled_resolution = {
-				min_width = 1920
-				slotSize = { width = 24 height = 24 }
-			}
-			if_scaled_resolution = {
-				min_width = 2560
-				min_height = 1440
-				position = { x = 0 y = 57 }
-				slotSize = { width = 27 height = 27 }
-			}
 		}
 		containerWindowType = {
 			name = "weapons_mask"
-			size = { width = 100% height = 118 }
+			size = { width = 100% height = 212 }
 			position = { x = 0 y = 0 }
 			background = {
 				name = "background"
@@ -1829,29 +1749,17 @@ guiTypes = {
 		}
 		gridBoxType = {
 			name = "utility_slots"
-			# Keep the 11-column reference centered on the section at each resolution.
-			# The designer subtracts half the live grid width from this reference center.
-			position = { x = 12 y = -21 }
+			# The designer centers the live grid on this 11-column reference.
+			position = { x = 23 y = -38 }
 			orientation = lower_left
 			size = { width = 1 height = 1 }
-			slotSize = { width = 22 height = 22 }
+			slotSize = { width = 44 height = 44 }
 			format = "LOWER_LEFT"
 			max_slots_horizontal = 11
-			if_scaled_resolution = {
-				min_width = 1920
-				position = { x = 15 y = -21 }
-				slotSize = { width = 24 height = 24 }
-			}
-			if_scaled_resolution = {
-				min_width = 2560
-				min_height = 1440
-				position = { x = 18 y = -21 }
-				slotSize = { width = 27 height = 27 }
-			}
 		}
 		containerWindowType = {
 			name = "utilities_mask"
-			size = { width = 100% height = 118 }
+			size = { width = 100% height = 212 }
 			position = { x = 0 y = 0 }
 			orientation = lower_left
 			background = {
@@ -1869,14 +1777,14 @@ guiTypes = {
 	}
 	containerWindowType = {
 		name = "section_select_window"
-		size = { width = 1080 height = 655 }
+		size = { width = 1944 height = 1179 }
 		if_scaled_resolution = {
-			min_width = 1920
-			size = { width = 1450 height = 655 }
+			min_width = 3456
+			size = { width = 2610 height = 1179 }
 		}
 		if_scaled_resolution = {
-			min_width = 2560
-			size = { width = 1805 height = 655 }
+			min_width = 4608
+			size = { width = 3249 height = 1179 }
 		}
 		position = { x = 0 y = 0 }
 		clipping = no
@@ -1887,15 +1795,15 @@ guiTypes = {
 		buttonType = {
 			name = "close"
 			quadTextureSprite = "GFX_invisible"
-			size = { x = 4000 y = 2000 }
-			position = { x = -2000 y = -1000 }
+			size = { x = 7200 y = 3600 }
+			position = { x = -3600 y = -1800 }
 			orientation = center
 			shortcut = "ESCAPE"
 			clicksound = "back_click"
 		}
 		containerWindowType = {
 			name = "header"
-			size = { width = 100% height = 50 }
+			size = { width = 100% height = 90 }
 			position = { x = 0 y = 0 }
 			orientation = center_up
 			origo = center_up
@@ -1907,7 +1815,7 @@ guiTypes = {
 			iconType = {
 				name = "hex_bg"
 				spriteType = "GFX_hex_center_bg"
-				position = { x = 0 y = 20 }
+				position = { x = 0 y = 36 }
 				orientation = center_up
 				centerPosition = yes
 				alwaysTransparent = yes
@@ -1915,7 +1823,7 @@ guiTypes = {
 			iconType = {
 				name = "section_header_line"
 				quadTextureSprite = "GFX_line_center"
-				position = { x = 0 y = 36 }
+				position = { x = 0 y = 65 }
 				orientation = center_up
 				centerPosition = yes
 				alwaysTransparent = yes
@@ -1924,10 +1832,10 @@ guiTypes = {
 				name = "choose_section_label"
 				font = "font_header_20"
 				text = "CHOOSE_SECTION"
-				position = { x = -200 y = 7 }
+				position = { x = -360 y = 13 }
 				orientation = center_up
-				maxWidth = 400
-				maxHeight = 24
+				maxWidth = 720
+				maxHeight = 43
 				#text_color_code = "E"
 				format = center
 				alwaysTransparent = yes
@@ -1935,17 +1843,17 @@ guiTypes = {
 		}
 		smoothListBoxType = {
 			name = "list"
-			size = { x = 1080 y = 600 }
+			size = { x = 1944 y = 1080 }
 			if_scaled_resolution = {
-				min_width = 1920
-				size = { x = 1450 y = 600 }
+				min_width = 3456
+				size = { x = 2610 y = 1080 }
 			}
 			if_scaled_resolution = {
-				min_width = 2560
-				size = { x = 1805 y = 600 }
+				min_width = 4608
+				size = { x = 3249 y = 1080 }
 			}
-			position = { x = 0 y = 55 }
-			spacing = 5
+			position = { x = 0 y = 99 }
+			spacing = 9
 			scrollbarType = "standardlistbox_slider_thick"
 		}
 		#buttonType = {
@@ -1959,18 +1867,18 @@ guiTypes = {
 	}
 	containerWindowType = {
 		name = "component_select_window"
-		size = { width = 380 height = 510 }
+		size = { width = 684 height = 918 }
 		if_scaled_resolution = {
-			min_height = 1080
-			size = { width = 380 height = 540 }
+			min_height = 1944
+			size = { width = 684 height = 972 }
 		}
 		if_scaled_resolution = {
-			min_height = 1200
-			size = { width = 380 height = 660 }
+			min_height = 2160
+			size = { width = 684 height = 1188 }
 		}
 		if_scaled_resolution = {
-			min_height = 1440
-			size = { width = 380 height = 800 }
+			min_height = 2592
+			size = { width = 684 height = 1440 }
 		}
 		position = { x = 0 y = 0 }
 		moveable = yes
@@ -1982,7 +1890,7 @@ guiTypes = {
 		iconType = {
 			name = "title_hex"
 			spriteType = "GFX_hex_center_bg"
-			position = { x = 0 y = 18 }
+			position = { x = 0 y = 32 }
 			orientation = center_up
 			centerPosition = yes
 			alwaysTransparent = yes
@@ -1990,7 +1898,7 @@ guiTypes = {
 		iconType = {
 			name = "title_line"
 			spriteType = "GFX_line_center_short"
-			position = { x = 0 y = 36 }
+			position = { x = 0 y = 65 }
 			orientation = center_up
 			centerPosition = yes
 			alwaysTransparent = yes
@@ -1999,10 +1907,10 @@ guiTypes = {
 			name = "select_component_label"
 			font = "font_header_20"
 			text = "SELECT_COMPONENT"
-			position = { x = -150 y = 5 }
+			position = { x = -270 y = 9 }
 			orientation = center_up
-			maxWidth = 300
-			maxHeight = 24
+			maxWidth = 540
+			maxHeight = 43
 			fixedSize = yes
 			format = center
 			alwaysTransparent = yes
@@ -2012,9 +1920,9 @@ guiTypes = {
 			name = "select_component_desc"
 			font = "font_text_14"
 			text = "SELECT_COMPONENT_DESC"
-			position = { x = 10 y = 50 }
-			maxWidth = 290
-			maxHeight = 40
+			position = { x = 18 y = 90 }
+			maxWidth = 522
+			maxHeight = 72
 			fixedSize = yes
 			format = left
 			vertical_alignment = center
@@ -2023,60 +1931,60 @@ guiTypes = {
 		iconType = {
 			name = "current_filter_slot_size"
 			spriteType = "GFX_component_slot_icons"
-			position = { x = -49 y = 124 }
+			position = { x = -88 y = 223 }
 			orientation = upper_right
 		}
 		checkboxType = {
 			name = "filter_slot_size"
 			quadTextureSprite = "GFX_checkbox_20_20_01"
-			position = { x = 5 y = 120 }		}
+			position = { x = 9 y = 216 }		}
 		instantTextBoxType = {
 			name = "filter_slot_size_label"
 			font = "font_text_14"
 			text = "SHIP_COMPONENTS_FILTER_SLOT_SIZE"
-			position = { x = 35 y = 120 }
-			maxWidth = 220
-			maxHeight = 30
+			position = { x = 63 y = 216 }
+			maxWidth = 396
+			maxHeight = 54
 			fixedSize = yes			format = left
 			vertical_alignment = center
 		}
 		checkboxType = {
 			name = "filter_obsolete"
 			quadTextureSprite = "GFX_checkbox_20_20_01"
-			position = { x = 5 y = 90 }		}
+			position = { x = 9 y = 162 }		}
 		instantTextBoxType = {
 			name = "filter_obsolete_label"
 			font = "font_text_14"
 			text = "SHIP_COMPONENTS_FILTER_OBSOLETE"
-			position = { x = 35 y = 90 }
-			maxWidth = 220
-			maxHeight = 30
+			position = { x = 63 y = 162 }
+			maxWidth = 396
+			maxHeight = 54
 			fixedSize = yes			format = left
 			vertical_alignment = center
 		}
 		smoothListBoxType = {
 			name = "list"
-			size = { x = 355 y = 350 }
+			size = { x = 639 y = 630 }
 			if_scaled_resolution = {
-				min_height = 1080
-				size = { x = 355 y = 380 }
+				min_height = 1944
+				size = { x = 639 y = 684 }
 			}
 			if_scaled_resolution = {
-				min_height = 1200
-				size = { x = 355 y = 500 }
+				min_height = 2160
+				size = { x = 639 y = 900 }
 			}
 			if_scaled_resolution = {
-				min_height = 1440
-				size = { x = 355 y = 640 }
+				min_height = 2592
+				size = { x = 639 y = 1152 }
 			}
-			position = { x = 10 y = 150 }
+			position = { x = 18 y = 270 }
 			scrollbarType = "standardlistbox_slider_thick"
 			autohide_scrollbar = no
 		}
 		buttonType = {
 			name = "close"
 			quadTextureSprite = "GFX_close"
-			position = { x = -45 y = 7 }
+			position = { x = -81 y = 13 }
 			orientation = upper_right
 			shortcut = "ESCAPE"
 			clicksound = "back_click"
@@ -2084,22 +1992,22 @@ guiTypes = {
 		buttonType = {
 			name = "apply_on_empty"
 			quadTextureSprite = "GFX_interface_list_light"
-			size = { x = 70 y = 48 }
-			position = { x = -80 y = 51 }
+			size = { x = 126 y = 86 }
+			position = { x = -144 y = 92 }
 			orientation = upper_right
 			buttonFont = "font_text_14"
 			buttonText = "APPLY_ON_EMPTY"
-			borderSize = { x = 2 y = 0 }
+			borderSize = { x = 4 y = 0 }
 			multiline = yes
 		}
 	}
 	containerWindowType = { # there will be one of these windows for each required component set ( one for FTL, one for Combat Computers etc )
 		name = "required_component_entry"
-		size = { width = 54 height = 50 }
+		size = { width = 97 height = 90 }
 		if_scaled_resolution = {
-			min_width = 2560
-			min_height = 1440
-			size = { width = 68 height = 64 }
+			min_width = 4608
+			min_height = 2592
+			size = { width = 122 height = 115 }
 		}
 		position = { x = 0 y = 0 }
 		clipping = no
@@ -2112,8 +2020,8 @@ guiTypes = {
 			quadTextureSprite = "GFX_button_ship_designer_slot_48_48"
 			scale = 0.8
 			if_scaled_resolution = {
-				min_width = 2560
-				min_height = 1440
+				min_width = 4608
+				min_height = 2592
 				scale = 1
 			}
 		}
@@ -2124,8 +2032,8 @@ guiTypes = {
 			centerPosition = yes
 			scale = 0.8
 			if_scaled_resolution = {
-				min_width = 2560
-				min_height = 1440
+				min_width = 4608
+				min_height = 2592
 				scale = 1
 			}
 			alwaysTransparent = yes
@@ -2133,20 +2041,20 @@ guiTypes = {
 		gridBoxType = { # Elements position is resolved by code for required components
 			name = "list"
 			size = { width = 100% height = 100% }
-			slotSize = { width = 46 height = 46 }
-			position = { x = -54 y = -6 }
+			slotSize = { width = 83 height = 83 }
+			position = { x = -97 y = -11 }
 			format = "LOWER_RIGHT"
 			if_scaled_resolution = {
-				min_width = 2560
-				min_height = 1440
-				position = { x = -57 y = 1 }
-				slotSize = { width = 60 height = 60 }
+				min_width = 4608
+				min_height = 2592
+				position = { x = -103 y = 2 }
+				slotSize = { width = 108 height = 108 }
 			}
 		}
 	}
 	containerWindowType = { # This window is used in the overlapping elements box in "required_component_entry"
 		name = "required_component_template_entry"
-		size = { width = 58 height = 58 }
+		size = { width = 104 height = 104 }
 		position = { x = 0 y = 0 }
 		background = {
 			name = "background"
@@ -2155,12 +2063,12 @@ guiTypes = {
 		buttonType = {
 			name = "select_this_button"
 			quadTextureSprite = "GFX_button_ship_designer_slot_48_48"
-			position = { x = 2 y = 2 }
+			position = { x = 4 y = 4 }
 			scale = 0.8
 			if_scaled_resolution = {
-				min_width = 2560
-				min_height = 1440
-				position = { x = -5 y = -5 }
+				min_width = 4608
+				min_height = 2592
+				position = { x = -9 y = -9 }
 				scale = 1
 			}
 		}
@@ -2172,8 +2080,8 @@ guiTypes = {
 			centerPosition = yes
 			scale = 0.8
 			if_scaled_resolution = {
-				min_width = 2560
-				min_height = 1440
+				min_width = 4608
+				min_height = 2592
 				scale = 1
 			}
 			alwaysTransparent = yes
@@ -2186,8 +2094,8 @@ guiTypes = {
 			centerPosition = yes
 			scale = 0.8
 			if_scaled_resolution = {
-				min_width = 2560
-				min_height = 1440
+				min_width = 4608
+				min_height = 2592
 				scale = 1
 			}
 			alwaysTransparent = yes
@@ -2195,20 +2103,20 @@ guiTypes = {
 	}
 	containerWindowType = {
 		name = "creature_mutation_type_entry"
-		size = { width = 360 height = 38 }
+		size = { width = 648 height = 68 }
 		position = { x = 0 y = 0 }
 		orientation = upper_right
 		buttonType = {
 			name = "background"
 			quadTextureSprite = "GFX_outliner_header_bg"
 			clicksound = "outliner_click_tab"
-			size = { x = 356 y = 38 }
+			size = { x = 641 y = 68 }
 			oversound = "no_sound"
 		}
 		iconType = {
 			name = "governor_line"
 			quadTextureSprite = "GFX_ui_line_outliner"
-			position = { x = 4 y = 22 }
+			position = { x = 7 y = 40 }
 			scale = 1
 			alwaysTransparent = yes
 		}
@@ -2216,9 +2124,9 @@ guiTypes = {
 			name = "title"
 			font = "font_text_18"
 			text = ""
-			position = { x = 10 y = 0 }
-			maxWidth = 320
-			maxHeight = 32
+			position = { x = 18 y = 0 }
+			maxWidth = 576
+			maxHeight = 58
 			fixedSize = yes
 			format = left
 			vertical_alignment = center
@@ -2228,37 +2136,37 @@ guiTypes = {
 	}
 	containerWindowType = {
 		name = "creature_mutations_instance_entry"
-		size = { width = 225 height = @section_height_1050 }
+		size = { width = 405 height = @section_height_1050 }
 		if_scaled_resolution = {
-			min_height = 1080
-			size = { width = 225 height = @section_height_1080 }
+			min_height = 1944
+			size = { width = 405 height = @section_height_1080 }
 		}
 		if_scaled_resolution = {
-			min_height = 1200
-			size = { width = 225 height = @section_height_1200 }
+			min_height = 2160
+			size = { width = 405 height = @section_height_1200 }
 		}
 		if_scaled_resolution = {
-			min_width = 1920
-			size = { width = 251 height = @section_height_1080 }
+			min_width = 3456
+			size = { width = 452 height = @section_height_1080 }
 			if_scaled_resolution = {
-				min_height = 1200
-				size = { width = 251 height = @section_height_1200 }
+				min_height = 2160
+				size = { width = 452 height = @section_height_1200 }
 			}
 			if_scaled_resolution = {
-				min_height = 1440
-				size = { width = 251 height = @section_height_1440 }
+				min_height = 2592
+				size = { width = 452 height = @section_height_1440 }
 			}
 		}
 		if_scaled_resolution = {
-			min_width = 2560
-			size = { width = 286 height = @section_height_1080 }
+			min_width = 4608
+			size = { width = 515 height = @section_height_1080 }
 			if_scaled_resolution = {
-				min_height = 1200
-				size = { width = 286 height = @section_height_1200 }
+				min_height = 2160
+				size = { width = 515 height = @section_height_1200 }
 			}
 			if_scaled_resolution = {
-				min_height = 1440
-				size = { width = 286 height = @section_height_1440 }
+				min_height = 2592
+				size = { width = 515 height = @section_height_1440 }
 			}
 		}
 		buttonType = {
@@ -2266,13 +2174,13 @@ guiTypes = {
 			quadTextureSprite = "GFX_interface_list_light"
 			buttonFont = "font_text_14"
 			buttonText = "PICK_CREATURE_SIZE"
-			position = { x = 0 y = 27 }
+			position = { x = 0 y = 49 }
 			orientation = center_up
 			centerPosition = yes
-			size = { x = 204 y = 34 }
+			size = { x = 367 y = 61 }
 			if_scaled_resolution = {
-				min_width = 1920
-				size = { x = 224 y = 34 }
+				min_width = 3456
+				size = { x = 403 y = 61 }
 			}
 			multiline = yes
 			clicksound = "confirm_click"
@@ -2280,19 +2188,19 @@ guiTypes = {
 		iconType = {
 			name = "ship_designer_black_fade_upper"
 			spriteType = "GFX_ui_ship_designer_grid_5_2_upper"
-			position = { x = 0 y = 129 }
+			position = { x = 0 y = 232 }
 			scale = 0.79
 			orientation = center_up
 			centerPosition = yes
 			if_scaled_resolution = {
-				min_width = 1920
-				position = { x = 0 y = 138 }
+				min_width = 3456
+				position = { x = 0 y = 248 }
 				scale = 0.88
 			}
 			if_scaled_resolution = {
-				min_width = 2560
-				min_height = 1440
-				position = { x = 0 y = 148 }
+				min_width = 4608
+				min_height = 2592
+				position = { x = 0 y = 266 }
 				scale = 1
 			}
 			alwaysTransparent = yes
@@ -2300,77 +2208,77 @@ guiTypes = {
 		iconType = {
 			name = "ship_designer_black_fade_lower"
 			spriteType = "GFX_ui_ship_designer_grid_5_2_lower"
-			position = { x = 0 y = -78 }
+			position = { x = 0 y = -140 }
 			scale = 0.79
 			orientation = center_down
 			centerPosition = yes
 			if_scaled_resolution = {
-				min_width = 1920
-				position = { x = 0 y = -86 }
+				min_width = 3456
+				position = { x = 0 y = -155 }
 				scale = 0.88
 			}
 			if_scaled_resolution = {
-				min_width = 2560
-				min_height = 1440
-				position = { x = 0 y = -98 }
+				min_width = 4608
+				min_height = 2592
+				position = { x = 0 y = -176 }
 				scale = 1
 			}
 			alwaysTransparent = yes
 		}
 		gridBoxType = {
 			name = "fixed_components_slots"
-			position = { x = 6 y = 60 }
+			position = { x = 11 y = 108 }
 			size = { width = 100% height = 0 }
-			slotSize = { width = 44 height = 44 }
+			slotSize = { width = 79 height = 79 }
 			format = "UPPER_LEFT"
 			max_slots_horizontal = 5
 			if_scaled_resolution = {
-				min_width = 1920
-				slotSize = { width = 49 height = 49 }
+				min_width = 3456
+				slotSize = { width = 88 height = 88 }
 			}
 			if_scaled_resolution = {
-				min_width = 2560
-				position = { x = 18 y = 55 }
+				min_width = 4608
+				position = { x = 32 y = 99 }
 				if_scaled_resolution = {
-					min_height = 1440
-					position = { x = 4 y = 57 }
-					slotSize = { width = 56 height = 56 }
+					min_height = 2592
+					position = { x = 7 y = 103 }
+					slotSize = { width = 101 height = 101 }
 				}
 			}
 		}
 		gridBoxType = {
 			name = "mutation_slots"
-			position = { x = 6 y = -3 }
+			position = { x = 11 y = -5 }
 			size = { width = 100% height = 0 }
-			slotSize = { width = 44 height = 44 }
+			slotSize = { width = 79 height = 79 }
 			format = "LOWER_LEFT"
 			orientation = lower_left
 			max_slots_horizontal = 5
 			if_scaled_resolution = {
-				min_width = 1920
-				slotSize = { width = 49 height = 49 }
+				min_width = 3456
+				slotSize = { width = 88 height = 88 }
 			}
 			if_scaled_resolution = {
-				min_width = 2560
-				position = { x = 18 y = -5 }
+				min_width = 4608
+				position = { x = 32 y = -9 }
 				if_scaled_resolution = {
-					min_height = 1440
-					position = { x = 4 y = -5 }
-					slotSize = { width = 56 height = 56 }
+					min_height = 2592
+					position = { x = 7 y = -9 }
+					slotSize = { width = 101 height = 101 }
 				}
 			}
 		}
 	}
 	containerWindowType = {
 		name = "value_title"
-		size = { width = 290 height = 30 }
+		size = { width = 522 height = 54 }
 		instantTextBoxType = {
 			name = "text"
 			font = "font_header_20"
 			text = "PRODUCTION_COST"
-			position = { x = 0 y = 2 }
-			maxWidth = 290
-			maxHeight = 25
+			position = { x = 0 y = 4 }
+			maxWidth = 522
+			maxHeight = 45
 			fixedSize = yes
 			format = left
 			vertical_alignment = center
@@ -2379,7 +2287,7 @@ guiTypes = {
 	}
 	containerWindowType = {
 		name = "value_line"
-		size = { width = 290 height = 32 }
+		size = { width = 522 height = 58 }
 		background = {
 			name = "stat_background"
 			spriteType = "GFX_invisible"
@@ -2391,8 +2299,8 @@ guiTypes = {
 		}
 		containerWindowType = {
 			name = "value_background"
-			size = { width = 100%% height = 30 }
-			position = { x = 150 y = 0 }
+			size = { width = 100%% height = 54 }
+			position = { x = 270 y = 0 }
 			background = {
 				name = "value_background"
 				spriteType = "GFX_planetview_topright_bg_small"
@@ -2402,9 +2310,9 @@ guiTypes = {
 		instantTextBoxType = {
 			name = "text"
 			font = "font_text_14"
-			position = { x = 5 y = 0 }
-			maxWidth = 143
-			maxHeight = 30
+			position = { x = 9 y = 0 }
+			maxWidth = 257
+			maxHeight = 54
 			fixedSize = yes
 			format = left
 			vertical_alignment = center
@@ -2412,10 +2320,10 @@ guiTypes = {
 		instantTextBoxType = {
 			name = "value"
 			font = "font_text_14"
-			position = { x = -135 y = 0 }
+			position = { x = -243 y = 0 }
 			orientation = upper_right
-			maxWidth = 130
-			maxHeight = 30
+			maxWidth = 234
+			maxHeight = 54
 			fixedSize = yes
 			format = right
 			vertical_alignment = center
@@ -2423,8 +2331,8 @@ guiTypes = {
 	}
 	containerWindowType = {
 		name = "rename_autogen"
-		size = { width = 380 height = 250 }
-		position = { x = 200 y = 200 }
+		size = { width = 684 height = 450 }
+		position = { x = 360 y = 360 }
 		moveable = yes
 		background = {
 			name = "background"
@@ -2434,48 +2342,48 @@ guiTypes = {
 			name = "title"
 			font = "font_header_20"
 			text = "RENAME_AUTOGEN"
-			position = { x = 10 y = 0 }
+			position = { x = 18 y = 0 }
 		}
 		iconType = {
 			name = "empire_header_line"
 			quadTextureSprite = "GFX_line"
-			position = { x = 0 y = 21 }
+			position = { x = 0 y = 38 }
 			alwaysTransparent = yes
 		}
 		instantTextBoxType = {
 			name = "save_text"
 			font = "font_text_16"
 			text = "SAVE_AUTOGEN_NEW_NAME"
-			position = { x = -190 y = -50 }
+			position = { x = -342 y = -90 }
 			orientation = center
 			format = center
-			maxWidth = 380
-			maxHeight = 20
+			maxWidth = 684
+			maxHeight = 36
 			fixedSize = yes
 		}
 		containerWindowType = {
 			name = "rename_container"
 			orientation = center
-			position = { x = -180 y = 0 }
-			size = { width = 340 height = 0 }
+			position = { x = -324 y = 0 }
+			size = { width = 612 height = 0 }
 			buttonType = {
 				name = "ship_designer_rename_box"
 				quadTextureSprite = "GFX_ship_designer_rename_box_resize"
-				position = { x = 50 y = -13 }
-				size = { x = 225 y = 25 }
+				position = { x = 90 y = -23 }
+				size = { x = 405 y = 45 }
 				alwaysTransparent = yes
 			}
 			editBoxType = {
 				name = "rename_box"
-				position = { x = 55 y = -8 }
+				position = { x = 99 y = -14 }
 				font = "font_text_16"
-				size = { x = 220 y = 20 }
+				size = { x = 396 y = 36 }
 				cursor = { x = -1 y = -5 }
 				instantTextBoxType = yes
 			}
 			buttonType = {
 				name = "randomize_name"
-				position = { x = -60 y = -20 }
+				position = { x = -108 y = -36 }
 				spriteType = "GFX_button_randomize"
 				pdx_tooltip = "SHIP_DESIGN_NAME_RANDOMIZE_TOOLTIP"
 				orientation = upper_right
@@ -2484,7 +2392,7 @@ guiTypes = {
 		}
 		buttonType = {
 			name = "save_and_close"
-			position = { x = -71 y = 50 }
+			position = { x = -128 y = 90 }
 			orientation = center
 			quadTextureSprite = "GFX_standard_button_142_34_button"
 			buttonText = "SAVE"
@@ -2494,7 +2402,7 @@ guiTypes = {
 		buttonType = {
 			name = "close"
 			quadTextureSprite = "GFX_close"
-			position = { x = -38 y = 10 }
+			position = { x = -68 y = 18 }
 			orientation = upper_right
 			shortcut = "ESCAPE"
 			clicksound = "back_click"

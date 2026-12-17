@@ -9,9 +9,9 @@
 
 ## Setup
 
-Version 0.0.2 for Stellaris `v4.6.*`. Set the in-game UI scale to **100% (1.0)**. Target resolutions are 3840 × 2160 and 3840 × 2400. Use this launcher order.
+Version 0.0.4 for Stellaris `v4.6.*`. Set the in-game UI scale to **100% (1.0)**. Target resolutions are 3840 × 2160 and 3840 × 2400. Use this launcher order.
 
-1. [UI Overhaul Dynamic](https://steamcommunity.com/sharedfiles/filedetails/?id=1623423360)
+1. [UI Overhaul Dynamic](https://steamcommunity.com/sharedfiles/filedetails/?id=1753423360)
 2. [UI Overhaul Dynamic - Improved Text](https://steamcommunity.com/sharedfiles/filedetails/?id=2830996776)
 3. [Proper 4K UI (x1.8) for UIOD](https://steamcommunity.com/sharedfiles/filedetails/?id=3846408463)
 4. **Compact Outliner 4K**
@@ -22,16 +22,22 @@ Disable UI Overhaul Dynamic - Tiny Outliner, Tiny Outliner v2 and other Outliner
 
 ## Usage
 
-The ordinary Outliner row height drops from 76 to 40 UI units. Panel width is 540 at 3840 × 2160 and 3840 × 2400. Original tabs, settings and sorting are preserved.
+At both target resolutions, the Outliner is 778 UI units wide and its list is 753 units wide. The panel stays anchored to the right. Ordinary rows and sector headers are 44 units high, group headers 55. Status slots measure 35 × 35. Fonts are unchanged.
 
-Open the Outliner and expand a group. Rows show names, key figures and status icons. Secondary labels such as a system name may be hidden. Use tooltips and navigate to the object for details. At a scaled UI width of 6192 or more, the wide panel is 720 units across.
+Open the Outliner and expand a group. Rows show names, key figures and status icons. Secondary labels such as a system name may be hidden. Use tooltips and navigate to the object for details. At a scaled UI width of 6192 or more, the wide panel is 864 units across.
 
 ## In-game checks
 
-Check group settings and order, collapsing, scrolling, highlighting, navigation and construction queues. Also check stockpiles, situations, arkships and observer mode when available.
+After a full game restart, compare the shipyard icon before and after upgrading the base. Check an orbital ring, a citadel, a waystation, a network and a megastructure when available. Check that army type icons leave counters visible. Hover over the two sector buttons and click each along its inner edge. Verify that the tooltip and action match the selected button.
 
-Compare the same save without this mod at the same scale. Compare `logs/error.log` against the baseline run. Report issues with a screenshot, resolution, language, scale and load order.
+Check planet, fleet and shipyard names and civilian ship types. Both Russian labels “Научный корабль” and “Строительный корабль” should fit in full. Check tooltips on the first and last icons with all five planet slots, three fleet slots and two starbase slots filled.
+
+Check tabs, group settings and order, collapsing, scrolling to the last entry, highlighting, navigation and construction queues. Also check stockpiles, situations, arkships and observer mode when available. Compare `logs/error.log` with a run on 0.0.3.
+
+Report issues with a screenshot, resolution, language, scale and load order.
 
 ## Resources
+
+[Panel width and icons in 0.0.4](TZ_WIDTH_SHIPYARD_EN.md) · [Outliner dimensions in version 0.0.3](TZ_OUTLINER_SIZE_EN.md)
 
 [Descriptor](../../RBG_TOL_4K/mod/descriptor.mod) · [GUI](../../RBG_TOL_4K/mod/interface/zz_rbg_tol_4k_outliner.gui) · [GFX](../../RBG_TOL_4K/mod/interface/rbg_tol_4k_outliner.gfx) · [Specification](TZ_EN.md) · [Vanilla files and functions](VANILLA_CHANGES_EN.md) · [Changelog](CHANGELOG_EN.md) · [Steam Workshop](WORKSHOP_DESCRIPTION_EN.txt) · [Русский](README_RU.md)

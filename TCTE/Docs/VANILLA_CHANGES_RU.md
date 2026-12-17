@@ -3,6 +3,7 @@
 ## Оглавление
 
 - [Текущее состояние](#текущее-состояние)
+- [Пул и лимит лидеров](#пул-и-лимит-лидеров)
 - [Лимиты роёв Дайсона и дуговых печей](#лимиты-роёв-дайсона-и-дуговых-печей)
 - [Скорость строителей](#скорость-строителей)
 - [Озарение от наблюдения](#озарение-от-наблюдения)
@@ -21,6 +22,12 @@
 В версии 0.0.2 состав общих ключей сохранён. Пять кнопок предтеч в локализации Tass теперь ссылаются на существующие `precursor.1.name`, `precursor.500.name`, `precursor.1000.name`, `precursor.1500.name` и `precursor.2000.name`. Эти ванильные ключи только используются, их определения не переопределяются.
 
 Версия 0.0.8 не добавляет ванильных переопределений: меню послов использует собственную `tcte_tech_extra_envoys` и штатные `give_technology`, `while`, `envoys_add`. Ванильные технологии, класс посла и defines не меняются.
+
+## Пул и лимит лидеров
+
+В 0.0.17 [меню лидеров](TZ_LEADER_BONUSES_RU.md) использует [два модификатора государства](../common/static_modifiers/tcte_leader_bonuses.txt) с параметрами `country_leader_pool_size` и `country_leader_cap_add`. [Кнопки](../common/inline_scripts/tcte_leader_bonus_step.txt) меняют переменную через `change_variable` или `subtract_variable`. [События](../events/tcte_leader_bonus_events.txt) используют `is_variable_set`, `set_variable` и `check_variable` для начального значения, сброса и проверки шага.
+
+[Эффекты](../common/scripted_effects/tcte_leader_bonuses.txt) применяют `remove_modifier` и `add_modifier` с `multiplier`. Только изменение пула вызывает `refresh_leader_pool`. Игра сохраняет управление наймом и штрафами. Файлы `common/leader_classes/00_base_classes.txt` и `common/defines/00_defines.txt` остаются исходными. Локализация использует `RECRUITABLE_LEADERS`, `LEADER_CAP`, `MOD_COUNTRY_LEADER_POOL_SIZE`, `MOD_COUNTRY_LEADER_CAP_ADD`, `SETTINGS_RESET` и `BACK` без переопределений.
 
 ## Лимиты роёв Дайсона и дуговых печей
 

@@ -13,7 +13,7 @@ spriteTypes = {
 		colorTwo = { 1.0 1.0 1.0 }
 		textureFile1 = "gfx/rbg_tol_4k/rbg_tol_4k_fill.dds"
 		textureFile2 = "gfx/rbg_tol_4k/rbg_tol_4k_track.dds"
-		size = { x = 515 y = 31 }
+		size = { x = 753 y = 34 }
 		effectFile = "gfx/FX/progress.shader"
 	}
 	corneredTileSpriteType = {
@@ -30,7 +30,35 @@ spriteTypes = {
 		colorTwo = { 1.0 1.0 1.0 }
 		textureFile1 = "gfx/rbg_tol_4k/rbg_tol_4k_fill.dds"
 		textureFile2 = "gfx/rbg_tol_4k/rbg_tol_4k_track.dds"
-		size = { x = 695 y = 31 }
+		size = { x = 839 y = 34 }
 		effectFile = "gfx/FX/progress.shader"
+	}
+
+	spriteType = {
+		name = "GFX_rbg_tol_4k_station"
+		textureFile = "gfx/interface/icons/starbase_outliner.dds"
+		noOfFrames = 16
+		effectFile = "gfx/FX/rbg_tol_4k_station.shader"
+	}
+
+	spriteType = {
+		name = "GFX_rbg_tol_4k_army"
+		textureFile = "gfx/interface/planetview/army_icon.dds"
+		noOfFrames = 17
+		effectFile = "gfx/FX/rbg_tol_4k_army.shader"
+	}
+
+	spriteType = {
+		name = "GFX_rbg_tol_4k_manage_sector"
+		textureFile = "gfx/interface/buttons/outliner_manage_sectors.dds"
+		noOfFrames = 3
+		effectFile = "gfx/FX/rbg_tol_4k_manage_sector.shader"
+	}
+
+	spriteType = {
+		name = "GFX_rbg_tol_4k_settings"
+		textureFile = "gfx/interface/buttons/outliner_sector_settings.dds"
+		noOfFrames = 3
+		effectFile = "gfx/FX/rbg_tol_4k_settings.shader"
 	}
 }

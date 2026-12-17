@@ -8,6 +8,10 @@
 
 ## 1.0.0
 
+18 December 2026
+
+- Switched `BPVR_CZRM_4K.mod` to the [personal build](README_EN.md#personal-test) with the `S30_G120_MS024_R060` profile. It matches the settings in all 20 active `PIF_MZBS` files. Synchronized the personal build descriptor with the published version. The release folder retains `S05_G024_MS012_R020_default`.
+
 17 December 2026
 
 - Raised the version from 0.0.2 to 1.0.0 for Steam Workshop publication. Updated the descriptors, [Steam description](WORKSHOP_DESCRIPTION_EN.txt) and documentation.

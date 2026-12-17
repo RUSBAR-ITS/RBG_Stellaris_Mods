@@ -1,0 +1,33 @@
+# Replace the previous multiplier. Only a pool change rerolls candidates.
+tcte_apply_leader_pool = {
+	if = {
+		limit = { has_modifier = tcte_leader_pool_bonus }
+		remove_modifier = tcte_leader_pool_bonus
+	}
+	if = {
+		limit = { check_variable = { which = tcte_leader_pool_amount value > 0 } }
+		add_modifier = {
+			modifier = tcte_leader_pool_bonus
+			multiplier = tcte_leader_pool_amount
+			days = -1
+		}
+	}
+	refresh_leader_pool = yes
+	country_event = { id = tcte_leader_bonuses.1 }
+}
+
+tcte_apply_leader_capacity = {
+	if = {
+		limit = { has_modifier = tcte_leader_capacity_bonus }
+		remove_modifier = tcte_leader_capacity_bonus
+	}
+	if = {
+		limit = { check_variable = { which = tcte_leader_capacity_amount value > 0 } }
+		add_modifier = {
+			modifier = tcte_leader_capacity_bonus
+			multiplier = tcte_leader_capacity_amount
+			days = -1
+		}
+	}
+	country_event = { id = tcte_leader_bonuses.2 }
+}

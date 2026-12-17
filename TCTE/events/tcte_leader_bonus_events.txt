@@ -1,0 +1,101 @@
+namespace = tcte_leader_bonuses
+
+country_event = {
+	id = tcte_leader_bonuses.1
+	title = tcte_leader_pool_title
+	desc = {
+		trigger = { NOT = { has_modifier = modifier_tass_leader_cap } }
+		text = tcte_leader_pool_desc
+	}
+	desc = {
+		trigger = { has_modifier = modifier_tass_leader_cap }
+		text = tcte_leader_pool_desc_tass
+	}
+	is_triggered_only = yes
+	trigger = { is_ai = no }
+	picture = GFX_evt_slaver_empire
+
+	immediate = {
+		if = {
+			limit = { NOT = { is_variable_set = tcte_leader_pool_amount } }
+			set_variable = { which = tcte_leader_pool_amount value = 0 }
+		}
+	}
+
+	inline_script = { script = tcte_leader_bonus_step KIND = pool STEP = 5 }
+	inline_script = { script = tcte_leader_bonus_step KIND = pool STEP = 10 }
+	inline_script = { script = tcte_leader_bonus_step KIND = pool STEP = 25 }
+	inline_script = { script = tcte_leader_bonus_step KIND = pool STEP = 50 }
+	inline_script = { script = tcte_leader_bonus_step KIND = pool STEP = 100 }
+	inline_script = { script = tcte_leader_bonus_step KIND = pool STEP = 500 }
+	option = {
+		name = SETTINGS_RESET
+		ai_chance = { factor = 0 }
+		allow = {
+			custom_tooltip = {
+				fail_text = tcte_leader_already_zero
+				check_variable = { which = tcte_leader_pool_amount value > 0 }
+			}
+		}
+		hidden_effect = {
+			set_variable = { which = tcte_leader_pool_amount value = 0 }
+			tcte_apply_leader_pool = yes
+		}
+	}
+	option = {
+		name = BACK
+		default_hide_option = yes
+		ai_chance = { factor = 100 }
+		hidden_effect = { country_event = { id = tass_cheat.2 } }
+	}
+}
+
+country_event = {
+	id = tcte_leader_bonuses.2
+	title = tcte_leader_capacity_title
+	desc = {
+		trigger = { NOT = { has_modifier = modifier_tass_leader_cap } }
+		text = tcte_leader_capacity_desc
+	}
+	desc = {
+		trigger = { has_modifier = modifier_tass_leader_cap }
+		text = tcte_leader_capacity_desc_tass
+	}
+	is_triggered_only = yes
+	trigger = { is_ai = no }
+	picture = GFX_evt_slaver_empire
+
+	immediate = {
+		if = {
+			limit = { NOT = { is_variable_set = tcte_leader_capacity_amount } }
+			set_variable = { which = tcte_leader_capacity_amount value = 0 }
+		}
+	}
+
+	inline_script = { script = tcte_leader_bonus_step KIND = capacity STEP = 5 }
+	inline_script = { script = tcte_leader_bonus_step KIND = capacity STEP = 10 }
+	inline_script = { script = tcte_leader_bonus_step KIND = capacity STEP = 25 }
+	inline_script = { script = tcte_leader_bonus_step KIND = capacity STEP = 50 }
+	inline_script = { script = tcte_leader_bonus_step KIND = capacity STEP = 100 }
+	inline_script = { script = tcte_leader_bonus_step KIND = capacity STEP = 500 }
+	option = {
+		name = SETTINGS_RESET
+		ai_chance = { factor = 0 }
+		allow = {
+			custom_tooltip = {
+				fail_text = tcte_leader_already_zero
+				check_variable = { which = tcte_leader_capacity_amount value > 0 }
+			}
+		}
+		hidden_effect = {
+			set_variable = { which = tcte_leader_capacity_amount value = 0 }
+			tcte_apply_leader_capacity = yes
+		}
+	}
+	option = {
+		name = BACK
+		default_hide_option = yes
+		ai_chance = { factor = 100 }
+		hidden_effect = { country_event = { id = tass_cheat.2 } }
+	}
+}

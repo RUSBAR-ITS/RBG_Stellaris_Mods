@@ -13,6 +13,8 @@
 
 Approved on 17 December 2026. [Русский](TZ_RU.md)
 
+Original specification for 0.0.1. [Dimensions and template coverage in 0.0.3](TZ_OUTLINER_SIZE_EN.md) · [Panel width and icons in 0.0.4](TZ_WIDTH_SHIPYARD_EN.md)
+
 Show more objects in the Outliner while keeping names, status icons and progress indicators legible. Reduce the ordinary row height from 76 to 40 UI units.
 
 Release **Compact Outliner 4K** as an independent mod for Stellaris `v4.6.*`. Base the layout on the installed Proper 4K UI 0.1. Use [UI Overhaul Dynamic - Tiny Outliner](https://steamcommunity.com/sharedfiles/filedetails/?id=1628912584) as a reference for density and visible fields. Exclude the original Tiny files and artwork from the package.

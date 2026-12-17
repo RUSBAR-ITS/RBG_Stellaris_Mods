@@ -11,6 +11,7 @@
 - [Resource grants](#resource-grants)
 - [Advanced species modification](#advanced-species-modification)
 - [Extra envoys](#extra-envoys)
+- [Leader pool and capacity](#leader-pool-and-capacity)
 - [Localization contents](#localization-contents)
 - [Installation](#installation)
 - [Validation](#validation)
@@ -20,7 +21,7 @@
 
 ## Purpose and requirements
 
-**Tass Cheat Tool Extender**, ID **TCTE**, version **0.0.16**. The mod localizes Tass Cheat Tool into Russian, extends 94 Tass policies to ten levels, provides controls for construction ship speed, observation insights, event delays and event chances, adds resource and cumulative envoy menus, and provides a species modification toggle with additional permission to remove beneficial traits.
+**Tass Cheat Tool Extender**, ID **TCTE**, version **0.0.17**. The mod localizes Tass Cheat Tool into Russian, extends 94 Tass policies to ten levels, provides controls for construction ship speed, observation insights, event delays and event chances, adds independent leader pool and capacity controls, resource grants and cumulative envoy bonuses, and provides a species modification toggle with additional permission to remove beneficial traits.
 
 The required dependency is **Tass Cheat Tool**, Workshop ID `682851228`, verified version `20261124`. The target Stellaris version is `v4.6.*`; the installed baseline was Corona Borealis `v4.6.0 (3d1a)`. Load TCTE after the base mod. Russian Localization Fix RE supplied preferred terminology and is not a mandatory dependency.
 
@@ -131,6 +132,17 @@ Grants use levels of a new repeatable technology, adding +5 capacity per level. 
 
 The game creates assignable envoys after capacity changes. Updates while paused, after a tick, and after loading a save require in-game testing. [Specification and acceptance criteria](TZ_ENVOYS_EN.md).
 
+## Leader pool and capacity
+
+On the capital planet, open the main cheat menu and select leader cheats. The first two options open [separate menus](TZ_LEADER_BONUSES_EN.md).
+
+- **Leader Pool** changes the number of candidates per class. Each change, including a reset, refreshes the list once. Hire any candidates you want to keep before adjusting the pool.
+- **Leader Capacity** changes how many leaders of each class you can employ without penalties. Candidates stay the same. Reducing capacity keeps hired leaders in service. The usual penalties apply above capacity.
+
+Choose a positive or negative step of 5, 10, 25, 50, 100 or 500. The menu shows the updated TCTE bonus after each click. For example, +25, +10 and −5 yield +30. Steps below zero are disabled. Reset clears only the selected bonus. Back returns to leader cheats.
+
+If the original Tass bonus is active, the menu shows it on a separate line. It still grants +20 pool size and +50 capacity. It survives a reset of both TCTE bonuses.
+
 ## Localization contents
 
 | File under `localisation/replace/` | Entries |
@@ -147,13 +159,15 @@ The game creates assignable envoys after capacity changes. Updates while paused,
 | `tcte_envoy_menu_l_russian.yml` | 18 |
 | `tcte_constructor_speed_l_russian.yml` | 28 |
 | `tcte_observation_insight_l_russian.yml` | 17 |
-| **Russian total** | **3226** |
+| `tcte_observation_events_l_russian.yml` | 34 |
+| `tcte_leader_bonuses_l_russian.yml` | 27 |
+| **Russian total** | **3287** |
 
-TCTE 0.0.16 includes 3,260 keys in thirteen Russian files and 1,597 keys in eight English files. Each language adds 34 keys for the two observation event policies. The file `localisation/replace/tcte_megastructure_limits_l_english.yml` supplies the descriptions for Construction item 07 and levels 1–5. All 1,669 English keys from Tass 20261124 have Russian translations.
+TCTE 0.0.17 includes 3287 keys in fourteen Russian files and 1624 in nine English files. Each language adds 27 leader menu keys. The strings read the country variables `[Root.tcte_leader_pool_amount]` and `[Root.tcte_leader_capacity_amount]`. The original bonus values come from `modifier_tass_leader_cap`. The file `localisation/replace/tcte_megastructure_limits_l_english.yml` supplies the descriptions for Construction item 07 and levels 1–5. All 1,669 English keys from Tass 20261124 have Russian translations.
 
 In 0.0.1 all 729 original values containing alphabetic text are translated; the Tass brand is retained. **704 descriptions** were authored: 13 categories, 94 policies, 585 options, 4 decisions, 7 edicts, and 1 colony deposit. Only `NAME_leader_tass` and the commented-out test edict's `edict_tass_edict_cheat_test_desc` intentionally remain empty.
 
-Original keys, order, entry shells, control tokens, and numbers in nonempty originals are preserved. Files use UTF-8 BOM; the names file retains CRLF and the others use LF. New descriptions reuse existing localization references for names and terms. Their numbers are supported by code literals; no new variable getters were needed.
+Original keys, order, entry shells, control tokens, and numbers in nonempty originals are preserved. Files use UTF-8 BOM; the names file retains CRLF and the others use LF. New descriptions reuse existing localization references for names and terms. Code literals supply the numbers in the 0.0.1 descriptions.
 
 Version 0.0.1 includes two reference fixes: `mod_fleet_command_limit_add` references `$MOD_COMMAND_LIMIT_ADD$`; the new `TASS_CHEAT_WORMHOLE` entry references `$BYPASS_TASS_CHEAT_WORMHOLE$`.
 
@@ -169,12 +183,13 @@ The launcher descriptor `C:/Users/RUSBAR/Documents/Paradox Interactive/Stellaris
 
 For testing, the user adds **Tass Cheat Tool Extender** to the desired playset after **Tass Cheat Tool** and selects Russian as the game language. The agent did not modify playsets.
 
-[TCTE_0.0.16.zip](../../TMP/TCTE/TCTE_0.0.16.zip) contains 139 runtime files. It includes the descriptor, 98 policies, eight event files, three trigger files, three on-action files, two static modifier files, two scripted effect files, one technology file and 21 localization files. For manual transfer, extract it into a user mod directory and create an external `TCTE.mod` containing the manifest metadata and a `path` pointing to that directory. Documentation, the glossary, and temporary reports are excluded.
+[TCTE_0.0.17.zip](../../TMP/TCTE/TCTE_0.0.17.zip) contains 146 runtime files. It includes the descriptor, 98 policies, 10 event files, 3 trigger files, 3 on-action files, 3 static modifier files, 3 scripted effect files, 1 button template, 1 technology file and 23 localization files. For manual transfer, extract it into a user mod directory and create an external `TCTE.mod` containing the manifest metadata and a `path` pointing to that directory. Documentation, the glossary, and temporary reports are excluded.
 
 When updating manually from 0.0.6, remove the previous `common/scripted_triggers/05_scripted_triggers_traits.txt` from the user mod directory. Version 0.0.7 instead provides `common/scripted_triggers/tcte_species_traits_triggers.txt` with only the modified trigger.
 
 ## Validation
 
+[Validation for 0.0.17](../../TMP/TCTE/leader_bonuses_validation_0.0.17.json) covered 122 scripts and 3024 modeled button scenarios. Both languages and all 146 archive files were checked. The user performs in-game testing.
 [Validation for 0.0.16](../../TMP/TCTE/observation_events_validation_0.0.16.json) covered 117 scripts and 3,827 simulated scenarios including all 25 pairs of levels, missing policies and multiple targets. Both languages and the package were checked. In-game testing is up to the user.
 
 [Validation for 0.0.15](../../TMP/TCTE/megastructure_limits_validation_0.0.15.json) confirmed the capacity bonuses on all ten active levels and no new effects on Unmodified. The policy file gained only the 20 capacity lines. All 95 other policies are byte-identical to 0.0.14.
@@ -228,6 +243,7 @@ Reports: [species modification](../../TMP/TCTE/species_modding_validation.json),
 12. Compare monthly insight progress with and without the edict. Check levels I–V, switching from V to II, completion near 100 points, an old save and the fresh `error.log`. [Full test plan](TZ_OBSERVATION_INSIGHT_EN.md#verification)
 13. In an existing save, check both limits and the original construction effects when changing the level of item 07. [Test plan](TZ_MEGASTRUCTURE_LIMITS_EN.md#verification-and-release)
 14. Check items 07 and 08 in Technique with a pending insight and after collecting the reward. Check an existing save, level changes and the latest log. [Test plan](TZ_OBSERVATION_EVENTS_EN.md#saves-and-checks)
+15. Test both menus with and without the original Tass bonus. Compare candidates and capacity before and after +25, +10, −5, a reset and a save reload. [Test plan](TZ_LEADER_BONUSES_EN.md#verification-and-release)
 
 Complete checklists are in the [localization specification](TZ_EN.md#11-in-game-testing), [level specification](TZ_LEVELS_EN.md#6-validation-and-acceptance), [resource specification](TZ_RESOURCES_EN.md#7-validation-and-acceptance), and [species modification specification](TZ_SPECIES_EN.md#5-validation-and-acceptance). GUI changes are outside this stage.
 
@@ -241,7 +257,7 @@ Correcting existing effects or source tooltips requires a separate user decision
 
 ## Working materials
 
-[Localization specification](TZ_EN.md), [level specification](TZ_LEVELS_EN.md), [resource specification](TZ_RESOURCES_EN.md), [species modification specification](TZ_SPECIES_EN.md), [envoy specification](TZ_ENVOYS_EN.md), [Observation Insights specification](TZ_OBSERVATION_INSIGHT_EN.md), [observation events specification](TZ_OBSERVATION_EVENTS_EN.md), [Swarm and furnace capacity specification](TZ_MEGASTRUCTURE_LIMITS_EN.md), [changelog](CHANGELOG_EN.md), [shared game keys](VANILLA_CHANGES_EN.md), [base-mod changes](BASE_MOD_CHANGES_EN.md), [glossary](../../Glossary/tcte_terms.json).
+[Localization specification](TZ_EN.md), [level specification](TZ_LEVELS_EN.md), [resource specification](TZ_RESOURCES_EN.md), [species modification specification](TZ_SPECIES_EN.md), [envoy specification](TZ_ENVOYS_EN.md), [leader bonus specification](TZ_LEADER_BONUSES_EN.md), [Observation Insights specification](TZ_OBSERVATION_INSIGHT_EN.md), [observation events specification](TZ_OBSERVATION_EVENTS_EN.md), [Swarm and furnace capacity specification](TZ_MEGASTRUCTURE_LIMITS_EN.md), [changelog](CHANGELOG_EN.md), [shared game keys](VANILLA_CHANGES_EN.md), [base-mod changes](BASE_MOD_CHANGES_EN.md), [glossary](../../Glossary/tcte_terms.json).
 
 The initial glossary added 55 terms. Version 0.0.5 adds Biomass and 12 sources. Version 0.0.6 adds the technology and three archetypes with eight sources, bringing the shared glossary to 66 unique terms at that stage. Version 0.0.8 adds Envoy and Envoy Capacity with eight sources, for 68 unique terms. One term may have multiple sources; one source line may support multiple different terms.
 

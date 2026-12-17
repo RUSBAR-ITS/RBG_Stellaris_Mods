@@ -2,6 +2,7 @@
 
 ## Contents
 
+- [Version 2.0.1](#version-201)
 - [Version 2.0.0](#version-200)
 - [Version 1.0.4](#version-104)
 - [Version 1.0.3](#version-103)
@@ -21,6 +22,14 @@
 - [Version 0.0.3](#version-003)
 - [Version 0.0.2](#version-002)
 - [Version 0.0.1](#version-001)
+
+## Version 2.0.1
+
+17 December 2026. [Proper 4K UI adaptation](TZ_PROPER_4K_UI_EN.md).
+
+- Updated the main mod’s ship designer for 3840 × 2160 and 3840 × 2400 at 100% UI scale. Both descriptors specify version 2.0.1 and three dependencies. Preserved the name, thumbnail, path and Workshop ID `3854381620`. Updated the [Steam description](WORKSHOP_DESCRIPTION_EN.txt) and [affected element inventory](VANILLA_CHANGES_EN.md#designer-and-load-order).
+- The 11 × 11 grids use a 44-pixel pitch without scrolling. Sections stay 120 pixels to the right of center regardless of the component picker position. The ship model stays in place. At a screen width of 3840, the section picker shows four cards per row. The selected component icon sits above and to the left of the pointer tip.
+- Checked the interface structure, all 43 sections and geometry for 1–125 positions. The other 24 distributed files match 2.0.0 by SHA-256. [In-game verification](TZ_PROPER_4K_UI_EN.md#in-game-acceptance) remains with the player.
 
 ## Version 2.0.0
 

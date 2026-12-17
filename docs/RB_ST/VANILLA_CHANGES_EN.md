@@ -20,7 +20,7 @@
 
 ## Ship and station sections
 
-Version 2.0.0 for Stellaris 4.6.2 (`v4.6.*`). [Русская версия](VANILLA_CHANGES_RU.md)
+Version 2.0.1 for Stellaris 4.6.2 (`v4.6.*`). [Русская версия](VANILLA_CHANGES_RU.md)
 
 The mod adds 43 sections prefixed with `RB_ST_` to 13 standard ship sizes. Vanilla sections remain available. Slot positions were checked against `00_ship_sizes.txt`, `00_starbases.txt`, `01_colossi.txt`, `18_juggernauts.txt` and `00_space_citadel.txt` in `common/ship_sizes/`.
 
@@ -56,13 +56,17 @@ The [Russian](../../RB_ST/mod/localisation/russian/rb_st_l_russian.yml) and [Eng
 
 ## Standard hulls and components
 
-Version 2.0.0 uses standard hull sizes from `common/ship_sizes/00_ship_sizes.txt` and `common/scripted_variables/03_scripted_variables_ships.txt`. The `size_multiplier` values for corvettes, frigates and destroyers are 5, 8 and 10. Combat computers and cloaking use `common/component_templates/00_utilities_roles.txt` and `common/component_templates/00_utilities_aux_first_contact.txt`. The package contains no separate equipment, reactors or citadel upgrade chains. The game handles construction and conquest focus tasks.
+Version 2.0.1 uses standard hull sizes from `common/ship_sizes/00_ship_sizes.txt` and `common/scripted_variables/03_scripted_variables_ships.txt`. The `size_multiplier` values for corvettes, frigates and destroyers are 5, 8 and 10. Combat computers and cloaking use `common/component_templates/00_utilities_roles.txt` and `common/component_templates/00_utilities_aux_first_contact.txt`. The package contains no separate equipment, reactors or citadel upgrade chains. The game handles construction and conquest focus tasks.
 
 ## Designer and load order
 
-The [designer](../../RB_ST/mod/interface/ship_designer.gui) overrides `interface/ship_designer.gui` and matches RB_ST_EXP 0.0.11 byte for byte. Each section uses two [11 × 11 grids](../RB_ST_EXP/TZ_SECTION_GRID_11_EN.md) without scrolling. Both `grabbed_icon` layers use half scale and an [offset](../RB_ST_EXP/TZ_GRABBED_ICON_OFFSET_EN.md) of −16 on each axis.
+The [designer](../../RB_ST/mod/interface/ship_designer.gui) overrides `interface/ship_designer.gui` using Proper 4K UI 0.1 as its baseline. At screen width 3840, `section_entries_per_row` is 4. Counts for row widths 1944, 2610 and 3249 are 3, 4 and 5. The design list, required components and 3D view retain the dependency’s layout.
 
-Load UI Overhaul Dynamic followed by Soviet Technologies. Disable RB_ST_EXP. In a new game, check the section list before and after the edict, mixed standard and Soviet sections, saving and reopening a design, and `error.log`. When the hulls are available, check both platform sides, the Juggernaut, the Colossus and the three citadel stages.
+The `sections` area is centered 120 pixels to the right of the viewport center. Each `section_instance_entry` is 530 pixels wide. The `weapon_slots` and `utility_slots` grids use `min_component_slots` of 11 × 11 with a pitch of 44 and no scrolling. Both decorative five-column overlays are hidden. The shared `component_slot` is 42 × 42 with a layer scale of 0.40. This affects standard sections and fauna. The separate fauna grids retain their pitch.
+
+Both `grabbed_icon` layers use scale 0.5 and offset (−29, −29). The sprites use dimensions supplied by `interface/ship_designer.gfx` and the Proper 4K UI textures. The mod does not override these files. [Dimensions and bindings](TZ_PROPER_4K_UI_EN.md#grids-and-pointer)
+
+Load order — UI Overhaul Dynamic → UI Overhaul Dynamic - Improved Text → Proper 4K UI (x1.8) for UIOD → Soviet Technologies. Set UI scale to 100%. Disable RB_ST_EXP. [In-game checks](TZ_PROPER_4K_UI_EN.md#in-game-acceptance).
 
 ## Global settings
 

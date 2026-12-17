@@ -1,0 +1,292 @@
+namespace = tass_cheat
+
+#Tech Cheat Event
+country_event = {
+	id = tass_cheat.2
+	title = tass_cheat.2.name
+	desc = tass_cheat.2.desc
+	is_triggered_only = yes
+	trigger = {
+		is_ai = no
+		}
+	picture = GFX_evt_slaver_empire
+	
+	option = {
+		name = tcte_leader_pool_menu
+		custom_tooltip = tcte_leader_pool_tooltip
+		ai_chance = { factor = 0 }
+		trigger = { is_ai = no }
+		hidden_effect = { country_event = { id = tcte_leader_bonuses.1 } }
+	}
+	option = {
+		name = tcte_leader_capacity_menu
+		custom_tooltip = tcte_leader_capacity_tooltip
+		ai_chance = { factor = 0 }
+		trigger = { is_ai = no }
+		hidden_effect = { country_event = { id = tcte_leader_bonuses.2 } }
+	}
+	option = {
+		name = tass_cheat.2.refresh_pool
+		ai_chance = {
+			factor = 0
+		}
+		trigger = {
+			is_ai = no
+		}
+		hidden_effect = {
+			refresh_leader_pool = yes
+			country_event = { id = tass_cheat.2 }
+		}
+	}
+	option = {
+		name = tass_cheat.2.level_up
+		custom_tooltip = tass_cheat.2.level_up_tooltip
+		ai_chance = {
+			factor = 0
+		}
+		trigger = {
+			is_ai = no
+		}
+		hidden_effect = {
+			every_owned_leader = {
+				add_skill_without_trait_selection = 100
+			}
+			country_event = { id = tass_cheat.2 }
+		}
+	}
+	option = {
+		name = tass_cheat.2.remove_negative
+		ai_chance = {
+			factor = 0
+		}
+		trigger = {
+			is_ai = no
+		}
+		hidden_effect = {
+			every_owned_leader = {
+				remove_all_negative_traits = yes
+				set_leader_flag = immune_to_negative_traits
+			}
+			country_event = { id = tass_cheat.2 }
+		}
+	}
+	option = {
+		name = tass_cheat.2.reset_gestalt_growth
+		ai_chance = {
+			factor = 0
+		}
+		trigger = {
+			is_ai = no
+			is_gestalt = yes
+		}
+		hidden_effect = {
+			random_owned_leader = {
+				limit = {
+					is_councilor_type = councilor_gestalt_growth
+				}
+				set_skill = 1
+				add_skill_without_trait_selection = 10
+			}
+			country_event = { id = tass_cheat.2 }
+		}
+	}
+	option = {
+		name = tass_cheat.2.reset_gestalt_cognitive
+		ai_chance = {
+			factor = 0
+		}
+		trigger = {
+			is_ai = no
+			is_gestalt = yes
+		}
+		hidden_effect = {
+			random_owned_leader = {
+				limit = { is_councilor_type = councilor_gestalt_cognitive }
+				set_skill = 1
+				add_skill_without_trait_selection = 10
+			}
+			country_event = { id = tass_cheat.2 }
+		}
+	}
+	option = {
+		name = tass_cheat.2.reset_gestalt_legion
+		ai_chance = {
+			factor = 0
+		}
+		trigger = {
+			is_ai = no
+			is_gestalt = yes
+		}
+		hidden_effect = {
+			random_owned_leader = {
+				limit = { is_councilor_type = councilor_gestalt_legion }
+				set_skill = 1
+				add_skill_without_trait_selection = 10
+			}
+			country_event = { id = tass_cheat.2 }
+		}
+	}
+	option = {
+		name = tass_cheat.2.reset_gestalt_regulatory
+		ai_chance = {
+			factor = 0
+		}
+		trigger = {
+			is_ai = no
+			is_gestalt = yes
+		}
+		hidden_effect = {
+			random_owned_leader = {
+				limit = { is_councilor_type = councilor_gestalt_regulatory }
+				set_skill = 1
+				add_skill_without_trait_selection = 10
+			}
+			country_event = { id = tass_cheat.2 }
+		}
+	}
+	option = {
+		name = tass_cheat.2.reset_ruler
+		ai_chance = {
+			factor = 0
+		}
+		trigger = {
+			is_ai = no
+		}
+		hidden_effect = {
+			random_owned_leader = {
+				limit = {
+					is_ruler = yes
+				}
+				set_skill = 1
+				add_skill_without_trait_selection = 10
+			}
+			country_event = { id = tass_cheat.2 }
+		}
+	}
+
+	option = {
+		name = tass_cheat.2.summon_commander
+		ai_chance = {
+			factor = 0
+		}
+		trigger = {
+			is_ai = no
+		}
+		hidden_effect = {
+			create_leader = {
+				name = random
+				species = owner_main_species
+				class = commander
+				tier = leader_tier_default
+				skill = 0
+				randomize_traits = no
+				effect = {
+					add_skill_without_trait_selection = 10
+					remove_all_negative_traits = yes
+					set_leader_flag = immune_to_negative_traits
+					set_leader_flag = should_not_have_upkeep
+					set_leader_flag = leader_death_events_blocked
+					add_trait = {
+						trait = leader_trait_tass_cheat_summoned
+						consume_selection = no
+						show_message = no
+					}
+				}
+			}
+			last_created_leader = {
+				set_owner = root
+				update_leader_after_modification = yes
+				tass_cheat_summoned_leader_traits = yes
+			}
+			country_event = { id = tass_cheat.2 }
+		}
+	}
+
+	option = {
+		name = tass_cheat.2.summon_scientist
+		ai_chance = {
+			factor = 0
+		}
+		trigger = {
+			is_ai = no
+		}
+		hidden_effect = {
+			create_leader = {
+				name = random
+				species = owner_main_species
+				class = scientist
+				tier = leader_tier_default
+				skill = 0
+				randomize_traits = no
+				effect = {
+					add_skill_without_trait_selection = 10
+					remove_all_negative_traits = yes
+					set_leader_flag = immune_to_negative_traits
+					set_leader_flag = should_not_have_upkeep
+					set_leader_flag = leader_death_events_blocked
+					add_trait = {
+						trait = leader_trait_tass_cheat_summoned
+						consume_selection = no
+						show_message = no
+					}
+				}
+			}
+			last_created_leader = {
+				set_owner = root
+				update_leader_after_modification = yes
+				tass_cheat_summoned_leader_traits = yes
+			}
+			country_event = { id = tass_cheat.2 }
+		}
+	}
+
+	option = {
+		name = tass_cheat.2.summon_official
+		ai_chance = {
+			factor = 0
+		}
+		trigger = {
+			is_ai = no
+		}
+		hidden_effect = {
+			create_leader = {
+				name = random
+				species = owner_main_species
+				class = official
+				tier = leader_tier_default
+				skill = 0
+				randomize_traits = no
+				event_leader = yes
+				effect = {
+					add_skill_without_trait_selection = 10
+					remove_all_negative_traits = yes
+					set_leader_flag = immune_to_negative_traits
+					set_leader_flag = should_not_have_upkeep
+					set_leader_flag = leader_death_events_blocked
+					add_trait = {
+						trait = leader_trait_tass_cheat_summoned
+						consume_selection = no
+						show_message = no
+					}
+				}
+			}
+			last_created_leader = {
+				set_owner = root
+				update_leader_after_modification = yes
+				tass_cheat_summoned_leader_traits = yes
+			}
+			country_event = { id = tass_cheat.2 }
+		}
+	}
+
+	option = {
+		name = tass_cheat.2.exit
+		default_hide_option = yes
+		ai_chance = {
+			factor = 100
+		}
+		hidden_effect = {
+			country_event = { id = tass_cheat.1}
+		}
+	}
+}

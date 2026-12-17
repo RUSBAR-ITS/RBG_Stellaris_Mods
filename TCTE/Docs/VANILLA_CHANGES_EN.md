@@ -3,6 +3,7 @@
 ## Contents
 
 - [Current state](#current-state)
+- [Leader pool and capacity](#leader-pool-and-capacity)
 - [Dyson Swarm and Arc Furnace capacity](#dyson-swarm-and-arc-furnace-capacity)
 - [Construction Ship Speed](#construction-ship-speed)
 - [Observation Insights](#observation-insights)
@@ -21,6 +22,12 @@ Version 0.0.1, implemented on 2026-11-14 under the approved [specification](TZ_E
 Version 0.0.2 retains the same shared-key set. Five Tass precursor buttons now reference existing `precursor.1.name`, `precursor.500.name`, `precursor.1000.name`, `precursor.1500.name`, and `precursor.2000.name`. These vanilla keys are referenced only; their definitions are not overridden.
 
 Version 0.0.8 introduces no additional vanilla overrides: the envoy menu uses its own `tcte_tech_extra_envoys` and standard `give_technology`, `while`, and `envoys_add`. Vanilla technologies, the envoy class, and defines are unchanged.
+
+## Leader pool and capacity
+
+In 0.0.17 the [leader menus](TZ_LEADER_BONUSES_EN.md) use [two country modifiers](../common/static_modifiers/tcte_leader_bonuses.txt) with `country_leader_pool_size` and `country_leader_cap_add`. [Buttons](../common/inline_scripts/tcte_leader_bonus_step.txt) adjust a variable via `change_variable` or `subtract_variable`. [Events](../events/tcte_leader_bonus_events.txt) use `is_variable_set`, `set_variable` and `check_variable` for initialization, reset and step checks.
+
+[Effects](../common/scripted_effects/tcte_leader_bonuses.txt) use `remove_modifier` and `add_modifier` with `multiplier`. Only pool changes call `refresh_leader_pool`. The game handles recruitment and penalties. The files `common/leader_classes/00_base_classes.txt` and `common/defines/00_defines.txt` remain intact. Localization reuses `RECRUITABLE_LEADERS`, `LEADER_CAP`, `MOD_COUNTRY_LEADER_POOL_SIZE`, `MOD_COUNTRY_LEADER_CAP_ADD`, `SETTINGS_RESET` and `BACK` without overrides.
 
 ## Dyson Swarm and Arc Furnace capacity
 
