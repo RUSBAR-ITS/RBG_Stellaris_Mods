@@ -2,9 +2,16 @@
 
 ## Contents
 
+- [1.0.1](#101)
 - [1.0.0](#100)
 - [0.0.2](#002)
 - [0.0.1](#001)
+
+## 1.0.1
+
+24 December 2026 · [Specification](../TZ_Personal_EN.md)
+
+Restored `BPVR_CZRM_4K.mod` to the standard `S05_G024_MS012_R020_default` release with ID 3857632885. The new `BPVR_CZRM_4K_custom.mod` registers the full copy in `Personal/BPVR_CZRM_4K/` with `S30_G120_MS024_R060`, a `(custom)` suffix and no ID. The generator builds this copy with `--local` and checks it with `--check --local`. Updated guides and Workshop description.
 
 ## 1.0.0
 

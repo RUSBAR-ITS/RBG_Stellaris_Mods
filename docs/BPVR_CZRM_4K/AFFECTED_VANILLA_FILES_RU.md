@@ -7,7 +7,7 @@
 
 ## Окно планеты
 
-Версия 1.0.0 переопределяет четыре шаблона из `interface/planet_view.gui` через [interface/zz_bpv_planet_view.gui](../../BPVR_CZRM_4K/interface/zz_bpv_planet_view.gui). Состав одинаков для всех 500 профилей.
+Версия 1.0.1 переопределяет четыре шаблона из `interface/planet_view.gui` через [interface/zz_bpv_planet_view.gui](../../BPVR_CZRM_4K/interface/zz_bpv_planet_view.gui). Состав одинаков для всех 500 профилей.
 
 | Имя | Изменения |
 |---|---|

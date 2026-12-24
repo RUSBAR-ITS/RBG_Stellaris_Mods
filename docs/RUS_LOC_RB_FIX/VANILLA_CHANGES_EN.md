@@ -2,9 +2,14 @@
 
 ## Contents
 
+- [Version 0.0.4](#version-004)
 - [Version 0.0.3](#version-003)
 - [Version 0.0.2](#version-002)
 - [Version 0.0.1](#version-001)
+
+## Version 0.0.4
+
+RB no longer overrides `unrest.4200.joiner_tooltip.nomadic` from `localisation/russian/unrest_l_russian.yml`. RE 4.6.2 supplies the text and uses the `end_ella` ending corrected in RB. The 0.0.1 list records the earlier override.
 
 ## Version 0.0.3
 

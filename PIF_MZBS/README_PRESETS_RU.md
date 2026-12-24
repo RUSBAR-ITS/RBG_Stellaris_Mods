@@ -15,7 +15,7 @@
 
 ## Порядок загрузки
 
-MZBS `2.1.0` относится к категории `Gameplay` и требует Planetary Infrastructure Framework (PIF) `2.1.0` для Stellaris `v4.6.2`. Пресеты меняют число вторичных зон в районах и максимальное количество зданий в отдельных зонах.
+MZBS `2.1.1` относится к категории `Gameplay` и требует Planetary Infrastructure Framework (PIF) `2.1.0` для Stellaris `v4.6.2`. Пресеты меняют число вторичных зон в районах и максимальное количество зданий в отдельных зонах.
 
 ```txt
 Planetary Infrastructure Framework

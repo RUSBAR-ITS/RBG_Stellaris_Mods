@@ -2,6 +2,7 @@
 
 ## Contents
 
+- [2.1.1](#211)
 - [2.1.0](#210)
 - [2.0.1](#201)
 - [2.0.0](#200)
@@ -9,6 +10,14 @@
 - [0.1.1](#011)
 - [0.1.0](#010)
 - [Documentation update](#documentation-update)
+
+## 2.1.1
+
+24 December 2026 · [Specification](../TZ_Personal_EN.md)
+
+Restored the 20 default files for 5/24/12/20 in the release. The full [personal copy](../../Personal/PIF_MZBS/README_PRESETS_EN.md) keeps 30/120/24/60. In the launcher, `PIF_MZBS_2_0_0_local.mod` points to the release with ID 3737495945 and `PIF_MZBS_custom.mod` points to the personal mod marked `(custom)` without an ID.
+
+To restore the personal configuration from the release, copy `PIF_MZBS/` to `Personal/PIF_MZBS/`. Follow the [instructions](../../PIF_MZBS/README_PRESETS_EN.md#how-to-switch-presets) to apply `30_secondary_zones`, `120_buildings`, `024_buildings` and `060_buildings` from categories 01–04 respectively. Remove `remote_file_id` from the personal descriptor, append ` (custom)` to the name and mark the active profile in both guides.
 
 ## 2.1.0
 

@@ -1,4 +1,4 @@
-# BPV Reborn - Configure Zone Rows Mode 4K · 1.0.0
+# BPV Reborn - Configure Zone Rows Mode 4K · 1.0.1
 
 ## Оглавление
 

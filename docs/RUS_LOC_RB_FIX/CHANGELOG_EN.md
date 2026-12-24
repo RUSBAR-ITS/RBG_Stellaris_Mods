@@ -2,10 +2,17 @@
 
 ## Contents
 
+- [Version 0.0.4](#version-004)
 - [Version 0.0.3](#version-003)
 - [Version 0.0.2](#version-002)
 - [Version 0.0.1](#version-001)
 - [Specification draft](#specification-draft)
+
+## Version 0.0.4
+
+24 December 2026 · [Specification](../TZ_Personal_EN.md)
+
+Removed the `unrest.4200.joiner_tooltip.nomadic` override. Russian Localization Fix RE 4.6.2 supplies the tooltip. The remaining 32 keys include `end_ella`. The `RUS_LOC_RB_FIX.mod` registration now points to the main `RUS_LOC_RB_FIX/` folder. The user checks the tooltip in game.
 
 ## Version 0.0.3
 

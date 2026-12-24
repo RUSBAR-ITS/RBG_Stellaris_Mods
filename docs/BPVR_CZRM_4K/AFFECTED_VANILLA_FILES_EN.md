@@ -7,7 +7,7 @@
 
 ## Planet view
 
-Version 1.0.0 overrides four templates from `interface/planet_view.gui` through [interface/zz_bpv_planet_view.gui](../../BPVR_CZRM_4K/interface/zz_bpv_planet_view.gui). This set is identical across all 500 profiles.
+Version 1.0.1 overrides four templates from `interface/planet_view.gui` through [interface/zz_bpv_planet_view.gui](../../BPVR_CZRM_4K/interface/zz_bpv_planet_view.gui). This set is identical across all 500 profiles.
 
 | Name | Changes |
 |---|---|

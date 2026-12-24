@@ -15,7 +15,7 @@
 
 ## Load order
 
-MZBS `2.1.0` is a `Gameplay` mod that requires Planetary Infrastructure Framework (PIF) `2.1.0` for Stellaris `v4.6.2`. Its presets control how many secondary zones a district has and how many buildings each zone can hold.
+MZBS `2.1.1` is a `Gameplay` mod that requires Planetary Infrastructure Framework (PIF) `2.1.0` for Stellaris `v4.6.2`. Its presets control how many secondary zones a district has and how many buildings each zone can hold.
 
 ```txt
 Planetary Infrastructure Framework

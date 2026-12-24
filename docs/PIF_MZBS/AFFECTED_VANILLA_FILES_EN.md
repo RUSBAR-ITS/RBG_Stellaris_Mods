@@ -9,7 +9,7 @@
 
 ## Secondary zone count
 
-MZBS 2.1.0 for Stellaris `v4.6.2` sets the slot sequence through PIF's `common/inline_scripts/pif/districts/<district>/zone_slots.txt` files. Each preset preserves the original district slots and adds copies of the last secondary slot. The paths below identify the original vanilla district definitions.
+MZBS 2.1.1 for Stellaris `v4.6.2` sets the slot sequence through PIF's `common/inline_scripts/pif/districts/<district>/zone_slots.txt` files. Each preset preserves the original district slots and adds copies of the last secondary slot. The paths below identify the original vanilla district definitions.
 
 **`common/districts/00_special_districts.txt`** (1)
 

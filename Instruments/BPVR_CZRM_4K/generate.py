@@ -1,4 +1,4 @@
-"""Render the two CZRM 4K indexes, 500 presets and the independent test layout."""
+"""Render the CZRM 4K release and optionally build the full personal copy."""
 
 import argparse
 import itertools
@@ -8,7 +8,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 PACKAGE = ROOT / "BPVR_CZRM_4K"
-LOCAL = ROOT / "TMP" / PACKAGE.name / "local" / PACKAGE.name
+LOCAL = ROOT / "Personal" / PACKAGE.name
 GUI = Path("interface/zz_bpv_planet_view.gui")
 PRESETS = Path("_presets/PIF_More_Secondary_Zones_and_Building_Slots")
 DEFAULT = (5, 24, 12, 20)
@@ -45,10 +45,32 @@ def index_row(name, options, values):
     return f"| [`{name}`]({folder}) | " + " | ".join(map(str, numbers)) + " |"
 
 
+def personal_files():
+    profile = profile_name(*PERSONAL)
+    descriptor = (PACKAGE / "descriptor.mod").read_bytes()
+    name = re.search(rb'(?m)^name="([^"]+)"', descriptor)[1]
+    custom_name = name + b" (custom)"
+    for source in PACKAGE.rglob("*"):
+        if not source.is_file():
+            continue
+        relative = source.relative_to(PACKAGE)
+        if relative == GUI:
+            source = PACKAGE / PRESETS / profile / GUI
+        content = source.read_bytes()
+        if relative == Path("descriptor.mod"):
+            content = re.sub(rb"(?m)^remote_file_id=.*\n?", b"", content)
+            content = content.replace(name, custom_name, 1)
+        elif source.name in ("README_EN.md", "README_RU.md"):
+            title, body = content.split(b"\n", 1)
+            body = body.replace(b"**" + name + b"**", b"**" + custom_name + b"**")
+            content = title.rstrip().replace(name, custom_name) + f" · {profile}\n".encode("utf-8") + body
+        yield LOCAL / relative, content
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="Compare generated files without writing")
-    parser.add_argument("--local", action="store_true", help="Also prepare the personal test mod in TMP")
+    parser.add_argument("--local", action="store_true", help="Also build the full mod under Personal")
     args = parser.parse_args()
 
     def output(path, content):
@@ -72,10 +94,6 @@ def main():
         output(PACKAGE / PRESETS / name / GUI, content)
         if options == DEFAULT:
             output(PACKAGE / GUI, content)
-        if args.local and options == PERSONAL:
-            output(LOCAL / GUI, content)
-            output(LOCAL / "descriptor.mod", (PACKAGE / "descriptor.mod").read_bytes())
-            output(LOCAL / "thumbnail.png", (PACKAGE / "thumbnail.png").read_bytes())
         rows.append(index_row(name, options, values))
 
     actual = {p.name for p in (PACKAGE / PRESETS).iterdir()}
@@ -87,7 +105,9 @@ def main():
         output(PACKAGE / index, (heading + "\n" + "\n".join(rows) + "\n").encode("utf-8"))
     print(f"{'Checked' if args.check else 'Built'} {len(rows)} presets, two indexes, {profile_name(*DEFAULT)}")
     if args.local:
-        print(f"Local test: {profile_name(*PERSONAL)} in {LOCAL}")
+        for path, content in personal_files():
+            output(path, content)
+        print(f"Personal: {profile_name(*PERSONAL)} in {LOCAL}")
 
 
 if __name__ == "__main__":
