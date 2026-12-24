@@ -1,0 +1,44 @@
+fel_ap_heirs_of_the_ancients = {
+	potential = {
+		NOT = { has_ascension_perk = fel_ap_heirs_of_the_ancients }
+	}
+
+	possible = {
+		custom_tooltip = {
+			fail_text = "fel_requires_enigmatic_engineering"
+			has_ascension_perk = ap_enigmatic_engineering
+		}
+		custom_tooltip = {
+			fail_text = "requires_ascension_perks_3"
+			num_ascension_perks > 2
+		}
+		custom_tooltip = {
+			fail_text = "fel_requires_four_technologies"
+			calc_true_if = {
+				amount >= 4
+				has_technology = tech_fe_affluence_1
+				has_technology = tech_fe_nourishment_1
+				has_technology = tech_fe_fabricator_1
+				has_technology = tech_fe_singularity_1
+				has_technology = tech_fe_forge_1
+				has_technology = tech_fe_dome_1
+				has_technology = tech_fe_fortress_1
+				has_technology = tech_fe_administration_1
+				has_technology = tech_fe_assembly_1
+				has_technology = tech_fe_clinic_1
+				has_technology = tech_fe_security_1
+				has_technology = tech_fe_market_1
+				has_technology = tech_fe_silo_1
+				has_technology = tech_fe_entertainment_1
+				has_technology = tech_fe_lab_1
+				has_technology = tech_fe_mine_1
+			}
+		}
+	}
+
+	custom_tooltip = fel_heirs_effect
+
+	ai_weight = {
+		factor = 1
+	}
+}

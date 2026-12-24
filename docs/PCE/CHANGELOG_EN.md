@@ -2,12 +2,21 @@
 
 ## Contents
 
+- [PCE 2.0.2](#pce-202)
 - [PCE 2.0.1](#pce-201)
 - [PCE 2.0.0 for Stellaris v4.6.*](#pce-200-for-stellaris-v46)
 - [2026-11-25 — Workshop cover and interface artwork](#2026-11-25--workshop-cover-and-interface-artwork)
 - [2026-11-25 — Deposit types and interface for 2.0.0](#2026-11-25--deposit-types-and-interface-for-200)
 - [2026-11-25 — District capacity icons](#2026-11-25--district-capacity-icons)
 - [2026-11-24 — District capacity requirements](#2026-11-24--district-capacity-requirements)
+
+## PCE 2.0.2
+
+18 December 2026. Approved the [construction teams specification](TZ_CONSTRUCTION_TEAMS_EN.md). The planning center now includes three screens for recruiting and disbanding 1–10 teams at a time, with the current count and change previews. Each colony or arkship has a separate feature granting one build queue slot per team. Transfer, owner loss or colony destruction disbands the teams. District capacity remains independent.
+
+Added the 450 × 150 [Construction Teams Assemble panorama](artwork/interface/pce_team_assembly.png) and 98 × 75 [feature icon](artwork/deposits/pce_construction_teams.png). Saved the [generation prompts](artwork/pce_construction_teams_prompts.json). Updated the requirements, localization, Steam description, vanilla function inventory and both descriptors.
+
+Synthetic checks covered amount options, tooltip values, independent colonies, transfer, owner loss, delayed checks after transformation and all 49 previous district variants. Simultaneous construction, disbandment during construction and screen layout still require in-game verification.
 
 ## PCE 2.0.1
 

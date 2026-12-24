@@ -1,0 +1,148 @@
+namespace = dpm_exp
+
+@dpm_exp_opened = 0
+@dpm_exp_assigned = 1
+@dpm_exp_checked = 2
+@dpm_exp_swapped = 3
+@dpm_exp_cleared = 4
+@dpm_exp_too_few = 5
+@dpm_exp_invalid_pair = 6
+@dpm_exp_selection_failed = 7
+@dpm_exp_write_failed = 8
+@dpm_exp_clear_failed = 9
+
+country_event = {
+	id = dpm_exp.1
+	title = dpm_exp_title
+	picture = GFX_evt_space_station
+	is_triggered_only = yes
+	trigger = { is_ai = no }
+
+	desc = {
+		trigger = { check_variable = { which = dpm_exp_result value = @dpm_exp_opened } }
+		text = dpm_exp_opened
+	}
+	desc = {
+		trigger = { check_variable = { which = dpm_exp_result value = @dpm_exp_assigned } }
+		text = dpm_exp_assigned
+	}
+	desc = {
+		trigger = { check_variable = { which = dpm_exp_result value = @dpm_exp_checked } }
+		text = dpm_exp_checked
+	}
+	desc = {
+		trigger = { check_variable = { which = dpm_exp_result value = @dpm_exp_swapped } }
+		text = dpm_exp_swapped
+	}
+	desc = {
+		trigger = { check_variable = { which = dpm_exp_result value = @dpm_exp_cleared } }
+		text = dpm_exp_cleared
+	}
+	desc = {
+		trigger = { check_variable = { which = dpm_exp_result value = @dpm_exp_too_few } }
+		text = dpm_exp_too_few
+	}
+	desc = {
+		trigger = { check_variable = { which = dpm_exp_result value = @dpm_exp_invalid_pair } }
+		text = dpm_exp_invalid_pair
+	}
+	desc = {
+		trigger = { check_variable = { which = dpm_exp_result value = @dpm_exp_selection_failed } }
+		text = dpm_exp_selection_failed
+	}
+	desc = {
+		trigger = { check_variable = { which = dpm_exp_result value = @dpm_exp_write_failed } }
+		text = dpm_exp_write_failed
+	}
+	desc = {
+		trigger = { check_variable = { which = dpm_exp_result value = @dpm_exp_clear_failed } }
+		text = dpm_exp_clear_failed
+	}
+
+	immediate = { dpm_exp_recount = yes }
+
+	option = {
+		name = dpm_exp_assign
+		hidden_effect = {
+			dpm_exp_recount = yes
+			if = {
+				limit = { check_variable = { which = dpm_exp_total value < 2 } }
+				set_variable = { which = dpm_exp_result value = @dpm_exp_too_few }
+			}
+			else = {
+				dpm_exp_choose_pair = yes
+				if = {
+					limit = { dpm_exp_ready_to_write = yes }
+					dpm_exp_store_pair = yes
+					if = {
+						limit = { dpm_exp_write_verified = yes }
+						set_variable = { which = dpm_exp_result value = @dpm_exp_assigned }
+					}
+					else = { set_variable = { which = dpm_exp_result value = @dpm_exp_write_failed } }
+				}
+				else = { set_variable = { which = dpm_exp_result value = @dpm_exp_selection_failed } }
+			}
+			country_event = { id = dpm_exp.1 }
+		}
+	}
+	option = {
+		name = dpm_exp_check
+		hidden_effect = {
+			set_variable = { which = dpm_exp_result value = @dpm_exp_checked }
+			country_event = { id = dpm_exp.1 }
+		}
+	}
+	option = {
+		name = dpm_exp_swap
+		hidden_effect = {
+			dpm_exp_recount = yes
+			if = {
+				limit = { dpm_exp_valid_pair = yes }
+				dpm_exp_reverse_pair = yes
+				if = {
+					limit = {
+						dpm_exp_ready_to_write = yes
+						event_target:dpm_exp_next_12 = { dpm_exp_matches_8 = yes }
+						event_target:dpm_exp_next_8 = { dpm_exp_matches_12 = yes }
+					}
+					dpm_exp_store_pair = yes
+					if = {
+						limit = { dpm_exp_write_verified = yes }
+						set_variable = { which = dpm_exp_result value = @dpm_exp_swapped }
+					}
+					else = { set_variable = { which = dpm_exp_result value = @dpm_exp_write_failed } }
+				}
+				else = { set_variable = { which = dpm_exp_result value = @dpm_exp_selection_failed } }
+			}
+			else = { set_variable = { which = dpm_exp_result value = @dpm_exp_invalid_pair } }
+			country_event = { id = dpm_exp.1 }
+		}
+	}
+	option = {
+		name = dpm_exp_clear
+		hidden_effect = {
+			dpm_exp_clear_labels = yes
+			if = {
+				limit = {
+					NOT = { exists = event_target:dpm_exp_design_12 }
+					NOT = { exists = event_target:dpm_exp_design_8 }
+					check_variable = { which = dpm_exp_count_12 value = 0 }
+					check_variable = { which = dpm_exp_count_8 value = 0 }
+				}
+				set_variable = { which = dpm_exp_result value = @dpm_exp_cleared }
+			}
+			else = { set_variable = { which = dpm_exp_result value = @dpm_exp_clear_failed } }
+			country_event = { id = dpm_exp.1 }
+		}
+	}
+	option = {
+		name = dpm_exp_close
+		default_hide_option = yes
+		hidden_effect = {
+			clear_variable = dpm_exp_total
+			clear_variable = dpm_exp_count_12
+			clear_variable = dpm_exp_count_8
+			clear_variable = dpm_exp_result
+		}
+	}
+}

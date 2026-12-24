@@ -1464,8 +1464,8 @@ guiTypes = {
 		name = "ship_design_entry"
 		size = { width = 252 height = 200 }
 		if_scaled_resolution = {
-			min_width = 4608
-			size = { width = 270 height = 200 }
+			min_width = 3456
+			size = { width = 360 height = 200 }
 		}
 		containerWindowType = {
 			name = "background"
@@ -1503,9 +1503,13 @@ guiTypes = {
 			position = { x = 2 y = 76 }
 			size = { x = 248 y = 86 }
 			if_scaled_resolution = {
+				min_width = 3456
+				size = { x = 356 y = 86 }
+			}
+			if_scaled_resolution = {
 				min_width = 4608
 				position = { x = 2 y = 68 }
-				size = { x = 266 y = 101 }
+				size = { x = 356 y = 101 }
 			}
 			alwaysTransparent = yes
 		}
@@ -1515,8 +1519,8 @@ guiTypes = {
 			quadTextureSprite = "GFX_button_light"
 			size = { x = 256 y = 166 }
 			if_scaled_resolution = {
-				min_width = 4608
-				size = { x = 274 y = 166 }
+				min_width = 3456
+				size = { x = 364 y = 166 }
 			}
 			clicksound = "outliner_click_tab"
 		}
@@ -1525,8 +1529,8 @@ guiTypes = {
 			position = { x = -9 y = 29 }
 			size = { width = 270 height = 180 }
 			if_scaled_resolution = {
-				min_width = 4608
-				size = { width = 288 height = 180 }
+				min_width = 3456
+				size = { width = 378 height = 180 }
 			}
 			background = {
 				name = "background"
@@ -1547,8 +1551,8 @@ guiTypes = {
 			position = { x = 11 y = 43 }
 			maxWidth = 189
 			if_scaled_resolution = {
-				min_width = 4608
-				maxWidth = 207
+				min_width = 3456
+				maxWidth = 297
 			}
 			maxHeight = 108
 			fixedSize = yes

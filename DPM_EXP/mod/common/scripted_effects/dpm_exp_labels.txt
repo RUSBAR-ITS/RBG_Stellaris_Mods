@@ -1,0 +1,63 @@
+# ROOT is the player's country. Only current designs contribute to the counts.
+dpm_exp_recount = {
+	set_variable = { which = dpm_exp_total value = 0 }
+	set_variable = { which = dpm_exp_count_12 value = 0 }
+	set_variable = { which = dpm_exp_count_8 value = 0 }
+	every_owned_design = {
+		limit = { dpm_exp_is_platform = yes }
+		root = { change_variable = { which = dpm_exp_total value = 1 } }
+		if = {
+			limit = { dpm_exp_matches_12 = yes }
+			root = { change_variable = { which = dpm_exp_count_12 value = 1 } }
+		}
+		if = {
+			limit = { dpm_exp_matches_8 = yes }
+			root = { change_variable = { which = dpm_exp_count_8 value = 1 } }
+		}
+	}
+}
+
+# Menu events share local targets. Reset them to the country so a failed
+# selection cannot reuse a design from a previous click in the same chain.
+dpm_exp_reset_candidates = {
+	save_event_target_as = dpm_exp_next_12
+	save_event_target_as = dpm_exp_next_8
+}
+
+dpm_exp_choose_pair = {
+	dpm_exp_reset_candidates = yes
+	random_owned_design = {
+		limit = { dpm_exp_is_platform = yes }
+		save_event_target_as = dpm_exp_next_12
+	}
+	if = {
+		limit = { event_target:dpm_exp_next_12 = { dpm_exp_is_platform = yes } }
+		random_owned_design = {
+			limit = {
+				dpm_exp_is_platform = yes
+				NOT = { is_same_value = event_target:dpm_exp_next_12 }
+			}
+			save_event_target_as = dpm_exp_next_8
+		}
+	}
+}
+
+# Snapshot both original objects before changing either global target.
+dpm_exp_reverse_pair = {
+	dpm_exp_reset_candidates = yes
+	event_target:dpm_exp_design_8 = { save_event_target_as = dpm_exp_next_12 }
+	event_target:dpm_exp_design_12 = { save_event_target_as = dpm_exp_next_8 }
+}
+
+# The caller verifies both the new counts and the identities after this write.
+dpm_exp_store_pair = {
+	event_target:dpm_exp_next_12 = { save_global_event_target_as = dpm_exp_design_12 }
+	event_target:dpm_exp_next_8 = { save_global_event_target_as = dpm_exp_design_8 }
+	dpm_exp_recount = yes
+}
+
+dpm_exp_clear_labels = {
+	clear_global_event_target = dpm_exp_design_12
+	clear_global_event_target = dpm_exp_design_8
+	dpm_exp_recount = yes
+}

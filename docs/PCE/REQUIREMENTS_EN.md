@@ -31,7 +31,7 @@ The deposit grants `planet_max_districts_add = 1`, scaled by `mult = pce_extra_d
 
 ## Main menu wording
 
-`X` stands for the current `pce_extra_districts` value on the selected body. The examples show a positive index. At zero, each menu shows only the increase button and Exit.
+`X` stands for the current `pce_extra_districts` value on the selected body. The examples show a positive index. At zero, players can increase the index, open [Construction teams](TZ_CONSTRUCTION_TEAMS_EN.md) or exit.
 
 **Planet**
 
@@ -44,6 +44,7 @@ The index changes immediately. The new district limit takes effect within a few 
 
 Increase planetary capacity index
 Decrease planetary capacity index
+Construction teams
 Exit
 ```
 
@@ -58,6 +59,7 @@ The index changes immediately. The new district limit takes effect within a few 
 
 Increase arkship capacity index
 Decrease arkship capacity index
+Construction teams
 Exit
 ```
 
@@ -67,7 +69,7 @@ A dedicated submenu lets the player choose how much extra district capacity to r
 
 When opened and after each operation, the menu shows the selected body's current capacity index (`pce_extra_districts`), including zero. The action tooltips refer to its gameplay effect as the “District capacity bonus”.
 
-The main menu is built dynamically for the selected planet or arkship. Increase capacity index and Exit are available at every index value. The decrease option appears when `pce_extra_districts > 0`. Its submenu lists all integer amounts from 1 through `min(10, pce_extra_districts)` in ascending order, followed by “Remove all”. For example, an index of 3 offers 1, 2, 3 and “Remove all”. An index of 12 offers 1–10 and “Remove all”, which removes all 12. After an operation, the menu determines the available options from the updated value.
+The main menu is built dynamically for the selected planet or arkship. Increase capacity index, Construction teams and Exit are available at every index value. The decrease option appears when `pce_extra_districts > 0`. Its submenu lists all integer amounts from 1 through `min(10, pce_extra_districts)` in ascending order, followed by “Remove all”. For example, an index of 3 offers 1, 2, 3 and “Remove all”. An index of 12 offers 1–10 and “Remove all”, which removes all 12. After an operation, the menu determines the available options from the updated value.
 
 ## Buttons and actions
 

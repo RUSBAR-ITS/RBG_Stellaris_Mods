@@ -1,0 +1,19 @@
+option = {
+	name = pce_$OP$_$AMOUNT$
+	trigger = { pce_team_amount_available = { INCREASE = $INCREASE$ AMOUNT = $AMOUNT$ } }
+	custom_tooltip_with_params = {
+		description = pce_team_change_tt
+		description_parameters = { RESULT = pce_team_after_$OP$_$AMOUNT$ }
+	}
+	hidden_effect = {
+		if = {
+			limit = { pce_valid_session = yes }
+			pce_change_teams = { OP = $OP$ INCREASE = $INCREASE$ AMOUNT = $AMOUNT$ }
+			if = {
+				limit = { OR = { always = $INCREASE$ pce_has_teams = yes } }
+				carrier_event = { id = $SCREEN$ }
+			}
+			else = { carrier_event = { id = pce.4 } }
+		}
+	}
+}

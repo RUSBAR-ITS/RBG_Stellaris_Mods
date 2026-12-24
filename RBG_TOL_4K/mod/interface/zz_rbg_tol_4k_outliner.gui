@@ -1,9 +1,9 @@
 guiTypes = {
 	containerWindowType = {
 		name = "tabs_outliner_window"
-		size = { width = 778 height = 54 }
+		size = { width = 895 height = 54 }
 		show_position = { x = 0 y = 137 }
-		hide_position = { x = 778 y = 137 }
+		hide_position = { x = 895 y = 137 }
 		orientation = upper_right
 		origo = upper_right
 		animation_time = 200
@@ -15,16 +15,16 @@ guiTypes = {
 		}
 		if_scaled_resolution = {
 			min_width = 6192
-			size = { width = 864 height = 54 }
-			hide_position = { x = 864 y = 137 }
+			size = { width = 994 height = 54 }
+			hide_position = { x = 994 y = 137 }
 		}
 		gridBoxType = {
 			name = "tabs_gridbox"
 			position = { x = 0 y = 0 }
-			size = { width = 778 height = 72 }
+			size = { width = 895 height = 72 }
 			if_scaled_resolution = {
 				min_width = 6192
-				size = { width = 864 height = 72 }
+				size = { width = 994 height = 72 }
 			}
 			slotSize = { width = 135 height = 52 }
 			max_slots_vertical = 1
@@ -35,16 +35,16 @@ guiTypes = {
 
 	containerWindowType = {
 		name = "outliner_tab_window"
-		size = { width = 778 height = 9 }
-		show_position = { x = -778 y = 189 }
+		size = { width = 895 height = 9 }
+		show_position = { x = -895 y = 189 }
 		hide_position = { x = 0 y = 189 }
 		orientation = upper_right
 		animation_time = 200
 		animation_type = decelerated
 		if_scaled_resolution = {
 			min_width = 6192
-			size = { width = 864 height = 9 }
-			show_position = { x = -864 y = 189 }
+			size = { width = 994 height = 9 }
+			show_position = { x = -994 y = 189 }
 		}
 		background = {
 			name = "background"
@@ -69,7 +69,7 @@ guiTypes = {
 			font = "font_header_20"
 			text = "Outliner"
 			position = { x = 23 y = 9 }
-			maxWidth = 562
+			maxWidth = 753
 			maxHeight = 43
 			fixedSize = yes
 			format = left
@@ -78,19 +78,19 @@ guiTypes = {
 		}
 		buttonType = {
 			name = "options"
-			quadTextureSprite = "GFX_outliner_options_button"
-			position = { x = -50 y = 18 }
+			quadTextureSprite = "GFX_rbg_tol_4k_options"
+			position = { x = -56 y = 13 }
 			orientation = upper_right
-			scale = 0.74
+			scale = 1
 			pdx_tooltip = "OUTLINER_OPTIONS_TOOLTIP"
 			oversound = "no_sound"
 			clicksound = "click_outliner"
 		}
 		buttonType = {
 			name = "rearrange"
-			quadTextureSprite = "GFX_button_sort_reorder_planets"
-			size = { x = 36 y = 36 }
-			position = { x = -103 y = 9 }
+			quadTextureSprite = "GFX_rbg_tol_4k_reorder"
+			size = { x = 40 y = 40 }
+			position = { x = -100 y = 13 }
 			orientation = upper_right
 			pdx_tooltip = "OUTLINER_REARRANGE_TOOLTIP"
 			oversound = "no_sound"
@@ -99,10 +99,10 @@ guiTypes = {
 		smoothListBoxType = {
 			name = "list"
 			position = { x = 0 y = 72 }
-			size = { x = 753 y = 0 }
+			size = { x = 870 y = 0 }
 			if_scaled_resolution = {
 				min_width = 6192
-				size = { x = 839 y = 0 }
+				size = { x = 969 y = 0 }
 			}
 			scrollbarType = "standardlistbox_slider_thick"
 			borderSize = { x = 0 y = 0 }
@@ -114,8 +114,8 @@ guiTypes = {
 
 	containerWindowType = {
 		name = "observer_window_outliner"
-		size = { width = 778 height = 9 }
-		show_position = { x = -778 y = 189 }
+		size = { width = 895 height = 9 }
+		show_position = { x = -895 y = 189 }
 		hide_position = { x = 0 y = 189 }
 		orientation = upper_right
 		animation_time = 200
@@ -123,8 +123,8 @@ guiTypes = {
 		clipping = no
 		if_scaled_resolution = {
 			min_width = 6192
-			size = { width = 864 height = 9 }
-			show_position = { x = -864 y = 189 }
+			size = { width = 994 height = 9 }
+			show_position = { x = -994 y = 189 }
 		}
 		background = {
 			name = "background"
@@ -158,7 +158,7 @@ guiTypes = {
 				font = "font_header_20"
 				text = "OBSERVER"
 				position = { x = 23 y = 9 }
-				maxWidth = 634
+				maxWidth = 746
 				maxHeight = 43
 				fixedSize = yes
 				format = left
@@ -168,7 +168,7 @@ guiTypes = {
 		}
 		buttonType = {
 			name = "unobserve"
-			quadTextureSprite = "GFX_outliner_unobserve_button"
+			quadTextureSprite = "GFX_rbg_tol_4k_unobserve"
 			position = { x = -108 y = -54 }
 			orientation = upper_right
 			pdx_tooltip = "OUTLINER_UNOBSERVE_TOOLTIP"
@@ -177,10 +177,10 @@ guiTypes = {
 		smoothListBoxType = {
 			name = "list"
 			position = { x = 0 y = 18 }
-			size = { x = 753 y = 0 }
+			size = { x = 870 y = 0 }
 			if_scaled_resolution = {
 				min_width = 6192
-				size = { x = 839 y = 0 }
+				size = { x = 969 y = 0 }
 			}
 			scrollbarType = "standardlistbox_slider_thick"
 			borderSize = { x = 0 y = 0 }
@@ -193,10 +193,10 @@ guiTypes = {
 	containerWindowType = {
 		name = "outliner_options_window"
 		size = { width = 612 height = 324 }
-		position = { x = -796 y = 189 }
+		position = { x = -913 y = 189 }
 		if_scaled_resolution = {
 			min_width = 6192
-			position = { x = -882 y = 189 }
+			position = { x = -1012 y = 189 }
 		}
 		orientation = upper_right
 		origo = upper_right
@@ -235,7 +235,7 @@ guiTypes = {
 		}
 		buttonType = {
 			name = "close"
-			quadTextureSprite = "GFX_close"
+			quadTextureSprite = "GFX_rbg_tol_4k_close"
 			position = { x = -77 y = 9 }
 			orientation = upper_right
 			shortcut = "ESCAPE"
@@ -261,7 +261,7 @@ guiTypes = {
 			}
 			checkboxType = {
 				name = "notification_checkbox"
-				quadTextureSprite = "GFX_radio_button"
+				quadTextureSprite = "GFX_rbg_tol_4k_radio"
 				position = { x = -92 y = 0 }
 				orientation = upper_right
 			}
@@ -285,7 +285,7 @@ guiTypes = {
 			}
 			checkboxType = {
 				name = "custom_tab_checkbox"
-				quadTextureSprite = "GFX_radio_button"
+				quadTextureSprite = "GFX_rbg_tol_4k_radio"
 				position = { x = -92 y = 0 }
 				orientation = upper_right
 			}
@@ -331,13 +331,13 @@ guiTypes = {
 				rightbutton = "spinner_downButton"
 				guiButtonType = {
 					name = "spinner_upButton"
-					quadTextureSprite = "scrollbar_leftbutton"
-					scale = 0.8
+					quadTextureSprite = "GFX_rbg_tol_4k_previous"
+					scale = 1
 				}
 				guiButtonType = {
 					name = "spinner_downButton"
-					quadTextureSprite = "scrollbar_rightbutton"
-					scale = 0.8
+					quadTextureSprite = "GFX_rbg_tol_4k_next"
+					scale = 1
 				}
 			}
 		}
@@ -367,10 +367,10 @@ guiTypes = {
 			min_height = 2592
 			size = { width = 720 height = 2142 }
 		}
-		position = { x = -796 y = 189 }
+		position = { x = -913 y = 189 }
 		if_scaled_resolution = {
 			min_width = 6192
-			position = { x = -882 y = 189 }
+			position = { x = -1012 y = 189 }
 		}
 		orientation = upper_right
 		origo = upper_right
@@ -408,7 +408,7 @@ guiTypes = {
 		}
 		buttonType = {
 			name = "close"
-			quadTextureSprite = "GFX_close"
+			quadTextureSprite = "GFX_rbg_tol_4k_close"
 			position = { x = -77 y = 9 }
 			orientation = upper_right
 			shortcut = "ESCAPE"
@@ -490,36 +490,36 @@ guiTypes = {
 
 	containerWindowType = {
 		name = "fleet_status_entry"
-		size = { width = 35 height = 35 }
+		size = { width = 40 height = 40 }
 		iconType = {
 			name = "status"
-			spriteType = "GFX_outliner_fleet_status"
+			spriteType = "GFX_rbg_tol_4k_fleet_status"
 			position = { x = 0 y = 0 }
 			orientation = center
 			centerPosition = yes
-			scale = 1.2963
+			scale = 1
 		}
 	}
 
 	containerWindowType = {
 		name = "ai_fleet_status_entry"
-		size = { width = 35 height = 35 }
+		size = { width = 40 height = 40 }
 		iconType = {
 			name = "status"
-			spriteType = "GFX_debug_ai_strategy"
+			spriteType = "GFX_rbg_tol_4k_debug"
 			position = { x = 0 y = 0 }
 			orientation = center
 			centerPosition = yes
-			scale = 1.2963
+			scale = 1
 		}
 	}
 
 	containerWindowType = {
 		name = "outliner_title_entry_window"
-		size = { width = 760 height = 55 }
+		size = { width = 877 height = 55 }
 		if_scaled_resolution = {
 			min_width = 6192
-			size = { width = 846 height = 55 }
+			size = { width = 976 height = 55 }
 		}
 		background = {
 			name = "background"
@@ -530,11 +530,11 @@ guiTypes = {
 			quadTextureSprite = "GFX_outliner_header_bg"
 			clicksound = "outliner_click_tab"
 			oversound = "no_sound"
-			size = { x = 753 y = 53 }
+			size = { x = 870 y = 53 }
 			position = { x = 0 y = 0 }
 			if_scaled_resolution = {
 				min_width = 6192
-				size = { x = 839 y = 53 }
+				size = { x = 969 y = 53 }
 			}
 		}
 		iconType = {
@@ -555,7 +555,7 @@ guiTypes = {
 			name = "title"
 			font = "font_text_16"
 			text = ""
-			maxWidth = 643
+			maxWidth = 760
 			maxHeight = 53
 			fixedSize = yes
 			format = left
@@ -565,7 +565,7 @@ guiTypes = {
 			position = { x = 16 y = 0 }
 			if_scaled_resolution = {
 				min_width = 6192
-				maxWidth = 729
+				maxWidth = 859
 			}
 		}
 		instantTextBoxType = {
@@ -588,32 +588,32 @@ guiTypes = {
 			spacing = -2
 			alwaysTransparent = yes
 			position = { x = 0 y = 53 }
-			size = { x = 778 y = 0 }
+			size = { x = 895 y = 0 }
 			borderSize = { x = 0 y = 0 }
 			if_scaled_resolution = {
 				min_width = 6192
-				size = { x = 864 y = 0 }
+				size = { x = 994 y = 0 }
 			}
 		}
 	}
 
 	containerWindowType = {
 		name = "outliner_sector_title_entry_window"
-		size = { width = 769 height = 44 }
+		size = { width = 886 height = 44 }
 		if_scaled_resolution = {
 			min_width = 6192
-			size = { width = 855 height = 44 }
+			size = { width = 985 height = 44 }
 		}
 		buttonType = {
 			name = "background"
 			quadTextureSprite = "GFX_outliner_header_bg"
 			clicksound = "outliner_click_tab"
 			oversound = "no_sound"
-			size = { x = 753 y = 42 }
+			size = { x = 870 y = 42 }
 			position = { x = 0 y = 0 }
 			if_scaled_resolution = {
 				min_width = 6192
-				size = { x = 839 y = 42 }
+				size = { x = 969 y = 42 }
 			}
 		}
 		iconType = {
@@ -632,17 +632,17 @@ guiTypes = {
 		}
 		buttonType = {
 			name = "sectors"
-			spriteType = "GFX_sector_cap_icon"
+			spriteType = "GFX_rbg_tol_4k_sector"
 			pdx_tooltip = "OPEN_EMPIRE_VIEW_SECTOR"
 			centerPosition = yes
-			scale = 0.9333
+			scale = 1
 			position = { x = 22 y = 21 }
 		}
 		instantTextBoxType = {
 			name = "title"
 			font = "font_text_16"
 			text = ""
-			maxWidth = 610
+			maxWidth = 727
 			maxHeight = 42
 			fixedSize = yes
 			format = left
@@ -652,7 +652,7 @@ guiTypes = {
 			position = { x = 49 y = 0 }
 			if_scaled_resolution = {
 				min_width = 6192
-				maxWidth = 696
+				maxWidth = 826
 			}
 		}
 		instantTextBoxType = {
@@ -675,40 +675,40 @@ guiTypes = {
 			spacing = -2
 			alwaysTransparent = yes
 			position = { x = 0 y = 42 }
-			size = { x = 778 y = 0 }
+			size = { x = 895 y = 0 }
 			if_scaled_resolution = {
 				min_width = 6192
-				size = { x = 864 y = 0 }
+				size = { x = 994 y = 0 }
 			}
 		}
 	}
 
 	containerWindowType = {
 		name = "outliner_arkship_title_entry_window"
-		size = { width = 760 height = 55 }
+		size = { width = 877 height = 55 }
 		if_scaled_resolution = {
 			min_width = 6192
-			size = { width = 846 height = 55 }
+			size = { width = 976 height = 55 }
 		}
 		buttonType = {
 			name = "background"
 			quadTextureSprite = "GFX_outliner_header_bg"
 			clicksound = "outliner_click_tab"
 			oversound = "no_sound"
-			size = { x = 753 y = 53 }
+			size = { x = 870 y = 53 }
 			position = { x = 0 y = 0 }
 			if_scaled_resolution = {
 				min_width = 6192
-				size = { x = 839 y = 53 }
+				size = { x = 969 y = 53 }
 			}
 		}
 		containerWindowType = {
 			name = "selected_overlay"
 			position = { x = 0 y = 0 }
-			size = { width = 753 height = 53 }
+			size = { width = 870 height = 53 }
 			if_scaled_resolution = {
 				min_width = 6192
-				size = { width = 839 height = 53 }
+				size = { width = 969 height = 53 }
 			}
 			background = {
 				name = "selected_bg"
@@ -734,7 +734,7 @@ guiTypes = {
 			name = "title"
 			font = "font_text_16"
 			text = ""
-			maxWidth = 594
+			maxWidth = 711
 			maxHeight = 53
 			fixedSize = yes
 			format = left
@@ -744,7 +744,7 @@ guiTypes = {
 			position = { x = 16 y = 0 }
 			if_scaled_resolution = {
 				min_width = 6192
-				maxWidth = 680
+				maxWidth = 810
 			}
 		}
 		instantTextBoxType = {
@@ -767,11 +767,11 @@ guiTypes = {
 			spacing = -2
 			alwaysTransparent = yes
 			position = { x = 0 y = 53 }
-			size = { x = 778 y = 0 }
+			size = { x = 895 y = 0 }
 			borderSize = { x = 0 y = 0 }
 			if_scaled_resolution = {
 				min_width = 6192
-				size = { x = 864 y = 0 }
+				size = { x = 994 y = 0 }
 			}
 		}
 	}
@@ -779,20 +779,20 @@ guiTypes = {
 	containerWindowType = {
 		name = "outliner_member_observation_post_entry_window"
 		clipping = yes
-		size = { width = 769 height = 44 }
+		size = { width = 886 height = 44 }
 		if_scaled_resolution = {
 			min_width = 6192
-			size = { width = 855 height = 44 }
+			size = { width = 985 height = 44 }
 		}
 		buttonType = {
 			name = "background"
 			quadTextureSprite = "GFX_rbg_tol_4k_row_bg"
 			position = { x = 0 y = 0 }
-			size = { x = 753 y = 42 }
+			size = { x = 870 y = 42 }
 			if_scaled_resolution = {
 				min_width = 6192
 				quadTextureSprite = "GFX_rbg_tol_4k_row_bg_wide"
-				size = { x = 839 y = 42 }
+				size = { x = 969 y = 42 }
 			}
 		}
 		iconType = {
@@ -808,35 +808,35 @@ guiTypes = {
 		}
 		iconType = {
 			name = "observation_post_icon"
-			spriteType = "GFX_ship_class_medium"
+			spriteType = "GFX_rbg_tol_4k_observation"
 			alwaysTransparent = yes
-			frame = 13
-			scale = 0.6154
+			frame = 1
+			scale = 1
 			centerPosition = yes
 			position = { x = 22 y = 21 }
 		}
 		buttonType = {
 			name = "preftl_flag"
 			spriteType = "GFX_empire_flag_32"
-			scale = 0.6034
+			scale = 0.6897
 			centerPosition = yes
-			position = { x = 62 y = 21 }
+			position = { x = 65 y = 21 }
 		}
 		instantTextBoxType = {
 			name = "name"
 			font = "font_text_14"
 			text = "0"
-			maxWidth = 457
+			maxWidth = 561
 			maxHeight = 36
 			fixedSize = yes
 			format = left
 			text_color_code = "H"
 			alwaysTransparent = yes
 			vertical_alignment = center
-			position = { x = 86 y = 3 }
+			position = { x = 90 y = 3 }
 			if_scaled_resolution = {
 				min_width = 6192
-				maxWidth = 369
+				maxWidth = 464
 			}
 		}
 		instantTextBoxType = {
@@ -854,16 +854,16 @@ guiTypes = {
 				min_width = 6192
 				maxWidth = 164
 				maxHeight = 36
-				position = { x = 463 y = 3 }
+				position = { x = 561 y = 3 }
 			}
 		}
 		iconType = {
 			name = "mission_icon"
-			spriteType = "GFX_observation_mission_small"
+			spriteType = "GFX_rbg_tol_4k_mission"
 			centerPosition = yes
-			scale = 0.88
+			scale = 1
 			orientation = upper_right
-			position = { x = -199 y = 21 }
+			position = { x = -201 y = 21 }
 		}
 		instantTextBoxType = {
 			name = "gain_cost"
@@ -884,10 +884,10 @@ guiTypes = {
 	containerWindowType = {
 		name = "outliner_member_army_entry_window"
 		clipping = yes
-		size = { width = 769 height = 44 }
+		size = { width = 886 height = 44 }
 		if_scaled_resolution = {
 			min_width = 6192
-			size = { width = 855 height = 44 }
+			size = { width = 985 height = 44 }
 		}
 		buttonType = {
 			name = "background"
@@ -895,20 +895,20 @@ guiTypes = {
 			clicksound = "click_outliner"
 			oversound = no_sound
 			position = { x = 0 y = 0 }
-			size = { x = 753 y = 42 }
+			size = { x = 870 y = 42 }
 			if_scaled_resolution = {
 				min_width = 6192
 				quadTextureSprite = "GFX_rbg_tol_4k_row_bg_wide"
-				size = { x = 839 y = 42 }
+				size = { x = 969 y = 42 }
 			}
 		}
 		iconType = {
 			name = "planet_type"
-			spriteType = "GFX_planet_type"
+			spriteType = "GFX_rbg_tol_4k_planet"
 			frame = 1
 			alwaysTransparent = yes
 			centerPosition = yes
-			scale = 0.5882
+			scale = 1
 			position = { x = 22 y = 21 }
 		}
 		instantTextBoxType = {
@@ -926,36 +926,36 @@ guiTypes = {
 				min_width = 6192
 				maxWidth = 166
 				maxHeight = 36
-				position = { x = 374 y = 3 }
+				position = { x = 391 y = 3 }
 			}
 		}
 		iconType = {
 			name = "fleet_status"
-			spriteType = "GFX_fleet_status_icon"
+			spriteType = "GFX_rbg_tol_4k_fleet"
 			centerPosition = yes
-			scale = 0.8
+			scale = 1
 			position = { x = 22 y = 21 }
 		}
 		iconType = {
 			name = "invasion"
-			spriteType = "GFX_alliance_vote_status"
-			frame = 3
-			scale = 0.34
+			spriteType = "GFX_rbg_tol_4k_invasion_check"
+			frame = 1
+			scale = 1
 			centerPosition = yes
-			position = { x = 55 y = 21 }
+			position = { x = 65 y = 21 }
 		}
 		instantTextBoxType = {
 			name = "army_power"
 			font = "font_text_14"
 			text = "power: 5"
 			orientation = upper_right
-			maxWidth = 99
+			maxWidth = 132
 			maxHeight = 36
 			fixedSize = yes
 			format = right
 			alwaysTransparent = yes
 			vertical_alignment = center
-			position = { x = -120 y = 3 }
+			position = { x = -152 y = 3 }
 		}
 		instantTextBoxType = {
 			name = "name"
@@ -968,7 +968,7 @@ guiTypes = {
 			text_color_code = "H"
 			alwaysTransparent = yes
 			vertical_alignment = center
-			position = { x = 73 y = 3 }
+			position = { x = 90 y = 3 }
 			if_scaled_resolution = {
 				min_width = 6192
 				maxWidth = 294
@@ -979,14 +979,14 @@ guiTypes = {
 			orientation = upper_right
 			spacing = 2
 			format = right
-			position = { x = -309 y = 3 }
-			size = { x = 182 y = 36 }
+			position = { x = -379 y = 1 }
+			size = { x = 223 y = 40 }
 		}
 	}
 
 	containerWindowType = {
 		name = "outliner_army_type_entry_window"
-		size = { width = 58 height = 36 }
+		size = { width = 73 height = 40 }
 		background = {
 			name = "background"
 			quadTextureSprite = "GFX_invisible"
@@ -995,10 +995,10 @@ guiTypes = {
 		iconType = {
 			name = "icon"
 			spriteType = "GFX_rbg_tol_4k_army"
-			scale = 0.42
+			scale = 1
 			alwaysTransparent = yes
 			centerPosition = yes
-			position = { x = 13 y = 18 }
+			position = { x = 20 y = 20 }
 		}
 		instantTextBoxType = {
 			name = "amount"
@@ -1011,17 +1011,17 @@ guiTypes = {
 			text_color_code = "H"
 			alwaysTransparent = yes
 			vertical_alignment = center
-			position = { x = 27 y = 0 }
+			position = { x = 42 y = 2 }
 		}
 	}
 
 	containerWindowType = {
 		name = "outliner_member_fleet_entry_window"
 		clipping = yes
-		size = { width = 769 height = 44 }
+		size = { width = 886 height = 44 }
 		if_scaled_resolution = {
 			min_width = 6192
-			size = { width = 855 height = 44 }
+			size = { width = 985 height = 44 }
 		}
 		buttonType = {
 			name = "background"
@@ -1029,11 +1029,11 @@ guiTypes = {
 			clicksound = "click_outliner"
 			oversound = "no_sound"
 			position = { x = 0 y = 0 }
-			size = { x = 753 y = 42 }
+			size = { x = 870 y = 42 }
 			if_scaled_resolution = {
 				min_width = 6192
 				quadTextureSprite = "GFX_rbg_tol_4k_row_bg_wide"
-				size = { x = 839 y = 42 }
+				size = { x = 969 y = 42 }
 			}
 		}
 		iconType = {
@@ -1042,29 +1042,31 @@ guiTypes = {
 			frame = 50
 			scale = 0.6
 			alwaysTransparent = yes
-			position = { x = 49 y = 33 }
+			position = { x = 59 y = 33 }
 		}
 		iconType = {
 			name = "fleet_status"
-			spriteType = "GFX_fleet_status_icon"
+			spriteType = "GFX_rbg_tol_4k_fleet"
 			centerPosition = yes
-			scale = 0.8
-			position = { x = 22 y = 21 }
+			scale = 1
+			position = { x = 28 y = 21 }
 		}
 		iconType = {
 			name = "alliance_icon"
-			spriteType = "GFX_ship_class_small"
-			frame = 16
-			scale = 0.4082
+			alwaysTransparent = yes
+			spriteType = "GFX_rbg_tol_4k_federation"
+			frame = 1
+			scale = 1
 			centerPosition = yes
-			position = { x = 11 y = 11 }
+			position = { x = 14 y = 15 }
 		}
 		iconType = {
 			name = "leader_level"
-			spriteType = "GFX_outliner_leader_level"
+			alwaysTransparent = yes
+			spriteType = "GFX_rbg_tol_4k_level"
 			centerPosition = yes
-			scale = 0.5
-			position = { x = 35 y = 31 }
+			scale = 1
+			position = { x = 42 y = 30 }
 		}
 		instantTextBoxType = {
 			name = "name"
@@ -1076,7 +1078,7 @@ guiTypes = {
 			format = left
 			alwaysTransparent = yes
 			vertical_alignment = center
-			position = { x = 49 y = 1 }
+			position = { x = 59 y = 1 }
 			if_scaled_resolution = {
 				min_width = 6192
 				maxWidth = 329
@@ -1097,14 +1099,14 @@ guiTypes = {
 				min_width = 6192
 				maxWidth = 127
 				maxHeight = 36
-				position = { x = 385 y = 3 }
+				position = { x = 395 y = 3 }
 			}
 		}
 		instantTextBoxType = {
 			name = "size_limit"
 			font = "font_text_14"
 			text = ""
-			maxWidth = 106
+			maxWidth = 170
 			maxHeight = 36
 			fixedSize = yes
 			format = right
@@ -1112,21 +1114,21 @@ guiTypes = {
 			alwaysTransparent = yes
 			vertical_alignment = center
 			orientation = upper_right
-			position = { x = -337 y = 3 }
+			position = { x = -449 y = 3 }
 		}
 		instantTextBoxType = {
 			name = "offensive_power"
 			font = "font_text_14"
 			text = "?"
 			orientation = upper_right
-			maxWidth = 94
+			maxWidth = 132
 			maxHeight = 36
 			fixedSize = yes
 			format = right
 			text_color_code = "Y"
 			alwaysTransparent = yes
 			vertical_alignment = center
-			position = { x = -115 y = 3 }
+			position = { x = -153 y = 3 }
 		}
 		gridBoxType = {
 			name = "fleet_status_grid"
@@ -1134,19 +1136,19 @@ guiTypes = {
 			max_slots_vertical = 1
 			format = "UPPER_RIGHT"
 			orientation = upper_right
-			position = { x = -225 y = 4 }
-			size = { width = 105 height = 35 }
-			slotSize = { width = 35 height = 35 }
+			position = { x = -276 y = 1 }
+			size = { width = 120 height = 40 }
+			slotSize = { width = 40 height = 40 }
 		}
 	}
 
 	containerWindowType = {
 		name = "outliner_member_situations_entry_window"
 		clipping = yes
-		size = { width = 769 height = 47 }
+		size = { width = 886 height = 47 }
 		if_scaled_resolution = {
 			min_width = 6192
-			size = { width = 855 height = 47 }
+			size = { width = 985 height = 47 }
 		}
 		buttonType = {
 			name = "background"
@@ -1154,25 +1156,25 @@ guiTypes = {
 			clicksound = "click_outliner"
 			oversound = "no_sound"
 			position = { x = 0 y = 0 }
-			size = { x = 753 y = 45 }
+			size = { x = 870 y = 45 }
 			if_scaled_resolution = {
 				min_width = 6192
 				quadTextureSprite = "GFX_rbg_tol_4k_row_bg_wide"
-				size = { x = 839 y = 45 }
+				size = { x = 969 y = 45 }
 			}
 		}
 		containerWindowType = {
 			name = "situations_progress_subview"
-			size = { width = 753 height = 45 }
+			size = { width = 870 height = 45 }
 			if_scaled_resolution = {
 				min_width = 6192
-				size = { width = 839 height = 45 }
+				size = { width = 969 height = 45 }
 			}
 			iconType = {
 				name = "middle_indicator"
-				spriteType = "GFX_situation_middle_indicator"
+				spriteType = "GFX_rbg_tol_4k_middle"
 				alwaysTransparent = yes
-				scale = 0.6
+				scale = 1
 				position = { x = 125 y = 29 }
 			}
 			containerWindowType = {
@@ -1204,16 +1206,16 @@ guiTypes = {
 			}
 			iconType = {
 				name = "start_indicator"
-				spriteType = "GFX_situation_start_indicator"
-				scale = 0.6
+				spriteType = "GFX_rbg_tol_4k_start"
+				scale = 1
 				position = { x = 50 y = 29 }
 			}
 			iconType = {
 				name = "pin_icon"
-				spriteType = "GFX_situation_progress_directions"
+				spriteType = "GFX_rbg_tol_4k_direction"
 				orientation = upper_right
 				centerPosition = yes
-				scale = 0.95
+				scale = 1
 				position = { x = -181 y = 22 }
 			}
 			instantTextBoxType = {
@@ -1249,7 +1251,7 @@ guiTypes = {
 			name = "situation_name"
 			font = "font_text_14"
 			text = ""
-			maxWidth = 473
+			maxWidth = 590
 			maxHeight = 29
 			fixedSize = yes
 			format = left
@@ -1258,7 +1260,7 @@ guiTypes = {
 			position = { x = 49 y = 0 }
 			if_scaled_resolution = {
 				min_width = 6192
-				maxWidth = 559
+				maxWidth = 689
 			}
 		}
 	}
@@ -1266,10 +1268,10 @@ guiTypes = {
 	containerWindowType = {
 		name = "outliner_member_planet_entry_window"
 		clipping = yes
-		size = { width = 769 height = 44 }
+		size = { width = 886 height = 44 }
 		if_scaled_resolution = {
 			min_width = 6192
-			size = { width = 855 height = 44 }
+			size = { width = 985 height = 44 }
 		}
 		buttonType = {
 			name = "background"
@@ -1277,28 +1279,28 @@ guiTypes = {
 			clicksound = "click_outliner"
 			oversound = "no_sound"
 			position = { x = 0 y = 0 }
-			size = { x = 753 y = 42 }
+			size = { x = 870 y = 42 }
 			if_scaled_resolution = {
 				min_width = 6192
 				quadTextureSprite = "GFX_rbg_tol_4k_row_bg_wide"
-				size = { x = 839 y = 42 }
+				size = { x = 969 y = 42 }
 			}
 		}
 		containerWindowType = {
 			name = "colonize"
-			size = { width = 753 height = 42 }
+			size = { width = 870 height = 42 }
 			position = { x = 0 y = 0 }
 			if_scaled_resolution = {
 				min_width = 6192
-				size = { width = 839 height = 42 }
+				size = { width = 969 height = 42 }
 			}
 			iconType = {
 				name = "icon"
-				spriteType = "GFX_ship_class_small"
-				frame = 14
-				scale = 0.8163
+				spriteType = "GFX_rbg_tol_4k_colony"
+				frame = 1
+				scale = 1
 				centerPosition = yes
-				position = { x = 22 y = 21 }
+				position = { x = 28 y = 21 }
 			}
 			iconType = {
 				name = "progress"
@@ -1316,93 +1318,96 @@ guiTypes = {
 			name = "planet_type_icon"
 			spriteType = "GFX_planet_type"
 			centerPosition = yes
-			scale = 0.5882
-			position = { x = 22 y = 21 }
+			scale = 0.5882353
+			position = { x = 28 y = 21 }
 		}
 		iconType = {
 			name = "designation_icon"
-			spriteType = "GFX_colony_type"
+			spriteType = "GFX_rbg_tol_4k_designation"
 			alwaysTransparent = yes
 			centerPosition = yes
-			scale = 0.7407
-			position = { x = 22 y = 21 }
+			scale = 1
+			position = { x = 28 y = 21 }
 		}
 		iconType = {
 			name = "leader_level"
-			spriteType = "GFX_outliner_leader_level"
+			alwaysTransparent = yes
+			spriteType = "GFX_rbg_tol_4k_level"
 			centerPosition = yes
-			scale = 0.5
-			position = { x = 35 y = 10 }
+			scale = 1
+			position = { x = 42 y = 12 }
 		}
 		iconType = {
 			name = "planet_type_overlay_icon_bg"
-			spriteType = "GFX_planet_icon_bg"
+			alwaysTransparent = yes
+			spriteType = "GFX_rbg_tol_4k_backplate"
 			centerPosition = yes
-			scale = 0.3448
-			position = { x = 35 y = 30 }
+			scale = 1
+			position = { x = 14 y = 27 }
 		}
 		iconType = {
 			name = "designation_overlay_icon_bg"
-			spriteType = "GFX_planet_icon_bg"
+			alwaysTransparent = yes
+			spriteType = "GFX_rbg_tol_4k_backplate"
 			centerPosition = yes
-			scale = 0.3448
-			position = { x = 35 y = 30 }
+			scale = 1
+			position = { x = 14 y = 27 }
 		}
 		iconType = {
 			name = "planet_type_icon_overlay"
 			spriteType = "GFX_invisible"
 			centerPosition = yes
-			scale = 0.3448
-			position = { x = 35 y = 30 }
+			scale = 0.411765
+			position = { x = 14 y = 27 }
 		}
 		iconType = {
 			name = "designation_icon_overlay"
 			spriteType = "GFX_invisible"
 			centerPosition = yes
-			scale = 0.3448
-			position = { x = 35 y = 30 }
+			scale = 0.518519
+			position = { x = 14 y = 27 }
 		}
 		iconType = {
 			name = "occupied"
-			spriteType = "GFX_occupation_flag_big"
+			spriteType = "GFX_rbg_tol_4k_occupied"
 			centerPosition = yes
-			scale = 0.7
-			position = { x = 22 y = 21 }
+			scale = 1
+			position = { x = 28 y = 21 }
 		}
 		iconType = {
 			name = "blockaded"
-			spriteType = "GFX_planet_blockade"
+			spriteType = "GFX_rbg_tol_4k_blockade"
 			centerPosition = yes
-			scale = 0.7
-			position = { x = 22 y = 21 }
+			scale = 1
+			position = { x = 28 y = 21 }
 		}
 		iconType = {
 			name = "invasion"
-			spriteType = "GFX_planet_invasion"
+			spriteType = "GFX_rbg_tol_4k_invasion"
 			centerPosition = yes
-			scale = 0.7
-			position = { x = 22 y = 21 }
+			scale = 1
+			position = { x = 28 y = 21 }
 		}
 		iconType = {
 			name = "revolting"
-			spriteType = "GFX_planet_revolting"
-			scale = 0.6034
+			spriteType = "GFX_rbg_tol_4k_revolt"
+			scale = 1
 			centerPosition = yes
-			position = { x = 22 y = 21 }
+			position = { x = 28 y = 21 }
 		}
 		containerWindowType = {
 			name = "planet_status_container"
 			orientation = upper_right
-			size = { width = 175 height = 35 }
-			position = { x = -353 y = 4 }
+			size = { width = 200 height = 40 }
+			position = { x = -463 y = 1 }
 			gridBoxType = {
 				name = "planet_status_list"
 				max_slots_horizontal = 5
 				max_slots_vertical = 1
 				format = "UPPER_RIGHT"
-				slotSize = { width = 35 height = 35 }
+				slotSize = { width = 40 height = 40 }
 				position = { x = 0 y = 0 }
-				size = { width = 175 height = 35 }
+				size = { width = 200 height = 40 }
 			}
 		}
 		instantTextBoxType = {
@@ -1416,7 +1421,7 @@ guiTypes = {
 			text_color_code = "E"
 			alwaysTransparent = yes
 			vertical_alignment = center
-			position = { x = 49 y = 3 }
+			position = { x = 59 y = 3 }
 			if_scaled_resolution = {
 				min_width = 6192
 				maxWidth = 319
@@ -1427,7 +1432,7 @@ guiTypes = {
 			spriteType = "GFX_empire_flag_32"
 			scale = 0.6897
 			centerPosition = yes
-			position = { x = 22 y = 21 }
+			position = { x = 28 y = 21 }
 		}
 		instantTextBoxType = {
 			name = "star"
@@ -1456,59 +1461,59 @@ guiTypes = {
 				min_width = 6192
 				maxWidth = 121
 				maxHeight = 36
-				position = { x = 375 y = 3 }
+				position = { x = 385 y = 3 }
 			}
 		}
 		containerWindowType = {
 			name = "constructions"
 			orientation = upper_right
-			size = { width = 154 height = 36 }
-			position = { x = -173 y = 3 }
+			size = { width = 239 height = 40 }
+			position = { x = -259 y = 1 }
 			overlappingElementsBoxType = {
 				name = "box"
-				spacing = 2
+				spacing = 4
 				format = left
 				position = { x = 0 y = 0 }
-				size = { x = 154 y = 36 }
+				size = { x = 239 y = 40 }
 			}
 		}
 	}
 
 	containerWindowType = {
 		name = "outliner_member_planet_construction_entry_window"
-		size = { width = 50 height = 36 }
+		size = { width = 77 height = 40 }
 		iconType = {
 			name = "progress"
-			spriteType = "GFX_outliner_planet_construction_progressbar"
+			spriteType = "GFX_rbg_tol_4k_construction"
 			frame = 50
-			scale = 0.6
+			scale = 1
 			alwaysTransparent = yes
-			position = { x = 1 y = 26 }
+			position = { x = 44 y = 13 }
 		}
 		iconType = {
 			name = "building"
-			spriteType = "GFX_building_icon"
+			spriteType = "GFX_rbg_tol_4k_building"
 			centerPosition = yes
 			scale = 1
-			position = { x = 25 y = 13 }
+			position = { x = 20 y = 20 }
 		}
 		iconType = {
 			name = "army"
-			spriteType = "GFX_army_icons"
+			spriteType = "GFX_rbg_tol_4k_army"
 			frame = 1
-			scale = 0.41
+			scale = 1
 			centerPosition = yes
-			position = { x = 25 y = 13 }
+			position = { x = 20 y = 20 }
 		}
 	}
 
 	containerWindowType = {
 		name = "outliner_member_fleet_civilian_entry_window"
 		clipping = yes
-		size = { width = 769 height = 44 }
+		size = { width = 886 height = 44 }
 		if_scaled_resolution = {
 			min_width = 6192
-			size = { width = 855 height = 44 }
+			size = { width = 985 height = 44 }
 		}
 		buttonType = {
 			name = "background"
@@ -1516,11 +1521,11 @@ guiTypes = {
 			clicksound = "click_outliner"
 			oversound = "no_sound"
 			position = { x = 0 y = 0 }
-			size = { x = 753 y = 42 }
+			size = { x = 870 y = 42 }
 			if_scaled_resolution = {
 				min_width = 6192
 				quadTextureSprite = "GFX_rbg_tol_4k_row_bg_wide"
-				size = { x = 839 y = 42 }
+				size = { x = 969 y = 42 }
 			}
 		}
 		iconType = {
@@ -1536,40 +1541,41 @@ guiTypes = {
 		}
 		iconType = {
 			name = "fleet_status"
-			spriteType = "GFX_fleet_status_icon"
+			spriteType = "GFX_rbg_tol_4k_fleet"
 			centerPosition = yes
-			scale = 0.8
-			position = { x = 22 y = 21 }
+			scale = 1
+			position = { x = 28 y = 21 }
 		}
 		iconType = {
 			name = "leader_level"
-			spriteType = "GFX_outliner_leader_level"
+			alwaysTransparent = yes
+			spriteType = "GFX_rbg_tol_4k_level"
 			centerPosition = yes
-			scale = 0.5
-			position = { x = 35 y = 31 }
+			scale = 1
+			position = { x = 42 y = 30 }
 		}
 		instantTextBoxType = {
 			name = "name"
 			font = "font_text_14"
 			text = "0"
-			maxWidth = 265
+			maxWidth = 366
 			maxHeight = 36
 			fixedSize = yes
 			format = left
 			text_color_code = "E"
 			alwaysTransparent = yes
 			vertical_alignment = center
-			position = { x = 49 y = 3 }
+			position = { x = 59 y = 3 }
 			if_scaled_resolution = {
 				min_width = 6192
-				maxWidth = 249
+				maxWidth = 344
 			}
 		}
 		instantTextBoxType = {
 			name = "type"
 			font = "font_text_14"
 			text = "0"
-			maxWidth = 284
+			maxWidth = 296
 			maxHeight = 36
 			fixedSize = yes
 			format = right
@@ -1577,7 +1583,7 @@ guiTypes = {
 			alwaysTransparent = yes
 			vertical_alignment = center
 			orientation = upper_right
-			position = { x = -448 y = 3 }
+			position = { x = -459 y = 3 }
 		}
 		instantTextBoxType = {
 			name = "location"
@@ -1594,7 +1600,7 @@ guiTypes = {
 				min_width = 6192
 				maxWidth = 96
 				maxHeight = 36
-				position = { x = 305 y = 3 }
+				position = { x = 410 y = 3 }
 			}
 		}
 		containerWindowType = {
@@ -1632,21 +1638,21 @@ guiTypes = {
 	containerWindowType = {
 		name = "outliner_member_pop_faction_entry_window"
 		clipping = yes
-		size = { width = 769 height = 44 }
+		size = { width = 886 height = 44 }
 		if_scaled_resolution = {
 			min_width = 6192
-			size = { width = 855 height = 44 }
+			size = { width = 985 height = 44 }
 		}
 		buttonType = {
 			name = "background"
 			quadTextureSprite = "GFX_rbg_tol_4k_row_bg"
 			clicksound = "click_outliner"
 			position = { x = 0 y = 0 }
-			size = { x = 753 y = 42 }
+			size = { x = 870 y = 42 }
 			if_scaled_resolution = {
 				min_width = 6192
 				quadTextureSprite = "GFX_rbg_tol_4k_row_bg_wide"
-				size = { x = 839 y = 42 }
+				size = { x = 969 y = 42 }
 			}
 		}
 		iconType = {
@@ -1661,7 +1667,7 @@ guiTypes = {
 			name = "name"
 			font = "font_text_14"
 			text = "0"
-			maxWidth = 396
+			maxWidth = 503
 			maxHeight = 36
 			fixedSize = yes
 			format = left
@@ -1670,17 +1676,17 @@ guiTypes = {
 			position = { x = 49 y = 3 }
 			if_scaled_resolution = {
 				min_width = 6192
-				maxWidth = 482
+				maxWidth = 602
 			}
 		}
 		iconType = {
 			name = "pops_icon"
-			spriteType = "GFX_faction_support_icon"
-			scale = 0.62
+			spriteType = "GFX_rbg_tol_4k_support"
+			scale = 1
 			alwaysTransparent = yes
 			centerPosition = yes
 			orientation = upper_right
-			position = { x = -301 y = 21 }
+			position = { x = -307 y = 21 }
 		}
 		instantTextBoxType = {
 			name = "num_pops"
@@ -1727,27 +1733,27 @@ guiTypes = {
 	containerWindowType = {
 		name = "outliner_member_sector_entry_window"
 		clipping = yes
-		size = { width = 769 height = 44 }
+		size = { width = 886 height = 44 }
 		if_scaled_resolution = {
 			min_width = 6192
-			size = { width = 855 height = 44 }
+			size = { width = 985 height = 44 }
 		}
 		buttonType = {
 			name = "background"
 			quadTextureSprite = "GFX_rbg_tol_4k_row_bg"
 			position = { x = 0 y = 0 }
-			size = { x = 753 y = 42 }
+			size = { x = 870 y = 42 }
 			if_scaled_resolution = {
 				min_width = 6192
 				quadTextureSprite = "GFX_rbg_tol_4k_row_bg_wide"
-				size = { x = 839 y = 42 }
+				size = { x = 969 y = 42 }
 			}
 		}
 		instantTextBoxType = {
 			name = "name"
 			font = "font_text_14"
 			text = "0"
-			maxWidth = 446
+			maxWidth = 550
 			maxHeight = 36
 			fixedSize = yes
 			format = left
@@ -1757,13 +1763,13 @@ guiTypes = {
 			position = { x = 50 y = 3 }
 			if_scaled_resolution = {
 				min_width = 6192
-				maxWidth = 532
+				maxWidth = 649
 			}
 		}
 		buttonType = {
 			name = "cycle_colonies"
-			quadTextureSprite = "GFX_colonies"
-			scale = 0.8
+			quadTextureSprite = "GFX_rbg_tol_4k_colonies"
+			scale = 1
 			centerPosition = yes
 			position = { x = 24 y = 21 }
 		}
@@ -1779,30 +1785,30 @@ guiTypes = {
 			fixedSize = yes
 			vertical_alignment = center
 			orientation = upper_right
-			position = { x = -263 y = 3 }
+			position = { x = -272 y = 3 }
 		}
 		iconType = {
 			name = "disconnected_icon"
-			spriteType = "GFX_sector_disconnect_icon"
-			scale = 0.7778
+			spriteType = "GFX_rbg_tol_4k_disconnect"
+			scale = 1
 			centerPosition = yes
 			orientation = upper_right
-			position = { x = -163 y = 21 }
+			position = { x = -170 y = 21 }
 		}
 		iconType = {
 			name = "missing_resource_icon"
-			spriteType = "GFX_missing_resources_icon"
-			scale = 0.7
+			spriteType = "GFX_rbg_tol_4k_shortage"
+			scale = 1
 			centerPosition = yes
 			orientation = upper_right
-			position = { x = -127 y = 21 }
+			position = { x = -126 y = 21 }
 		}
 		buttonType = {
 			name = "manage_sector"
 			quadTextureSprite = "GFX_rbg_tol_4k_manage_sector"
 			orientation = upper_right
 			centerPosition = yes
-			scale = 0.38
+			scale = 1
 			position = { x = -82 y = 21 }
 		}
 		buttonType = {
@@ -1810,7 +1816,7 @@ guiTypes = {
 			quadTextureSprite = "GFX_rbg_tol_4k_settings"
 			orientation = upper_right
 			centerPosition = yes
-			scale = 0.38
+			scale = 1
 			position = { x = -38 y = 21 }
 		}
 	}
@@ -1818,20 +1824,20 @@ guiTypes = {
 	containerWindowType = {
 		name = "outliner_member_integration_entry_window"
 		clipping = yes
-		size = { width = 769 height = 44 }
+		size = { width = 886 height = 44 }
 		if_scaled_resolution = {
 			min_width = 6192
-			size = { width = 855 height = 44 }
+			size = { width = 985 height = 44 }
 		}
 		buttonType = {
 			name = "background"
 			quadTextureSprite = "GFX_rbg_tol_4k_row_bg"
 			position = { x = 0 y = 0 }
-			size = { x = 753 y = 42 }
+			size = { x = 870 y = 42 }
 			if_scaled_resolution = {
 				min_width = 6192
 				quadTextureSprite = "GFX_rbg_tol_4k_row_bg_wide"
-				size = { x = 839 y = 42 }
+				size = { x = 969 y = 42 }
 			}
 		}
 		iconType = {
@@ -1856,7 +1862,7 @@ guiTypes = {
 			name = "subject_name"
 			font = "font_text_14"
 			text = "0"
-			maxWidth = 696
+			maxWidth = 813
 			maxHeight = 36
 			fixedSize = yes
 			format = left
@@ -1866,7 +1872,7 @@ guiTypes = {
 			position = { x = 50 y = 3 }
 			if_scaled_resolution = {
 				min_width = 6192
-				maxWidth = 782
+				maxWidth = 912
 			}
 		}
 	}
@@ -1874,10 +1880,10 @@ guiTypes = {
 	containerWindowType = {
 		name = "outliner_member_terraforming_entry_window"
 		clipping = yes
-		size = { width = 769 height = 44 }
+		size = { width = 886 height = 44 }
 		if_scaled_resolution = {
 			min_width = 6192
-			size = { width = 855 height = 44 }
+			size = { width = 985 height = 44 }
 		}
 		buttonType = {
 			name = "background"
@@ -1885,11 +1891,11 @@ guiTypes = {
 			clicksound = "click_outliner"
 			oversound = "no_sound"
 			position = { x = 0 y = 0 }
-			size = { x = 753 y = 42 }
+			size = { x = 870 y = 42 }
 			if_scaled_resolution = {
 				min_width = 6192
 				quadTextureSprite = "GFX_rbg_tol_4k_row_bg_wide"
-				size = { x = 839 y = 42 }
+				size = { x = 969 y = 42 }
 			}
 		}
 		iconType = {
@@ -1904,18 +1910,18 @@ guiTypes = {
 		}
 		iconType = {
 			name = "type_start"
-			spriteType = "GFX_planet_type"
+			spriteType = "GFX_rbg_tol_4k_planet"
 			frame = 1
 			alwaysTransparent = yes
 			centerPosition = yes
-			scale = 0.5882
+			scale = 1
 			position = { x = 22 y = 21 }
 		}
 		instantTextBoxType = {
 			name = "name"
 			font = "font_text_14"
 			text = "0"
-			maxWidth = 482
+			maxWidth = 599
 			maxHeight = 36
 			fixedSize = yes
 			format = left
@@ -1925,7 +1931,7 @@ guiTypes = {
 			position = { x = 49 y = 3 }
 			if_scaled_resolution = {
 				min_width = 6192
-				maxWidth = 568
+				maxWidth = 698
 			}
 		}
 		instantTextBoxType = {
@@ -1943,11 +1949,11 @@ guiTypes = {
 		}
 		iconType = {
 			name = "type_target"
-			spriteType = "GFX_planet_type"
+			spriteType = "GFX_rbg_tol_4k_planet"
 			frame = 1
 			alwaysTransparent = yes
 			centerPosition = yes
-			scale = 0.5882
+			scale = 1
 			orientation = upper_right
 			position = { x = -38 y = 21 }
 		}
@@ -1956,10 +1962,10 @@ guiTypes = {
 	containerWindowType = {
 		name = "outliner_member_starbase_entry_window"
 		clipping = yes
-		size = { width = 769 height = 44 }
+		size = { width = 886 height = 44 }
 		if_scaled_resolution = {
 			min_width = 6192
-			size = { width = 855 height = 44 }
+			size = { width = 985 height = 44 }
 		}
 		buttonType = {
 			name = "background"
@@ -1967,18 +1973,18 @@ guiTypes = {
 			clicksound = "click_outliner"
 			oversound = "no_sound"
 			position = { x = 0 y = 0 }
-			size = { x = 753 y = 42 }
+			size = { x = 870 y = 42 }
 			if_scaled_resolution = {
 				min_width = 6192
 				quadTextureSprite = "GFX_rbg_tol_4k_row_bg_wide"
-				size = { x = 839 y = 42 }
+				size = { x = 969 y = 42 }
 			}
 		}
 		iconType = {
 			name = "type"
 			spriteType = "GFX_rbg_tol_4k_station"
 			centerPosition = yes
-			scale = 0.65
+			scale = 1
 			position = { x = 22 y = 21 }
 		}
 		instantTextBoxType = {
@@ -2032,40 +2038,40 @@ guiTypes = {
 			name = "military_power"
 			font = "font_text_14"
 			orientation = upper_right
-			maxWidth = 102
+			maxWidth = 132
 			maxHeight = 36
 			fixedSize = yes
 			format = right
 			vertical_alignment = center
 			alwaysTransparent = yes
-			position = { x = -123 y = 3 }
+			position = { x = -152 y = 3 }
 		}
 		containerWindowType = {
 			name = "starbase_status_container"
 			orientation = upper_right
-			size = { width = 70 height = 35 }
-			position = { x = -355 y = 4 }
+			size = { width = 80 height = 40 }
+			position = { x = -475 y = 1 }
 			gridBoxType = {
 				name = "starbase_status_list"
 				max_slots_horizontal = 2
 				max_slots_vertical = 1
 				format = "UPPER_RIGHT"
-				slotSize = { width = 35 height = 35 }
+				slotSize = { width = 40 height = 40 }
 				position = { x = 0 y = 0 }
-				size = { width = 70 height = 35 }
+				size = { width = 80 height = 40 }
 			}
 		}
 		containerWindowType = {
 			name = "constructions"
 			orientation = upper_right
-			size = { width = 152 height = 36 }
-			position = { x = -280 y = 3 }
+			size = { width = 235 height = 40 }
+			position = { x = -391 y = 1 }
 			overlappingElementsBoxType = {
 				name = "box"
-				spacing = 2
+				spacing = 5
 				format = left
 				position = { x = 0 y = 0 }
-				size = { x = 152 y = 36 }
+				size = { x = 235 y = 40 }
 			}
 		}
 	}
@@ -2073,10 +2079,10 @@ guiTypes = {
 	containerWindowType = {
 		name = "outliner_member_arkship_colony_entry_window"
 		clipping = yes
-		size = { width = 769 height = 44 }
+		size = { width = 886 height = 44 }
 		if_scaled_resolution = {
 			min_width = 6192
-			size = { width = 855 height = 44 }
+			size = { width = 985 height = 44 }
 		}
 		buttonType = {
 			name = "background"
@@ -2084,11 +2090,11 @@ guiTypes = {
 			clicksound = "click_outliner"
 			oversound = "no_sound"
 			position = { x = 0 y = 0 }
-			size = { x = 753 y = 42 }
+			size = { x = 870 y = 42 }
 			if_scaled_resolution = {
 				min_width = 6192
 				quadTextureSprite = "GFX_rbg_tol_4k_row_bg_wide"
-				size = { x = 839 y = 42 }
+				size = { x = 969 y = 42 }
 			}
 		}
 		iconType = {
@@ -2097,24 +2103,24 @@ guiTypes = {
 			frame = 0
 			scale = 0.64
 			alwaysTransparent = yes
-			position = { x = 49 y = 33 }
+			position = { x = 59 y = 33 }
 		}
 		containerWindowType = {
 			name = "colonize"
-			size = { width = 753 height = 42 }
+			size = { width = 870 height = 42 }
 			position = { x = 0 y = 0 }
 			if_scaled_resolution = {
 				min_width = 6192
-				size = { width = 839 height = 42 }
+				size = { width = 969 height = 42 }
 			}
 			iconType = {
 				name = "icon"
-				spriteType = "GFX_ship_class_small"
-				frame = 14
-				scale = 0.8163
+				spriteType = "GFX_rbg_tol_4k_colony"
+				frame = 1
+				scale = 1
 				alwaysTransparent = yes
 				centerPosition = yes
-				position = { x = 22 y = 21 }
+				position = { x = 28 y = 21 }
 			}
 			iconType = {
 				name = "progress"
@@ -2130,11 +2136,11 @@ guiTypes = {
 		}
 		containerWindowType = {
 			name = "selected_overlay"
-			size = { width = 753 height = 42 }
+			size = { width = 870 height = 42 }
 			position = { x = 0 y = 0 }
 			if_scaled_resolution = {
 				min_width = 6192
-				size = { width = 839 height = 42 }
+				size = { width = 969 height = 42 }
 			}
 			background = {
 				name = "selected_bg"
@@ -2146,94 +2152,97 @@ guiTypes = {
 			name = "planet_type_icon"
 			spriteType = "GFX_planet_type"
 			centerPosition = yes
-			scale = 0.5882
-			position = { x = 22 y = 21 }
+			scale = 0.5882353
+			position = { x = 28 y = 21 }
 		}
 		iconType = {
 			name = "designation_icon"
-			spriteType = "GFX_colony_type"
+			spriteType = "GFX_rbg_tol_4k_designation"
 			alwaysTransparent = yes
 			centerPosition = yes
-			scale = 0.7407
-			position = { x = 22 y = 21 }
+			scale = 1
+			position = { x = 28 y = 21 }
 		}
 		iconType = {
 			name = "leader_level"
-			spriteType = "GFX_outliner_leader_level"
+			alwaysTransparent = yes
+			spriteType = "GFX_rbg_tol_4k_level"
 			centerPosition = yes
-			scale = 0.5
-			position = { x = 35 y = 10 }
+			scale = 1
+			position = { x = 42 y = 12 }
 		}
 		iconType = {
 			name = "planet_type_overlay_icon_bg"
-			spriteType = "GFX_planet_icon_bg"
-			scale = 0.3448
+			alwaysTransparent = yes
+			spriteType = "GFX_rbg_tol_4k_backplate"
+			scale = 1
 			centerPosition = yes
-			position = { x = 35 y = 30 }
+			position = { x = 14 y = 27 }
 		}
 		iconType = {
 			name = "designation_overlay_icon_bg"
-			spriteType = "GFX_planet_icon_bg"
-			scale = 0.3448
+			alwaysTransparent = yes
+			spriteType = "GFX_rbg_tol_4k_backplate"
+			scale = 1
 			centerPosition = yes
-			position = { x = 35 y = 30 }
+			position = { x = 14 y = 27 }
 		}
 		iconType = {
 			name = "planet_type_icon_overlay"
 			spriteType = "GFX_invisible"
 			frame = 1
-			scale = 0.3448
+			scale = 0.411765
 			centerPosition = yes
-			position = { x = 35 y = 30 }
+			position = { x = 14 y = 27 }
 		}
 		iconType = {
 			name = "designation_icon_overlay"
 			spriteType = "GFX_invisible"
-			scale = 0.3448
+			scale = 0.518519
 			centerPosition = yes
-			position = { x = 35 y = 30 }
+			position = { x = 14 y = 27 }
 		}
 		iconType = {
 			name = "occupied"
-			spriteType = "GFX_occupation_flag_big"
+			spriteType = "GFX_rbg_tol_4k_occupied"
 			centerPosition = yes
-			scale = 0.7
-			position = { x = 22 y = 21 }
+			scale = 1
+			position = { x = 28 y = 21 }
 		}
 		iconType = {
 			name = "blockaded"
-			spriteType = "GFX_planet_blockade"
+			spriteType = "GFX_rbg_tol_4k_blockade"
 			centerPosition = yes
-			scale = 0.7
-			position = { x = 22 y = 21 }
+			scale = 1
+			position = { x = 28 y = 21 }
 		}
 		iconType = {
 			name = "invasion"
-			spriteType = "GFX_planet_invasion"
+			spriteType = "GFX_rbg_tol_4k_invasion"
 			centerPosition = yes
-			scale = 0.7
-			position = { x = 22 y = 21 }
+			scale = 1
+			position = { x = 28 y = 21 }
 		}
 		iconType = {
 			name = "revolting"
-			spriteType = "GFX_planet_revolting"
-			scale = 0.6034
+			spriteType = "GFX_rbg_tol_4k_revolt"
+			scale = 1
 			centerPosition = yes
-			position = { x = 22 y = 21 }
+			position = { x = 28 y = 21 }
 		}
 		containerWindowType = {
 			name = "planet_status_container"
 			orientation = upper_right
-			size = { width = 175 height = 35 }
-			position = { x = -353 y = 4 }
+			size = { width = 200 height = 40 }
+			position = { x = -463 y = 1 }
 			gridBoxType = {
 				name = "planet_status_list"
 				max_slots_horizontal = 5
 				max_slots_vertical = 1
 				format = "UPPER_RIGHT"
-				slotSize = { width = 35 height = 35 }
+				slotSize = { width = 40 height = 40 }
 				position = { x = 0 y = 0 }
-				size = { width = 175 height = 35 }
+				size = { width = 200 height = 40 }
 			}
 		}
 		instantTextBoxType = {
@@ -2247,7 +2256,7 @@ guiTypes = {
 			text_color_code = "E"
 			alwaysTransparent = yes
 			vertical_alignment = center
-			position = { x = 49 y = 1 }
+			position = { x = 59 y = 1 }
 			if_scaled_resolution = {
 				min_width = 6192
 				maxWidth = 319
@@ -2258,7 +2267,7 @@ guiTypes = {
 			spriteType = "GFX_empire_flag_32"
 			scale = 0.6897
 			centerPosition = yes
-			position = { x = 22 y = 21 }
+			position = { x = 28 y = 21 }
 		}
 		instantTextBoxType = {
 			name = "star"
@@ -2287,20 +2296,20 @@ guiTypes = {
 				min_width = 6192
 				maxWidth = 121
 				maxHeight = 36
-				position = { x = 375 y = 3 }
+				position = { x = 385 y = 3 }
 			}
 		}
 		containerWindowType = {
 			name = "constructions"
 			orientation = upper_right
-			size = { width = 154 height = 36 }
-			position = { x = -173 y = 3 }
+			size = { width = 239 height = 40 }
+			position = { x = -259 y = 1 }
 			overlappingElementsBoxType = {
 				name = "box"
-				spacing = 2
+				spacing = 4
 				format = right
 				position = { x = 0 y = 0 }
-				size = { x = 154 y = 36 }
+				size = { x = 239 y = 40 }
 			}
 		}
 	}
@@ -2308,10 +2317,10 @@ guiTypes = {
 	containerWindowType = {
 		name = "outliner_member_arkship_fleet_entry_window"
 		clipping = yes
-		size = { width = 769 height = 44 }
+		size = { width = 886 height = 44 }
 		if_scaled_resolution = {
 			min_width = 6192
-			size = { width = 855 height = 44 }
+			size = { width = 985 height = 44 }
 		}
 		buttonType = {
 			name = "background"
@@ -2319,11 +2328,11 @@ guiTypes = {
 			clicksound = "click_outliner"
 			oversound = "no_sound"
 			position = { x = 0 y = 0 }
-			size = { x = 753 y = 42 }
+			size = { x = 870 y = 42 }
 			if_scaled_resolution = {
 				min_width = 6192
 				quadTextureSprite = "GFX_rbg_tol_4k_row_bg_wide"
-				size = { x = 839 y = 42 }
+				size = { x = 969 y = 42 }
 			}
 		}
 		iconType = {
@@ -2332,15 +2341,15 @@ guiTypes = {
 			frame = 50
 			scale = 0.6
 			alwaysTransparent = yes
-			position = { x = 49 y = 33 }
+			position = { x = 59 y = 33 }
 		}
 		containerWindowType = {
 			name = "selected_overlay"
-			size = { width = 753 height = 42 }
+			size = { width = 870 height = 42 }
 			position = { x = 0 y = 0 }
 			if_scaled_resolution = {
 				min_width = 6192
-				size = { width = 839 height = 42 }
+				size = { width = 969 height = 42 }
 			}
 			background = {
 				name = "selected_bg"
@@ -2350,25 +2359,27 @@ guiTypes = {
 		}
 		iconType = {
 			name = "fleet_status"
-			spriteType = "GFX_fleet_status_icon"
+			spriteType = "GFX_rbg_tol_4k_fleet"
 			centerPosition = yes
-			scale = 0.8
-			position = { x = 22 y = 21 }
+			scale = 1
+			position = { x = 28 y = 21 }
 		}
 		iconType = {
 			name = "alliance_icon"
-			spriteType = "GFX_ship_class_small"
-			frame = 16
-			scale = 0.4082
+			alwaysTransparent = yes
+			spriteType = "GFX_rbg_tol_4k_federation"
+			frame = 1
+			scale = 1
 			centerPosition = yes
-			position = { x = 11 y = 11 }
+			position = { x = 14 y = 15 }
 		}
 		iconType = {
 			name = "leader_level"
-			spriteType = "GFX_outliner_leader_level"
+			alwaysTransparent = yes
+			spriteType = "GFX_rbg_tol_4k_level"
 			centerPosition = yes
-			scale = 0.5
-			position = { x = 35 y = 31 }
+			scale = 1
+			position = { x = 42 y = 30 }
 		}
 		instantTextBoxType = {
 			name = "name"
@@ -2380,7 +2391,7 @@ guiTypes = {
 			format = left
 			alwaysTransparent = yes
 			vertical_alignment = center
-			position = { x = 49 y = 1 }
+			position = { x = 59 y = 1 }
 			if_scaled_resolution = {
 				min_width = 6192
 				maxWidth = 329
@@ -2401,14 +2412,14 @@ guiTypes = {
 				min_width = 6192
 				maxWidth = 127
 				maxHeight = 36
-				position = { x = 385 y = 3 }
+				position = { x = 395 y = 3 }
 			}
 		}
 		instantTextBoxType = {
 			name = "size_limit"
 			font = "font_text_14"
 			text = ""
-			maxWidth = 106
+			maxWidth = 170
 			maxHeight = 36
 			fixedSize = yes
 			format = right
@@ -2416,21 +2427,21 @@ guiTypes = {
 			alwaysTransparent = yes
 			vertical_alignment = center
 			orientation = upper_right
-			position = { x = -337 y = 3 }
+			position = { x = -449 y = 3 }
 		}
 		instantTextBoxType = {
 			name = "offensive_power"
 			font = "font_text_14"
 			text = "?"
 			orientation = upper_right
-			maxWidth = 94
+			maxWidth = 132
 			maxHeight = 36
 			fixedSize = yes
 			format = right
 			text_color_code = "Y"
 			alwaysTransparent = yes
 			vertical_alignment = center
-			position = { x = -115 y = 3 }
+			position = { x = -153 y = 3 }
 		}
 		gridBoxType = {
 			name = "fleet_status_grid"
@@ -2438,19 +2449,19 @@ guiTypes = {
 			max_slots_vertical = 1
 			format = "UPPER_RIGHT"
 			orientation = upper_right
-			position = { x = -225 y = 4 }
-			size = { width = 105 height = 35 }
-			slotSize = { width = 35 height = 35 }
+			position = { x = -276 y = 1 }
+			size = { width = 120 height = 40 }
+			slotSize = { width = 40 height = 40 }
 		}
 	}
 
 	containerWindowType = {
 		name = "outliner_member_arkship_starbase_entry_window"
 		clipping = yes
-		size = { width = 769 height = 44 }
+		size = { width = 886 height = 44 }
 		if_scaled_resolution = {
 			min_width = 6192
-			size = { width = 855 height = 44 }
+			size = { width = 985 height = 44 }
 		}
 		buttonType = {
 			name = "background"
@@ -2458,11 +2469,11 @@ guiTypes = {
 			clicksound = "click_outliner"
 			oversound = "no_sound"
 			position = { x = 0 y = 0 }
-			size = { x = 753 y = 42 }
+			size = { x = 870 y = 42 }
 			if_scaled_resolution = {
 				min_width = 6192
 				quadTextureSprite = "GFX_rbg_tol_4k_row_bg_wide"
-				size = { x = 839 y = 42 }
+				size = { x = 969 y = 42 }
 			}
 		}
 		containerWindowType = {
@@ -2484,11 +2495,11 @@ guiTypes = {
 		}
 		containerWindowType = {
 			name = "selected_overlay"
-			size = { width = 753 height = 42 }
+			size = { width = 870 height = 42 }
 			position = { x = 0 y = 0 }
 			if_scaled_resolution = {
 				min_width = 6192
-				size = { width = 839 height = 42 }
+				size = { width = 969 height = 42 }
 			}
 			background = {
 				name = "selected_bg"
@@ -2500,14 +2511,14 @@ guiTypes = {
 			name = "type"
 			spriteType = "GFX_rbg_tol_4k_station"
 			centerPosition = yes
-			scale = 0.65
+			scale = 1
 			position = { x = 22 y = 21 }
 		}
 		instantTextBoxType = {
 			name = "name"
 			font = "font_text_14"
 			text = "0"
-			maxWidth = 400
+			maxWidth = 358
 			maxHeight = 28
 			fixedSize = yes
 			format = left
@@ -2517,7 +2528,7 @@ guiTypes = {
 			position = { x = 49 y = 0 }
 			if_scaled_resolution = {
 				min_width = 6192
-				maxWidth = 324
+				maxWidth = 294
 			}
 		}
 		instantTextBoxType = {
@@ -2536,7 +2547,7 @@ guiTypes = {
 				min_width = 6192
 				maxWidth = 156
 				maxHeight = 28
-				position = { x = 380 y = 0 }
+				position = { x = 350 y = 0 }
 			}
 		}
 		instantTextBoxType = {
@@ -2555,34 +2566,34 @@ guiTypes = {
 			name = "military_power"
 			font = "font_text_14"
 			orientation = upper_right
-			maxWidth = 102
+			maxWidth = 132
 			maxHeight = 36
 			fixedSize = yes
 			format = right
 			vertical_alignment = center
 			alwaysTransparent = yes
-			position = { x = -123 y = 3 }
+			position = { x = -152 y = 3 }
 		}
 		containerWindowType = {
 			name = "starbase_status_container"
 			orientation = upper_right
-			size = { width = 70 height = 35 }
-			position = { x = -311 y = 4 }
+			size = { width = 80 height = 40 }
+			position = { x = -475 y = 1 }
 			gridBoxType = {
 				name = "starbase_status_list"
 				max_slots_horizontal = 2
 				max_slots_vertical = 1
 				format = "UPPER_RIGHT"
-				slotSize = { width = 35 height = 35 }
+				slotSize = { width = 40 height = 40 }
 				position = { x = 0 y = 0 }
-				size = { width = 70 height = 35 }
+				size = { width = 80 height = 40 }
 			}
 		}
 		containerWindowType = {
 			name = "constructions"
 			orientation = upper_right
-			size = { width = 110 height = 36 }
-			position = { x = -236 y = 3 }
+			size = { width = 235 height = 40 }
+			position = { x = -391 y = 1 }
 			background = {
 				name = "bg"
 				spriteType = "GFX_invisible"
@@ -2590,107 +2601,107 @@ guiTypes = {
 			}
 			overlappingElementsBoxType = {
 				name = "box"
-				spacing = 1
+				spacing = 5
 				format = left
 				position = { x = 0 y = 0 }
-				size = { x = 110 y = 36 }
+				size = { x = 235 y = 40 }
 			}
 		}
 	}
 
 	containerWindowType = {
 		name = "outliner_member_starbase_construction_entry_window"
-		size = { width = 110 height = 36 }
+		size = { width = 75 height = 40 }
 		iconType = {
 			name = "shipyard"
-			spriteType = "GFX_ship_class_small"
-			frame = 3
-			scale = 0.42
+			spriteType = "GFX_rbg_tol_4k_yard"
+			frame = 1
+			scale = 1
 			centerPosition = yes
-			position = { x = 10 y = 18 }
+			position = { x = 20 y = 20 }
 		}
 		iconType = {
 			name = "hatchery"
-			spriteType = "GFX_ship_class_small"
-			frame = 19
-			scale = 0.42
+			spriteType = "GFX_rbg_tol_4k_hatchery"
+			frame = 1
+			scale = 1
 			centerPosition = yes
-			position = { x = 10 y = 18 }
+			position = { x = 20 y = 20 }
 		}
 		iconType = {
 			name = "module"
-			spriteType = "GFX_building_icon"
+			spriteType = "GFX_rbg_tol_4k_module"
 			centerPosition = yes
-			scale = 0.74
-			position = { x = 10 y = 18 }
+			scale = 1
+			position = { x = 20 y = 20 }
 		}
 		iconType = {
 			name = "building"
-			spriteType = "GFX_building_icon"
+			spriteType = "GFX_rbg_tol_4k_building"
 			centerPosition = yes
-			scale = 0.74
-			position = { x = 10 y = 18 }
+			scale = 1
+			position = { x = 20 y = 20 }
 		}
 		iconType = {
 			name = "defense"
-			spriteType = "GFX_army_icons"
+			spriteType = "GFX_rbg_tol_4k_defense"
 			frame = 1
-			scale = 0.32
+			scale = 1
 			centerPosition = yes
-			position = { x = 10 y = 18 }
+			position = { x = 20 y = 20 }
 		}
 		iconType = {
 			name = "upgrade"
-			spriteType = "GFX_spaceport_upgrade"
-			scale = 0.34
+			spriteType = "GFX_rbg_tol_4k_upgrade"
+			scale = 1
 			centerPosition = yes
-			position = { x = 10 y = 18 }
+			position = { x = 20 y = 20 }
 		}
 		overlappingElementsBoxType = {
 			name = "progress_bars"
-			spacing = 0
+			spacing = 1
 			format = left
-			position = { x = 20 y = 11 }
-			size = { x = 90 y = 14 }
+			position = { x = 44 y = 13 }
+			size = { x = 31 y = 14 }
 		}
 	}
 
 	containerWindowType = {
 		name = "outliner_member_starbase_construction_entry_progress_bar_window"
-		size = { width = 90 height = 14 }
+		size = { width = 31 height = 14 }
 		iconType = {
 			name = "progress_bar_1"
-			spriteType = "GFX_outliner_starbase_construction_progressbar_1"
+			spriteType = "GFX_rbg_tol_4k_parallel_1"
 			alwaysTransparent = yes
 			position = { x = 0 y = 0 }
 		}
 		iconType = {
 			name = "progress_bar_2"
-			spriteType = "GFX_outliner_starbase_construction_progressbar_2"
+			spriteType = "GFX_rbg_tol_4k_parallel_2"
 			alwaysTransparent = yes
 			position = { x = 0 y = 0 }
 		}
 		iconType = {
 			name = "progress_bar_3"
-			spriteType = "GFX_outliner_starbase_construction_progressbar_3"
+			spriteType = "GFX_rbg_tol_4k_parallel_3"
 			alwaysTransparent = yes
 			position = { x = 0 y = 0 }
 		}
 		iconType = {
 			name = "progress_bar_4"
-			spriteType = "GFX_outliner_starbase_construction_progressbar_4"
+			spriteType = "GFX_rbg_tol_4k_parallel_4"
 			alwaysTransparent = yes
 			position = { x = 0 y = 0 }
 		}
 		iconType = {
 			name = "progress_bar_5"
-			spriteType = "GFX_outliner_starbase_construction_progressbar_5"
+			spriteType = "GFX_rbg_tol_4k_parallel_5"
 			alwaysTransparent = yes
 			position = { x = 0 y = 0 }
 		}
 		iconType = {
 			name = "progress_bar_6"
-			spriteType = "GFX_outliner_starbase_construction_progressbar_6"
+			spriteType = "GFX_rbg_tol_4k_parallel_6"
 			alwaysTransparent = yes
 			position = { x = 0 y = 0 }
 		}
@@ -2699,10 +2710,10 @@ guiTypes = {
 	containerWindowType = {
 		name = "outliner_member_megastructure_entry_window"
 		clipping = yes
-		size = { width = 769 height = 44 }
+		size = { width = 886 height = 44 }
 		if_scaled_resolution = {
 			min_width = 6192
-			size = { width = 855 height = 44 }
+			size = { width = 985 height = 44 }
 		}
 		buttonType = {
 			name = "background"
@@ -2710,11 +2721,11 @@ guiTypes = {
 			clicksound = "click_outliner"
 			oversound = "no_sound"
 			position = { x = 0 y = 0 }
-			size = { x = 753 y = 42 }
+			size = { x = 870 y = 42 }
 			if_scaled_resolution = {
 				min_width = 6192
 				quadTextureSprite = "GFX_rbg_tol_4k_row_bg_wide"
-				size = { x = 839 y = 42 }
+				size = { x = 969 y = 42 }
 			}
 		}
 		iconType = {
@@ -2730,18 +2741,18 @@ guiTypes = {
 		}
 		iconType = {
 			name = "icon"
-			spriteType = "GFX_rbg_tol_4k_station"
+			spriteType = "GFX_starbase_outliner"
 			frame = 0
 			centerPosition = yes
 			alwaysTransparent = yes
-			scale = 0.65
+			scale = 0.597015
 			position = { x = 22 y = 21 }
 		}
 		instantTextBoxType = {
 			name = "name"
 			font = "font_text_14"
 			text = "0"
-			maxWidth = 496
+			maxWidth = 613
 			maxHeight = 36
 			fixedSize = yes
 			format = left
@@ -2751,7 +2762,7 @@ guiTypes = {
 			position = { x = 49 y = 3 }
 			if_scaled_resolution = {
 				min_width = 6192
-				maxWidth = 582
+				maxWidth = 712
 			}
 		}
 		instantTextBoxType = {
@@ -2769,11 +2780,12 @@ guiTypes = {
 		}
 		iconType = {
 			name = "upgrade_icon"
-			spriteType = "GFX_outliner_upgrade_icon"
+			frame = 2
+			spriteType = "GFX_rbg_tol_4k_fleet_status"
 			orientation = upper_right
 			alwaysTransparent = yes
 			centerPosition = yes
-			scale = 1.2963
+			scale = 1
 			position = { x = -38 y = 21 }
 		}
 	}
@@ -2781,10 +2793,10 @@ guiTypes = {
 	containerWindowType = {
 		name = "observer_outliner_country_window"
 		clipping = yes
-		size = { width = 769 height = 74 }
+		size = { width = 886 height = 74 }
 		if_scaled_resolution = {
 			min_width = 6192
-			size = { width = 855 height = 74 }
+			size = { width = 985 height = 74 }
 		}
 		buttonType = {
 			name = "background"
@@ -2792,20 +2804,20 @@ guiTypes = {
 			clicksound = "click_outliner"
 			oversound = "no_sound"
 			position = { x = 0 y = 0 }
-			size = { x = 753 y = 72 }
+			size = { x = 870 y = 72 }
 			if_scaled_resolution = {
 				min_width = 6192
 				quadTextureSprite = "GFX_rbg_tol_4k_row_bg_wide"
-				size = { x = 839 y = 72 }
+				size = { x = 969 y = 72 }
 			}
 		}
 		containerWindowType = {
 			name = "selected_overlay"
 			position = { x = 0 y = 0 }
-			size = { width = 753 height = 72 }
+			size = { width = 870 height = 72 }
 			if_scaled_resolution = {
 				min_width = 6192
-				size = { width = 839 height = 72 }
+				size = { width = 969 height = 72 }
 			}
 			background = {
 				name = "selected_bg"
@@ -2819,55 +2831,55 @@ guiTypes = {
 			alwaysTransparent = yes
 			centerPosition = yes
 			scale = 0.6897
-			position = { x = 31 y = 36 }
+			position = { x = 23 y = 36 }
 		}
 		instantTextBoxType = {
 			name = "name"
 			font = "font_text_14"
 			text = "0"
-			maxWidth = 557
+			maxWidth = 587
 			maxHeight = 34
 			fixedSize = yes
 			format = left
 			text_color_code = "E"
 			alwaysTransparent = yes
 			vertical_alignment = center
-			position = { x = 66 y = 1 }
+			position = { x = 134 y = 1 }
 			if_scaled_resolution = {
 				min_width = 6192
-				maxWidth = 643
+				maxWidth = 686
 			}
 		}
 		instantTextBoxType = {
 			name = "alliance"
 			font = "font_text_14"
 			text = "0"
-			maxWidth = 418
+			maxWidth = 446
 			maxHeight = 34
 			fixedSize = yes
 			format = left
 			text_color_code = "B"
 			alwaysTransparent = yes
 			vertical_alignment = center
-			position = { x = 66 y = 36 }
+			position = { x = 134 y = 36 }
 			if_scaled_resolution = {
 				min_width = 6192
-				maxWidth = 504
+				maxWidth = 545
 			}
 		}
 		iconType = {
 			name = "fighting"
-			quadTextureSprite = "GFX_outliner_war_vs"
-			scale = 0.3
+			quadTextureSprite = "GFX_rbg_tol_4k_war"
+			scale = 1
 			centerPosition = yes
-			position = { x = 15 y = 54 }
+			position = { x = 66 y = 51 }
 		}
 		iconType = {
 			name = "war_status_icon"
-			quadTextureSprite = "GFX_diplomacy_status_war"
-			scale = 0.46
+			quadTextureSprite = "GFX_rbg_tol_4k_war_state"
+			scale = 1
 			centerPosition = yes
-			position = { x = 43 y = 54 }
+			position = { x = 109 y = 51 }
 		}
 		instantTextBoxType = {
 			name = "might"
@@ -2881,59 +2893,59 @@ guiTypes = {
 			text_color_code = "Y"
 			alwaysTransparent = yes
 			vertical_alignment = center
-			position = { x = -278 y = 36 }
+			position = { x = -292 y = 36 }
 		}
 		instantTextBoxType = {
 			name = "fleet_power"
 			font = "font_text_14"
 			text = "0"
 			orientation = upper_right
-			maxWidth = 118
+			maxWidth = 132
 			maxHeight = 34
 			fixedSize = yes
 			format = right
 			text_color_code = "Y"
 			alwaysTransparent = yes
 			vertical_alignment = center
-			position = { x = -139 y = 36 }
+			position = { x = -153 y = 36 }
 		}
 		instantTextBoxType = {
 			name = "pops"
 			font = "font_text_14"
 			text = "0"
 			orientation = upper_right
-			maxWidth = 118
+			maxWidth = 132
 			maxHeight = 34
 			fixedSize = yes
 			format = right
 			text_color_code = "Y"
 			alwaysTransparent = yes
 			vertical_alignment = center
-			position = { x = -139 y = 1 }
+			position = { x = -153 y = 1 }
 		}
 	}
 
 	containerWindowType = {
 		name = "planet_or_starbase_status_entry"
-		size = { width = 35 height = 35 }
+		size = { width = 40 height = 40 }
 		position = { x = 0 y = 0 }
 		iconType = {
 			name = "status"
-			spriteType = "GFX_outliner_status"
+			spriteType = "GFX_rbg_tol_4k_status"
 			position = { x = 0 y = 0 }
 			orientation = center
 			centerPosition = yes
-			scale = 1.2963
+			scale = 1
 		}
 	}
 
 	containerWindowType = {
 		name = "outliner_member_shipyard_entry_window"
 		clipping = yes
-		size = { width = 769 height = 44 }
+		size = { width = 886 height = 44 }
 		if_scaled_resolution = {
 			min_width = 6192
-			size = { width = 855 height = 44 }
+			size = { width = 985 height = 44 }
 		}
 		buttonType = {
 			name = "background"
@@ -2941,18 +2953,18 @@ guiTypes = {
 			clicksound = "click_outliner"
 			oversound = "no_sound"
 			position = { x = 0 y = 0 }
-			size = { x = 753 y = 42 }
+			size = { x = 870 y = 42 }
 			if_scaled_resolution = {
 				min_width = 6192
 				quadTextureSprite = "GFX_rbg_tol_4k_row_bg_wide"
-				size = { x = 839 y = 42 }
+				size = { x = 969 y = 42 }
 			}
 		}
 		iconType = {
 			name = "type"
 			spriteType = "GFX_rbg_tol_4k_station"
 			centerPosition = yes
-			scale = 0.65
+			scale = 1
 			position = { x = 25 y = 21 }
 		}
 		instantTextBoxType = {
@@ -3006,25 +3018,25 @@ guiTypes = {
 			name = "constructions"
 			clipping = no
 			orientation = upper_right
-			size = { width = 344 height = 36 }
-			position = { x = -363 y = 3 }
+			size = { width = 368 height = 40 }
+			position = { x = -388 y = 1 }
 			background = {
 				name = "bg"
 				spriteType = "GFX_invisible"
 			}
 			iconType = {
 				name = "shipyard"
-				spriteType = "GFX_ship_class_small"
-				frame = 3
-				scale = 0.4
+				spriteType = "GFX_rbg_tol_4k_yard"
+				frame = 1
+				scale = 1
 				centerPosition = yes
-				position = { x = 9 y = 18 }
+				position = { x = 20 y = 20 }
 			}
 			overlappingElementsBoxType = {
 				name = "progress_bars"
 				spacing = 3
 				format = left
-				position = { x = 20 y = 11 }
+				position = { x = 44 y = 13 }
 				size = { x = 324 y = 14 }
 			}
 		}
@@ -3033,10 +3045,10 @@ guiTypes = {
 	containerWindowType = {
 		name = "outliner_member_waystation_network_entry_window"
 		clipping = yes
-		size = { width = 769 height = 44 }
+		size = { width = 886 height = 44 }
 		if_scaled_resolution = {
 			min_width = 6192
-			size = { width = 855 height = 44 }
+			size = { width = 985 height = 44 }
 		}
 		buttonType = {
 			name = "background"
@@ -3044,20 +3056,20 @@ guiTypes = {
 			clicksound = "click_outliner"
 			oversound = "no_sound"
 			position = { x = 0 y = 0 }
-			size = { x = 753 y = 42 }
+			size = { x = 870 y = 42 }
 			if_scaled_resolution = {
 				min_width = 6192
 				quadTextureSprite = "GFX_rbg_tol_4k_row_bg_wide"
-				size = { x = 839 y = 42 }
+				size = { x = 969 y = 42 }
 			}
 		}
 		containerWindowType = {
 			name = "selected_overlay"
-			size = { width = 753 height = 42 }
+			size = { width = 870 height = 42 }
 			position = { x = 0 y = 0 }
 			if_scaled_resolution = {
 				min_width = 6192
-				size = { width = 839 height = 42 }
+				size = { width = 969 height = 42 }
 			}
 			background = {
 				name = "selected_bg"
@@ -3067,34 +3079,34 @@ guiTypes = {
 		}
 		iconType = {
 			name = "type"
-			spriteType = "GFX_waystation_network_outliner"
+			spriteType = "GFX_rbg_tol_4k_network"
 			centerPosition = yes
-			scale = 0.75
-			position = { x = 23 y = 21 }
+			scale = 1
+			position = { x = 28 y = 21 }
 		}
 		iconType = {
 			name = "stockpile_collection_icon"
-			spriteType = "GFX_waystation_stockpile_local_collection"
+			spriteType = "GFX_rbg_tol_4k_local"
 			alwaysTransparent = yes
-			scale = 0.4444
+			scale = 1
 			centerPosition = yes
-			position = { x = 35 y = 30 }
+			position = { x = 42 y = 27 }
 		}
 		instantTextBoxType = {
 			name = "name"
 			font = "font_text_14"
 			text = "0"
-			maxWidth = 430
+			maxWidth = 536
 			maxHeight = 36
 			fixedSize = yes
 			format = left
 			text_color_code = "E"
 			alwaysTransparent = yes
 			vertical_alignment = center
-			position = { x = 50 y = 3 }
+			position = { x = 59 y = 3 }
 			if_scaled_resolution = {
 				min_width = 6192
-				maxWidth = 516
+				maxWidth = 635
 			}
 		}
 		instantTextBoxType = {
@@ -3113,9 +3125,9 @@ guiTypes = {
 		}
 		iconType = {
 			name = "waystation_count_icon"
-			spriteType = "GFX_starbase_outliner"
+			spriteType = "GFX_rbg_tol_4k_station"
 			orientation = upper_right
-			scale = 0.46
+			scale = 1
 			frame = 13
 			centerPosition = yes
 			position = { x = -183 y = 21 }
@@ -3155,44 +3167,44 @@ guiTypes = {
 	containerWindowType = {
 		name = "outliner_member_waystation_entry_window"
 		clipping = yes
-		size = { width = 769 height = 44 }
+		size = { width = 886 height = 44 }
 		if_scaled_resolution = {
 			min_width = 6192
-			size = { width = 855 height = 44 }
+			size = { width = 985 height = 44 }
 		}
 		buttonType = {
 			name = "background"
 			quadTextureSprite = "GFX_rbg_tol_4k_row_bg"
 			position = { x = 0 y = 0 }
-			size = { x = 753 y = 42 }
+			size = { x = 870 y = 42 }
 			if_scaled_resolution = {
 				min_width = 6192
 				quadTextureSprite = "GFX_rbg_tol_4k_row_bg_wide"
-				size = { x = 839 y = 42 }
+				size = { x = 969 y = 42 }
 			}
 		}
 		iconType = {
 			name = "type"
 			spriteType = "GFX_rbg_tol_4k_station"
 			centerPosition = yes
-			scale = 0.65
-			position = { x = 22 y = 21 }
+			scale = 1
+			position = { x = 28 y = 21 }
 		}
 		iconType = {
 			name = "stockpile_local_collection_icon"
-			spriteType = "GFX_waystation_stockpile_local_collection"
+			spriteType = "GFX_rbg_tol_4k_local"
 			alwaysTransparent = yes
-			scale = 0.4444
+			scale = 1
 			centerPosition = yes
-			position = { x = 35 y = 30 }
+			position = { x = 42 y = 27 }
 		}
 		iconType = {
 			name = "stockpile_remote_collection_icon"
-			spriteType = "GFX_waystation_stockpile_remote_collection"
+			spriteType = "GFX_rbg_tol_4k_remote"
 			alwaysTransparent = yes
-			scale = 0.3448
+			scale = 1
 			centerPosition = yes
-			position = { x = 35 y = 30 }
+			position = { x = 42 y = 27 }
 		}
 		instantTextBoxType = {
 			name = "name"
@@ -3205,7 +3217,7 @@ guiTypes = {
 			text_color_code = "E"
 			alwaysTransparent = yes
 			vertical_alignment = center
-			position = { x = 49 y = 3 }
+			position = { x = 59 y = 3 }
 			if_scaled_resolution = {
 				min_width = 6192
 				maxWidth = 317
@@ -3226,7 +3238,7 @@ guiTypes = {
 				min_width = 6192
 				maxWidth = 120
 				maxHeight = 36
-				position = { x = 373 y = 3 }
+				position = { x = 383 y = 3 }
 			}
 		}
 		instantTextBoxType = {
@@ -3244,29 +3256,29 @@ guiTypes = {
 		containerWindowType = {
 			name = "starbase_status_container"
 			orientation = upper_right
-			size = { width = 70 height = 35 }
-			position = { x = -355 y = 4 }
+			size = { width = 80 height = 40 }
+			position = { x = -465 y = 1 }
 			gridBoxType = {
 				name = "starbase_status_list"
 				max_slots_horizontal = 2
 				max_slots_vertical = 1
 				format = "UPPER_RIGHT"
-				slotSize = { width = 35 height = 35 }
+				slotSize = { width = 40 height = 40 }
 				position = { x = 0 y = 0 }
-				size = { width = 70 height = 35 }
+				size = { width = 80 height = 40 }
 			}
 		}
 		containerWindowType = {
 			name = "constructions"
 			orientation = upper_right
-			size = { width = 118 height = 36 }
-			position = { x = -280 y = 3 }
+			size = { width = 219 height = 40 }
+			position = { x = -381 y = 1 }
 			overlappingElementsBoxType = {
 				name = "box"
 				spacing = 2
 				format = left
 				position = { x = 0 y = 0 }
-				size = { x = 118 y = 36 }
+				size = { x = 219 y = 40 }
 			}
 		}
 		containerWindowType = {
@@ -3518,10 +3530,10 @@ guiTypes = {
 	containerWindowType = {
 		name = "outliner_member_ideology_entry_window"
 		clipping = yes
-		size = { width = 769 height = 44 }
+		size = { width = 886 height = 44 }
 		if_scaled_resolution = {
 			min_width = 6192
-			size = { width = 855 height = 44 }
+			size = { width = 985 height = 44 }
 		}
 		buttonType = {
 			name = "background"
@@ -3529,11 +3541,11 @@ guiTypes = {
 			clicksound = "click_outliner"
 			oversound = "no_sound"
 			position = { x = 0 y = 0 }
-			size = { x = 753 y = 42 }
+			size = { x = 870 y = 42 }
 			if_scaled_resolution = {
 				min_width = 6192
 				quadTextureSprite = "GFX_rbg_tol_4k_row_bg_wide"
-				size = { x = 839 y = 42 }
+				size = { x = 969 y = 42 }
 			}
 		}
 		iconType = {
@@ -3549,14 +3561,14 @@ guiTypes = {
 		containerWindowType = {
 			name = "ideology_flag_window"
 			clipping = yes
-			position = { x = 2 y = 0 }
-			size = { width = 44 height = 42 }
+			position = { x = 3 y = 1 }
+			size = { width = 40 height = 40 }
 		}
 		instantTextBoxType = {
 			name = "ideology_name"
 			font = "font_text_14"
 			text = "Ideology Name"
-			maxWidth = 557
+			maxWidth = 674
 			maxHeight = 36
 			fixedSize = yes
 			vertical_alignment = center
@@ -3565,13 +3577,13 @@ guiTypes = {
 			position = { x = 51 y = 3 }
 			if_scaled_resolution = {
 				min_width = 6192
-				maxWidth = 643
+				maxWidth = 773
 			}
 		}
 		iconType = {
 			name = "strength_change_icon"
-			spriteType = "GFX_situation_progress_directions"
-			scale = 0.89
+			spriteType = "GFX_rbg_tol_4k_direction"
+			scale = 1
 			alwaysTransparent = yes
 			centerPosition = yes
 			orientation = upper_right
@@ -3589,6 +3601,204 @@ guiTypes = {
 			alwaysTransparent = yes
 			orientation = upper_right
 			position = { x = -115 y = 3 }
+		}
+	}
+
+# Additional controls with native Outliner graphics.
+	containerWindowType = {
+		name = "tabs_gridbox_entry"
+		size = { width = 135 height = 52 }
+		iconType = {
+			name = "tab_button_background_icon"
+			spriteType = "GFX_button_pdx"
+			orientation = center
+			centerPosition = yes
+			alwaysTransparent = yes
+		}
+		buttonType = {
+			name = "button_overlay"
+			quadTextureSprite = "GFX_rbg_tol_4k_tab"
+			oversound = "no_sound"
+			clicksound = "click_outliner"
+		}
+		containerWindowType = {
+			name = "notification_container"
+			position = { x = -4 y = -4 }
+			size = { width = 43 height = 43 }
+			iconType = {
+				name = "notification_background_regular"
+				quadTextureSprite = "GFX_rbg_tol_4k_regular"
+				centerPosition = yes
+				orientation = center
+				alwaysTransparent = yes
+			}
+			iconType = {
+				name = "notification_background_critical"
+				quadTextureSprite = "GFX_rbg_tol_4k_critical"
+				centerPosition = yes
+				orientation = center
+				alwaysTransparent = yes
+			}
+			instantTextBoxType = {
+				name = "notification_text"
+				text = "-1"
+				font = "font_text_14"
+				maxHeight = 43
+				maxWidth = 43
+				position = { x = 0 y = 0 }
+				format = center
+				vertical_alignment = center
+				fixedSize = yes
+				alwaysTransparent = yes
+			}
+		}
+	}
+
+	containerWindowType = {
+		name = "outliner_controller_window"
+		orientation = upper_right
+		origo = upper_right
+		position = { x = 0 y = 76 }
+		size = { width = 205 height = 72 }
+		clipping = yes
+		background = {
+			name = "bg"
+			alwaysTransparent = yes
+			quadTextureSprite = "GFX_invisible"
+		}
+		containerWindowType = {
+			name = "outliner_toggle_window"
+			orientation = upper_right
+			origo = upper_right
+			position = { x = 0 y = 0 }
+			size = { width = 205 height = 100%% }
+			buttonType = {
+				name = "tabbed_outliner_toggle"
+				position = { x = 99 y = 0 }
+				quadTextureSprite = "GFX_rbg_tol_4k_tabbed"
+				oversound = "mouse_over"
+				shortcut = "o"
+				clicksound = "interface"
+			}
+			buttonType = {
+				name = "observer_outliner_toggle"
+				position = { x = 0 y = 0 }
+				quadTextureSprite = "GFX_rbg_tol_4k_observer"
+				oversound = "mouse_over"
+				clicksound = "interface"
+			}
+		}
+	}
+
+	containerWindowType = {
+		name = "outliner_options_entry_window"
+		size = { width = 612 height = 72 }
+		background = {
+			name = "background"
+			quadTextureSprite = "GFX_ui_button_frame_tile"
+		}
+		background = {
+			name = "background"
+			quadTextureSprite = "GFX_ui_dark"
+		}
+		instantTextBoxType = {
+			name = "title"
+			position = { x = 76 y = 0 }
+			maxWidth = 414
+			maxHeight = 72
+			text = ""
+			font = "font_text_16"
+			format = left
+			vertical_alignment = center
+			alwaysTransparent = yes
+			fixedSize = yes
+		}
+		checkboxType = {
+			name = "disable"
+			quadTextureSprite = "GFX_rbg_tol_4k_radio"
+			position = { x = 5 y = 7 }
+			pdx_tooltip = "OUTLINER_DISABLE_TOOLTIP"
+		}
+		buttonType = {
+			name = "up"
+			orientation = upper_right
+			position = { x = -108 y = 11 }
+			quadTextureSprite = "GFX_rbg_tol_4k_up"
+			pdx_tooltip = "OUTLINER_OPTIONS_SORT_UP_TOOLTIP"
+			clicksound = "increment_click"
+		}
+		buttonType = {
+			name = "down"
+			orientation = upper_right
+			position = { x = -63 y = 11 }
+			quadTextureSprite = "GFX_rbg_tol_4k_down"
+			pdx_tooltip = "OUTLINER_OPTIONS_SORT_DOWN_TOOLTIP"
+			clicksound = "decrement_click"
+		}
+	}
+
+	containerWindowType = {
+		name = "outliner_rearrange_entry_window"
+		size = { width = 688 height = 58 }
+		background = {
+			name = "background"
+			quadTextureSprite = "GFX_tiles_dark_area_cut_8"
+		}
+		buttonType = {
+			name = "background"
+			quadTextureSprite = "GFX_invisible"
+		}
+		instantTextBoxType = {
+			name = "title"
+			position = { x = 11 y = 0 }
+			maxWidth = 459
+			maxHeight = 58
+			text = ""
+			font = "font_text_16"
+			format = left
+			vertical_alignment = center
+			alwaysTransparent = yes
+			fixedSize = yes
+		}
+		buttonType = {
+			name = "bottom"
+			orientation = upper_right
+			position = { x = -52 y = 4 }
+			quadTextureSprite = "GFX_rbg_tol_4k_bottom"
+			pdx_tooltip = "UIO_MOVE_TO_BOTTOM"
+			clicksound = "decrement_click"
+		}
+		buttonType = {
+			name = "top"
+			orientation = upper_right
+			position = { x = -92 y = 4 }
+			quadTextureSprite = "GFX_rbg_tol_4k_top"
+			pdx_tooltip = "UIO_MOVE_TO_TOP"
+			clicksound = "increment_click"
+		}
+		buttonType = {
+			name = "down"
+			orientation = upper_right
+			position = { x = -133 y = 4 }
+			quadTextureSprite = "GFX_rbg_tol_4k_down"
+			pdx_tooltip = "OUTLINER_OPTIONS_SORT_DOWN_TOOLTIP"
+			clicksound = "decrement_click"
+		}
+		buttonType = {
+			name = "up"
+			orientation = upper_right
+			position = { x = -175 y = 4 }
+			quadTextureSprite = "GFX_rbg_tol_4k_up"
+			pdx_tooltip = "OUTLINER_OPTIONS_SORT_UP_TOOLTIP"
+			clicksound = "increment_click"
+		}
+		buttonType = {
+			name = "below_last_moved"
+			orientation = upper_right
+			position = { x = -214 y = 4 }
+			quadTextureSprite = "GFX_rbg_tol_4k_below_last_moved"
+			pdx_tooltip = "OUTLINER_REARRANGE_MOVE_TO_UNDER"
+			clicksound = "increment_click"
 		}
 	}
 }

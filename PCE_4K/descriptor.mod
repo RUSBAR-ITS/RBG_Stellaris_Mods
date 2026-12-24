@@ -1,5 +1,5 @@
 name="Planetary Capacity Extender 4K"
-version="2.0.1"
+version="2.0.2"
 picture="thumbnail.png"
 tags={
     "Utilities"

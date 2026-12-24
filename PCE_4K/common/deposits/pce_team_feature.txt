@@ -1,0 +1,13 @@
+pce_team_feature = {
+	icon = pce_construction_teams
+	is_for_colonizable = yes
+	category = deposit_cat_rare
+	should_swap_deposit_on_terraforming = no
+	potential = { always = no }
+	drop_weight = { weight = 0 }
+
+	triggered_planet_modifier = {
+		planet_building_capacity_add = 1
+		mult = pce_construction_teams
+	}
+}

@@ -2,12 +2,52 @@
 
 ## Contents
 
+- [0.0.7](#007)
+- [0.0.6](#006)
+- [0.0.5](#005)
+- [Proposed numeric field, queue and icon changes](#proposed-numeric-field-queue-and-icon-changes)
 - [0.0.4](#004)
 - [Proposed panel expansion](#proposed-panel-expansion)
 - [0.0.3](#003)
 - [0.0.2](#002)
 - [Proposed GUI fix](#proposed-gui-fix)
 - [0.0.1](#001)
+
+## 0.0.7
+
+20 December 2026
+
+- Fixed clipping of planet class and megastructure icons in the Outliner. Ordinary and arkship colonies now account for 68 × 68 frames in Proper 4K UI. Megastructures use 59 × 67 frames. Both fit inside 40 × 40 while retaining their proportions and runtime selection.
+- Changed three GUI bindings. Row heights, badges, local textures and queues remain unchanged. Updated both descriptors, the guide, the binding list and the Workshop description.
+
+## 0.0.6
+
+20 December 2026
+
+- Updated the [icon artwork](artwork/icons.py) and rebuilt 57 DDS strips containing 311 frames. Ships and stations use shaded fills and bright edges. Status icons have shadows and highlights. Revised planets, designations, construction, armies, badges and buttons.
+- Kept frame dimensions and order, queue layout and runtime sprite selection. The GUI and GFX files are identical to version 0.0.5.
+- Updated the version in both descriptors, the guide and the Steam description.
+
+## 0.0.5
+
+20 December 2026
+
+- Widened the right panel and its observer counterpart to 895 units, or 994 at a scaled width of 6192 and above, following the [approved specification](TZ_POWER_QUEUES_EN.md). Lists span 870 and 969 units. Retained row heights and fonts.
+- Increased power fields to 132 and fleet size and limit fields to 170. Separated names, secondary labels, statuses, army counters and observer statistics.
+- Moved construction icons to the left of progress bars. Allocated 239 units on planets and 235 on starbases. Added seven local bar variants and kept the groups of 6, 20 and 14 indicators.
+- Added 57 original DDS strips containing 311 frames. Main icons measure 40 × 40, corner badges 28 × 28 and levels 1–50 use 28 × 22 frames with 16-pixel digits. Removed four fitting shaders. The game selects dynamic graphics and inline symbols.
+- Retained 37 original templates and provided local versions of four control templates. Updated both descriptors, guide, [binding inventory](VANILLA_CHANGES_EN.md) and Steam description. Added the [builder](../../Instruments/RBG_TOL_4K/README_EN.md).
+- Checked syntax, calculated geometry, text samples, DDS headers and frame boundaries. Rendering, engine substitutions, queues, hover and click behaviour need in-game testing.
+
+## Proposed numeric field, queue and icon changes
+
+20 December 2026
+
+Drafted the [0.0.5 specification](TZ_POWER_QUEUES_EN.md) for a 15% wider panel, power and fleet size fields and icons before construction progress bars. Compared frame and visible artwork dimensions in Stellaris and Proper 4K UI.
+
+After inspecting the yellow house in the planet row, extended the draft to cover textures for all Outliner icons. It includes object and frame switching checks for dynamic icons.
+
+The draft now specifies 40 × 40 for all standalone row icons. Proposed 28 × 28 for corner badges and 28 × 22 for leader levels with digits 16 high. Recalculated queue and field dimensions and added a check for simultaneous badges. Build 0.0.4 is unchanged.
 
 ## 0.0.4
 

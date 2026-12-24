@@ -13,9 +13,10 @@ spriteTypes = {
 		colorTwo = { 1.0 1.0 1.0 }
 		textureFile1 = "gfx/rbg_tol_4k/rbg_tol_4k_fill.dds"
 		textureFile2 = "gfx/rbg_tol_4k/rbg_tol_4k_track.dds"
-		size = { x = 753 y = 34 }
+		size = { x = 870 y = 34 }
 		effectFile = "gfx/FX/progress.shader"
 	}
+
 	corneredTileSpriteType = {
 		name = "GFX_rbg_tol_4k_row_bg_wide"
 		textureFile = "gfx/rbg_tol_4k/rbg_tol_4k_row_wide.dds"
@@ -30,35 +31,547 @@ spriteTypes = {
 		colorTwo = { 1.0 1.0 1.0 }
 		textureFile1 = "gfx/rbg_tol_4k/rbg_tol_4k_fill.dds"
 		textureFile2 = "gfx/rbg_tol_4k/rbg_tol_4k_track.dds"
-		size = { x = 839 y = 34 }
+		size = { x = 969 y = 34 }
+		effectFile = "gfx/FX/progress.shader"
+	}
+
+	progressbarType = {
+		name = "GFX_rbg_tol_4k_construction"
+		color = { 1.0 1.0 1.0 }
+		colorTwo = { 1.0 1.0 1.0 }
+		textureFile1 = "gfx/interface/progressbars/outliner_progress_full.dds"
+		textureFile2 = "gfx/interface/progressbars/outliner_progress_empty.dds"
+		size = { x = 33 y = 14 }
+		effectFile = "gfx/FX/progress.shader"
+	}
+
+	progressbarType = {
+		name = "GFX_rbg_tol_4k_parallel_1"
+		color = { 1.0 1.0 1.0 }
+		colorTwo = { 1.0 1.0 1.0 }
+		textureFile1 = "gfx/interface/progressbars/outliner_progress_full.dds"
+		textureFile2 = "gfx/interface/progressbars/outliner_progress_empty.dds"
+		size = { x = 31 y = 14 }
+		effectFile = "gfx/FX/progress.shader"
+	}
+
+	progressbarType = {
+		name = "GFX_rbg_tol_4k_parallel_2"
+		color = { 1.0 1.0 1.0 }
+		colorTwo = { 1.0 1.0 1.0 }
+		textureFile1 = "gfx/interface/progressbars/outliner_progress_full.dds"
+		textureFile2 = "gfx/interface/progressbars/outliner_progress_empty.dds"
+		size = { x = 15 y = 14 }
+		effectFile = "gfx/FX/progress.shader"
+	}
+
+	progressbarType = {
+		name = "GFX_rbg_tol_4k_parallel_3"
+		color = { 1.0 1.0 1.0 }
+		colorTwo = { 1.0 1.0 1.0 }
+		textureFile1 = "gfx/interface/progressbars/outliner_progress_full.dds"
+		textureFile2 = "gfx/interface/progressbars/outliner_progress_empty.dds"
+		size = { x = 9 y = 14 }
+		effectFile = "gfx/FX/progress.shader"
+	}
+
+	progressbarType = {
+		name = "GFX_rbg_tol_4k_parallel_4"
+		color = { 1.0 1.0 1.0 }
+		colorTwo = { 1.0 1.0 1.0 }
+		textureFile1 = "gfx/interface/progressbars/outliner_progress_full.dds"
+		textureFile2 = "gfx/interface/progressbars/outliner_progress_empty.dds"
+		size = { x = 7 y = 14 }
+		effectFile = "gfx/FX/progress.shader"
+	}
+
+	progressbarType = {
+		name = "GFX_rbg_tol_4k_parallel_5"
+		color = { 1.0 1.0 1.0 }
+		colorTwo = { 1.0 1.0 1.0 }
+		textureFile1 = "gfx/interface/progressbars/outliner_progress_full.dds"
+		textureFile2 = "gfx/interface/progressbars/outliner_progress_empty.dds"
+		size = { x = 5 y = 14 }
+		effectFile = "gfx/FX/progress.shader"
+	}
+
+	progressbarType = {
+		name = "GFX_rbg_tol_4k_parallel_6"
+		color = { 1.0 1.0 1.0 }
+		colorTwo = { 1.0 1.0 1.0 }
+		textureFile1 = "gfx/interface/progressbars/outliner_progress_full.dds"
+		textureFile2 = "gfx/interface/progressbars/outliner_progress_empty.dds"
+		size = { x = 4 y = 14 }
 		effectFile = "gfx/FX/progress.shader"
 	}
 
 	spriteType = {
+		name = "GFX_rbg_tol_4k_status"
+		textureFile = "gfx/rbg_tol_4k/rbg_tol_4k_status.dds"
+		noOfFrames = 11
+	}
+
+	spriteType = {
 		name = "GFX_rbg_tol_4k_station"
-		textureFile = "gfx/interface/icons/starbase_outliner.dds"
+		textureFile = "gfx/rbg_tol_4k/rbg_tol_4k_station.dds"
 		noOfFrames = 16
-		effectFile = "gfx/FX/rbg_tol_4k_station.shader"
+	}
+
+	spriteType = {
+		name = "GFX_rbg_tol_4k_fleet"
+		textureFile = "gfx/rbg_tol_4k/rbg_tol_4k_fleet.dds"
+		noOfFrames = 31
+	}
+
+	spriteType = {
+		name = "GFX_rbg_tol_4k_fleet_status"
+		textureFile = "gfx/rbg_tol_4k/rbg_tol_4k_fleet_status.dds"
+		noOfFrames = 2
+	}
+
+	spriteType = {
+		name = "GFX_rbg_tol_4k_debug"
+		textureFile = "gfx/rbg_tol_4k/rbg_tol_4k_debug.dds"
+		noOfFrames = 4
 	}
 
 	spriteType = {
 		name = "GFX_rbg_tol_4k_army"
-		textureFile = "gfx/interface/planetview/army_icon.dds"
+		textureFile = "gfx/rbg_tol_4k/rbg_tol_4k_army.dds"
 		noOfFrames = 17
-		effectFile = "gfx/FX/rbg_tol_4k_army.shader"
+	}
+
+	spriteType = {
+		name = "GFX_rbg_tol_4k_planet"
+		textureFile = "gfx/rbg_tol_4k/rbg_tol_4k_planet.dds"
+		noOfFrames = 46
+	}
+
+	spriteType = {
+		name = "GFX_rbg_tol_4k_designation"
+		textureFile = "gfx/rbg_tol_4k/rbg_tol_4k_designation.dds"
+		noOfFrames = 50
+	}
+
+	spriteType = {
+		name = "GFX_rbg_tol_4k_direction"
+		textureFile = "gfx/rbg_tol_4k/rbg_tol_4k_direction.dds"
+		noOfFrames = 4
+	}
+
+	spriteType = {
+		name = "GFX_rbg_tol_4k_mission"
+		textureFile = "gfx/rbg_tol_4k/rbg_tol_4k_mission.dds"
+		noOfFrames = 5
+	}
+
+	spriteType = {
+		name = "GFX_rbg_tol_4k_war"
+		textureFile = "gfx/rbg_tol_4k/rbg_tol_4k_war.dds"
+		noOfFrames = 2
+	}
+
+	spriteType = {
+		name = "GFX_rbg_tol_4k_war_state"
+		textureFile = "gfx/rbg_tol_4k/rbg_tol_4k_war_state.dds"
+		noOfFrames = 2
 	}
 
 	spriteType = {
 		name = "GFX_rbg_tol_4k_manage_sector"
-		textureFile = "gfx/interface/buttons/outliner_manage_sectors.dds"
+		textureFile = "gfx/rbg_tol_4k/rbg_tol_4k_manage_sector.dds"
 		noOfFrames = 3
-		effectFile = "gfx/FX/rbg_tol_4k_manage_sector.shader"
+		effectFile = "gfx/FX/buttonstate_onlydisable.shader"
 	}
 
 	spriteType = {
 		name = "GFX_rbg_tol_4k_settings"
-		textureFile = "gfx/interface/buttons/outliner_sector_settings.dds"
+		textureFile = "gfx/rbg_tol_4k/rbg_tol_4k_settings.dds"
 		noOfFrames = 3
-		effectFile = "gfx/FX/rbg_tol_4k_settings.shader"
+		effectFile = "gfx/FX/buttonstate_onlydisable.shader"
+	}
+
+	spriteType = {
+		name = "GFX_rbg_tol_4k_building"
+		textureFile = "gfx/rbg_tol_4k/rbg_tol_4k_building.dds"
+		noOfFrames = 1
+	}
+
+	spriteType = {
+		name = "GFX_rbg_tol_4k_module"
+		textureFile = "gfx/rbg_tol_4k/rbg_tol_4k_module.dds"
+		noOfFrames = 1
+	}
+
+	spriteType = {
+		name = "GFX_rbg_tol_4k_defense"
+		textureFile = "gfx/rbg_tol_4k/rbg_tol_4k_defense.dds"
+		noOfFrames = 1
+	}
+
+	spriteType = {
+		name = "GFX_rbg_tol_4k_upgrade"
+		textureFile = "gfx/rbg_tol_4k/rbg_tol_4k_upgrade.dds"
+		noOfFrames = 1
+	}
+
+	spriteType = {
+		name = "GFX_rbg_tol_4k_yard"
+		textureFile = "gfx/rbg_tol_4k/rbg_tol_4k_yard.dds"
+		noOfFrames = 1
+	}
+
+	spriteType = {
+		name = "GFX_rbg_tol_4k_colony"
+		textureFile = "gfx/rbg_tol_4k/rbg_tol_4k_colony.dds"
+		noOfFrames = 1
+	}
+
+	spriteType = {
+		name = "GFX_rbg_tol_4k_hatchery"
+		textureFile = "gfx/rbg_tol_4k/rbg_tol_4k_hatchery.dds"
+		noOfFrames = 1
+	}
+
+	spriteType = {
+		name = "GFX_rbg_tol_4k_observation"
+		textureFile = "gfx/rbg_tol_4k/rbg_tol_4k_observation.dds"
+		noOfFrames = 1
+	}
+
+	spriteType = {
+		name = "GFX_rbg_tol_4k_support"
+		textureFile = "gfx/rbg_tol_4k/rbg_tol_4k_support.dds"
+		noOfFrames = 1
+	}
+
+	spriteType = {
+		name = "GFX_rbg_tol_4k_invasion_check"
+		textureFile = "gfx/rbg_tol_4k/rbg_tol_4k_invasion_check.dds"
+		noOfFrames = 1
+	}
+
+	spriteType = {
+		name = "GFX_rbg_tol_4k_invasion"
+		textureFile = "gfx/rbg_tol_4k/rbg_tol_4k_invasion.dds"
+		noOfFrames = 1
+	}
+
+	spriteType = {
+		name = "GFX_rbg_tol_4k_occupied"
+		textureFile = "gfx/rbg_tol_4k/rbg_tol_4k_occupied.dds"
+		noOfFrames = 1
+	}
+
+	spriteType = {
+		name = "GFX_rbg_tol_4k_blockade"
+		textureFile = "gfx/rbg_tol_4k/rbg_tol_4k_blockade.dds"
+		noOfFrames = 1
+	}
+
+	spriteType = {
+		name = "GFX_rbg_tol_4k_revolt"
+		textureFile = "gfx/rbg_tol_4k/rbg_tol_4k_revolt.dds"
+		noOfFrames = 1
+	}
+
+	spriteType = {
+		name = "GFX_rbg_tol_4k_shortage"
+		textureFile = "gfx/rbg_tol_4k/rbg_tol_4k_shortage.dds"
+		noOfFrames = 1
+	}
+
+	spriteType = {
+		name = "GFX_rbg_tol_4k_network"
+		textureFile = "gfx/rbg_tol_4k/rbg_tol_4k_network.dds"
+		noOfFrames = 1
+	}
+
+	spriteType = {
+		name = "GFX_rbg_tol_4k_options"
+		textureFile = "gfx/rbg_tol_4k/rbg_tol_4k_options.dds"
+		noOfFrames = 1
+	}
+
+	spriteType = {
+		name = "GFX_rbg_tol_4k_colonies"
+		textureFile = "gfx/rbg_tol_4k/rbg_tol_4k_colonies.dds"
+		noOfFrames = 1
+	}
+
+	spriteType = {
+		name = "GFX_rbg_tol_4k_sector"
+		textureFile = "gfx/rbg_tol_4k/rbg_tol_4k_sector.dds"
+		noOfFrames = 1
+	}
+
+	spriteType = {
+		name = "GFX_rbg_tol_4k_disconnect"
+		textureFile = "gfx/rbg_tol_4k/rbg_tol_4k_disconnect.dds"
+		noOfFrames = 1
+	}
+
+	spriteType = {
+		name = "GFX_rbg_tol_4k_close"
+		textureFile = "gfx/rbg_tol_4k/rbg_tol_4k_close.dds"
+		noOfFrames = 3
+		effectFile = "gfx/FX/buttonstate_onlydisable.shader"
+		animation = {
+			animationmaskfile = "gfx/interface/buttons/close_button_mask.dds"
+			animationtexturefile = "gfx/interface/buttons/close_texture.dds"
+			animationrotation = 180.0
+			animationlooping = yes
+			animationtime = 12.0
+			animationdelay = 0.0
+			animationblendmode = "overlay"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+			animationframes = { 1 2 3 }
+		}
+	}
+
+	spriteType = {
+		name = "GFX_rbg_tol_4k_observer"
+		textureFile = "gfx/rbg_tol_4k/rbg_tol_4k_observer.dds"
+		noOfFrames = 3
+		effectFile = "gfx/FX/buttonstate_onlydisable.shader"
+		animation = {
+			animationmaskfile = "gfx/interface/buttons/outliner_button_mask.dds"
+			animationtexturefile = "gfx/interface/fleet_view/standard_button_texture.dds"
+			animationrotation = 180.0
+			animationlooping = yes
+			animationtime = 12.0
+			animationdelay = 0.0
+			animationblendmode = "overlay"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+			animationframes = { 1 2 3 }
+		}
+	}
+
+	spriteType = {
+		name = "GFX_rbg_tol_4k_tabbed"
+		textureFile = "gfx/rbg_tol_4k/rbg_tol_4k_tabbed.dds"
+		noOfFrames = 3
+		effectFile = "gfx/FX/buttonstate_onlydisable.shader"
+		animation = {
+			animationmaskfile = "gfx/interface/buttons/outliner_button_mask.dds"
+			animationtexturefile = "gfx/interface/fleet_view/standard_button_texture.dds"
+			animationrotation = 180.0
+			animationlooping = yes
+			animationtime = 12.0
+			animationdelay = 0.0
+			animationblendmode = "overlay"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+			animationframes = { 1 2 3 }
+		}
+	}
+
+	spriteType = {
+		name = "GFX_rbg_tol_4k_unobserve"
+		textureFile = "gfx/rbg_tol_4k/rbg_tol_4k_unobserve.dds"
+		noOfFrames = 1
+	}
+
+	spriteType = {
+		name = "GFX_rbg_tol_4k_radio"
+		textureFile = "gfx/rbg_tol_4k/rbg_tol_4k_radio.dds"
+		noOfFrames = 4
+	}
+
+	spriteType = {
+		name = "GFX_rbg_tol_4k_previous"
+		textureFile = "gfx/rbg_tol_4k/rbg_tol_4k_previous.dds"
+		noOfFrames = 1
+	}
+
+	spriteType = {
+		name = "GFX_rbg_tol_4k_next"
+		textureFile = "gfx/rbg_tol_4k/rbg_tol_4k_next.dds"
+		noOfFrames = 1
+	}
+
+	spriteType = {
+		name = "GFX_rbg_tol_4k_tab"
+		textureFile = "gfx/rbg_tol_4k/rbg_tol_4k_tab.dds"
+		noOfFrames = 3
+	}
+
+	spriteType = {
+		name = "GFX_rbg_tol_4k_regular"
+		textureFile = "gfx/rbg_tol_4k/rbg_tol_4k_regular.dds"
+		noOfFrames = 1
+	}
+
+	spriteType = {
+		name = "GFX_rbg_tol_4k_critical"
+		textureFile = "gfx/rbg_tol_4k/rbg_tol_4k_critical.dds"
+		noOfFrames = 1
+	}
+
+	spriteType = {
+		name = "GFX_rbg_tol_4k_middle"
+		textureFile = "gfx/rbg_tol_4k/rbg_tol_4k_middle.dds"
+		noOfFrames = 1
+	}
+
+	spriteType = {
+		name = "GFX_rbg_tol_4k_start"
+		textureFile = "gfx/rbg_tol_4k/rbg_tol_4k_start.dds"
+		noOfFrames = 1
+	}
+
+	spriteType = {
+		name = "GFX_rbg_tol_4k_reorder"
+		textureFile = "gfx/rbg_tol_4k/rbg_tol_4k_reorder.dds"
+		noOfFrames = 3
+		effectFile = "gfx/FX/buttonstate_onlydisable.shader"
+		animation = {
+			animationmaskfile = "gfx/interface/buttons/button_sort_mask.dds"
+			animationtexturefile = "gfx/interface/fleet_view/standard_button_texture.dds"
+			animationrotation = 180.0
+			animationlooping = yes
+			animationtime = 12.0
+			animationdelay = 0.0
+			animationblendmode = "overlay"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+			animationframes = { 1 2 3 }
+		}
+	}
+
+	spriteType = {
+		name = "GFX_rbg_tol_4k_up"
+		textureFile = "gfx/rbg_tol_4k/rbg_tol_4k_up.dds"
+		noOfFrames = 3
+		effectFile = "gfx/FX/buttonstate_onlydisable.shader"
+		animation = {
+			animationmaskfile = "gfx/interface/buttons/button_sort_mask.dds"
+			animationtexturefile = "gfx/interface/fleet_view/standard_button_texture.dds"
+			animationrotation = 180.0
+			animationlooping = yes
+			animationtime = 12.0
+			animationdelay = 0.0
+			animationblendmode = "overlay"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+			animationframes = { 1 2 3 }
+		}
+	}
+
+	spriteType = {
+		name = "GFX_rbg_tol_4k_down"
+		textureFile = "gfx/rbg_tol_4k/rbg_tol_4k_down.dds"
+		noOfFrames = 3
+		effectFile = "gfx/FX/buttonstate_onlydisable.shader"
+		animation = {
+			animationmaskfile = "gfx/interface/buttons/button_sort_mask.dds"
+			animationtexturefile = "gfx/interface/fleet_view/standard_button_texture.dds"
+			animationrotation = 180.0
+			animationlooping = yes
+			animationtime = 12.0
+			animationdelay = 0.0
+			animationblendmode = "overlay"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+			animationframes = { 1 2 3 }
+		}
+	}
+
+	spriteType = {
+		name = "GFX_rbg_tol_4k_top"
+		textureFile = "gfx/rbg_tol_4k/rbg_tol_4k_top.dds"
+		noOfFrames = 3
+		effectFile = "gfx/FX/buttonstate_onlydisable.shader"
+		animation = {
+			animationmaskfile = "gfx/interface/buttons/button_sort_mask.dds"
+			animationtexturefile = "gfx/interface/fleet_view/standard_button_texture.dds"
+			animationrotation = 180.0
+			animationlooping = yes
+			animationtime = 12.0
+			animationdelay = 0.0
+			animationblendmode = "overlay"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+			animationframes = { 1 2 3 }
+		}
+	}
+
+	spriteType = {
+		name = "GFX_rbg_tol_4k_bottom"
+		textureFile = "gfx/rbg_tol_4k/rbg_tol_4k_bottom.dds"
+		noOfFrames = 3
+		effectFile = "gfx/FX/buttonstate_onlydisable.shader"
+		animation = {
+			animationmaskfile = "gfx/interface/buttons/button_sort_mask.dds"
+			animationtexturefile = "gfx/interface/fleet_view/standard_button_texture.dds"
+			animationrotation = 180.0
+			animationlooping = yes
+			animationtime = 12.0
+			animationdelay = 0.0
+			animationblendmode = "overlay"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+			animationframes = { 1 2 3 }
+		}
+	}
+
+	spriteType = {
+		name = "GFX_rbg_tol_4k_below_last_moved"
+		textureFile = "gfx/rbg_tol_4k/rbg_tol_4k_below_last_moved.dds"
+		noOfFrames = 3
+		effectFile = "gfx/FX/buttonstate_onlydisable.shader"
+		animation = {
+			animationmaskfile = "gfx/interface/buttons/button_sort_mask.dds"
+			animationtexturefile = "gfx/interface/fleet_view/standard_button_texture.dds"
+			animationrotation = 180.0
+			animationlooping = yes
+			animationtime = 12.0
+			animationdelay = 0.0
+			animationblendmode = "overlay"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+			animationframes = { 1 2 3 }
+		}
+	}
+
+	spriteType = {
+		name = "GFX_rbg_tol_4k_federation"
+		textureFile = "gfx/rbg_tol_4k/rbg_tol_4k_federation.dds"
+		noOfFrames = 1
+	}
+
+	spriteType = {
+		name = "GFX_rbg_tol_4k_local"
+		textureFile = "gfx/rbg_tol_4k/rbg_tol_4k_local.dds"
+		noOfFrames = 1
+	}
+
+	spriteType = {
+		name = "GFX_rbg_tol_4k_remote"
+		textureFile = "gfx/rbg_tol_4k/rbg_tol_4k_remote.dds"
+		noOfFrames = 1
+	}
+
+	spriteType = {
+		name = "GFX_rbg_tol_4k_backplate"
+		textureFile = "gfx/rbg_tol_4k/rbg_tol_4k_backplate.dds"
+		noOfFrames = 1
+	}
+
+	spriteType = {
+		name = "GFX_rbg_tol_4k_level"
+		textureFile = "gfx/rbg_tol_4k/rbg_tol_4k_level.dds"
+		noOfFrames = 50
 	}
 }

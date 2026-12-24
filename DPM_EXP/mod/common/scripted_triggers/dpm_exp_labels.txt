@@ -1,0 +1,53 @@
+# The caller supplies a design, or a ship whose current design is available.
+dpm_exp_is_platform = {
+	is_scope_type = design
+	is_ship_size = military_station_small
+}
+
+dpm_exp_platform_ship = {
+	is_scope_type = ship
+	exists = design
+	design = { dpm_exp_is_platform = yes }
+}
+
+# Compare design objects directly. A missing target never matches.
+dpm_exp_matches_12 = {
+	exists = event_target:dpm_exp_design_12
+	event_target:dpm_exp_design_12 = { is_scope_type = design }
+	is_same_value = event_target:dpm_exp_design_12
+}
+
+dpm_exp_matches_8 = {
+	exists = event_target:dpm_exp_design_8
+	event_target:dpm_exp_design_8 = { is_scope_type = design }
+	is_same_value = event_target:dpm_exp_design_8
+}
+
+dpm_exp_same_target = {
+	exists = event_target:dpm_exp_design_12
+	event_target:dpm_exp_design_12 = { dpm_exp_matches_8 = yes }
+}
+
+# Country scope after recounting the player's current platform designs.
+dpm_exp_valid_pair = {
+	check_variable = { which = dpm_exp_count_12 value = 1 }
+	check_variable = { which = dpm_exp_count_8 value = 1 }
+	dpm_exp_same_target = no
+}
+
+# Validate the staged objects before either persistent reference is written.
+dpm_exp_ready_to_write = {
+	exists = event_target:dpm_exp_next_12
+	exists = event_target:dpm_exp_next_8
+	event_target:dpm_exp_next_12 = {
+		dpm_exp_is_platform = yes
+		NOT = { is_same_value = event_target:dpm_exp_next_8 }
+	}
+	event_target:dpm_exp_next_8 = { dpm_exp_is_platform = yes }
+}
+
+dpm_exp_write_verified = {
+	dpm_exp_valid_pair = yes
+	event_target:dpm_exp_next_12 = { dpm_exp_matches_12 = yes }
+	event_target:dpm_exp_next_8 = { dpm_exp_matches_8 = yes }
+}

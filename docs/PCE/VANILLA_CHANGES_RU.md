@@ -1,10 +1,11 @@
-# PCE 2.0.0 — ванильные файлы и функции
+# PCE 2.0.2 — ванильные файлы и функции
 
 ## Оглавление
 
 - [Решение и прибавка](#решение-и-прибавка)
 - [Выбор особенности](#выбор-особенности)
 - [События обновления](#события-обновления)
+- [Стройотряды](#стройотряды)
 
 ## Решение и прибавка
 
@@ -20,4 +21,12 @@
 
 Для колонии или её носителя PCE подписывается на `on_planet_class_changed`, `on_terraforming_complete`, `on_decision_enacted`, `on_colony_transfer`, `on_colonized`, `on_zone_complete`, `on_district_demolished`, `on_arkship_encamped`, `on_arkship_mobile`. После внешнего преобразования повторная проверка на следующий игровой день учитывает ванильную очистку депозитов. [Игровые обработчики](E:/SteamLibrary/steamapps/common/Stellaris/common/on_actions/00_on_actions.txt)
 
-Для державы используются `on_post_government_changed`, `on_modification_completion`, `on_policy_changed`. Обновляются только её колонии с положительным индексом. Дополнительная ежедневная проверка связана с конкретным установленным экземпляром PCE и учитывает сюжетные флаги, в том числе окончание круиза. После снятия прибавки дальнейшие проверки этого экземпляра прекращаются.
+Для державы используются `on_post_government_changed`, `on_modification_completion`, `on_policy_changed`. Обновляются только её колонии с положительным индексом. Дополнительная ежедневная проверка связана с конкретным депозитом районов PCE и учитывает сюжетные флаги, в том числе окончание круиза. После снятия прибавки дальнейшие проверки этого экземпляра прекращаются.
+
+## Стройотряды
+
+[Особенность стройотрядов](../../PCE/common/deposits/pce_team_feature.txt) использует модификатор колонии `planet_building_capacity_add` с множителем `pce_construction_teams`. В игре этот модификатор есть у [модулей ковчега](E:/SteamLibrary/steamapps/common/Stellaris/common/starbase_modules/00_arkship_utility_modules.txt). Подпись `MOD_PLANET_BUILDING_CAPACITY_ADD` берётся из локализации игры.
+
+[События](../../PCE/events/pce_team_events.txt) `pce.4`–`pce.6` используют штатное окно и собственную панораму. При `on_planet_class_changed`, `on_terraforming_complete`, `on_decision_enacted`, `on_arkship_encamped` и `on_arkship_mobile` события `pce.14` и `pce.15` проверяют особенность сразу и через день. При `on_colony_transfer`, `on_colony_ownerless` и `on_colony_destroyed` событие `pce.16` удаляет отряды независимо от индекса районов. Оккупация без смены владельца этот обработчик не вызывает. [Подписки PCE](../../PCE/common/on_actions/pce_on_actions.txt) · [Ванильный обработчик передачи](E:/SteamLibrary/steamapps/common/Stellaris/events/on_action_events_1.txt)
+
+Мод не переопределяет ванильные файлы и не управляет заказами в очереди.

@@ -1,0 +1,23 @@
+# FROM is the player. The selected station is never used as the design owner.
+dpm_exp_open_labels = {
+	potential = { from = { is_ai = no } }
+	allow = {
+		from = { is_ai = no }
+		switch = {
+			trigger = is_scope_type
+			starbase = { is_owned_by = from }
+			ship = { is_owned_by = from }
+			fleet = { is_owned_by = from }
+			country = { is_same_value = from }
+			default = { always = no }
+		}
+	}
+	effect = {
+		hidden_effect = {
+			from = {
+				set_variable = { which = dpm_exp_result value = 0 }
+				country_event = { id = dpm_exp.1 }
+			}
+		}
+	}
+}

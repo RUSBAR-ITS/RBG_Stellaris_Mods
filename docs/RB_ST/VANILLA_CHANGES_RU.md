@@ -20,7 +20,7 @@
 
 ## Секции кораблей и станций
 
-Версия 2.0.1 для Stellaris 4.6.2 (`v4.6.*`). [English version](VANILLA_CHANGES_EN.md)
+Версия 2.0.3 для Stellaris 4.6.2 (`v4.6.*`). [English version](VANILLA_CHANGES_EN.md)
 
 Мод добавляет 43 секции с префиксом `RB_ST_` к 13 штатным типам. Ванильные секции остаются доступны. Позиции сверены с файлами `00_ship_sizes.txt`, `00_starbases.txt`, `01_colossi.txt`, `18_juggernauts.txt` и `00_space_citadel.txt` в `common/ship_sizes/`.
 
@@ -56,11 +56,15 @@
 
 ## Штатные корпуса и компоненты
 
-В 2.0.1 мод использует штатные размеры из `common/ship_sizes/00_ship_sizes.txt` и `common/scripted_variables/03_scripted_variables_ships.txt`. Значения `size_multiplier` для корвета, фрегата и эсминца равны 5, 8 и 10. Боевые компьютеры и маскировка используют `common/component_templates/00_utilities_roles.txt` и `common/component_templates/00_utilities_aux_first_contact.txt`. Собственных копий оснащения, реакторов или цепочек улучшения цитаделей в поставке нет. Строительство и военные цели обрабатывает игра.
+В 2.0.3 мод использует штатные размеры из `common/ship_sizes/00_ship_sizes.txt` и `common/scripted_variables/03_scripted_variables_ships.txt`. Значения `size_multiplier` для корвета, фрегата и эсминца равны 5, 8 и 10. Боевые компьютеры и маскировка используют `common/component_templates/00_utilities_roles.txt` и `common/component_templates/00_utilities_aux_first_contact.txt`. Собственных копий оснащения, реакторов или цепочек улучшения цитаделей в поставке нет. Строительство и военные цели обрабатывает игра.
 
 ## Конструктор и загрузка
 
-[Конструктор](../../RB_ST/mod/interface/ship_designer.gui) заменяет `interface/ship_designer.gui`. Основа — Proper 4K UI 0.1. При ширине 3840 значение `section_entries_per_row` равно 4. Счётчики при ширине строки 1944, 2610 и 3249 равны 3, 4 и 5. Список проектов, обязательные компоненты и 3D-вид сохраняют разметку зависимости.
+[Конструктор](../../RB_ST/mod/interface/ship_designer.gui) заменяет `interface/ship_designer.gui`. Основа — Proper 4K UI 0.1. При ширине 3840 значение `section_entries_per_row` равно 4. Счётчики при ширине строки 1944, 2610 и 3249 равны 3, 4 и 5. Обязательные компоненты и основной 3D-вид сохраняют разметку зависимости.
+
+В нижней ленте при ширине интерфейса от 3456 пикселей размер `ship_design_entry` составляет 360 × 200 пикселей. Ширина поля названия — 297 пикселей, миниатюры — 356, рамки — 378, области нажатия — 364. Размеры самой ленты и её прокрутка сохранены. [Размеры карточки](TZ_DESIGN_CARDS_RU.md#размеры-карточки)
+
+[Настройка ширины имени](../../RB_ST/mod/unchecked_defines/rb_st_ship_name_width.txt) переопределяет `NInterface.SHIP_NAME_CAP_LENGTH` из `unchecked_defines/00_interface.txt`. Игра и Proper 4K UI задают 175, RB_ST задаёт 297. Значение действует на всех разрешениях. RB_ST сохраняет `SHIP_NAME_SIZE_MAX` без изменений. Влияние на ввод имени проекта и переименование флота требует [проверки в игре](TZ_DESIGN_NAME_INPUT_RU.md#проверка).
 
 В `sections` блок смещён вправо на 120 пикселей. Ширина `section_instance_entry` равна 530. Сетки `weapon_slots` и `utility_slots` используют `min_component_slots` 11 × 11, шаг 44 и обходятся без прокрутки. Скрыты две декоративные подложки на пять столбцов. Общий `component_slot` имеет размер 42 × 42 и масштаб слоёв 0,40. Это затрагивает штатные секции и фауну. Шаг отдельных сеток фауны сохранён.
 

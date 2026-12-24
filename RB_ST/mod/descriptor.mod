@@ -1,5 +1,5 @@
 name="Soviet Technologies"
-version="2.0.1"
+version="2.0.3"
 picture="thumbnail.png"
 tags={
 	"Spaceships"

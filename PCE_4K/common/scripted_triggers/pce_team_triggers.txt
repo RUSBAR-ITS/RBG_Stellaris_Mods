@@ -1,0 +1,15 @@
+pce_has_teams = {
+	is_variable_set = pce_construction_teams
+	check_variable = { which = pce_construction_teams value > 0 }
+}
+
+pce_team_amount_available = {
+	pce_valid_session = yes
+	OR = {
+		always = $INCREASE$
+		AND = {
+			pce_has_teams = yes
+			check_variable = { which = pce_construction_teams value >= $AMOUNT$ }
+		}
+	}
+}

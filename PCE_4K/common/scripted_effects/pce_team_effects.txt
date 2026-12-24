@@ -1,0 +1,35 @@
+pce_remove_team_feature = {
+	every_deposit = {
+		limit = { is_deposit_type = pce_team_feature }
+		remove_deposit = yes
+	}
+}
+
+pce_clear_teams = {
+	clear_variable = pce_construction_teams
+	pce_remove_team_feature = yes
+}
+
+pce_sync_team_feature = {
+	if = {
+		limit = { pce_has_teams = yes }
+		if = {
+			limit = { count_deposit = { limit = { is_deposit_type = pce_team_feature } count > 1 } }
+			pce_remove_team_feature = yes
+		}
+		if = {
+			limit = { NOT = { has_deposit = pce_team_feature } }
+			add_deposit = pce_team_feature
+		}
+	}
+	else = { pce_clear_teams = yes }
+}
+
+# Recheck the live count and operator before applying a previously displayed option.
+pce_change_teams = {
+	if = {
+		limit = { pce_team_amount_available = { INCREASE = $INCREASE$ AMOUNT = $AMOUNT$ } }
+		set_variable = { which = pce_construction_teams value = value:pce_team_$OP$_result|AMOUNT|$AMOUNT$| }
+		pce_sync_team_feature = yes
+	}
+}

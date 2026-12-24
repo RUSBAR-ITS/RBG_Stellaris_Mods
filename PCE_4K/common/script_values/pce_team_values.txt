@@ -1,0 +1,19 @@
+pce_team_count = {
+	base = 0
+	modifier = {
+		is_variable_set = pce_construction_teams
+		add = pce_construction_teams
+	}
+}
+
+pce_team_add_result = {
+	base = 0
+	add = value:pce_team_count
+	add = $AMOUNT$
+}
+
+pce_team_remove_result = {
+	base = 0
+	add = value:pce_team_count
+	subtract = $AMOUNT$
+}

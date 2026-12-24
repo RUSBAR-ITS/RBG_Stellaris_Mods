@@ -1,0 +1,105 @@
+namespace = pce
+
+carrier_event = {
+	id = pce.4
+	title = pce_teams_title
+	desc = pce_teams_desc
+	picture = GFX_evt_pce_team_assembly
+	show_sound = event_administrative_work
+	is_triggered_only = yes
+	trigger = { pce_valid_session = yes }
+	immediate = { pce_sync_team_feature = yes }
+
+	option = {
+		name = pce_recruit_teams
+		hidden_effect = {
+			if = { limit = { pce_valid_session = yes } carrier_event = { id = pce.5 } }
+		}
+	}
+	option = {
+		name = pce_disband_teams
+		trigger = { pce_has_teams = yes }
+		hidden_effect = {
+			if = { limit = { pce_valid_session = yes pce_has_teams = yes } carrier_event = { id = pce.6 } }
+		}
+	}
+	option = {
+		name = BACK
+		hidden_effect = {
+			if = { limit = { pce_valid_session = yes } carrier_event = { id = pce.1 } }
+		}
+	}
+	option = { name = EXIT }
+}
+
+carrier_event = {
+	id = pce.5
+	title = pce_recruit_teams
+	desc = pce_teams_desc
+	picture = GFX_evt_pce_team_assembly
+	show_sound = event_administrative_work
+	is_triggered_only = yes
+	trigger = { pce_valid_session = yes }
+
+	inline_script = { script = pce/amounts OPTION = team_amount_option OP = add INCREASE = yes SCREEN = pce.5 }
+	option = {
+		name = BACK
+		hidden_effect = {
+			if = { limit = { pce_valid_session = yes } carrier_event = { id = pce.4 } }
+		}
+	}
+	option = { name = EXIT }
+}
+
+carrier_event = {
+	id = pce.6
+	title = pce_disband_teams
+	desc = pce_teams_desc
+	picture = GFX_evt_pce_team_assembly
+	show_sound = event_administrative_work
+	is_triggered_only = yes
+	trigger = { pce_valid_session = yes pce_has_teams = yes }
+
+	inline_script = { script = pce/amounts OPTION = team_amount_option OP = remove INCREASE = no SCREEN = pce.6 }
+	option = {
+		name = BACK
+		hidden_effect = {
+			if = { limit = { pce_valid_session = yes } carrier_event = { id = pce.4 } }
+		}
+	}
+	option = { name = EXIT }
+}
+
+# Some transformations clear deposits after the on-action has fired.
+carrier_event = {
+	id = pce.14
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = { pce_has_teams = yes exists = colony exists = owner }
+	immediate = {
+		pce_sync_team_feature = yes
+		carrier_event = { id = pce.15 days = 1 }
+	}
+}
+
+carrier_event = {
+	id = pce.15
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = { pce_has_teams = yes exists = colony exists = owner }
+	immediate = { pce_sync_team_feature = yes }
+}
+
+# Ownership changes can leave the carrier without a colony or a human owner.
+carrier_event = {
+	id = pce.16
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = {
+		OR = {
+			is_variable_set = pce_construction_teams
+			has_deposit = pce_team_feature
+		}
+	}
+	immediate = { pce_clear_teams = yes }
+}

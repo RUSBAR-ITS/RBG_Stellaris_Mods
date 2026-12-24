@@ -25,6 +25,12 @@ carrier_event = {
 			if = { limit = { pce_valid_session = yes } carrier_event = { id = pce.3 } }
 		}
 	}
+	option = {
+		name = pce_teams_title
+		hidden_effect = {
+			if = { limit = { pce_valid_session = yes } carrier_event = { id = pce.4 } }
+		}
+	}
 	option = { name = EXIT }
 }
 
@@ -40,7 +46,7 @@ carrier_event = {
 		if = { limit = { pce_has_capacity = yes } pce_reconcile_features = yes }
 	}
 
-	inline_script = { script = pce/amounts OP = add INCREASE = yes SCREEN = pce.2 }
+	inline_script = { script = pce/amounts OPTION = amount_option OP = add INCREASE = yes SCREEN = pce.2 }
 	option = {
 		name = BACK
 		hidden_effect = {
@@ -62,7 +68,7 @@ carrier_event = {
 		if = { limit = { pce_has_capacity = yes } pce_reconcile_features = yes }
 	}
 
-	inline_script = { script = pce/amounts OP = remove INCREASE = no SCREEN = pce.3 }
+	inline_script = { script = pce/amounts OPTION = amount_option OP = remove INCREASE = no SCREEN = pce.3 }
 	option = {
 		name = pce_remove_all
 		trigger = { pce_valid_session = yes pce_has_capacity = yes }

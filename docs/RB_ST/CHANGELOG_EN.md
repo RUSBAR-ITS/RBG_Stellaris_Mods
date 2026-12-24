@@ -2,6 +2,8 @@
 
 ## Contents
 
+- [Version 2.0.3](#version-203)
+- [Version 2.0.2](#version-202)
 - [Version 2.0.1](#version-201)
 - [Version 2.0.0](#version-200)
 - [Version 1.0.4](#version-104)
@@ -22,6 +24,22 @@
 - [Version 0.0.3](#version-003)
 - [Version 0.0.2](#version-002)
 - [Version 0.0.1](#version-001)
+
+## Version 2.0.3
+
+18 December 2026. [Design name input](TZ_DESIGN_NAME_INPUT_EN.md).
+
+- Raised `NInterface.SHIP_NAME_CAP_LENGTH` from 175 to 297 to match the design card label width. This setting applies at every resolution. Preserved the designer layout, fonts and `SHIP_NAME_SIZE_MAX`.
+- Updated the version in both descriptors and the [Steam description](WORKSHOP_DESCRIPTION_EN.txt). Added the name width setting to the [affected element inventory](VANILLA_CHANGES_EN.md#designer-and-load-order).
+- Verified the single override in the new file. All 25 existing files other than the descriptor match 2.0.2 by SHA-256. Russian font measurements place all 29 names within 297 pixels. Name entry, saving, reopening designs and fleet renaming still need [in-game verification](TZ_DESIGN_NAME_INPUT_EN.md#verification).
+
+## Version 2.0.2
+
+18 December 2026. [Ship design cards](TZ_DESIGN_CARDS_EN.md).
+
+- At UI widths of 3456 pixels and above, each design card in the bottom strip measures 360 × 200 pixels. Widened the name field to 297 pixels and expanded the ship preview, selection frame and click area with the card. Preserved the font and the 16-pixel gap before the delete button.
+- Updated both descriptors, the [Steam description](WORKSHOP_DESCRIPTION_EN.txt) and the [affected element inventory](VANILLA_CHANGES_EN.md#designer-and-load-order).
+- Checked 18 width and height combinations. Russian font measurements show that all [29 design names](../game_docs/FLEET_TYPES_RU.md) fit on one line. The layout outside the card matches 2.0.1 byte for byte. SHA-256 hashes match for the other 24 files in the package. [In-game verification](TZ_DESIGN_CARDS_EN.md#checks) remains with the player.
 
 ## Version 2.0.1
 
