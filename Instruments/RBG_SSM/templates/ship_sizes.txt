@@ -1,0 +1,36 @@
+rbg_ssm_template_@ID@ = {
+	class = shipclass_military_station
+	construction_type = starbase_defenses
+	entity = "ion_cannon_entity"
+	icon = ship_size_military_station
+	map_counter_icon = ship_counter_4
+	ship_class_icon_frame = 71
+	section_slots = { "ship" = { locator = "part1" } }
+	required_component_set = "power_core"
+	required_component_set = "sensor_components"
+	required_component_set = "combat_computers"
+	is_space_station = yes
+	is_designable = no
+	enable_default_design = no
+	available_to_everyone = yes
+	auto_upgrade = no
+	takes_name_from_ship_design = yes
+	uses_name_prefix = no
+	components_add_to_cost = no
+	size_multiplier = 1
+	fleet_slot_size = 1
+	combat_size_multiplier = 1
+	max_hitpoints = 1
+	num_target_locators = 0
+	base_buildtime = @DAYS@
+	resources = {
+		category = @CATEGORY@
+		cost = { alloys = 0 }
+	}
+	potential_construction = {
+		rbg_ssm_4k_visible = { SLOT = @SLOT@ HULL = rbg_ssm_template_@ID@ }
+	}
+	possible_construction = {
+		@PURCHASE@ = { SLOT = @SLOT@ }
+	}
+}

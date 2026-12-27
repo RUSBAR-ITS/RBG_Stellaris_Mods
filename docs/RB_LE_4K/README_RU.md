@@ -9,7 +9,7 @@
 
 ## Установка
 
-Версия **1.1.0** для Stellaris `v4.6.*`. Установите масштаб интерфейса **100% (1.0)**. Целевые разрешения — 3840 × 2160 и 3840 × 2400. В плейсете включите эту версию и отключите [обычную версию 1.1.0](https://steamcommunity.com/sharedfiles/filedetails/?id=3852124885). Обе используют одни игровые идентификаторы. Порядок загрузки
+Версия **1.1.1** для Stellaris `v4.6.*`. Установите масштаб интерфейса **100% (1.0)**. Целевые разрешения — 3840 × 2160 и 3840 × 2400. В плейсете включите эту версию и отключите [обычную версию 1.1.1](https://steamcommunity.com/sharedfiles/filedetails/?id=3852124885). Обе используют одни игровые идентификаторы. Порядок загрузки
 
 1. [UI Overhaul Dynamic](https://steamcommunity.com/sharedfiles/filedetails/?id=1623423360)
 2. [UI Overhaul Dynamic - Improved Text](https://steamcommunity.com/sharedfiles/filedetails/?id=2830996776)

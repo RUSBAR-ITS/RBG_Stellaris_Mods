@@ -1,0 +1,41 @@
+# Use the same starbase sizes as the editor, excluding outposts.
+rbg_ssm_4k_station = {
+	optimize_memory
+	is_scope_type = starbase
+	exists = owner
+	owner = { is_ai = no is_multiplayer = no }
+	OR = {
+		has_starbase_size = starbase_starport
+		has_starbase_size = starbase_starhold
+		has_starbase_size = starbase_starfortress
+		has_starbase_size = starbase_citadel
+	}
+}
+
+# Starbase scope. Only the owner's saved checkbox controls the list.
+rbg_ssm_4k_visible = {
+	optimize_memory
+	rbg_ssm_4k_station = yes
+	owner = {
+		is_variable_set = rbg_ssm_s$SLOT$_show
+		count_owned_design = {
+			count = 1
+			limit = { is_ship_size = $HULL$ }
+		}
+	}
+}
+
+# A completed platform already uses capacity.
+rbg_ssm_4k_common_purchase = {
+	optimize_memory
+	if = {
+		limit = { rbg_ssm_4k_nonempty_row = { SLOT = $SLOT$ } }
+		custom_tooltip_success = { text = rbg_ssm_4k_warning always = yes }
+	}
+	rbg_ssm_4k_requirements = { SLOT = $SLOT$ }
+	custom_tooltip = {
+		fail_text = rbg_ssm_4k_full
+		success_text = none
+		used_defense_platform_capacity_percent < 1
+	}
+}

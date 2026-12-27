@@ -11,6 +11,7 @@ rb_le_each_member = {
 }
 
 rb_le_count_member = {
+	optimize_memory
 	root = { change_variable = { which = rb_le_pages value = 1 } }
 }
 
@@ -42,6 +43,7 @@ rb_le_prepare_page = {
 # Save the actual leader in each visible slot for the event chain. Labels and
 # clicks use the same target even if the leader list changes while displayed.
 rb_le_bind_member = {
+	optimize_memory
 	root = { change_variable = { which = rb_le_cursor value = 1 } }
 	if = {
 		limit = {

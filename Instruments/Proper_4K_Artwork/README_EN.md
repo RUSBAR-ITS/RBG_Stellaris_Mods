@@ -8,7 +8,7 @@
 
 ## Inputs
 
-[build.py](build.py) prepares separate editions of [PDE 2.2.1](../../docs/PDE_4K/TZ_EN.md), [PCE 2.0.2](../../docs/PCE/TZ_CONSTRUCTION_TEAMS_EN.md) and [RB_LE 1.1.0](../../docs/RB_LE_4K/TZ_EN.md). The regular release supplies the file inventory. Original PNGs live in `docs/<project>/artwork/`. The 4K cover lives in `docs/<project>_4K/artwork/workshop_cover.png`. When changing versions, compare the approved choices in each specification with `ORIGINALS` and update the source inventory.
+[build.py](build.py) prepares separate editions of [PDE 2.2.1](../../docs/PDE_4K/TZ_EN.md), [PCE 2.0.2](../../docs/PCE/TZ_CONSTRUCTION_TEAMS_EN.md) and [RB_LE 1.1.1](../../docs/RB_LE_4K/TZ_EN.md). The regular release supplies the file inventory. Original PNGs live in `docs/<project>/artwork/`. The 4K cover lives in `docs/<project>_4K/artwork/workshop_cover.png`. When changing versions, compare the approved choices in each specification with `ORIGINALS` and update the source inventory.
 
 PCE 2.0.2 uses the original [Construction Teams Assemble](../../docs/PCE/artwork/interface/pce_team_assembly.png) and [Construction Teams](../../docs/PCE/artwork/deposits/pce_construction_teams.png) artwork. The builder resolves the panorama through `pce_team_assembly` in `ORIGINALS` and matches the icon by DDS basename under `deposits/`. The [original PCE 4K specification](../../docs/PCE_4K/TZ_EN.md) lists the other artwork choices.
 
@@ -25,7 +25,7 @@ python -B Instruments/Proper_4K_Artwork/build.py PCE --work TMP/PCE_4K/candidate
 python -B Instruments/Proper_4K_Artwork/build.py RB_LE --traits TMP/RB_LE_4K/traits/candidate --work TMP/RB_LE_4K/candidate
 ```
 
-The builder takes only the 43 × 43 icons from the RB_LE candidate. For Leader Editor 4K 1.1.0 it copies the [three portrait rooms](../../docs/RB_LE_4K/TZ_PORTRAIT_ROOMS_EN.md) byte for byte from `RB_LE/mod/gfx/portraits/city_sets/`. Proper 4K UI scales the room with the leader. Gameplay definitions, localisation and sprite bindings come from the regular edition.
+The builder takes only the 43 × 43 icons from the RB_LE candidate. For Leader Editor 4K 1.1.1 it copies the [three portrait rooms](../../docs/RB_LE_4K/TZ_PORTRAIT_ROOMS_EN.md) byte for byte from `RB_LE/mod/gfx/portraits/city_sets/`. Proper 4K UI scales the room with the leader. Gameplay definitions, localisation and sprite bindings come from the regular edition.
 
 ## Checks
 

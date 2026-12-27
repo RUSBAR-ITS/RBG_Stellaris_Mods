@@ -1,0 +1,63 @@
+{
+  "game": "E:/SteamLibrary/steamapps/common/Stellaris",
+  "window": "interface/starbase_view.gui",
+  "ess_4k": {
+    "source": "RBG_ESS_4K/mod/interface/zz_rbg_ess_4k_starbase_view.gui",
+    "output": "interface/zz_rbg_ssm_4k_starbase_view.gui",
+    "scale": 1.8,
+    "fonts": {
+      "cg_16b": "font_text_16",
+      "malgun_goth_24": "font_header_20",
+      "font_text_14": "font_text_14"
+    }
+  },
+  "proper_4k": "E:/SteamLibrary/steamapps/workshop/content/281990/3846408463",
+  "platform": {
+    "folders": ["scripted_variables", "component_slot_templates", "component_templates", "section_templates", "technology"],
+    "hulls": "common/ship_sizes/00_ship_sizes.txt",
+    "cannon_hull": "common/ship_sizes/00_starbases.txt",
+    "weapons": "common/component_templates/weapon_components.csv",
+    "defaults": ["LARGE_SCOUT_HANGAR_1", "SENSOR_1", "COMBAT_COMPUTER_PLATFORM_DEFAULT"],
+    "rounding": {"alloys": 50, "exotic_gases": 5, "volatile_motes": 5, "rare_crystals": 5, "minor_artifacts": 1, "sr_dark_matter": 1, "sr_zro": 1, "nanites": 1, "sr_living_metal": 1, "minerals": 100}
+  },
+  "sprites": "interface/icons.gfx",
+  "defense": {
+    "sizes": ["common/ship_sizes/00_starbases.txt", "common/ship_sizes/00_ship_sizes.txt"],
+    "additional": {
+      "ring": {
+        "levels": "common/starbase_levels/02_orbital_ring_levels.txt",
+        "sizes": "common/ship_sizes/00_orbital_rings.txt",
+        "prefix": "orbital_ring_tier_",
+        "cannon_from": 3
+      },
+      "deep": {
+        "levels": "common/starbase_levels/04_space_citadel_levels.txt",
+        "sizes": "common/ship_sizes/00_space_citadel.txt",
+        "prefix": "starbase_deep_space_citadel_",
+        "cannon_from": 1
+      }
+    },
+    "variables": "common/scripted_variables/03_scripted_variables_ships.txt",
+    "levels": ["starbase_outpost", "starbase_starport", "starbase_starhold", "starbase_starfortress", "starbase_citadel"]
+  },
+  "equipment": {
+    "groups": ["starbase", "orbital_ring", "waystation", "arkship"],
+    "folders": ["starbase_modules", "starbase_buildings", "economic_categories", "scripted_variables"],
+    "resources": ["alloys", "minor_artifacts", "sr_zro", "rare_crystals", "sr_dark_matter", "exotic_gases"],
+    "ring_resources": ["influence", "volatile_motes"],
+    "shared_without_type": ["reloading_bay", "immigration_bureau"],
+    "ring_level_review": ["dragon_hatchery", "ice_mining_station", "offspring_outlook", "mercenary_garrison"],
+    "inline": "common/inline_scripts",
+    "station_finish": ["orbital_ring_shipyard", "orbital_ring_beastport", "ring_aura_emitter"],
+    "allowed_finish": [
+      "shipyard", "aura_emitter", "beastport", "cordyceptic_reanimation_facility",
+      "nanite_harvester", "shroud_beacon", "storm_attraction_computer", "storm_repelling_computer",
+      "voidlure_crystalline_entity", "voidlure_cutholoid", "voidlure_space_amoeba",
+      "voidlure_tiyanki", "voidlure_voidworm", "zroni_storm_caster"
+    ]
+  },
+  "catalog": {
+    "common/starbase_modules/00_starbase_modules.txt": ["shipyard", "anchorage", "trading_hub"],
+    "common/starbase_buildings/00_starbase_buildings.txt": ["fleet_academy", "crew_quarters", "hydroponics_bay"]
+  }
+}

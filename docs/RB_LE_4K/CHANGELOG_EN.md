@@ -2,10 +2,17 @@
 
 ## Contents
 
+- [Version 1.1.1](#version-111)
 - [Version 1.1.0](#version-110)
 - [Version 0.0.2](#version-002)
 - [Version 0.0.1](#version-001)
 - [Verification](#verification)
+
+## Version 1.1.1
+
+- Enabled shared storage with `optimize_memory` for 115 parameterless effects and 1,545 parameterless triggers. This covers repeated checks and actions in trait, occupation, portrait and dossier menus. [Specification and memory measurements](../RB_LE/TZ_MEMORY_EN.md)
+- Rebuilt the 4K edition from regular 1.1.1. Preserved UI dependencies and 43 × 43 trait icons. Updated descriptors, guide and local Workshop description.
+- The repeat build matched byte for byte. Only directives in 21 files and the version number changed in the package compared with 1.1.0. Checks covered 793 grant options, 797 removals, 101 occupations and 31,494 preview variants. Actual memory usage requires in-game measurement.
 
 ## Version 1.1.0
 

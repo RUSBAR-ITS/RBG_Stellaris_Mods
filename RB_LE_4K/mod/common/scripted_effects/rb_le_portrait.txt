@@ -85,6 +85,7 @@ rb_le_paint_portrait = {
 }
 
 rb_le_accept_portrait = {
+	optimize_memory
 	if = {
 		limit = { rb_le_has_preview = yes }
 		set_country_flag = rb_le_commit_preview
@@ -98,6 +99,7 @@ rb_le_accept_portrait = {
 }
 
 rb_le_close_portrait = {
+	optimize_memory
 	remove_country_flag = rb_le_commit_preview
 	remove_country_flag = rb_le_check_written
 	remove_country_flag = rb_le_preview_ready

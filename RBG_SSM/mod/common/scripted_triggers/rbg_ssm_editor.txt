@@ -1,0 +1,43 @@
+# The command tab may supply the station itself, its fleet, ship or system.
+rbg_ssm_own_base = {
+	exists = owner
+	owner = { is_same_value = from is_ai = no is_multiplayer = no }
+	OR = {
+		has_starbase_size = starbase_outpost
+		has_starbase_size = starbase_starport
+		has_starbase_size = starbase_starhold
+		has_starbase_size = starbase_starfortress
+		has_starbase_size = starbase_citadel
+	}
+}
+
+rbg_ssm_target = {
+	OR = {
+		AND = { is_scope_type = starbase rbg_ssm_own_base = yes }
+		AND = {
+			OR = { is_scope_type = fleet is_scope_type = ship is_scope_type = galactic_object }
+			exists = starbase
+			starbase = { rbg_ssm_own_base = yes }
+		}
+	}
+}
+
+# Country scope.
+rbg_ssm_editable = {
+	has_country_flag = rbg_ssm_open
+	NOT = { is_variable_set = rbg_ssm_pending }
+}
+
+rbg_ssm_typing = {
+	rbg_ssm_editable = yes
+	has_country_flag = rbg_ssm_keyboard
+}
+
+rbg_ssm_catalog = {
+	rbg_ssm_editable = yes
+	NOT = { has_country_flag = rbg_ssm_keyboard }
+}
+
+rbg_ssm_room = {
+	check_variable = { which = rbg_ssm_d_n value < 100 }
+}

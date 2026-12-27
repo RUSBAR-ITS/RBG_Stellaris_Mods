@@ -1,5 +1,6 @@
 # Country scope. Keep the display snapshot on the register owner.
 rb_le_prepare_dossier = {
+	optimize_memory
 	set_variable = { which = rb_le_base_level value = event_target:rb_le_selected_leader.trigger:has_base_skill }
 	set_variable = { which = rb_le_effective_level value = event_target:rb_le_selected_leader.trigger:has_total_skill }
 	set_variable = { which = rb_le_current_xp value = event_target:rb_le_selected_leader.trigger:has_experience }

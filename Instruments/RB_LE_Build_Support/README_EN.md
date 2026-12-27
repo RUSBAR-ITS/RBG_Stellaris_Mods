@@ -58,6 +58,11 @@ The full build verifies catalogues, navigation, game references and package asse
 
 ```powershell
 python -B Instruments/RB_LE_Build_Support/tests/test_review.py
+python -B Instruments/RB_LE_Build_Support/check_memory.py --mod TMP/RB_LE/patch/candidate
 ```
+
+The [memory check](check_memory.py) compares `optimize_memory` coverage with repeated parameterless effects and triggers. It checks directive placement and follows calls selected by `SCAN`, `MATCH` and `ACTION`. For 4K, pass the assembled mod directory. [Specification and measurement procedure](../../docs/RB_LE/TZ_MEMORY_EN.md)
+
+The entry points are decisions, events and scripted localisation. After expanding `inline_script`, the tool counts editor `Assignment` nodes with all calls expanded and with each marked definition stored once. Nested calls count within their parent. Vanilla functions remain opaque. This estimates script volume. Process memory and graphics costs require separate in-game measurements.
 
 In game, verify humanoid and non-humanoid appearance changes and persistence, both elf outfits, the volcanic colony occupation route, and trait addition and removal with tooltips.

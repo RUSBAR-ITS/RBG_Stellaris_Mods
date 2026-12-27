@@ -43,6 +43,7 @@ rb_le_bind_job_slot = {
 }
 
 rb_le_clear_job_slots = {
+	optimize_memory
 	clear_variable = rb_le_job_slot_1
 	clear_variable = rb_le_job_slot_2
 	clear_variable = rb_le_job_slot_3
@@ -56,12 +57,14 @@ rb_le_clear_job_slots = {
 }
 
 rb_le_clear_job_page = {
+	optimize_memory
 	rb_le_clear_job_slots = yes
 	clear_variable = rb_le_job_page
 	clear_variable = rb_le_job_pages
 }
 
 rb_le_collect_job_page = {
+	optimize_memory
 	set_variable = { which = rb_le_job_slot_1 value = 0 }
 	set_variable = { which = rb_le_job_slot_2 value = 0 }
 	set_variable = { which = rb_le_job_slot_3 value = 0 }

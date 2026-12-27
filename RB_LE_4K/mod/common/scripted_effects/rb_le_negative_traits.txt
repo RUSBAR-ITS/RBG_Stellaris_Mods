@@ -1,4 +1,5 @@
 rb_le_scan_negative_personal = {
+	optimize_memory
 	if = {
 		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_fallible = yes } }
 		change_variable = { which = rb_le_trait_count value = 1 }
@@ -194,6 +195,7 @@ rb_le_scan_negative_personal = {
 }
 
 rb_le_reopen_negative_personal = {
+	optimize_memory
 	if = {
 		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { rb_le_has_negative_personal = yes } }
 		country_event = { id = rb_le.201 }
@@ -210,6 +212,7 @@ rb_le_reopen_negative_personal = {
 }
 
 rb_le_scan_negative_command = {
+	optimize_memory
 	if = {
 		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_nervous = yes } }
 		change_variable = { which = rb_le_trait_count value = 1 }
@@ -477,6 +480,7 @@ rb_le_scan_negative_command = {
 }
 
 rb_le_reopen_negative_command = {
+	optimize_memory
 	if = {
 		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { rb_le_has_negative_command = yes } }
 		country_event = { id = rb_le.202 }
@@ -493,6 +497,7 @@ rb_le_reopen_negative_command = {
 }
 
 rb_le_scan_negative_colony = {
+	optimize_memory
 	set_variable = { which = rb_le_trait_group_size value = 0 }
 	if = {
 		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_lawless = yes } }
@@ -709,6 +714,7 @@ rb_le_scan_negative_colony = {
 }
 
 rb_le_reopen_negative_colony = {
+	optimize_memory
 	if = {
 		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { rb_le_has_negative_colony = yes } }
 		country_event = { id = rb_le.203 }
@@ -725,6 +731,7 @@ rb_le_reopen_negative_colony = {
 }
 
 rb_le_scan_negative_council = {
+	optimize_memory
 	if = {
 		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_reclusive = yes } }
 		change_variable = { which = rb_le_trait_count value = 1 }
@@ -992,6 +999,7 @@ rb_le_scan_negative_council = {
 }
 
 rb_le_reopen_negative_council = {
+	optimize_memory
 	if = {
 		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { rb_le_has_negative_council = yes } }
 		country_event = { id = rb_le.204 }
@@ -1008,6 +1016,7 @@ rb_le_reopen_negative_council = {
 }
 
 rb_le_scan_negative_special = {
+	optimize_memory
 	if = {
 		limit = { event_target:rb_le_selected_leader = { rb_le_can_leader_trait_traumatized = yes } }
 		change_variable = { which = rb_le_trait_count value = 1 }
@@ -1179,6 +1188,7 @@ rb_le_scan_negative_special = {
 }
 
 rb_le_reopen_negative_special = {
+	optimize_memory
 	if = {
 		limit = { rb_le_has_selected = yes event_target:rb_le_selected_leader = { rb_le_has_negative_special = yes } }
 		country_event = { id = rb_le.205 }

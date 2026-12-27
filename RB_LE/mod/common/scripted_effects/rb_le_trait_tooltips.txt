@@ -451,6 +451,7 @@ rb_le_preview_trait_leader_genetic_purist = {
 }
 
 rb_le_prepare_tip_trait_leader_genetic_purist = {
+	optimize_memory
 	set_variable = { which = rb_le_trait_amount_1 value = 0 }
 	if = {
 		limit = { event_target:rb_le_selected_leader = { species = { is_variable_set = species_traits_purity_count } } }
@@ -527,6 +528,7 @@ rb_le_preview_leader_trait_psionic = {
 }
 
 rb_le_prepare_tip_leader_trait_psionic = {
+	optimize_memory
 	set_variable = { which = rb_le_trait_amount_8 value = event_target:rb_le_selected_leader.value:transcended_psionic_multiplier }
 	multiply_variable = { which = rb_le_trait_amount_8 value = 100 }
 	multiply_variable = { which = rb_le_trait_amount_8 value = 0.10 }
@@ -555,6 +557,7 @@ rb_le_preview_leader_trait_legendary_delusional = {
 }
 
 rb_le_prepare_tip_leader_trait_legendary_delusional = {
+	optimize_memory
 	set_variable = { which = rb_le_trait_amount_15 value = 0 }
 	if = {
 		limit = { event_target:rb_le_selected_leader = { is_variable_set = paragon_origin_delusion_tier } }
@@ -600,6 +603,7 @@ rb_le_preview_leader_trait_legendary_leader = {
 }
 
 rb_le_prepare_tip_leader_trait_legendary_leader = {
+	optimize_memory
 	set_variable = { which = rb_le_trait_amount_19 value = 0 }
 	if = {
 		limit = { event_target:rb_le_selected_leader = { is_variable_set = paragon_origin_story_ruling } }
@@ -676,6 +680,7 @@ rb_le_preview_leader_trait_golden_cooperator = {
 }
 
 rb_le_prepare_tip_leader_trait_golden_cooperator = {
+	optimize_memory
 	set_variable = { which = rb_le_trait_amount_21 value = event_target:rb_le_selected_leader.owner.value:count_golden_generation_councilors|OFFSET|1| }
 	multiply_variable = { which = rb_le_trait_amount_21 value = 100 }
 	multiply_variable = { which = rb_le_trait_amount_21 value = 0.05 }
@@ -779,6 +784,7 @@ rb_le_preview_trait_imperial_heir = {
 }
 
 rb_le_prepare_tip_trait_imperial_heir = {
+	optimize_memory
 	set_variable = { which = rb_le_trait_amount_22 value = event_target:rb_le_selected_leader.value:imperial_cult_effective_ruler_level }
 	multiply_variable = { which = rb_le_trait_amount_22 value = 100 }
 	set_variable = { which = rb_le_trait_amount_23 value = 0 }
@@ -853,6 +859,7 @@ rb_le_preview_leader_trait_paladin = {
 }
 
 rb_le_prepare_tip_leader_trait_paladin = {
+	optimize_memory
 	set_variable = { which = rb_le_trait_amount_25 value = 0 }
 	if = {
 		limit = { event_target:rb_le_selected_leader = { exists = fleet } }
@@ -923,6 +930,7 @@ rb_le_preview_leader_trait_chosen = {
 }
 
 rb_le_prepare_tip_leader_trait_chosen = {
+	optimize_memory
 	set_variable = { which = rb_le_trait_amount_26 value = event_target:rb_le_selected_leader.value:transcended_psionic_multiplier }
 	multiply_variable = { which = rb_le_trait_amount_26 value = 100 }
 	multiply_variable = { which = rb_le_trait_amount_26 value = 0.20 }
@@ -960,6 +968,7 @@ rb_le_preview_leader_trait_composer_chosen = {
 }
 
 rb_le_prepare_tip_leader_trait_composer_chosen = {
+	optimize_memory
 	set_variable = { which = rb_le_trait_amount_35 value = event_target:rb_le_selected_leader.value:transcended_psionic_multiplier }
 	multiply_variable = { which = rb_le_trait_amount_35 value = 50 }
 	set_variable = { which = rb_le_trait_amount_26 value = event_target:rb_le_selected_leader.value:transcended_psionic_multiplier }
@@ -1004,6 +1013,7 @@ rb_le_preview_leader_trait_cradle_chosen = {
 }
 
 rb_le_prepare_tip_leader_trait_cradle_chosen = {
+	optimize_memory
 	set_variable = { which = rb_le_trait_amount_39 value = event_target:rb_le_selected_leader.value:transcended_psionic_multiplier }
 	multiply_variable = { which = rb_le_trait_amount_39 value = 10 }
 	set_variable = { which = rb_le_trait_amount_40 value = event_target:rb_le_selected_leader.value:transcended_psionic_multiplier }
@@ -1054,6 +1064,7 @@ rb_le_preview_leader_trait_eater_chosen = {
 }
 
 rb_le_prepare_tip_leader_trait_eater_chosen = {
+	optimize_memory
 	set_variable = { which = rb_le_trait_amount_47 value = event_target:rb_le_selected_leader.value:transcended_psionic_multiplier }
 	multiply_variable = { which = rb_le_trait_amount_47 value = 100 }
 	multiply_variable = { which = rb_le_trait_amount_47 value = -0.1 }
@@ -1105,6 +1116,7 @@ rb_le_preview_leader_trait_instrument_chosen = {
 }
 
 rb_le_prepare_tip_leader_trait_instrument_chosen = {
+	optimize_memory
 	set_variable = { which = rb_le_trait_amount_26 value = event_target:rb_le_selected_leader.value:transcended_psionic_multiplier }
 	multiply_variable = { which = rb_le_trait_amount_26 value = 100 }
 	multiply_variable = { which = rb_le_trait_amount_26 value = 0.20 }
@@ -1174,6 +1186,7 @@ rb_le_preview_leader_trait_shroudshaper = {
 }
 
 rb_le_prepare_tip_leader_trait_shroudshaper = {
+	optimize_memory
 	set_variable = { which = rb_le_trait_amount_26 value = event_target:rb_le_selected_leader.value:transcended_psionic_multiplier }
 	multiply_variable = { which = rb_le_trait_amount_26 value = 100 }
 	multiply_variable = { which = rb_le_trait_amount_26 value = 0.20 }
@@ -1215,6 +1228,7 @@ rb_le_preview_leader_trait_whisperers_chosen = {
 }
 
 rb_le_prepare_tip_leader_trait_whisperers_chosen = {
+	optimize_memory
 	set_variable = { which = rb_le_trait_amount_31 value = event_target:rb_le_selected_leader.value:transcended_psionic_multiplier }
 	multiply_variable = { which = rb_le_trait_amount_31 value = 100 }
 	multiply_variable = { which = rb_le_trait_amount_31 value = -0.20 }
@@ -1691,6 +1705,7 @@ rb_le_preview_leader_trait_tactical_algorithms = {
 }
 
 rb_le_prepare_tip_leader_trait_tactical_algorithms = {
+	optimize_memory
 	set_variable = { which = rb_le_trait_amount_62 value = event_target:rb_le_selected_leader.trigger:has_total_skill }
 	multiply_variable = { which = rb_le_trait_amount_62 value = 100 }
 	multiply_variable = { which = rb_le_trait_amount_62 value = -0.1 }
@@ -2322,6 +2337,7 @@ rb_le_preview_leader_trait_mediator = {
 }
 
 rb_le_prepare_tip_leader_trait_mediator = {
+	optimize_memory
 	set_variable = { which = rb_le_trait_amount_64 value = 0 }
 	if = {
 		limit = { event_target:rb_le_selected_leader = { exists = planet } }
@@ -3541,6 +3557,7 @@ rb_le_preview_leader_trait_nomadic_revenant = {
 }
 
 rb_le_prepare_tip_leader_trait_nomadic_revenant = {
+	optimize_memory
 	set_variable = { which = rb_le_trait_amount_66 value = 0 }
 	if = {
 		limit = { event_target:rb_le_selected_leader = { owner = { is_variable_set = revenant_oath } } }
@@ -3562,6 +3579,7 @@ rb_le_preview_leader_trait_nomadic_sage = {
 }
 
 rb_le_prepare_tip_leader_trait_nomadic_sage = {
+	optimize_memory
 	set_variable = { which = rb_le_trait_amount_68 value = event_target:rb_le_selected_leader.value:nomadic_sage_ruler_skill_mult }
 	multiply_variable = { which = rb_le_trait_amount_68 value = 100 }
 	multiply_variable = { which = rb_le_trait_amount_68 value = 0.03 }
@@ -3616,6 +3634,7 @@ rb_le_preview_leader_trait_harmonist = {
 }
 
 rb_le_prepare_tip_leader_trait_harmonist = {
+	optimize_memory
 	set_variable = { which = rb_le_trait_amount_69 value = 0 }
 	if = {
 		limit = { event_target:rb_le_selected_leader = { exists = planet } }
@@ -3667,6 +3686,7 @@ rb_le_preview_leader_trait_harkaloid_organ = {
 }
 
 rb_le_prepare_tip_leader_trait_harkaloid_organ = {
+	optimize_memory
 	set_variable = { which = rb_le_trait_amount_75 value = 0 }
 	if = {
 		limit = { event_target:rb_le_selected_leader = { is_variable_set = harkaloid_lifespan_bonus } }
@@ -3695,6 +3715,7 @@ rb_le_preview_leader_trait_awakener = {
 }
 
 rb_le_prepare_tip_leader_trait_awakener = {
+	optimize_memory
 	set_variable = { which = rb_le_trait_amount_77 value = event_target:rb_le_selected_leader.trigger:has_total_skill }
 	multiply_variable = { which = rb_le_trait_amount_77 value = 25 }
 	set_variable = { which = rb_le_trait_amount_78 value = event_target:rb_le_selected_leader.trigger:has_total_skill }
@@ -3759,6 +3780,7 @@ rb_le_preview_leader_trait_great_khan = {
 }
 
 rb_le_clear_trait_tip_values = {
+	optimize_memory
 	clear_variable = rb_le_trait_amount_1
 	clear_variable = rb_le_trait_amount_2
 	clear_variable = rb_le_trait_amount_3

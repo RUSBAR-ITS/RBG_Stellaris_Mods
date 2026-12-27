@@ -1,0 +1,4707 @@
+@view_w = 562
+@view_h = 765
+@tabs_pos_y = 230
+@tabs_size_h = -50
+@side_view_panel_width = 334
+@side_view_entry_width = 340
+@side_view_offset_width = 330
+
+guiTypes = {
+	containerWindowType = {
+		name = "starbase_view"
+		orientation = lower_left
+		origo = lower_left
+		moveable = no
+		clipping = no
+
+		if_scaled_resolution = {
+			max_height = 800
+			size = { width = @view_w height = 611 }
+		}
+
+		if_scaled_resolution = {
+			min_height = 801
+			size = { width = @view_w height = @view_h }
+		}
+
+		show_position = { x = 35 y = -35 }
+		hide_position = { x = -563 y = -32 }
+		animation_time = 200
+		animation_type = decelerated
+		show_sound = "select_starbase"
+
+		#Same as planet view
+		iconType = {
+			name = "planet_bg_top"
+			spriteType = "GFX_planet_bg_top"
+			position = { x = 0 y = 0 }
+			orientation = upper_left
+		}
+
+		if_scaled_resolution = {
+			max_height = 800
+			#No Middle Background Tile
+		}
+
+		if_scaled_resolution = {
+			min_height = 801
+
+			#Same as planet view
+			containerWindowType = {
+				name = "background_window"
+				size = { width = 562 height = 194 }
+				position = { x = 0 y = 272 }		# Y Controlls upper part of steaching middle
+
+				background = {
+					name = "planet_view_bg"
+					quadTextureSprite = "GFX_planet_bg_tile"
+				}
+			}
+		}
+
+		iconType = {
+			name = "starbase_bg_bottom"
+			spriteType = "GFX_starbase_bg_bottom"
+			position = { x = 0 y = -299 }
+			orientation = lower_left
+		}
+
+		if_scaled_resolution = {
+			max_height = 800
+			#NO SPACEPORT IMAGE
+		}
+
+		if_scaled_resolution = {
+			min_height = 801
+			containerWindowType = {
+				name = "planet_view_module_spaceport_portrait"
+				size = { width = 660 height = 188 }
+				position = { x = 10 y = 43 }
+				clipping = yes
+
+				iconType = {
+					name = "spaceport_portrait_portrait"
+					spriteType = "GFX_starbase_background"
+					position = { x = 1 y = 12 }
+					scale = 1.0
+				}
+
+				iconType = {
+					name = "black_frame"
+					spriteType = "GFX_planetview_black_frame"
+					position = { x = 1 y = 13 }
+				}
+
+				iconType = {
+					name = "stripes_1"
+					spriteType = "GFX_planetview_stripes_1"
+					position = { x = -10 y = 12 }
+					orientation = upper_left
+					alwaysTransparent = yes
+				}
+
+				iconType = {
+					name = "city_frame"
+					spriteType = "GFX_city_frame"
+					position = { x = -4 y = 9 }
+				}
+			}
+		}
+
+	#	background = {
+	#		name = "fleet_view_ship_details_view_background"
+	#		spriteType = "GFX_tile_outliner_bg"
+	#	}
+
+		iconType = {
+			name = "empire_header_line"
+			quadTextureSprite = "GFX_line"
+			position = { x = 6 y = 22 }
+			alwaysTransparent = yes
+		}
+
+		iconType = {
+			name = "hex_bg"
+			spriteType = "GFX_hex_bg"
+			position = { x = -10 y = -15 }
+			alwaysTransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "name"
+			font = "malgun_goth_24"
+			text = "Starbase"
+			maxWidth = 200
+			maxHeight = 40
+			fixedSize = yes
+			position = { x = 15 y = 5 }
+			format = left
+			alwaysTransparent = yes
+		}
+
+		buttonType = {
+			name = "starbase_rename_button"
+			quadTextureSprite = "gfx_transparency_button"
+			position = { x = 5 y = 2 }
+			size = { x = 278 y = 30 }
+		}
+
+		containerWindowType = {
+			name = "starbase_tab"
+			clipping = no
+
+			if_scaled_resolution = {
+				max_height = 800
+				position = { x = 0 y = 36 }
+				size = { width = 100% height = 484 }
+			}
+
+			if_scaled_resolution = {
+				min_height = 801
+				position = { x = 0 y = 230 }
+				size = { width = 100% height = -50 }
+			}
+
+			containerWindowType = {
+				name = "class_info"
+				position = { x = 11 y = 20 }
+				size = { width = 270 height = 54 }
+
+				background = {
+					name = "build_queue_background"
+					spriteType = "GFX_tiles_frame"
+				}
+
+				instantTextBoxType = {
+					name = "current_class_name"
+					font = "malgun_goth_24"
+					text = "STARBASE_MODULES"
+					position = { x = 10 y = 12}
+					maxWidth = 270
+					maxHeight = 20
+					fixedSize = yes
+					format = left
+				}
+
+				buttonType = {
+					name = "details"
+					quadTextureSprite = "GFX_starbase_details"
+					position = { x = 48 y = -16 }
+					Orientation = "CENTER"
+					buttonFont = "cg_16b"
+					font = "cg_16b"
+					pdx_tooltip = "STARBASE_DETAILS"
+					shortcut = "K"
+				}
+
+				buttonType = {
+					name = "dismantle"
+					quadTextureSprite = "GFX_starbase_downgrade"
+					position = { x = 90 y = -16  }
+					#Orientation = "LOWER_RIGHT"
+					Orientation = "CENTER"
+					shortcut = "del"
+				}
+			}
+
+			containerWindowType = {
+				name = "upgrade_info"
+				position = { x = 290 y = 20 }
+				size = { width = 260 height = 54 }
+#				orientation = center_up
+#				origo = upper_left
+
+				background = {
+					name = "build_queue_background"
+					spriteType = "GFX_tiles_frame"
+				}
+
+				instantTextBoxType = {
+					name = "next_tier"
+					font = "malgun_goth_24"
+					text = "NEXT_TIER"
+					position = { x = 10 y = 2 }
+					maxWidth = 260
+					maxHeight = 20
+					fixedSize = yes
+					format = left
+					text_color_code = "E"
+				}
+
+				instantTextBoxType = {
+					name = "next_class_name"
+					font = "malgun_goth_24"
+					text = "STARBASE_MODULES"
+					position = { x = 10 y = 25 }
+					maxWidth = 260
+					maxHeight = 20
+					fixedSize = yes
+					format = left
+				}
+
+				buttonType = {
+					name = "upgrade"
+					quadTextureSprite = "GFX_starbase_upgrade"
+					position = { x = 85 y = -16 }
+					Orientation = "CENTER"
+					buttonFont = "cg_16b"
+					#text = "STARBASE_UPGRADE"
+					font = "cg_16b"
+					clicksound = "click_upgrade_starbase"
+					shortCut = "U"
+				}
+			}
+
+			containerWindowType = {
+				name = "modules_info"
+				position = { x = 11 y = 85 }
+				size = { width = 270 height = -201 }
+	#			orientation = center_up
+	#			origo = upper_left
+
+				background = {
+					name = "build_queue_background"
+					spriteType = "GFX_tiles_frame"
+				}
+
+				instantTextBoxType = {
+					name = "modules_label"
+					font = "malgun_goth_24"
+					text = "STARBASE_MODULES"
+					position = { x = 0 y = 6 }
+					maxWidth = 145
+					maxHeight = 20
+					fixedSize = yes
+					format = center
+					alwaysTransparent = yes
+				}
+
+				effectButtonType = {
+					name = "rbg_ssm_launch"
+					position = { x = 146 y = 3 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 116 y = 30 }
+					buttonText = "rbg_ssm_templates"
+					buttonFont = "cg_16b"
+					clicksound = "interface"
+					effect = "rbg_ssm_launch"
+				}
+				gridBoxType = {
+					name = "modules_grid"
+					position = { x = 48 y = 35 }
+					size = { width = 0 height = 0 }
+					format = "UPPER_LEFT"
+					slotsize = { width = 58 height = 58 }
+					add_horizontal = yes
+					max_slots_horizontal = 3
+				}
+			}
+
+			containerWindowType = {
+				name = "design_info"
+				position = { x = 11 y = 85 }
+				size = { width = 270 height = 198 }
+				background = {
+					name = "design_background"
+					spriteType = "GFX_tiles_frame"
+				}
+
+				instantTextBoxType = {
+					name = "design"
+					font = "cg_16b"
+					text = "STARBASE_DESIGN"
+					position = { x = 6 y = 20 }
+					maxWidth = 270
+					maxHeight = 20
+					fixedSize = yes
+					alwaysTransparent = yes
+				}
+
+				buttonType = {
+					name = "retrofit"
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 116 y = 34 }
+					position = { x = 145 y = 10 }
+					Orientation = "UPPER_LEFT"
+					buttonFont = "cg_16b"
+					font = "cg_16b"
+				}
+
+				instantTextBoxType = {
+					name = "design_name"
+					font = "cg_16b"
+					text = ""
+					position = { x = 149 y = 17 }
+					maxWidth = 110
+					maxHeight = 20
+					fixedSize = yes
+					multiline = no
+					alwaysTransparent = yes
+                    format =  center
+				}
+
+			}
+
+			containerWindowType = {
+				name = "buildings_info"
+				position = { x = 11 y = 293 }
+				size = { width = 270 height = -1 }
+#				orientation = center_up
+#				origo = upper_right
+#
+				background = {
+					name = "build_queue_background"
+					spriteType = "GFX_tiles_frame"
+				}
+
+				instantTextBoxType = {
+					name = "buildings_label"
+					font = "malgun_goth_24"
+					text = "STARBASE_BUILDINGS"
+					position = { x = 0 y = 6 }
+					maxWidth = 270
+					maxHeight = 20
+					fixedSize = yes
+					format = center
+					alwaysTransparent = yes
+				}
+
+				gridBoxType = {
+					name = "buildings_grid"
+					position = { x = 46 y = 35 }
+					size = { width = 0 height = 0 }
+					format = "UPPER_LEFT"
+					slotsize = { width = 60 height = 60 }
+					add_horizontal = yes
+					max_slots_horizontal = 3
+				}
+			}
+
+			containerWindowType = {
+				name = "starbase_modifiers_info"
+				position = { x = 290 y = 85 }
+				size = { width = 260 height = 198 }
+
+				background = {
+					name = "build_queue_background"
+					spriteType = "GFX_tiles_frame"
+				}
+
+				instantTextBoxType = {
+					name = "stats_label"
+					font = "malgun_goth_24"
+					text = "STARBASE_MODIFIERS"
+					position = { x = 0 y = 0 }
+					position = { x = 0 y = 8 }
+					maxWidth = 260
+					maxHeight = 20
+					fixedSize = yes
+					format = center
+					alwaysTransparent = yes
+				}
+
+				containerWindowType = {
+					name = "starbase_modifiers"
+					position = { x = 0 y = -30 }
+
+					instantTextBoxType={
+						name = "hyperlane_detection"
+						text = "STARBASE_MODIFIER_HYPERLANE_RANGE"
+						font = "cg_16b"
+						maxWidth = 260
+						maxHeight = 20
+						fixedsize = yes
+						position = { x = 10 y = 75 }
+						format = left
+					}
+
+					instantTextBoxType={
+						name = "hyperlane_detection_value"
+						text = "100"
+						font = "cg_16b"
+						maxWidth = 260
+						maxHeight = 20
+						fixedsize = yes
+						position = { x = -11 y = 75 }
+						format = right
+					}
+
+					instantTextBoxType={
+						name = "sensor_range"
+						text = "STARBASE_MODIFIER_SENSOR_RANGE"
+						font = "cg_16b"
+						maxWidth = 260
+						maxHeight = 20
+						fixedsize = yes
+						position = { x = 10 y = 100 }
+						format = left
+					}
+
+					instantTextBoxType={
+						name = "sensor_range_value"
+						text = "100"
+						font = "cg_16b"
+						maxWidth = 260
+						maxHeight = 20
+						fixedsize = yes
+						position = { x = -11 y = 100 }
+						format = right
+					}
+
+					instantTextBoxType={
+						name = "cloaking"
+						text = "SHIP_STAT_CLOAKING_DETECTION_INLINE"
+						font = "cg_16b"
+						maxWidth = 260
+						maxHeight = 20
+						fixedsize = yes
+						position = { x = 10 y = 125 }
+						format = left
+					}
+
+
+					iconType = {
+						name = "cloaking_level"
+						spriteType = "GFX_cloaking_level_0"
+						position = { x = 200 y = 125 }
+					}
+				}
+			}
+
+			containerWindowType = {
+				name = "build_queue_info"
+				position = { x = 290 y = 293 }
+				size = { width = 260 height = -1 }
+#				orientation = center_up
+#				origo = upper_left
+
+				background = {
+					name = "build_queue_background"
+					spriteType = "GFX_tiles_frame"
+				}
+
+				instantTextBoxType = {
+					name = "no_constructions"
+					font = "malgun_goth_24"
+					text = "STARBASE_QUEUE"
+					position = { x = 0 y = 0 }
+					position = { x = 0 y = 8 }
+					maxWidth = 260
+					maxHeight = 20
+					fixedSize = yes
+					format = center
+					alwaysTransparent = yes
+				}
+
+				smoothListBoxType = {
+					name = "build_queue_list"
+					position = { x = 8 y = 43 }
+					orientation = upper_left
+					size = { x = 238 y = 145 }
+					borderSize = { x = 0 y = 0 }
+					scrollbartype = "standardlistbox_slider"
+					autohide_scrollbar = no
+					spacing = 3
+					spacing = 3
+				}
+			}
+			containerWindowType = {
+				name = "rbg_ssm_panel"
+				size = { width = 660 height = 602 }
+				clipping = no
+				if_scaled_resolution = {
+					max_height = 800
+					position = { x = 562 y = -32 }
+				}
+				if_scaled_resolution = {
+					min_height = 801
+					position = { x = 562 y = -223 }
+				}
+				effectButtonType = {
+					name = "rbg_ssm_backdrop"
+					position = { x = 0 y = 0 }
+					quadTextureSprite = "GFX_plain_bg_tile"
+					size = { x = 660 y = 602 }
+					effect = "rbg_ssm_backdrop"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_title"
+					position = { x = 14 y = 5 }
+					quadTextureSprite = "GFX_invisible"
+					size = { x = 334 y = 33 }
+					buttonText = "rbg_ssm_heading"
+					buttonFont = "malgun_goth_24"
+					format = left
+					effect = "rbg_ssm_title"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_station"
+					position = { x = 353 y = 6 }
+					quadTextureSprite = "GFX_invisible"
+					size = { x = 254 y = 32 }
+					buttonText = "rbg_ssm_station_name"
+					buttonFont = "cg_16b"
+					effect = "rbg_ssm_station"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_close"
+					position = { x = 615 y = 6 }
+					spriteType = "GFX_close_square"
+					scale = 1
+					clicksound = "interface"
+					effect = "rbg_ssm_close"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_previous"
+					position = { x = 13 y = 42 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 32 y = 30 }
+					buttonText = "rbg_ssm_left"
+					buttonFont = "cg_16b"
+					clicksound = "interface"
+					effect = "rbg_ssm_previous"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_number"
+					position = { x = 46 y = 42 }
+					quadTextureSprite = "GFX_invisible"
+					size = { x = 82 y = 30 }
+					buttonText = "rbg_ssm_record"
+					buttonFont = "cg_16b"
+					effect = "rbg_ssm_number"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_next"
+					position = { x = 130 y = 42 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 32 y = 30 }
+					buttonText = "rbg_ssm_right"
+					buttonFont = "cg_16b"
+					clicksound = "interface"
+					effect = "rbg_ssm_next"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_input_title"
+					position = { x = 175 y = 42 }
+					quadTextureSprite = "GFX_invisible"
+					size = { x = 182 y = 30 }
+					buttonText = "rbg_ssm_name_label"
+					buttonFont = "cg_16b"
+					format = left
+					effect = "rbg_ssm_input_title"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_length"
+					position = { x = 369 y = 42 }
+					quadTextureSprite = "GFX_invisible"
+					size = { x = 142 y = 30 }
+					buttonText = "rbg_ssm_length_text"
+					buttonFont = "cg_16b"
+					effect = "rbg_ssm_length"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_new"
+					position = { x = 521 y = 41 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 126 y = 31 }
+					buttonText = "rbg_ssm_create"
+					buttonFont = "cg_16b"
+					clicksound = "interface"
+					effect = "rbg_ssm_new"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_name"
+					position = { x = 13 y = 77 }
+					quadTextureSprite = "GFX_tiles_frame_button"
+					size = { x = 486 y = 32 }
+					buttonText = "rbg_ssm_name_value"
+					buttonFont = "cg_16b"
+					clicksound = "interface"
+					effect = "rbg_ssm_name"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_rename"
+					position = { x = 503 y = 77 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 144 y = 32 }
+					buttonText = "RENAME"
+					buttonFont = "cg_16b"
+					clicksound = "interface"
+					effect = "rbg_ssm_rename"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_done"
+					position = { x = 503 y = 77 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 144 y = 32 }
+					buttonText = "DONE"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+RETURN"
+					clicksound = "interface"
+					effect = "rbg_ssm_done"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_catalog_0"
+					position = { x = 12 y = 117 }
+					quadTextureSprite = "GFX_tiles_frame"
+					size = { x = 314 y = 165 }
+					effect = "rbg_ssm_catalog_0"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_heading_0"
+					position = { x = 21 y = 119 }
+					quadTextureSprite = "GFX_invisible"
+					size = { x = 288 y = 31 }
+					buttonText = "STARBASE_MODULES"
+					buttonFont = "cg_16b"
+					format = left
+					effect = "rbg_ssm_heading_0"
+				}
+				containerWindowType = {
+					name = "rbg_ssm_catalog_rows_0"
+					position = { x = 12 y = 150 }
+					size = { width = 310 height = 129 }
+					verticalScrollbar = "right_vertical_slider"
+					effectButtonType = {
+						name = "rbg_ssm_icon_shipyard"
+						position = { x = 8 y = 0 }
+						spriteType = "GFX_starbase_shipyard"
+						scale = 0.62
+						effect = "rbg_ssm_icon_shipyard"
+					}
+					effectButtonType = {
+						name = "rbg_ssm_label_shipyard"
+						position = { x = 51 y = 0 }
+						quadTextureSprite = "GFX_invisible"
+						size = { x = 207 y = 36 }
+						buttonText = "sm_shipyard"
+						buttonFont = "cg_16b"
+						format = left
+						effect = "rbg_ssm_label_shipyard"
+					}
+					effectButtonType = {
+						name = "rbg_ssm_add_shipyard"
+						position = { x = 260 y = 2 }
+						quadTextureSprite = "GFX_button_dark"
+						size = { x = 34 y = 32 }
+						buttonText = "rbg_ssm_plus"
+						buttonFont = "cg_16b"
+						clicksound = "interface"
+						effect = "rbg_ssm_add_shipyard"
+					}
+					effectButtonType = {
+						name = "rbg_ssm_icon_anchorage"
+						position = { x = 8 y = 43 }
+						spriteType = "GFX_starbase_anchorage"
+						scale = 0.62
+						effect = "rbg_ssm_icon_anchorage"
+					}
+					effectButtonType = {
+						name = "rbg_ssm_label_anchorage"
+						position = { x = 51 y = 43 }
+						quadTextureSprite = "GFX_invisible"
+						size = { x = 207 y = 36 }
+						buttonText = "sm_anchorage"
+						buttonFont = "cg_16b"
+						format = left
+						effect = "rbg_ssm_label_anchorage"
+					}
+					effectButtonType = {
+						name = "rbg_ssm_add_anchorage"
+						position = { x = 260 y = 45 }
+						quadTextureSprite = "GFX_button_dark"
+						size = { x = 34 y = 32 }
+						buttonText = "rbg_ssm_plus"
+						buttonFont = "cg_16b"
+						clicksound = "interface"
+						effect = "rbg_ssm_add_anchorage"
+					}
+					effectButtonType = {
+						name = "rbg_ssm_icon_trading_hub"
+						position = { x = 8 y = 86 }
+						spriteType = "GFX_starbase_trading_hub"
+						scale = 0.62
+						effect = "rbg_ssm_icon_trading_hub"
+					}
+					effectButtonType = {
+						name = "rbg_ssm_label_trading_hub"
+						position = { x = 51 y = 86 }
+						quadTextureSprite = "GFX_invisible"
+						size = { x = 207 y = 36 }
+						buttonText = "sm_trading_hub"
+						buttonFont = "cg_16b"
+						format = left
+						effect = "rbg_ssm_label_trading_hub"
+					}
+					effectButtonType = {
+						name = "rbg_ssm_add_trading_hub"
+						position = { x = 260 y = 88 }
+						quadTextureSprite = "GFX_button_dark"
+						size = { x = 34 y = 32 }
+						buttonText = "rbg_ssm_plus"
+						buttonFont = "cg_16b"
+						clicksound = "interface"
+						effect = "rbg_ssm_add_trading_hub"
+					}
+				}
+				effectButtonType = {
+					name = "rbg_ssm_catalog_1"
+					position = { x = 334 y = 117 }
+					quadTextureSprite = "GFX_tiles_frame"
+					size = { x = 314 y = 165 }
+					effect = "rbg_ssm_catalog_1"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_heading_1"
+					position = { x = 343 y = 119 }
+					quadTextureSprite = "GFX_invisible"
+					size = { x = 288 y = 31 }
+					buttonText = "STARBASE_BUILDINGS"
+					buttonFont = "cg_16b"
+					format = left
+					effect = "rbg_ssm_heading_1"
+				}
+				containerWindowType = {
+					name = "rbg_ssm_catalog_rows_1"
+					position = { x = 334 y = 150 }
+					size = { width = 310 height = 129 }
+					verticalScrollbar = "right_vertical_slider"
+					effectButtonType = {
+						name = "rbg_ssm_icon_fleet_academy"
+						position = { x = 8 y = 0 }
+						spriteType = "GFX_spaceport_module_fleet_academy"
+						scale = 0.62
+						effect = "rbg_ssm_icon_fleet_academy"
+					}
+					effectButtonType = {
+						name = "rbg_ssm_label_fleet_academy"
+						position = { x = 51 y = 0 }
+						quadTextureSprite = "GFX_invisible"
+						size = { x = 207 y = 36 }
+						buttonText = "sm_fleet_academy"
+						buttonFont = "cg_16b"
+						format = left
+						effect = "rbg_ssm_label_fleet_academy"
+					}
+					effectButtonType = {
+						name = "rbg_ssm_add_fleet_academy"
+						position = { x = 260 y = 2 }
+						quadTextureSprite = "GFX_tiles_frame_button"
+						size = { x = 34 y = 32 }
+						clicksound = "interface"
+						effect = "rbg_ssm_add_fleet_academy"
+					}
+					effectButtonType = {
+						name = "rbg_ssm_uncheck_fleet_academy"
+						position = { x = 260 y = 2 }
+						quadTextureSprite = "GFX_tiles_frame_button"
+						size = { x = 34 y = 32 }
+						buttonText = "rbg_ssm_checked"
+						buttonFont = "cg_16b"
+						clicksound = "interface"
+						effect = "rbg_ssm_uncheck_fleet_academy"
+					}
+					effectButtonType = {
+						name = "rbg_ssm_icon_crew_quarters"
+						position = { x = 8 y = 43 }
+						spriteType = "GFX_spaceport_module_crew_quarters"
+						scale = 0.62
+						effect = "rbg_ssm_icon_crew_quarters"
+					}
+					effectButtonType = {
+						name = "rbg_ssm_label_crew_quarters"
+						position = { x = 51 y = 43 }
+						quadTextureSprite = "GFX_invisible"
+						size = { x = 207 y = 36 }
+						buttonText = "sm_crew_quarters"
+						buttonFont = "cg_16b"
+						format = left
+						effect = "rbg_ssm_label_crew_quarters"
+					}
+					effectButtonType = {
+						name = "rbg_ssm_add_crew_quarters"
+						position = { x = 260 y = 45 }
+						quadTextureSprite = "GFX_tiles_frame_button"
+						size = { x = 34 y = 32 }
+						clicksound = "interface"
+						effect = "rbg_ssm_add_crew_quarters"
+					}
+					effectButtonType = {
+						name = "rbg_ssm_uncheck_crew_quarters"
+						position = { x = 260 y = 45 }
+						quadTextureSprite = "GFX_tiles_frame_button"
+						size = { x = 34 y = 32 }
+						buttonText = "rbg_ssm_checked"
+						buttonFont = "cg_16b"
+						clicksound = "interface"
+						effect = "rbg_ssm_uncheck_crew_quarters"
+					}
+					effectButtonType = {
+						name = "rbg_ssm_icon_hydroponics_bay"
+						position = { x = 8 y = 86 }
+						spriteType = "GFX_spaceport_module_hydroponic_farms"
+						scale = 0.62
+						effect = "rbg_ssm_icon_hydroponics_bay"
+					}
+					effectButtonType = {
+						name = "rbg_ssm_label_hydroponics_bay"
+						position = { x = 51 y = 86 }
+						quadTextureSprite = "GFX_invisible"
+						size = { x = 207 y = 36 }
+						buttonText = "sm_hydroponics_bay"
+						buttonFont = "cg_16b"
+						format = left
+						effect = "rbg_ssm_label_hydroponics_bay"
+					}
+					effectButtonType = {
+						name = "rbg_ssm_add_hydroponics_bay"
+						position = { x = 260 y = 88 }
+						quadTextureSprite = "GFX_tiles_frame_button"
+						size = { x = 34 y = 32 }
+						clicksound = "interface"
+						effect = "rbg_ssm_add_hydroponics_bay"
+					}
+					effectButtonType = {
+						name = "rbg_ssm_uncheck_hydroponics_bay"
+						position = { x = 260 y = 88 }
+						quadTextureSprite = "GFX_tiles_frame_button"
+						size = { x = 34 y = 32 }
+						buttonText = "rbg_ssm_checked"
+						buttonFont = "cg_16b"
+						clicksound = "interface"
+						effect = "rbg_ssm_uncheck_hydroponics_bay"
+					}
+				}
+				effectButtonType = {
+					name = "rbg_ssm_summary"
+					position = { x = 12 y = 290 }
+					quadTextureSprite = "GFX_tiles_frame"
+					size = { x = 636 y = 33 }
+					buttonText = "rbg_ssm_summary_text"
+					buttonFont = "cg_16b"
+					effect = "rbg_ssm_summary"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_column_index"
+					position = { x = 12 y = 324 }
+					quadTextureSprite = "GFX_invisible"
+					size = { x = 35 y = 26 }
+					buttonText = "rbg_ssm_head_index"
+					buttonFont = "font_text_14"
+					effect = "rbg_ssm_column_index"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_column_component"
+					position = { x = 57 y = 324 }
+					quadTextureSprite = "GFX_invisible"
+					size = { x = 191 y = 26 }
+					buttonText = "rbg_ssm_head_component"
+					buttonFont = "font_text_14"
+					effect = "rbg_ssm_column_component"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_column_slot"
+					position = { x = 259 y = 324 }
+					quadTextureSprite = "GFX_invisible"
+					size = { x = 121 y = 26 }
+					buttonText = "rbg_ssm_head_slot"
+					buttonFont = "font_text_14"
+					effect = "rbg_ssm_column_slot"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_column_quantity"
+					position = { x = 384 y = 324 }
+					quadTextureSprite = "GFX_invisible"
+					size = { x = 109 y = 26 }
+					buttonText = "rbg_ssm_head_quantity"
+					buttonFont = "font_text_14"
+					effect = "rbg_ssm_column_quantity"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_column_order"
+					position = { x = 495 y = 324 }
+					quadTextureSprite = "GFX_invisible"
+					size = { x = 106 y = 26 }
+					buttonText = "rbg_ssm_head_order"
+					buttonFont = "font_text_14"
+					effect = "rbg_ssm_column_order"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_v1_strip"
+					position = { x = 12 y = 352 }
+					quadTextureSprite = "GFX_tiles_frame"
+					size = { x = 597 y = 37 }
+					effect = "rbg_ssm_v1_strip"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_v1_index"
+					position = { x = 13 y = 354 }
+					quadTextureSprite = "GFX_invisible"
+					size = { x = 34 y = 33 }
+					buttonText = "rbg_ssm_v1_idx"
+					buttonFont = "cg_16b"
+					effect = "rbg_ssm_v1_index"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_v1_shipyard"
+					position = { x = 48 y = 354 }
+					spriteType = "GFX_starbase_shipyard"
+					scale = 0.55
+					effect = "rbg_ssm_v1_shipyard"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_v1_anchorage"
+					position = { x = 48 y = 354 }
+					spriteType = "GFX_starbase_anchorage"
+					scale = 0.55
+					effect = "rbg_ssm_v1_anchorage"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_v1_trading_hub"
+					position = { x = 48 y = 354 }
+					spriteType = "GFX_starbase_trading_hub"
+					scale = 0.55
+					effect = "rbg_ssm_v1_trading_hub"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_v1_fleet_academy"
+					position = { x = 48 y = 354 }
+					spriteType = "GFX_spaceport_module_fleet_academy"
+					scale = 0.55
+					effect = "rbg_ssm_v1_fleet_academy"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_v1_crew_quarters"
+					position = { x = 48 y = 354 }
+					spriteType = "GFX_spaceport_module_crew_quarters"
+					scale = 0.55
+					effect = "rbg_ssm_v1_crew_quarters"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_v1_hydroponics_bay"
+					position = { x = 48 y = 354 }
+					spriteType = "GFX_spaceport_module_hydroponic_farms"
+					scale = 0.55
+					effect = "rbg_ssm_v1_hydroponics_bay"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_v1_name"
+					position = { x = 86 y = 354 }
+					quadTextureSprite = "GFX_invisible"
+					size = { x = 173 y = 33 }
+					buttonText = "rbg_ssm_v1_label"
+					buttonFont = "font_text_14"
+					format = left
+					effect = "rbg_ssm_v1_name"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_v1_slot"
+					position = { x = 259 y = 354 }
+					quadTextureSprite = "GFX_invisible"
+					size = { x = 124 y = 33 }
+					buttonText = "rbg_ssm_v1_pos"
+					buttonFont = "font_text_14"
+					effect = "rbg_ssm_v1_slot"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_v1_minus"
+					position = { x = 385 y = 356 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 30 y = 29 }
+					buttonText = "rbg_ssm_minus"
+					buttonFont = "cg_16b"
+					clicksound = "interface"
+					effect = "rbg_ssm_v1_minus"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_v1_count"
+					position = { x = 416 y = 354 }
+					quadTextureSprite = "GFX_invisible"
+					size = { x = 41 y = 33 }
+					buttonText = "rbg_ssm_v1_total"
+					buttonFont = "cg_16b"
+					effect = "rbg_ssm_v1_count"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_v1_plus"
+					position = { x = 458 y = 356 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 30 y = 29 }
+					buttonText = "rbg_ssm_plus"
+					buttonFont = "cg_16b"
+					clicksound = "interface"
+					effect = "rbg_ssm_v1_plus"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_v1_up"
+					position = { x = 505 y = 356 }
+					spriteType = "GFX_button_up"
+					scale = 1
+					clicksound = "interface"
+					effect = "rbg_ssm_v1_up"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_v1_down"
+					position = { x = 538 y = 356 }
+					spriteType = "GFX_button_down"
+					scale = 1
+					clicksound = "interface"
+					effect = "rbg_ssm_v1_down"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_v1_delete"
+					position = { x = 572 y = 356 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 30 y = 29 }
+					buttonText = "rbg_ssm_cross"
+					buttonFont = "cg_16b"
+					clicksound = "interface"
+					effect = "rbg_ssm_v1_delete"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_v2_strip"
+					position = { x = 12 y = 390 }
+					quadTextureSprite = "GFX_tiles_frame"
+					size = { x = 597 y = 37 }
+					effect = "rbg_ssm_v2_strip"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_v2_index"
+					position = { x = 13 y = 392 }
+					quadTextureSprite = "GFX_invisible"
+					size = { x = 34 y = 33 }
+					buttonText = "rbg_ssm_v2_idx"
+					buttonFont = "cg_16b"
+					effect = "rbg_ssm_v2_index"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_v2_shipyard"
+					position = { x = 48 y = 392 }
+					spriteType = "GFX_starbase_shipyard"
+					scale = 0.55
+					effect = "rbg_ssm_v2_shipyard"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_v2_anchorage"
+					position = { x = 48 y = 392 }
+					spriteType = "GFX_starbase_anchorage"
+					scale = 0.55
+					effect = "rbg_ssm_v2_anchorage"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_v2_trading_hub"
+					position = { x = 48 y = 392 }
+					spriteType = "GFX_starbase_trading_hub"
+					scale = 0.55
+					effect = "rbg_ssm_v2_trading_hub"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_v2_fleet_academy"
+					position = { x = 48 y = 392 }
+					spriteType = "GFX_spaceport_module_fleet_academy"
+					scale = 0.55
+					effect = "rbg_ssm_v2_fleet_academy"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_v2_crew_quarters"
+					position = { x = 48 y = 392 }
+					spriteType = "GFX_spaceport_module_crew_quarters"
+					scale = 0.55
+					effect = "rbg_ssm_v2_crew_quarters"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_v2_hydroponics_bay"
+					position = { x = 48 y = 392 }
+					spriteType = "GFX_spaceport_module_hydroponic_farms"
+					scale = 0.55
+					effect = "rbg_ssm_v2_hydroponics_bay"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_v2_name"
+					position = { x = 86 y = 392 }
+					quadTextureSprite = "GFX_invisible"
+					size = { x = 173 y = 33 }
+					buttonText = "rbg_ssm_v2_label"
+					buttonFont = "font_text_14"
+					format = left
+					effect = "rbg_ssm_v2_name"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_v2_slot"
+					position = { x = 259 y = 392 }
+					quadTextureSprite = "GFX_invisible"
+					size = { x = 124 y = 33 }
+					buttonText = "rbg_ssm_v2_pos"
+					buttonFont = "font_text_14"
+					effect = "rbg_ssm_v2_slot"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_v2_minus"
+					position = { x = 385 y = 394 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 30 y = 29 }
+					buttonText = "rbg_ssm_minus"
+					buttonFont = "cg_16b"
+					clicksound = "interface"
+					effect = "rbg_ssm_v2_minus"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_v2_count"
+					position = { x = 416 y = 392 }
+					quadTextureSprite = "GFX_invisible"
+					size = { x = 41 y = 33 }
+					buttonText = "rbg_ssm_v2_total"
+					buttonFont = "cg_16b"
+					effect = "rbg_ssm_v2_count"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_v2_plus"
+					position = { x = 458 y = 394 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 30 y = 29 }
+					buttonText = "rbg_ssm_plus"
+					buttonFont = "cg_16b"
+					clicksound = "interface"
+					effect = "rbg_ssm_v2_plus"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_v2_up"
+					position = { x = 505 y = 394 }
+					spriteType = "GFX_button_up"
+					scale = 1
+					clicksound = "interface"
+					effect = "rbg_ssm_v2_up"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_v2_down"
+					position = { x = 538 y = 394 }
+					spriteType = "GFX_button_down"
+					scale = 1
+					clicksound = "interface"
+					effect = "rbg_ssm_v2_down"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_v2_delete"
+					position = { x = 572 y = 394 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 30 y = 29 }
+					buttonText = "rbg_ssm_cross"
+					buttonFont = "cg_16b"
+					clicksound = "interface"
+					effect = "rbg_ssm_v2_delete"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_v3_strip"
+					position = { x = 12 y = 428 }
+					quadTextureSprite = "GFX_tiles_frame"
+					size = { x = 597 y = 37 }
+					effect = "rbg_ssm_v3_strip"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_v3_index"
+					position = { x = 13 y = 430 }
+					quadTextureSprite = "GFX_invisible"
+					size = { x = 34 y = 33 }
+					buttonText = "rbg_ssm_v3_idx"
+					buttonFont = "cg_16b"
+					effect = "rbg_ssm_v3_index"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_v3_shipyard"
+					position = { x = 48 y = 430 }
+					spriteType = "GFX_starbase_shipyard"
+					scale = 0.55
+					effect = "rbg_ssm_v3_shipyard"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_v3_anchorage"
+					position = { x = 48 y = 430 }
+					spriteType = "GFX_starbase_anchorage"
+					scale = 0.55
+					effect = "rbg_ssm_v3_anchorage"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_v3_trading_hub"
+					position = { x = 48 y = 430 }
+					spriteType = "GFX_starbase_trading_hub"
+					scale = 0.55
+					effect = "rbg_ssm_v3_trading_hub"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_v3_fleet_academy"
+					position = { x = 48 y = 430 }
+					spriteType = "GFX_spaceport_module_fleet_academy"
+					scale = 0.55
+					effect = "rbg_ssm_v3_fleet_academy"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_v3_crew_quarters"
+					position = { x = 48 y = 430 }
+					spriteType = "GFX_spaceport_module_crew_quarters"
+					scale = 0.55
+					effect = "rbg_ssm_v3_crew_quarters"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_v3_hydroponics_bay"
+					position = { x = 48 y = 430 }
+					spriteType = "GFX_spaceport_module_hydroponic_farms"
+					scale = 0.55
+					effect = "rbg_ssm_v3_hydroponics_bay"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_v3_name"
+					position = { x = 86 y = 430 }
+					quadTextureSprite = "GFX_invisible"
+					size = { x = 173 y = 33 }
+					buttonText = "rbg_ssm_v3_label"
+					buttonFont = "font_text_14"
+					format = left
+					effect = "rbg_ssm_v3_name"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_v3_slot"
+					position = { x = 259 y = 430 }
+					quadTextureSprite = "GFX_invisible"
+					size = { x = 124 y = 33 }
+					buttonText = "rbg_ssm_v3_pos"
+					buttonFont = "font_text_14"
+					effect = "rbg_ssm_v3_slot"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_v3_minus"
+					position = { x = 385 y = 432 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 30 y = 29 }
+					buttonText = "rbg_ssm_minus"
+					buttonFont = "cg_16b"
+					clicksound = "interface"
+					effect = "rbg_ssm_v3_minus"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_v3_count"
+					position = { x = 416 y = 430 }
+					quadTextureSprite = "GFX_invisible"
+					size = { x = 41 y = 33 }
+					buttonText = "rbg_ssm_v3_total"
+					buttonFont = "cg_16b"
+					effect = "rbg_ssm_v3_count"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_v3_plus"
+					position = { x = 458 y = 432 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 30 y = 29 }
+					buttonText = "rbg_ssm_plus"
+					buttonFont = "cg_16b"
+					clicksound = "interface"
+					effect = "rbg_ssm_v3_plus"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_v3_up"
+					position = { x = 505 y = 432 }
+					spriteType = "GFX_button_up"
+					scale = 1
+					clicksound = "interface"
+					effect = "rbg_ssm_v3_up"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_v3_down"
+					position = { x = 538 y = 432 }
+					spriteType = "GFX_button_down"
+					scale = 1
+					clicksound = "interface"
+					effect = "rbg_ssm_v3_down"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_v3_delete"
+					position = { x = 572 y = 432 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 30 y = 29 }
+					buttonText = "rbg_ssm_cross"
+					buttonFont = "cg_16b"
+					clicksound = "interface"
+					effect = "rbg_ssm_v3_delete"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_v4_strip"
+					position = { x = 12 y = 466 }
+					quadTextureSprite = "GFX_tiles_frame"
+					size = { x = 597 y = 37 }
+					effect = "rbg_ssm_v4_strip"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_v4_index"
+					position = { x = 13 y = 468 }
+					quadTextureSprite = "GFX_invisible"
+					size = { x = 34 y = 33 }
+					buttonText = "rbg_ssm_v4_idx"
+					buttonFont = "cg_16b"
+					effect = "rbg_ssm_v4_index"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_v4_shipyard"
+					position = { x = 48 y = 468 }
+					spriteType = "GFX_starbase_shipyard"
+					scale = 0.55
+					effect = "rbg_ssm_v4_shipyard"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_v4_anchorage"
+					position = { x = 48 y = 468 }
+					spriteType = "GFX_starbase_anchorage"
+					scale = 0.55
+					effect = "rbg_ssm_v4_anchorage"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_v4_trading_hub"
+					position = { x = 48 y = 468 }
+					spriteType = "GFX_starbase_trading_hub"
+					scale = 0.55
+					effect = "rbg_ssm_v4_trading_hub"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_v4_fleet_academy"
+					position = { x = 48 y = 468 }
+					spriteType = "GFX_spaceport_module_fleet_academy"
+					scale = 0.55
+					effect = "rbg_ssm_v4_fleet_academy"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_v4_crew_quarters"
+					position = { x = 48 y = 468 }
+					spriteType = "GFX_spaceport_module_crew_quarters"
+					scale = 0.55
+					effect = "rbg_ssm_v4_crew_quarters"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_v4_hydroponics_bay"
+					position = { x = 48 y = 468 }
+					spriteType = "GFX_spaceport_module_hydroponic_farms"
+					scale = 0.55
+					effect = "rbg_ssm_v4_hydroponics_bay"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_v4_name"
+					position = { x = 86 y = 468 }
+					quadTextureSprite = "GFX_invisible"
+					size = { x = 173 y = 33 }
+					buttonText = "rbg_ssm_v4_label"
+					buttonFont = "font_text_14"
+					format = left
+					effect = "rbg_ssm_v4_name"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_v4_slot"
+					position = { x = 259 y = 468 }
+					quadTextureSprite = "GFX_invisible"
+					size = { x = 124 y = 33 }
+					buttonText = "rbg_ssm_v4_pos"
+					buttonFont = "font_text_14"
+					effect = "rbg_ssm_v4_slot"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_v4_minus"
+					position = { x = 385 y = 470 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 30 y = 29 }
+					buttonText = "rbg_ssm_minus"
+					buttonFont = "cg_16b"
+					clicksound = "interface"
+					effect = "rbg_ssm_v4_minus"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_v4_count"
+					position = { x = 416 y = 468 }
+					quadTextureSprite = "GFX_invisible"
+					size = { x = 41 y = 33 }
+					buttonText = "rbg_ssm_v4_total"
+					buttonFont = "cg_16b"
+					effect = "rbg_ssm_v4_count"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_v4_plus"
+					position = { x = 458 y = 470 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 30 y = 29 }
+					buttonText = "rbg_ssm_plus"
+					buttonFont = "cg_16b"
+					clicksound = "interface"
+					effect = "rbg_ssm_v4_plus"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_v4_up"
+					position = { x = 505 y = 470 }
+					spriteType = "GFX_button_up"
+					scale = 1
+					clicksound = "interface"
+					effect = "rbg_ssm_v4_up"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_v4_down"
+					position = { x = 538 y = 470 }
+					spriteType = "GFX_button_down"
+					scale = 1
+					clicksound = "interface"
+					effect = "rbg_ssm_v4_down"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_v4_delete"
+					position = { x = 572 y = 470 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 30 y = 29 }
+					buttonText = "rbg_ssm_cross"
+					buttonFont = "cg_16b"
+					clicksound = "interface"
+					effect = "rbg_ssm_v4_delete"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_v5_strip"
+					position = { x = 12 y = 504 }
+					quadTextureSprite = "GFX_tiles_frame"
+					size = { x = 597 y = 37 }
+					effect = "rbg_ssm_v5_strip"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_v5_index"
+					position = { x = 13 y = 506 }
+					quadTextureSprite = "GFX_invisible"
+					size = { x = 34 y = 33 }
+					buttonText = "rbg_ssm_v5_idx"
+					buttonFont = "cg_16b"
+					effect = "rbg_ssm_v5_index"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_v5_shipyard"
+					position = { x = 48 y = 506 }
+					spriteType = "GFX_starbase_shipyard"
+					scale = 0.55
+					effect = "rbg_ssm_v5_shipyard"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_v5_anchorage"
+					position = { x = 48 y = 506 }
+					spriteType = "GFX_starbase_anchorage"
+					scale = 0.55
+					effect = "rbg_ssm_v5_anchorage"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_v5_trading_hub"
+					position = { x = 48 y = 506 }
+					spriteType = "GFX_starbase_trading_hub"
+					scale = 0.55
+					effect = "rbg_ssm_v5_trading_hub"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_v5_fleet_academy"
+					position = { x = 48 y = 506 }
+					spriteType = "GFX_spaceport_module_fleet_academy"
+					scale = 0.55
+					effect = "rbg_ssm_v5_fleet_academy"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_v5_crew_quarters"
+					position = { x = 48 y = 506 }
+					spriteType = "GFX_spaceport_module_crew_quarters"
+					scale = 0.55
+					effect = "rbg_ssm_v5_crew_quarters"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_v5_hydroponics_bay"
+					position = { x = 48 y = 506 }
+					spriteType = "GFX_spaceport_module_hydroponic_farms"
+					scale = 0.55
+					effect = "rbg_ssm_v5_hydroponics_bay"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_v5_name"
+					position = { x = 86 y = 506 }
+					quadTextureSprite = "GFX_invisible"
+					size = { x = 173 y = 33 }
+					buttonText = "rbg_ssm_v5_label"
+					buttonFont = "font_text_14"
+					format = left
+					effect = "rbg_ssm_v5_name"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_v5_slot"
+					position = { x = 259 y = 506 }
+					quadTextureSprite = "GFX_invisible"
+					size = { x = 124 y = 33 }
+					buttonText = "rbg_ssm_v5_pos"
+					buttonFont = "font_text_14"
+					effect = "rbg_ssm_v5_slot"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_v5_minus"
+					position = { x = 385 y = 508 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 30 y = 29 }
+					buttonText = "rbg_ssm_minus"
+					buttonFont = "cg_16b"
+					clicksound = "interface"
+					effect = "rbg_ssm_v5_minus"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_v5_count"
+					position = { x = 416 y = 506 }
+					quadTextureSprite = "GFX_invisible"
+					size = { x = 41 y = 33 }
+					buttonText = "rbg_ssm_v5_total"
+					buttonFont = "cg_16b"
+					effect = "rbg_ssm_v5_count"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_v5_plus"
+					position = { x = 458 y = 508 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 30 y = 29 }
+					buttonText = "rbg_ssm_plus"
+					buttonFont = "cg_16b"
+					clicksound = "interface"
+					effect = "rbg_ssm_v5_plus"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_v5_up"
+					position = { x = 505 y = 508 }
+					spriteType = "GFX_button_up"
+					scale = 1
+					clicksound = "interface"
+					effect = "rbg_ssm_v5_up"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_v5_down"
+					position = { x = 538 y = 508 }
+					spriteType = "GFX_button_down"
+					scale = 1
+					clicksound = "interface"
+					effect = "rbg_ssm_v5_down"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_v5_delete"
+					position = { x = 572 y = 508 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 30 y = 29 }
+					buttonText = "rbg_ssm_cross"
+					buttonFont = "cg_16b"
+					clicksound = "interface"
+					effect = "rbg_ssm_v5_delete"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_page_up"
+					position = { x = 614 y = 352 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 33 y = 34 }
+					buttonText = "rbg_ssm_page_up_text"
+					buttonFont = "cg_16b"
+					clicksound = "interface"
+					effect = "rbg_ssm_page_up"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_scroll_up"
+					position = { x = 614 y = 391 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 33 y = 34 }
+					buttonText = "rbg_ssm_scroll_up_text"
+					buttonFont = "cg_16b"
+					clicksound = "interface"
+					effect = "rbg_ssm_scroll_up"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_scroll_down"
+					position = { x = 614 y = 467 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 33 y = 34 }
+					buttonText = "rbg_ssm_scroll_down_text"
+					buttonFont = "cg_16b"
+					clicksound = "interface"
+					effect = "rbg_ssm_scroll_down"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_page_down"
+					position = { x = 614 y = 506 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 33 y = 34 }
+					buttonText = "rbg_ssm_page_down_text"
+					buttonFont = "cg_16b"
+					clicksound = "interface"
+					effect = "rbg_ssm_page_down"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_empty"
+					position = { x = 25 y = 403 }
+					quadTextureSprite = "GFX_invisible"
+					size = { x = 568 y = 64 }
+					buttonText = "rbg_ssm_empty_text"
+					buttonFont = "cg_16b"
+					effect = "rbg_ssm_empty"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_draft"
+					position = { x = 15 y = 552 }
+					quadTextureSprite = "GFX_invisible"
+					size = { x = 225 y = 35 }
+					buttonText = "rbg_ssm_draft_label"
+					buttonFont = "cg_16b"
+					format = left
+					effect = "rbg_ssm_draft"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_save"
+					position = { x = 328 y = 551 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 153 y = 36 }
+					buttonText = "SAVE"
+					buttonFont = "cg_16b"
+					clicksound = "interface"
+					effect = "rbg_ssm_save"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_cancel"
+					position = { x = 489 y = 551 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 158 y = 36 }
+					buttonText = "CANCEL"
+					buttonFont = "cg_16b"
+					clicksound = "interface"
+					effect = "rbg_ssm_cancel"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_confirm"
+					position = { x = 28 y = 371 }
+					quadTextureSprite = "GFX_invisible"
+					size = { x = 602 y = 64 }
+					buttonText = "rbg_ssm_unsaved"
+					buttonFont = "cg_16b"
+					effect = "rbg_ssm_confirm"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_save_switch"
+					position = { x = 50 y = 447 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 178 y = 36 }
+					buttonText = "SAVE"
+					buttonFont = "cg_16b"
+					clicksound = "interface"
+					effect = "rbg_ssm_save_switch"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_discard"
+					position = { x = 241 y = 447 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 178 y = 36 }
+					buttonText = "SETTINGS_DISCARD"
+					buttonFont = "cg_16b"
+					clicksound = "interface"
+					effect = "rbg_ssm_discard"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_stay"
+					position = { x = 432 y = 447 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 178 y = 36 }
+					buttonText = "rbg_ssm_stay_text"
+					buttonFont = "cg_16b"
+					clicksound = "interface"
+					effect = "rbg_ssm_stay"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_keys_frame"
+					position = { x = 12 y = 117 }
+					quadTextureSprite = "GFX_tiles_frame"
+					size = { x = 636 y = 165 }
+					effect = "rbg_ssm_keys_frame"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_49"
+					position = { x = 19 y = 122 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u49"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+1"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_49"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_50"
+					position = { x = 67 y = 122 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u50"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+2"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_50"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_51"
+					position = { x = 115 y = 122 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u51"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+3"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_51"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_52"
+					position = { x = 163 y = 122 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u52"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+4"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_52"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_53"
+					position = { x = 211 y = 122 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u53"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+5"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_53"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_54"
+					position = { x = 259 y = 122 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u54"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+6"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_54"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_55"
+					position = { x = 307 y = 122 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u55"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+7"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_55"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_56"
+					position = { x = 355 y = 122 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u56"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+8"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_56"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_57"
+					position = { x = 403 y = 122 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u57"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+9"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_57"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_48"
+					position = { x = 451 y = 122 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u48"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+0"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_48"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_backspace"
+					position = { x = 499 y = 122 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 140 y = 33 }
+					buttonText = "rbg_ssm_backspace_text"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+BACKSPACE"
+					clicksound = "interface"
+					effect = "rbg_ssm_backspace"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_1105"
+					position = { x = 19 y = 162 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u1105"
+					buttonFont = "cg_16b"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_1105"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_1025"
+					position = { x = 19 y = 162 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u1025"
+					buttonFont = "cg_16b"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_1025"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_1081"
+					position = { x = 67 y = 162 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u1081"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+Q"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_1081"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_1049"
+					position = { x = 67 y = 162 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u1049"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+Q"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_1049"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_113"
+					position = { x = 67 y = 162 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u113"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+Q"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_113"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_81"
+					position = { x = 67 y = 162 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u81"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+Q"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_81"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_1094"
+					position = { x = 115 y = 162 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u1094"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+W"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_1094"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_1062"
+					position = { x = 115 y = 162 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u1062"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+W"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_1062"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_119"
+					position = { x = 115 y = 162 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u119"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+W"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_119"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_87"
+					position = { x = 115 y = 162 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u87"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+W"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_87"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_1091"
+					position = { x = 163 y = 162 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u1091"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+E"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_1091"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_1059"
+					position = { x = 163 y = 162 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u1059"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+E"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_1059"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_101"
+					position = { x = 163 y = 162 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u101"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+E"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_101"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_69"
+					position = { x = 163 y = 162 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u69"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+E"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_69"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_1082"
+					position = { x = 211 y = 162 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u1082"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+R"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_1082"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_1050"
+					position = { x = 211 y = 162 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u1050"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+R"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_1050"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_114"
+					position = { x = 211 y = 162 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u114"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+R"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_114"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_82"
+					position = { x = 211 y = 162 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u82"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+R"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_82"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_1077"
+					position = { x = 259 y = 162 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u1077"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+T"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_1077"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_1045"
+					position = { x = 259 y = 162 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u1045"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+T"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_1045"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_116"
+					position = { x = 259 y = 162 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u116"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+T"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_116"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_84"
+					position = { x = 259 y = 162 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u84"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+T"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_84"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_1085"
+					position = { x = 307 y = 162 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u1085"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+Y"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_1085"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_1053"
+					position = { x = 307 y = 162 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u1053"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+Y"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_1053"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_121"
+					position = { x = 307 y = 162 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u121"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+Y"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_121"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_89"
+					position = { x = 307 y = 162 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u89"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+Y"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_89"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_1075"
+					position = { x = 355 y = 162 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u1075"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+U"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_1075"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_1043"
+					position = { x = 355 y = 162 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u1043"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+U"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_1043"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_117"
+					position = { x = 355 y = 162 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u117"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+U"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_117"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_85"
+					position = { x = 355 y = 162 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u85"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+U"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_85"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_1096"
+					position = { x = 403 y = 162 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u1096"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+I"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_1096"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_1064"
+					position = { x = 403 y = 162 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u1064"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+I"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_1064"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_105"
+					position = { x = 403 y = 162 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u105"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+I"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_105"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_73"
+					position = { x = 403 y = 162 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u73"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+I"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_73"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_1097"
+					position = { x = 451 y = 162 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u1097"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+O"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_1097"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_1065"
+					position = { x = 451 y = 162 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u1065"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+O"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_1065"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_111"
+					position = { x = 451 y = 162 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u111"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+O"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_111"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_79"
+					position = { x = 451 y = 162 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u79"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+O"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_79"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_1079"
+					position = { x = 499 y = 162 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u1079"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+P"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_1079"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_1047"
+					position = { x = 499 y = 162 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u1047"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+P"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_1047"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_112"
+					position = { x = 499 y = 162 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u112"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+P"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_112"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_80"
+					position = { x = 499 y = 162 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u80"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+P"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_80"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_1093"
+					position = { x = 547 y = 162 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u1093"
+					buttonFont = "cg_16b"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_1093"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_1061"
+					position = { x = 547 y = 162 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u1061"
+					buttonFont = "cg_16b"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_1061"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_1098"
+					position = { x = 595 y = 162 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u1098"
+					buttonFont = "cg_16b"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_1098"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_1066"
+					position = { x = 595 y = 162 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u1066"
+					buttonFont = "cg_16b"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_1066"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_1092"
+					position = { x = 19 y = 202 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u1092"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+A"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_1092"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_1060"
+					position = { x = 19 y = 202 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u1060"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+A"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_1060"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_97"
+					position = { x = 19 y = 202 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u97"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+A"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_97"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_65"
+					position = { x = 19 y = 202 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u65"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+A"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_65"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_1099"
+					position = { x = 67 y = 202 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u1099"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+S"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_1099"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_1067"
+					position = { x = 67 y = 202 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u1067"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+S"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_1067"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_115"
+					position = { x = 67 y = 202 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u115"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+S"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_115"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_83"
+					position = { x = 67 y = 202 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u83"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+S"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_83"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_1074"
+					position = { x = 115 y = 202 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u1074"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+D"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_1074"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_1042"
+					position = { x = 115 y = 202 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u1042"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+D"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_1042"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_100"
+					position = { x = 115 y = 202 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u100"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+D"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_100"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_68"
+					position = { x = 115 y = 202 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u68"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+D"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_68"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_1072"
+					position = { x = 163 y = 202 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u1072"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+F"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_1072"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_1040"
+					position = { x = 163 y = 202 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u1040"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+F"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_1040"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_102"
+					position = { x = 163 y = 202 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u102"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+F"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_102"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_70"
+					position = { x = 163 y = 202 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u70"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+F"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_70"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_1087"
+					position = { x = 211 y = 202 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u1087"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+G"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_1087"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_1055"
+					position = { x = 211 y = 202 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u1055"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+G"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_1055"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_103"
+					position = { x = 211 y = 202 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u103"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+G"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_103"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_71"
+					position = { x = 211 y = 202 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u71"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+G"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_71"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_1088"
+					position = { x = 259 y = 202 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u1088"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+H"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_1088"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_1056"
+					position = { x = 259 y = 202 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u1056"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+H"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_1056"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_104"
+					position = { x = 259 y = 202 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u104"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+H"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_104"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_72"
+					position = { x = 259 y = 202 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u72"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+H"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_72"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_1086"
+					position = { x = 307 y = 202 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u1086"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+J"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_1086"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_1054"
+					position = { x = 307 y = 202 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u1054"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+J"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_1054"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_106"
+					position = { x = 307 y = 202 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u106"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+J"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_106"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_74"
+					position = { x = 307 y = 202 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u74"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+J"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_74"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_1083"
+					position = { x = 355 y = 202 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u1083"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+K"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_1083"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_1051"
+					position = { x = 355 y = 202 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u1051"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+K"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_1051"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_107"
+					position = { x = 355 y = 202 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u107"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+K"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_107"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_75"
+					position = { x = 355 y = 202 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u75"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+K"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_75"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_1076"
+					position = { x = 403 y = 202 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u1076"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+L"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_1076"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_1044"
+					position = { x = 403 y = 202 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u1044"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+L"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_1044"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_108"
+					position = { x = 403 y = 202 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u108"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+L"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_108"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_76"
+					position = { x = 403 y = 202 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u76"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+L"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_76"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_1078"
+					position = { x = 451 y = 202 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u1078"
+					buttonFont = "cg_16b"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_1078"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_1046"
+					position = { x = 451 y = 202 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u1046"
+					buttonFont = "cg_16b"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_1046"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_1101"
+					position = { x = 499 y = 202 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u1101"
+					buttonFont = "cg_16b"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_1101"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_1069"
+					position = { x = 499 y = 202 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u1069"
+					buttonFont = "cg_16b"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_1069"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_1103"
+					position = { x = 19 y = 242 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u1103"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+Z"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_1103"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_1071"
+					position = { x = 19 y = 242 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u1071"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+Z"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_1071"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_122"
+					position = { x = 19 y = 242 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u122"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+Z"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_122"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_90"
+					position = { x = 19 y = 242 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u90"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+Z"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_90"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_1095"
+					position = { x = 67 y = 242 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u1095"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+X"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_1095"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_1063"
+					position = { x = 67 y = 242 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u1063"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+X"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_1063"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_120"
+					position = { x = 67 y = 242 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u120"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+X"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_120"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_88"
+					position = { x = 67 y = 242 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u88"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+X"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_88"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_1089"
+					position = { x = 115 y = 242 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u1089"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+C"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_1089"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_1057"
+					position = { x = 115 y = 242 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u1057"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+C"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_1057"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_99"
+					position = { x = 115 y = 242 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u99"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+C"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_99"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_67"
+					position = { x = 115 y = 242 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u67"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+C"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_67"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_1084"
+					position = { x = 163 y = 242 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u1084"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+V"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_1084"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_1052"
+					position = { x = 163 y = 242 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u1052"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+V"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_1052"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_118"
+					position = { x = 163 y = 242 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u118"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+V"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_118"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_86"
+					position = { x = 163 y = 242 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u86"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+V"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_86"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_1080"
+					position = { x = 211 y = 242 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u1080"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+B"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_1080"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_1048"
+					position = { x = 211 y = 242 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u1048"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+B"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_1048"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_98"
+					position = { x = 211 y = 242 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u98"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+B"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_98"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_66"
+					position = { x = 211 y = 242 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u66"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+B"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_66"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_1090"
+					position = { x = 259 y = 242 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u1090"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+N"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_1090"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_1058"
+					position = { x = 259 y = 242 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u1058"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+N"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_1058"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_110"
+					position = { x = 259 y = 242 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u110"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+N"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_110"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_78"
+					position = { x = 259 y = 242 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u78"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+N"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_78"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_1100"
+					position = { x = 307 y = 242 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u1100"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+M"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_1100"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_1068"
+					position = { x = 307 y = 242 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u1068"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+M"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_1068"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_109"
+					position = { x = 307 y = 242 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u109"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+M"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_109"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_77"
+					position = { x = 307 y = 242 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u77"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+M"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_77"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_1073"
+					position = { x = 355 y = 242 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u1073"
+					buttonFont = "cg_16b"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_1073"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_1041"
+					position = { x = 355 y = 242 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u1041"
+					buttonFont = "cg_16b"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_1041"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_1102"
+					position = { x = 403 y = 242 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u1102"
+					buttonFont = "cg_16b"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_1102"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_key_1070"
+					position = { x = 403 y = 242 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 44 y = 33 }
+					buttonText = "rbg_ssm_u1070"
+					buttonFont = "cg_16b"
+					clicksound = "interface"
+					effect = "rbg_ssm_key_1070"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_language"
+					position = { x = 548 y = 202 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 91 y = 33 }
+					buttonText = "rbg_ssm_language_text"
+					buttonFont = "cg_16b"
+					clicksound = "interface"
+					effect = "rbg_ssm_language"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_case"
+					position = { x = 452 y = 242 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 89 y = 33 }
+					buttonText = "rbg_ssm_case_text"
+					buttonFont = "cg_16b"
+					clicksound = "interface"
+					effect = "rbg_ssm_case"
+				}
+				effectButtonType = {
+					name = "rbg_ssm_space"
+					position = { x = 548 y = 242 }
+					quadTextureSprite = "GFX_button_dark"
+					size = { x = 91 y = 33 }
+					buttonText = "rbg_ssm_space_text"
+					buttonFont = "cg_16b"
+					shortcut = "CTRL+SPACE"
+					clicksound = "interface"
+					effect = "rbg_ssm_space"
+				}
+			}
+		}
+
+		containerWindowType = {
+			name = "defenses_tab"
+
+			if_scaled_resolution = {
+				max_height = 800
+				position = { x = 0 y = 36 }
+				size = { width = 100% height = 525 }
+			}
+
+			if_scaled_resolution = {
+				min_height = 801
+				position = { x = 0 y = 230 }
+				size = { width = 100% height = -50 }
+			}
+
+			containerWindowType = {
+				name = "capacity_info"
+				position = { x = 11 y = -464 }
+				size = { width = 270 height = 40 }
+				orientation = LOWER_LEFT
+#				orientation = center_up
+#				origo = upper_right
+				clipping = no
+
+				background = {
+					name = "orbitals_background"
+					spriteType = "GFX_tiles_frame"
+				}
+
+				instantTextBoxType = {
+					name = "defense_platform_capacity"
+					font = "cg_16b"
+					text = "STARBASE_DEFENSE_PLATFORM_CAPACITY"
+					position = { x = 10 y = 12 }
+					maxWidth = 200
+					maxHeight = 40
+					fixedSize = yes
+					pdx_tooltip = "STARBASE_DEFENSE_PLATFORM_CAPACITY_DESC"
+				}
+
+				buttonType = {
+					name = "upgrade"
+					quadTextureSprite = "GFX_fleet_action_button_upgrade"
+					position = { x= -73 y = 2 }
+					Orientation = "UPPER_RIGHT"
+					buttonFont = "cg_16b"
+					shortCut = "U"
+				}
+
+				buttonType = {
+					name = "disband_all"
+					quadTextureSprite = "GFX_fleetview_destroy_fleet"
+					position = { x= -39 y = 2 }
+					Orientation = "UPPER_RIGHT"
+					buttonFont = "cg_16b"
+					pdx_tooltip = "DISBAND_ALL"
+				}
+			}
+
+			containerWindowType = {
+				name = "defense_platforms_info"
+				position = { x = 11 y = 110 }
+				size = { width = 270 height = -1 }
+#				position = { x = 0 y = 60 }
+#				size = { width = 270 height = -7 }
+#				orientation = center_up
+#				origo = upper_right
+
+				background = {
+					name = "orbitals_background"
+					spriteType = "GFX_tiles_frame"
+				}
+
+				instantTextBoxType={
+					name = "orbitals_label"
+					font = "malgun_goth_24"
+					text = "DOCKED"
+					position = { x = 15 y = -30 }
+					maxWidth = 210
+					maxHeight = 20
+					fixedSize = yes
+					format = center
+					orientation = upper_left
+					alwaysTransparent = yes
+				}
+
+				instantTextBoxType={
+					name = "no_orbitals"
+					font = "cg_16b"
+					text = "STARBASE_NO_PLATFORMS"
+					position = { x = 0 y = 12 }
+					maxWidth = 270
+					maxHeight = 20
+					fixedSize = yes
+					format = center
+					alwaysTransparent = yes
+				}
+
+				smoothListBoxType = {
+					name = "platforms_list"
+					position = { x = 8 y = 10 }
+					size = { x = 238 y = 355 }
+					borderSize = { x = 0 y = 0 }
+					scrollbartype = "standardlistbox_slider"
+					autohide_scrollbar = yes
+					spacing = 3
+
+				}
+			}
+
+			containerWindowType = {
+				name = "build_queue_info"
+				position = { x = 290 y = 110 }
+				size = { width = 260 height = -1 }
+#				position = { x = 10 y = 60 }
+#				size = { width = 250 height = -10 }
+#				orientation = center_up
+#				origo = upper_left
+
+				background = {
+					name = "build_queue_background"
+					spriteType = "GFX_tiles_frame"
+				}
+
+				instantTextBoxType = {
+					name = "no_constructions"
+					font = "malgun_goth_24"
+					text = "DEFENSE_QUEUE"
+					position = { x = 0 y = 8 }
+					maxWidth = 260
+					maxHeight = 20
+					fixedSize = yes
+					format = center
+					alwaysTransparent = yes
+				}
+
+				smoothListBoxType = {
+					name = "build_queue_list"
+					position = { x = 8 y = 43 }
+					orientation = upper_left
+					size = { x = 238 y = 276  }
+					borderSize = { x = 0 y = 0 }
+					scrollbartype = "standardlistbox_slider"
+					autohide_scrollbar = no
+					spacing = 3
+				}
+
+				buttonType = {
+					name = "open_defense_designs"
+					size = { x = 265 y = 35 }
+					position = { x = -2 y = -58 }
+					orientation = lower_left
+					spriteType = "GFX_standard_button_240_34_button"
+					buttonFont = "cg_16b"
+					text = "STARBASE_OPEN_DEFENSE_DESIGNS"
+					font = "cg_16b"
+					clicksound = planet_view_menu_click_01
+					shortcut = "b"
+					oversound = mouse_over
+					pdx_tooltip = "STARBASE_DEFENSE_DESIGNS_TITLE"
+				}
+			}
+		}
+
+		containerWindowType = {
+			name = "ship_build_queue_tab"
+
+			if_scaled_resolution = {
+				max_height = 800
+				position = { x = 0 y = 36 }
+				size = { width = 100% height = 525 }
+			}
+
+			if_scaled_resolution = {
+				min_height = 801
+				position = { x = 0 y = 230 }
+				size = { width = 100% height = -50 }
+			}
+
+			instantTextBoxType = {
+				name = "orbitals_title"
+				font = "malgun_goth_24"
+				text = "FLEETS_IN_ORBIT"
+				position = { x = 11 y = 108 }
+				maxWidth = 270
+				maxHeight = 20
+				fixedSize = yes
+				format = center
+				alwaysTransparent = yes
+			}
+
+			containerWindowType = {
+				name = "capacity_info"
+				position = { x = 11 y = 27 }
+				size = { width = 270 height = 74 }
+				clipping = no
+
+				background = {
+					name = "orbitals_background"
+					spriteType = "GFX_tiles_frame"
+				}
+
+				iconType = {
+					name = "module_icon"
+					spriteType = "GFX_starbase_shipyard"
+					position = { x = 8 y = -65 }
+					orientation = LOWER_LEFT
+				}
+
+				instantTextBoxType = {
+					name = "module_capacity"
+					position = { x = 70 y = -50 }
+					font = "malgun_goth_24"
+					text = "STARBASE_SHIPYARD_CAPACITY"
+					maxWidth = 198
+					maxHeight = 40
+					fixedSize = yes
+					format = left
+					orientation = LOWER_LEFT
+				}
+			}
+
+			containerWindowType = {
+				name = "fleets_info"
+				position = { x = 11 y = 135 }
+				size = { width = 270 height = -1 }
+#				orientation = center_up
+#				origo = upper_left
+
+				background = {
+					name = "orbitals_background"
+					spriteType = "GFX_tiles_frame"
+				}
+
+#				instantTextBoxType={
+#					name = "orbitals_label"
+#					font = "malgun_goth_24"
+#					text = "DOCKED"
+#					position = { x = 0 y = 8 }
+#					maxWidth = 270
+#					maxHeight = 20
+#					fixedSize = yes
+#					format = center
+#					alwaysTransparent = yes
+#				}
+
+				instantTextBoxType={
+					name = "no_orbitals"
+					font = "cg_16b"
+					text = "PLANETVIEW_NO_DOCKED"
+					position = { x = 0 y = 12 }
+					maxWidth = 270
+					maxHeight = 20
+					fixedSize = yes
+					format = center
+					alwaysTransparent = yes
+				}
+
+				smoothListBoxType = {
+					name = "fleets_list"
+					position = { x = 10 y = 10 }
+					orientation = upper_left
+					size = { x = 240 y = 330 }
+					borderSize = { x = 0 y = 0 }
+					scrollbartype = "standardlistbox_slider"
+					autohide_scrollbar = no
+					spacing = 3
+				}
+			}
+
+			containerWindowType = {
+				name = "modifiers_info"
+				position = { x = 290 y = 27 }
+				size = { width = 260 height = 74 }
+#				orientation = center_up
+#				origo = upper_left
+
+				background = {
+					name = "orbitals_background"
+					spriteType = "GFX_tiles_frame"
+				}
+
+				gridBoxType = {
+					name = "modifiers_grid"
+					position = { x = 10 y = -40 }
+					size = { width = -10 height = -10 }
+					format = "UPPER_LEFT"
+					slotsize = { width = 82 height = 30 }
+					add_horizontal = yes
+					max_slots_horizontal = 3
+					orientation = LOWER_LEFT
+				}
+
+				instantTextBoxType = {
+					name = "title"
+					font = "cg_16b"
+					text = "STARBASE_MODIFIER_EFFECTS"
+					position = { x = 0 y = -64 }
+					maxWidth = 260
+					maxHeight = 50
+					fixedSize = yes
+					orientation = LOWER_LEFT
+					#text_color_code = "E"
+					format = CENTER
+					alwaysTransparent = yes
+				}
+			}
+
+			containerWindowType = {
+				name = "build_queue_info"
+				position = { x = 290 y = 110 }
+				size = { width = 260 height = -1 }
+#				orientation = center_up
+#				origo = upper_left
+
+				background = {
+					name = "build_queue_background"
+					spriteType = "GFX_tiles_frame"
+				}
+
+				instantTextBoxType = {
+					name = "no_constructions"
+					font = "malgun_goth_24"
+					text = "SHIPYARD_QUEUE"
+					position = { x = 0 y = 8 }
+					maxWidth = 260
+					maxHeight = 20
+					fixedSize = yes
+					format = center
+					alwaysTransparent = yes
+				}
+
+				smoothListBoxType = {
+					name = "build_queue_list"
+					position = { x = 8 y = 43 }
+					orientation = upper_left
+					size = { x = 238 y = 275 }
+					borderSize = { x = 0 y = 0 }
+					scrollbartype = "standardlistbox_slider"
+					autohide_scrollbar = no
+					spacing = 3
+				}
+
+				buttonType = {
+					name = "open_ship_designs"
+					size = { x = 290 y = 35 }
+					position = { x = -2 y = -58 }
+					orientation = lower_left
+					spriteType = "GFX_standard_button_240_34_button"
+					buttonFont = "cg_16b"
+					text = "STARBASE_OPEN_SHIP_DESIGNS"
+					font = "cg_16b"
+					clicksound = planet_view_menu_click_01
+					shortcut = "b"
+					oversound = mouse_over
+					pdx_tooltip = "STARBASE_SHIP_DESIGNS_TITLE"
+				}
+			}
+		}
+
+		containerWindowType = {
+			name = "macro_builder_tab"
+
+			instantTextBoxType = {
+				name = "macro_builder_title"
+				position = { x = 15 y = 0 }
+				font = "malgun_goth_24"
+				text = "MACRO_BUILDER_TITLE"
+				maxWidth = 400
+				maxHeight = 24
+				fixedSize = yes
+				format = left
+				pdx_tooltip = "MACRO_BUILDER_DESC"
+			}
+
+			if_resolution = {
+				max_height = 800
+				position = { x = 0 y = 36 }
+				size = { width = 100% height = 525 }
+			}
+
+			if_resolution = {
+				min_height = 801
+				position = { x = 0 y = 230 }
+				size = { width = 100% height = -50 }
+			}
+
+			containerWindowType = {
+				name = "capacity_info"
+				position = { x = 11 y = 27 }
+				size = { width = 270 height = 44 }
+				clipping = no
+
+				background = {
+					name = "orbitals_background"
+					spriteType = "GFX_tiles_frame"
+				}
+
+				instantTextBoxType = {
+					name = "macro_builder_capacity"
+					position = { x = 10 y = -30 }
+					font = "cg_16b"
+					text = "MACRO_BUILDER_CAPACITY"
+					maxWidth = 250
+					maxHeight = 20
+					fixedSize = yes
+					#format = left
+					pdx_tooltip = "MACRO_BUILDER_CAPACITY_DESC"
+					orientation = LOWER_LEFT
+				}
+			}
+
+			instantTextBoxType={
+				name = "orbitals_title"
+				font = "malgun_goth_24"
+				text = "ARMIES_IN_ORBIT"
+				position = { x = 11 y = 78 }
+				maxWidth = 270
+				maxHeight = 20
+				fixedSize = yes
+				format = center
+				alwaysTransparent = yes
+			}
+
+			containerWindowType = {
+				name = "fleets_info"
+				position = { x = 11 y = 105 }
+				size = { width = 270 height = -1 }
+
+				background = {
+					name = "orbitals_background"
+					spriteType = "GFX_tiles_frame"
+				}
+
+				instantTextBoxType={
+					name = "no_orbitals"
+					font = "cg_16b"
+					text = "MACROBUILDER_NO_DOCKED"
+					position = { x = 0 y = 12 }
+					maxWidth = 270
+					maxHeight = 20
+					fixedSize = yes
+					format = center
+					alwaysTransparent = yes
+				}
+
+				smoothListBoxType = {
+					name = "fleets_list"
+					position = { x = 10 y = 10 }
+					orientation = upper_left
+					size = { x = 240 y = 360 }
+					borderSize = { x = 0 y = 0 }
+					scrollbartype = "standardlistbox_slider"
+					autohide_scrollbar = no
+					spacing = 3
+				}
+			}
+
+			containerWindowType = {
+				name = "build_queue_info"
+				position = { x = 290 y = 27 }
+				size = { width = 260 height = -1 }
+
+				background = {
+					name = "build_queue_background"
+					spriteType = "GFX_tiles_frame"
+				}
+
+				instantTextBoxType = {
+					name = "no_constructions"
+					font = "malgun_goth_24"
+					text = "MACRO_BUILDER_QUEUE"
+					position = { x = 0 y = 8 }
+					maxWidth = 260
+					maxHeight = 20
+					fixedSize = yes
+					format = center
+					alwaysTransparent = yes
+				}
+
+				smoothListBoxType = {
+					name = "build_queue_list"
+					position = { x = 10 y = 43 }
+					orientation = upper_left
+					size = { x = 230 y = 400 }
+					borderSize = { x = 0 y = 0 }
+					scrollbartype = "standardlistbox_slider"
+					autohide_scrollbar = no
+					spacing = 3
+				}
+			}
+		}
+
+		containerWindowType = {
+			name = "header_actions"
+
+			if_scaled_resolution = {
+				max_height = 800
+				position = { x = 324 y = 15 }
+			}
+
+			if_scaled_resolution = {
+				min_height = 801
+				position = { x = 324 y = 15 }
+			}
+
+			buttonType = {
+				name = "open_planet"
+				quadTextureSprite = "GFX_button_planet"
+				position = { x = 25 y = 0 }
+				clicksound = "click"
+				pdx_tooltip = "OPEN_PLANET_VIEW"
+			}
+
+			buttonType = {
+				name = "previous_starbase_extra_shortcut"
+				quadTextureSprite = "gfx_transparency_button"
+				position = { x = 61 y = 0 }
+				shortcut = "SHIFT+TAB"
+				clicksound = "click"
+			}
+
+			buttonType = {
+				name = "previous_starbase"
+				quadTextureSprite = "GFX_button_left_solid"
+				position = { x = 61 y = 0 }
+				shortcut = "CTRL+TAB"
+				clicksound = "click"
+				pdx_tooltip = "PREV"
+			}
+
+			buttonType = {
+				name = "next_starbase"
+				quadTextureSprite = "GFX_button_right_solid"
+				position = { x = 97 y = 0 }
+				shortcut = "TAB"
+				clicksound = "click"
+				pdx_tooltip = "NEXT"
+			}
+
+			buttonType = {
+				name = "goto"
+				quadTextureSprite = "GFX_fleetview_focus"
+				position = { x = 145 y = 0 }
+				pdx_tooltip = "GOTO"
+				shortcut = "Q"
+			}
+
+			buttonType = {
+				name = "close"
+				quadTextureSprite = "GFX_close_square"
+				position = { x = 180 y = 0 }
+				pdx_tooltip = "CLOSE"
+				shortcut = "ESCAPE"
+			}
+		}
+
+		containerWindowType = {
+			name = "tabs"
+			position = { x = -21 y = 5 }
+			size = { width = 100% height = 50 }
+			orientation = lower_left
+			origo = lower_left
+
+			buttonType = {
+				name = "starbase_tab"
+				quadTextureSprite = "GFX_tab_1_inactive"
+				position = { x= 0 y = 0 }
+				buttonText = "STARBASE_STARBASE_TAB"
+				buttonFont = "cg_16b"
+				clicksound = "tab_click"
+				shortcut = "z"
+			}
+
+			buttonType = {
+				name = "starbase_tab_active"
+				quadTextureSprite = "GFX_tab_1_active"
+				position = { x= 0 y = 0 }
+				buttonText = "STARBASE_STARBASE_TAB"
+				buttonFont = "cg_16b"
+				clicksound = "tab_click"
+				shortcut = "z"
+			}
+
+			buttonType = {
+				name = "defenses_tab"
+				quadTextureSprite = "GFX_tab_2_inactive"
+				position = { x= 129 y = 0 }
+				buttonText = "STARBASE_DEFENSES_TAB"
+				buttonFont = "cg_16b"
+				clicksound = "tab_click"
+				shortcut = "x"
+			}
+
+			buttonType = {
+				name = "defenses_tab_active"
+				quadTextureSprite = "GFX_tab_2_active"
+				position = { x= 129 y = 0 }
+				buttonText = "STARBASE_DEFENSES_TAB"
+				buttonFont = "cg_16b"
+				clicksound = "tab_click"
+				shortcut = "x"
+			}
+
+			buttonType = {
+				name = "macro_builder_tab"
+				quadTextureSprite = "GFX_tab_2_inactive"
+				position = { x = 262 y = 0}
+				buttonText = "MACRO_BUILDER_TAB"
+				buttonFont = "cg_16b"
+				clicksound = "tab_click"
+				shortcut = "c"
+			}
+
+			buttonType = {
+				name = "macro_builder_tab_active"
+				quadTextureSprite = "GFX_tab_2_active"
+				position = { x = 262 y = 0 }
+				buttonText = "MACRO_BUILDER_TAB"
+				buttonFont = "cg_16b"
+				clicksound = "tab_click"
+				shortcut = "c"
+			}
+
+			buttonType = {
+				name = "shipyard_tab"
+				quadTextureSprite = "GFX_tab_2_inactive"
+				position = { x= 391 y = 0 }
+				buttonText = "STARBASE_SHIPYARD_TAB"
+				buttonFont = "cg_16b"
+				clicksound = "tab_click"
+				shortcut = "v"
+			}
+
+			buttonType = {
+				name = "shipyard_tab_active"
+				quadTextureSprite = "GFX_tab_2_active"
+				position = { x= 391 y = 0 }
+				buttonText = "STARBASE_SHIPYARD_TAB"
+				buttonFont = "cg_16b"
+				clicksound = "tab_click"
+				shortcut = "v"
+			}
+		}
+	}
+
+	containerWindowType = {
+		name = "starbase_side_view"
+
+
+		if_scaled_resolution = {
+			max_height = 800
+			position = { x = 565 y = 9 }
+			size = { width = 360 height = 559 }
+		}
+
+		if_scaled_resolution = {
+			min_height = 801
+			position = { x = 565 y = 9 }
+			size = { width = 360 height = 753 }
+		}
+
+		background = {
+			name = "planet_view_spaceport_construction_panel_background"
+			quadTextureSprite = "GFX_plain_bg_tile"
+		}
+
+		instantTextBoxType = {
+			name = "title"
+			font = "malgun_goth_24"
+			text = "hello"
+			position = { x = 12 y = 12 }
+			maxWidth = 340
+			maxHeight = 20
+			fixedSize = yes
+			orientation = "UPPER_LEFT"
+			#text_color_code = "E"
+			format = CENTER
+		}
+
+		# Close Button
+		# buttonType = {
+		# 	name = "close"
+		# 	quadTextureSprite = "GFX_close"
+		# 	position = { x = -40 y = 3 }
+		# 	orientation = "UPPER_RIGHT"
+		# 	shortcut = "ESCAPE"
+		# 	clicksound = "back_click"
+		# 	actionShortcut = "cancel"
+		# }
+
+		smoothListboxType = {
+			name = "entries_list"
+			position = { x = 9 y = 53 }
+			background = "GFX_tiles_dark_area_cut_8"
+
+			if_scaled_resolution = {
+				max_height = 800
+				size = { x = 340 y = 498 }
+			}
+
+			if_scaled_resolution = {
+				min_height = 801
+				size = { x = 340 y = 692 }
+			}
+
+			# Single-list layouts (ships/defenses/critters/armies) scroll here; modules/buildings pin a
+			# current-entry panel and scroll an inner list, sizing to fit so autohide keeps this slider hidden.
+			scrollbarType = "standardlistbox_slider"
+			autohide_scrollbar = yes
+			spacing = 3
+		}
+	}
+
+	containerWindowType = {
+		name = "starbase_view_panel_buildables_entry"
+		size = { width = 314 height = 100 }
+		show_sound = "planet_view_menu_slide"
+
+		smoothListBoxType = {
+			name = "entries"
+			orientation = upper_left
+			borderSize = { x = 0 y = 0 }
+			scrollbartype = "standardlistbox_slider"
+			autohide_scrollbar = no
+			spacing = 5
+
+			position = { x = 0 y = 10 }
+			size = { x = 340 y = 91 }
+		}
+	}
+
+	containerWindowType = {
+		name = "starbase_view_panel_current_entry"
+		size = { width = 340 height = 59 }
+		show_sound = "planet_view_menu_slide"
+
+		background = {
+			name = "orbitals_background"
+			spriteType = "GFX_tiles_frame"
+		}
+
+		iconType = {
+			name = "icon"
+			spriteType = "GFX_spaceport_modules"
+			position = { x = 1 y = 1 }
+			alwaysTransparent = yes
+			tooltip_mode_enabled = yes
+		}
+
+		instantTextBoxType={
+			name = "name"
+			font = "cg_16b"
+			text = "NAME"
+			text_color_code = "H"
+			position = { x = 76 y = 3 }
+			orientation = upper_left
+			maxWidth = 240
+			maxHeight = 20
+			fixedSize = yes
+			format = centre
+			alwaysTransparent = yes
+		}
+
+		buttonType = {
+			name = "dismantle"
+			quadTextureSprite = "GFX_standard_button_180_34_button"
+			position = { x = 96 y = 10 }
+			buttonFont = "cg_16b"
+			text = "STARBASE_DISMANTLE_MODULE_LABEL"
+			font = "cg_16b"
+			clicksound = "click_dismantle_starbase"
+		}
+	}
+
+	containerWindowType = {
+		name = "starbase_view_buildable_component_list_entry"
+		size = { width = @side_view_entry_width height = 60 }
+
+		background = {
+			name = "orbitals_background"
+			spriteType = "GFX_tiles_frame"
+			clicksound = queing_spaceport_module
+		}
+
+		iconType = {
+			name = "icon"
+			spriteType = "GFX_spaceport_modules"
+			position = { x = 1 y = 1 }
+			alwaysTransparent = yes
+			tooltip_mode_enabled = yes
+		}
+
+		instantTextBoxType={
+			name = "name"
+			font = "cg_16b"
+			text = "NAME"
+			text_color_code = "H"
+			position = { x = 60 y = 5 }
+			orientation = upper_left
+			maxWidth = 275
+			maxHeight = 20
+			fixedSize = yes
+			format = centre
+			#alwaysTransparent = yes
+		}
+
+		instantTextBoxType={
+			name = "cost"
+			font = "cg_16b"
+			text = "COST"
+			position = { x = 60 y = 28 }
+			orientation = upper_left
+			maxWidth = 275
+			maxHeight = 20
+			fixedSize = yes
+			format = centre
+			#alwaysTransparent = yes
+			text_color_code = "Y"
+		}
+	}
+
+	containerWindowType = {
+		name = "starbase_view_buildable_ship_list_entry"
+		size = { width = @side_view_entry_width height = 48 }
+
+		containerWindowType =
+		{
+			name = background_offset
+			size = { width = @side_view_offset_width height = 48 }
+			position = { x = 10 y = 0 }
+			background = {
+				name = "orbitals_background"
+				spriteType = "GFX_interface_list_light"
+			}
+		}
+
+		iconType = {
+			name = "ship_type"
+			position = { x = 14 y = 6 }
+			spriteType = "GFX_ship_class_medium"
+			alwaysTransparent = yes
+			tooltip_mode_enabled = yes
+		}
+
+		instantTextBoxType = {
+			name = "cost"
+			font = "cg_16b"
+			text = "COST"
+			position = { x = -180 y = 24 }
+			maxWidth = 170
+			maxHeight = 20
+			fixedSize = yes
+			format = right
+			orientation = upper_right
+			text_color_code = "Y"
+		}
+
+		instantTextBoxType = {
+			name = "type"
+			font = "cg_16b"
+			text = "TYPE"
+			position = { x = 50 y = 6 }
+			maxWidth = 240
+			maxHeight = 40
+			fixedSize = yes
+			format = left
+			orientation = upper_left
+			text_color_code = "E"
+			#alwaysTransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "auto_gen"
+			font = "cg_16b"
+			text = "AUTO_GENERATED_BEST"
+			position = { x = 50 y = 24 }
+			maxWidth = 240
+			maxHeight = 20
+			fixedSize = yes
+			format = left
+			orientation = upper_left
+			text_color_code = "t"
+			#alwaysTransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "time"
+			font = "cg_16b"
+			text = "TIME"
+			position = { x = -70 y = 6 }
+			maxWidth = 60
+			maxHeight = 20
+			fixedSize = yes
+			format = right
+			orientation = upper_right
+			text_color_code = "Y"
+		}
+	}
+
+	containerWindowType = {
+		name = "starbase_view_buildable_list_sublist_header"
+		size = { width = @side_view_entry_width height = 40 }
+
+		containerWindowType = {
+			name = "offset"
+			position = { x = 0 y = 8 }
+			size = { width = @side_view_entry_width height = 32 }
+
+			background = {
+				name = "orbitals_background"
+				spriteType = "GFX_shipyard_entry_bg"
+				clicksound = decrement_click
+			}
+
+			instantTextBoxType = {
+				name = "name"
+				font = "malgun_goth_24"
+				text = "NAME"
+				position = { x = 10 y = 3 }
+				maxWidth = 300
+				maxHeight = 20
+				fixedSize = yes
+				format = left
+			}
+
+			buttonType = {
+				name = "up_arrow"
+				quadTextureSprite = "GFX_button_up_arrow"
+				position = { x = -30 y = -15 }
+				scale = 0.8
+				orientation = "CENTER_RIGHT"
+				alwaysTransparent = yes
+			}
+
+			buttonType = {
+				name = "down_arrow"
+				quadTextureSprite = "GFX_button_down_arrow"
+				position = { x = -30 y = -15 }
+				scale = 0.8
+				orientation = "CENTER_RIGHT"
+				alwaysTransparent = yes
+			}
+		}
+	}
+
+	containerWindowType = {
+		name = "starbase_view_buildable_ship_list_civilians"
+		size = { width = @side_view_entry_width height = 32 }
+
+		background = {
+			name = "orbitals_background"
+			spriteType = "GFX_shipyard_entry_bg"
+		}
+
+		instantTextBoxType = {
+			name = "name"
+			font = "malgun_goth_24"
+			text = "CIVILIAN"
+			position = { x = 10 y = 3 }
+			maxWidth = 300
+			maxHeight = 20
+			fixedSize = yes
+			format = left
+			#alwaysTransparent = yes
+		}
+
+		buttonType = {
+			name = "up_arrow"
+			quadTextureSprite = "GFX_button_up_arrow"
+			position = { x = -30 y = -15 }
+			scale = 0.8
+			orientation = "CENTER_RIGHT"
+			alwaysTransparent = yes
+		}
+
+		buttonType = {
+			name = "down_arrow"
+			quadTextureSprite = "GFX_button_down_arrow"
+			position = { x = -30 y = -15 }
+			scale = 0.8
+			orientation = "CENTER_RIGHT"
+			alwaysTransparent = yes
+		}
+	}
+
+	containerWindowType = {
+		name = "starbase_view_build_queue_list_entry"
+		size = { width = 238 height = 52 }
+
+		background = {
+			name = "planet_view_module_spaceport_buildqueue_entry_background"
+			spriteType = "GFX_dark_area_cut"
+			clicksound = "back_click"
+		}
+
+		iconType = {
+			name = "icon"
+			position = { x = 5 y = 5 }
+			spriteType = "GFX_ship_class_small"
+			alwaysTransparent = yes
+			tooltip_mode_enabled = yes
+		}
+
+		instantTextBoxType = {
+			name = "title"
+			font = "cg_16b"
+			text = ""
+			position = { x = 36 y = 3 }
+			maxWidth = 120
+			maxHeight = 20
+			fixedSize = yes
+			format = left
+			alwaysTransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "time"
+			font = "cg_16b"
+			text = ""
+			position = { x = 149 y = 3 }
+			maxWidth = 54
+			maxHeight = 20
+			fixedSize = yes
+			format = right
+		}
+
+		iconType = {
+			name = "progressbar"
+			spriteType = "GFX_queue_progressbar"
+			position = { x = 1 y = 35 }
+			alwaysTransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "name"
+			font = "cg_16b"
+			text = ""
+			position = { x = 36 y = 18 }
+			maxWidth = 164
+			maxHeight = 20
+			fixedSize = yes
+			format = left
+			alwaysTransparent = yes
+			text_color_code = "E"
+		}
+
+		buttonType = {
+			name = "cancel_button"
+			position = { x=-1 y=-1 }
+			size = { x = 238 y = 52 }
+			quadTextureSprite = "GFX_button_light"
+			clicksound = "back_click"
+		}
+
+		buttonType = {
+			name = "priority_upwards"
+			quadTextureSprite = "GFX_button_up"
+			position = { x= 208 y = 0 }
+#			Orientation = "UPPER_RIGHT"
+			buttonFont = "cg_16b"
+			pdx_tooltip = "STARBASE_BUILDQUEUE_UP"
+			clicksound = "increment_click"
+		}
+
+		buttonType = {
+			name = "priority_downwards"
+			quadTextureSprite = "GFX_button_down"
+			position = { x= 208 y = 23 }
+#			Orientation = "LOWER_RIGHT"
+			buttonFont = "cg_16b"
+			pdx_tooltip = "STARBASE_BUILDQUEUE_DOWN"
+			clicksound = "decrement_click"
+		}
+	}
+
+	containerWindowType = {
+		name = "macro_builder_queue_item"
+		size = { width = 238 height = 52 }
+
+		background = {
+			name = "planet_view_module_spaceport_buildqueue_entry_background"
+			spriteType = "GFX_dark_area_cut"
+			clicksound = "back_click"
+		}
+
+		instantTextBoxType = {
+			name = "title"
+			font = "cg_16b"
+			text = ""
+			position = { x = 12 y = 3 }
+			maxWidth = 190
+			maxHeight = 20
+			fixedSize = yes
+			format = left
+			alwaysTransparent = no
+		}
+
+		instantTextBoxType = {
+			name = "time"
+			font = "cg_16b"
+			text = ""
+			position = { x = -10 y = 19 }
+			maxWidth = 54
+			maxHeight = 20
+			fixedSize = yes
+			format = right
+		}
+
+		iconType = {
+			name = "progressbar"
+			spriteType = "GFX_queue_progressbar"
+			position = { x = 5 y = 35 }
+			alwaysTransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "name"
+			font = "cg_16b"
+			text = ""
+			position = { x = 36 y = 18 }
+			maxWidth = 164
+			maxHeight = 20
+			fixedSize = yes
+			format = left
+			alwaysTransparent = yes
+			text_color_code = "E"
+		}
+
+		buttonType = {
+			name = "cancel_button"
+			position = { x=-1 y=-1 }
+			size = { x = 238 y = 52 }
+			quadTextureSprite = "GFX_button_light"
+			clicksound = "back_click"
+		}
+
+		buttonType = {
+			name = "priority_upwards"
+			quadTextureSprite = "GFX_button_up"
+			position = { x= 206 y = -1 }
+			buttonFont = "cg_16b"
+			pdx_tooltip = "STARBASE_BUILDQUEUE_UP"
+			clicksound = "increment_click"
+		}
+
+		buttonType = {
+			name = "priority_downwards"
+			quadTextureSprite = "GFX_button_down"
+			position = { x= 206 y = 24 }
+			buttonFont = "cg_16b"
+			pdx_tooltip = "STARBASE_BUILDQUEUE_DOWN"
+			clicksound = "decrement_click"
+		}
+	}
+
+	containerWindowType = {
+		name = "macro_builder_recruitment_entry"
+		position = { x = 0 y = 8 }
+		size = { width = 330 height = 65 }
+
+		background = {
+			name = "background"
+			spriteType = "GFX_dark_area_cut"
+			clicksound = "queuing_army"
+		}
+
+		buttonType = {
+			name = "recruit_button"
+			position = { x = -1 y = -1 }
+			size = { x = 330 y = 67 }
+			quadTextureSprite = "GFX_button_light"
+			clicksound = "back_click"
+		}
+
+		iconType = {
+			name = "army_icon"
+			position = { x=0 y=0 }
+			spriteType = "GFX_army_icons"
+			alwaysTransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "army_name"
+			font = "malgun_goth_24"
+			text = "Army Name"
+			position = { x = 30 y = 4 }
+			maxWidth = 200
+			maxHeight = 20
+			fixedSize = yes
+			format = left
+			alwaysTransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "army_species"
+			font = "cg_16b"
+			text = "Army Species"
+			position = { x = 30 y = 32 }
+			maxWidth = 200
+			maxHeight = 20
+			fixedSize = yes
+			format = left
+			alwaysTransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "army_cost"
+			font = "cg_16b"
+			text = "50"
+			position = { x = 140 y = 40 }
+			maxWidth = 180
+			maxHeight = 20
+			fixedSize = yes
+			text = "1 mineral"
+			format = right
+			text_color_code = "Y"
+			alwaysTransparent = yes
+		}
+	}
+
+	containerWindowType = {
+		name = "starbase_view_current_component_grid_entry"
+		size = { width = 58 height = 58 }
+
+
+		background = {
+			name = "planet_view_module_spaceport_buildqueue_entry_background"
+			spriteType = "GFX_tiles_dark_area_cut_8"
+		}
+
+		background = {
+			name = "planet_view_module_spaceport_buildqueue_entry_overlay"
+			spriteType = "GFX_drop_area_green"
+		}
+
+		iconType = {
+			name = "icon"
+			spriteType = "GFX_spaceport_modules"
+		}
+
+		iconType = {
+			name = "locked"
+			spriteType = "GFX_spaceport_module_locked_slot"
+		}
+
+		iconType = {
+			name = "unlocked"
+			spriteType = "GFX_spaceport_module_slot"
+		}
+
+		iconType = {
+			name = "progressbar"
+			spriteType = "GFX_queue_progressbar_52"
+			position = { x = 3 y = 42 }
+			alwaysTransparent = yes
+		}
+	}
+
+	containerWindowType = {
+		name = "starbase_view_fleet_list_entry"
+		size = { width = 238 height = 52 }
+
+		background = {
+			name = "planet_view_module_spaceport_orbital_entry_background"
+			spriteType = "GFX_interface_list_light"
+		}
+
+		iconType = {
+			name = "fleet_type"
+			position = { x = 17 y = 7 }
+			spriteType = "GFX_ship_class_small"
+			alwaysTransparent = yes
+			tooltip_mode_enabled = yes
+		}
+
+		iconType = {
+			name = "health"
+			position = { x = 0 y = -1 }
+			spriteType = "GFX_fleet_view_health"
+			alwaysTransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "name"
+			font = "cg_16b"
+			text = ""
+			position = { x = 45 y = 0 }
+			maxWidth = 170
+			maxHeight = 40
+			fixedSize = yes
+			format = left
+			vertical_alignment = center
+			orientation = upper_left
+			alwaysTransparent = yes
+		}
+
+		iconType = {
+			name = "repairing"
+			spriteType = "GFX_repairing"
+			position = { x = 188 y = 8 }
+			scale = 1.0
+		}
+	}
+
+	containerWindowType = {
+		name = "starbase_view_ship_list_entry"
+		size = { width = 238 height = 52 }
+
+		background = {
+			name = "planet_view_module_spaceport_orbital_entry_background"
+			spriteType = "GFX_interface_list_light"
+		}
+
+		iconType = {
+			name = "health"
+			position = { x = 0 y = 0 }
+			spriteType = "GFX_fleet_view_health"
+			alwaysTransparent = yes
+		}
+
+		iconType = {
+			name = "armor"
+			position = { x = 7 y = 0 }
+			spriteType = "GFX_fleet_view_armor"
+			alwaysTransparent = yes
+		}
+
+		iconType = {
+			name = "shields"
+			position = { x = 14 y = 0 }
+			spriteType = "GFX_fleet_view_shields"
+			alwaysTransparent = yes
+		}
+
+		iconType = {
+			name = "ship_type"
+			position = { x = 21 y = 6 }
+			spriteType = "GFX_ship_sizes"
+			frame = 1
+#			alwaysTransparent = yes
+		}
+
+		instantTextBoxType={
+			name = "name"
+			position = { x = 51 y = 0 }
+			font = "cg_16b"
+			text = "NAME"
+			maxWidth = 85
+			maxHeight = 40
+			fixedSize = yes
+			format = left
+			vertical_alignment = center
+			#alwaysTransparent = yes
+		}
+
+		buttonType = {
+			name = "details"
+			quadTextureSprite = "GFX_fleetview_inspect_ship"
+			position = { x= -107 y = 2 }
+			Orientation = "UPPER_RIGHT"
+			buttonFont = "cg_16b"
+			pdx_tooltip = "	"
+		}
+
+		buttonType = {
+			name = "upgrade"
+			quadTextureSprite = "GFX_fleet_action_button_upgrade"
+			position = { x= -73 y = 2 }
+			Orientation = "UPPER_RIGHT"
+			buttonFont = "cg_16b"
+		}
+
+		buttonType = {
+			name = "disband"
+			quadTextureSprite = "GFX_fleetview_destroy_fleet"
+			position = { x= -39 y = 2 }
+			Orientation = "UPPER_RIGHT"
+			buttonFont = "cg_16b"
+			pdx_tooltip = "DISBAND"
+		}
+	}
+
+	containerWindowType = {
+		name = "starbase_view_modifier_grid_entry"
+		size = { width = 75 height = 30 }
+
+		background = {
+			name = "planet_view_module_spaceport_orbital_entry_background"
+			spriteType = "GFX_interface_list_light"
+		}
+
+		iconType = {
+			name = "icon"
+			position = { x = 5 y = 5 }
+			spriteType = "GFX_ship_class_small"
+			alwaysTransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "amount"
+			font = "cg_16b"
+			text = "20%"
+			position = { x = 40 y = 0 }
+			maxWidth = 50
+			maxHeight = 30
+			fixedSize = yes
+			format = left
+			vertical_alignment = center
+			orientation = upper_left
+			alwaysTransparent = yes
+		}
+	}
+
+	### Popcat selection dialog
+	containerWindowType = {
+		name = "popcat_selection_dialog"
+		position = { x = -172 y = -236 }
+		size = { width = 353 height = 518 }
+		orientation = center
+		moveable = yes
+
+		background = {
+			name = "popcat_selection_dialog"
+			quadTextureSprite = "GFX_start_screen_bg"
+		}
+
+		iconType = {
+			name = "hex_bg"
+			spriteType = "GFX_hex_bg"
+			position = { x = -10 y = -5 }
+			alwaysTransparent = yes
+		}
+
+		buttonType = {
+			name = "close"
+			quadTextureSprite = "GFX_close"
+			position = { x = -46 y = 8 }
+			orientation = "UPPER_RIGHT"
+			shortCut = "ESCAPE"
+			clicksound = "back_click"
+		}
+
+		instantTextBoxType = {
+			name = "title"
+			font = "malgun_goth_24"
+			text = "POPCAT_SELECTION_TITLE"
+			position = { x = 17 y = 14 }
+			maxWidth = 344
+			maxHeight = 40
+			fixedSize = yes
+			orientation = upper_left
+			alwaysTransparent = yes
+		}
+
+		smoothListBoxType = {
+			name = "popcats"
+			position = { x = 18 y = 48 }
+			orientation = upper_left
+			size = { x = 307 y = 454 }
+			borderSize = { x = 0 y = 0 }
+			scrollbartype = "standardlistbox_slider"
+			autohide_scrollbar = yes
+			spacing = 5
+		}
+
+
+	}
+
+	### Popcat selection entry
+	containerWindowType = {
+		name = "popcat_selection_entry"
+		position = { x = 10 y = 0 }
+		size = { width = 300 height = 70 }
+		clipping = no
+
+		background = {
+			name = "popcat_selection_entry_background"
+			quadTextureSprite = "GFX_black_box_planet_view"
+		}
+
+		buttonType = {
+			name = "baseline_pop"
+			spriteType = "GFX_drop_area_green"
+			size = { x = 300 y = 70 }
+			alwaysTransparent = yes
+		}
+
+		containerWindowType = {
+			name = "portrait"
+			position = { x = 5 y = 5 }
+			size = { width = 65 height = 60 }
+			clipping = yes
+
+			iconType = {
+				name = "species_portrait"
+				spriteType = "GFX_portrait_character"
+				position = { x = -28 y = -9 }
+				scale = 0.2
+				alwaysTransparent = yes
+			}
+		}
+
+		instantTextBoxType = {
+			name = "species_name"
+			font = "cg_16b"
+			text = "SPECIES"
+			position = { x = 80 y = 9 }
+			maxWidth = 344
+			maxHeight = 40
+			fixedSize = yes
+			format = left
+			orientation = upper_left
+			text_color_code = "E"
+			alwaysTransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "ideal_planet_type"
+			font = "cg_16b"
+			text = "SPECIES"
+			position = { x = 80 y = 39 }
+			maxWidth = 344
+			maxHeight = 40
+			fixedSize = yes
+			format = left
+			orientation = upper_left
+			alwaysTransparent = yes
+			pdx_tooltip = "IDEAL_PLANET_CLASS_TOOLTIP"
+		}
+
+		overlappingElementsBoxType = {
+			name = "traits_list"
+			size = { x = 128 y = 24 }
+			position = { x = -131 y = 3 }
+			orientation = "UPPER_RIGHT"
+			format = right
+			spacing = 0
+		}
+	}
+
+	containerWindowType = {
+		name = "terraform_entry"
+		size = { width = 140 height = 30 }
+
+		buttonType = {
+			name = "button"
+			quadTextureSprite = "GFX_general_interface_button"
+			position = { x = 0 y = 0  }
+			buttonFont = "hoi_16mbs"
+			text = ""
+			font = "hoi_16mbs"
+		}
+	}
+}

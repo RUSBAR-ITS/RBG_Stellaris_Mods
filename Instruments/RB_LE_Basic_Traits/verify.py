@@ -17,7 +17,7 @@ from negative import CURSE, Negative, SECTIONS
 from veterans import SUBCLASSES, Veterans
 from vanilla import Assignment, CONFIG, Path, basic_traits, leader_trait_fields, nodes
 from stellaris_parser.script.inline import Expansion, MemoryTemplates
-from stellaris_parser.script.nodes import LogicalOperation
+from stellaris_parser.script.nodes import LogicalOperation, Scalar
 from stellaris_parser.script.parser import parse_text
 from stellaris_parser.script.syntax import load_syntax
 from stellaris_parser.script.traversal import walk
@@ -59,14 +59,21 @@ def scalar(items, key):
     return one(items, key).text
 
 
+def rule_body(node):
+    items = node.value.items
+    if items and isinstance(items[0], Scalar) and items[0].text == "optimize_memory":
+        return items[1:]
+    return items
+
+
 def rules(path):
-    return {n.key.text: n.value.items for n in expanded(path) if isinstance(n, Assignment)}
+    return {n.key.text: rule_body(n) for n in expanded(path) if isinstance(n, Assignment)}
 
 
 def page_effects(filename):
     # Exercise the shipped scans directly. The engine left conditional inline parameters
     # in these effects unresolved even though the template expander accepted them.
-    return {n.key.text: n.value.items for n in nodes(MOD / "common/scripted_effects" / filename)}
+    return {n.key.text: rule_body(n) for n in nodes(MOD / "common/scripted_effects" / filename)}
 
 
 def labels(language):
@@ -270,7 +277,7 @@ def check_events(catalog, definitions, game):
                 assert all(n.key.text in {"always", "rb_le_has_selected", "check_variable", "rb_le_trait_index_visible"}
                            for n in trig.items), scalar(option.items, "name")
     # Scripted-effect parameters are supplied by the engine, after inline expansion.
-    pagination = {n.key.text: n.value.items for n in nodes(MOD / "common/scripted_effects/rb_le_trait_pagination.txt")}
+    pagination = page_effects("rb_le_trait_pagination.txt")
     assert len(screens) == len(catalog.folders)
     for name, f in catalog.folders.items():
         event = screens[f"rb_le.{f.number}"]
@@ -387,7 +394,7 @@ def check_removal(definitions):
         assert len(conditions) == 1 and scalar(conditions, "has_trait") == key
         assert scalar(one(walk(branch.value.items), "rb_le_store_trait_index").items, "INDEX") == str(i)
     slots = page_effects("rb_le_basic_traits.txt")
-    pagination = {n.key.text: n.value.items for n in nodes(MOD / "common/scripted_effects/rb_le_trait_pagination.txt")}
+    pagination = page_effects("rb_le_trait_pagination.txt")
     for held, request in [(keys[:0], 1), ([keys[-1]], 1), (keys[:11], 1), (keys[:11], 2), (keys[:10], 2),
                           (keys[::43], 2), (keys[1::43], 2), (keys, 80)]:
         pages = (len(held) + 9) // 10

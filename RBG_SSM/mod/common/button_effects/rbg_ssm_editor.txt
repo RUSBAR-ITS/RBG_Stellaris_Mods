@@ -1,0 +1,1619 @@
+rbg_ssm_launch = {
+	potential = { from = { NOT = { has_country_flag = rbg_ssm_open } } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes }
+	effect = { hidden_effect = { from = { rbg_ssm_start = yes } } }
+}
+
+rbg_ssm_backdrop = {
+	potential = { from = { has_country_flag = rbg_ssm_open } rbg_ssm_target = yes }
+	allow = { always = yes }
+	effect = { }
+}
+
+rbg_ssm_title = {
+	potential = { from = { has_country_flag = rbg_ssm_open } rbg_ssm_target = yes }
+	allow = { always = yes }
+	effect = { }
+}
+
+rbg_ssm_station = {
+	potential = { from = { has_country_flag = rbg_ssm_open } rbg_ssm_target = yes }
+	allow = { always = yes }
+	effect = { }
+}
+
+rbg_ssm_close = {
+	potential = { from = { has_country_flag = rbg_ssm_open } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes }
+	effect = { custom_tooltip = CLOSE hidden_effect = { from = { rbg_ssm_finish = yes } } }
+}
+
+rbg_ssm_previous = {
+	potential = { from = { rbg_ssm_editable = yes } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_slot value > 1 } } }
+	effect = { custom_tooltip = PREV hidden_effect = { from = { rbg_ssm_request = { ACTION = 1 } } } }
+}
+
+rbg_ssm_number = {
+	potential = { from = { has_country_flag = rbg_ssm_open } rbg_ssm_target = yes }
+	allow = { always = yes }
+	effect = { }
+}
+
+rbg_ssm_next = {
+	potential = { from = { rbg_ssm_editable = yes } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_slot value < rbg_ssm_count } } }
+	effect = { custom_tooltip = NEXT hidden_effect = { from = { rbg_ssm_request = { ACTION = 2 } } } }
+}
+
+rbg_ssm_input_title = {
+	potential = { from = { has_country_flag = rbg_ssm_open } rbg_ssm_target = yes }
+	allow = { always = yes }
+	effect = { }
+}
+
+rbg_ssm_length = {
+	potential = { from = { rbg_ssm_typing = yes } rbg_ssm_target = yes }
+	allow = { always = yes }
+	effect = { }
+}
+
+rbg_ssm_new = {
+	potential = { from = { rbg_ssm_editable = yes } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_count value < 10 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_request = { ACTION = 3 } } } }
+}
+
+rbg_ssm_name = {
+	potential = { from = { rbg_ssm_editable = yes } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes }
+	effect = { custom_tooltip = RENAME hidden_effect = { from = { set_country_flag = rbg_ssm_keyboard } } }
+}
+
+rbg_ssm_rename = {
+	potential = { from = { rbg_ssm_catalog = yes } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes }
+	effect = { hidden_effect = { from = { set_country_flag = rbg_ssm_keyboard } } }
+}
+
+rbg_ssm_done = {
+	potential = { from = { rbg_ssm_typing = yes } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes }
+	effect = { hidden_effect = { from = { remove_country_flag = rbg_ssm_keyboard } } }
+}
+
+rbg_ssm_catalog_0 = {
+	potential = { from = { rbg_ssm_catalog = yes } rbg_ssm_target = yes }
+	allow = { always = yes }
+	effect = { }
+}
+
+rbg_ssm_heading_0 = {
+	potential = { from = { rbg_ssm_catalog = yes } rbg_ssm_target = yes }
+	allow = { always = yes }
+	effect = { }
+}
+
+rbg_ssm_icon_shipyard = {
+	potential = { from = { rbg_ssm_catalog = yes } rbg_ssm_target = yes }
+	allow = { always = yes }
+	effect = { }
+}
+
+rbg_ssm_label_shipyard = {
+	potential = { from = { rbg_ssm_catalog = yes } rbg_ssm_target = yes }
+	allow = { always = yes }
+	effect = { }
+}
+
+rbg_ssm_add_shipyard = {
+	potential = { from = { rbg_ssm_catalog = yes } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { rbg_ssm_room = yes } }
+	effect = { hidden_effect = { from = { rbg_ssm_append = { CODE = 1 } } } }
+}
+
+rbg_ssm_icon_anchorage = {
+	potential = { from = { rbg_ssm_catalog = yes } rbg_ssm_target = yes }
+	allow = { always = yes }
+	effect = { }
+}
+
+rbg_ssm_label_anchorage = {
+	potential = { from = { rbg_ssm_catalog = yes } rbg_ssm_target = yes }
+	allow = { always = yes }
+	effect = { }
+}
+
+rbg_ssm_add_anchorage = {
+	potential = { from = { rbg_ssm_catalog = yes } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { rbg_ssm_room = yes } }
+	effect = { hidden_effect = { from = { rbg_ssm_append = { CODE = 2 } } } }
+}
+
+rbg_ssm_icon_trading_hub = {
+	potential = { from = { rbg_ssm_catalog = yes } rbg_ssm_target = yes }
+	allow = { always = yes }
+	effect = { }
+}
+
+rbg_ssm_label_trading_hub = {
+	potential = { from = { rbg_ssm_catalog = yes } rbg_ssm_target = yes }
+	allow = { always = yes }
+	effect = { }
+}
+
+rbg_ssm_add_trading_hub = {
+	potential = { from = { rbg_ssm_catalog = yes } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { rbg_ssm_room = yes } }
+	effect = { hidden_effect = { from = { rbg_ssm_append = { CODE = 3 } } } }
+}
+
+rbg_ssm_catalog_1 = {
+	potential = { from = { rbg_ssm_catalog = yes } rbg_ssm_target = yes }
+	allow = { always = yes }
+	effect = { }
+}
+
+rbg_ssm_heading_1 = {
+	potential = { from = { rbg_ssm_catalog = yes } rbg_ssm_target = yes }
+	allow = { always = yes }
+	effect = { }
+}
+
+rbg_ssm_icon_fleet_academy = {
+	potential = { from = { rbg_ssm_catalog = yes } rbg_ssm_target = yes }
+	allow = { always = yes }
+	effect = { }
+}
+
+rbg_ssm_label_fleet_academy = {
+	potential = { from = { rbg_ssm_catalog = yes } rbg_ssm_target = yes }
+	allow = { always = yes }
+	effect = { }
+}
+
+rbg_ssm_add_fleet_academy = {
+	potential = { from = { rbg_ssm_catalog = yes check_variable = { which = rbg_ssm_d_qty4 value = 0 } } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { rbg_ssm_room = yes } }
+	effect = { custom_tooltip = sm_fleet_academy hidden_effect = { from = { rbg_ssm_append = { CODE = 4 } } } }
+}
+
+rbg_ssm_uncheck_fleet_academy = {
+	potential = { from = { rbg_ssm_catalog = yes NOT = { check_variable = { which = rbg_ssm_d_qty4 value = 0 } } } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes }
+	effect = { custom_tooltip = REMOVE hidden_effect = { from = { rbg_ssm_remove = { INDEX = rbg_ssm_d_last4 } } } }
+}
+
+rbg_ssm_icon_crew_quarters = {
+	potential = { from = { rbg_ssm_catalog = yes } rbg_ssm_target = yes }
+	allow = { always = yes }
+	effect = { }
+}
+
+rbg_ssm_label_crew_quarters = {
+	potential = { from = { rbg_ssm_catalog = yes } rbg_ssm_target = yes }
+	allow = { always = yes }
+	effect = { }
+}
+
+rbg_ssm_add_crew_quarters = {
+	potential = { from = { rbg_ssm_catalog = yes check_variable = { which = rbg_ssm_d_qty5 value = 0 } } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { rbg_ssm_room = yes } }
+	effect = { custom_tooltip = sm_crew_quarters hidden_effect = { from = { rbg_ssm_append = { CODE = 5 } } } }
+}
+
+rbg_ssm_uncheck_crew_quarters = {
+	potential = { from = { rbg_ssm_catalog = yes NOT = { check_variable = { which = rbg_ssm_d_qty5 value = 0 } } } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes }
+	effect = { custom_tooltip = REMOVE hidden_effect = { from = { rbg_ssm_remove = { INDEX = rbg_ssm_d_last5 } } } }
+}
+
+rbg_ssm_icon_hydroponics_bay = {
+	potential = { from = { rbg_ssm_catalog = yes } rbg_ssm_target = yes }
+	allow = { always = yes }
+	effect = { }
+}
+
+rbg_ssm_label_hydroponics_bay = {
+	potential = { from = { rbg_ssm_catalog = yes } rbg_ssm_target = yes }
+	allow = { always = yes }
+	effect = { }
+}
+
+rbg_ssm_add_hydroponics_bay = {
+	potential = { from = { rbg_ssm_catalog = yes check_variable = { which = rbg_ssm_d_qty6 value = 0 } } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { rbg_ssm_room = yes } }
+	effect = { custom_tooltip = sm_hydroponics_bay hidden_effect = { from = { rbg_ssm_append = { CODE = 6 } } } }
+}
+
+rbg_ssm_uncheck_hydroponics_bay = {
+	potential = { from = { rbg_ssm_catalog = yes NOT = { check_variable = { which = rbg_ssm_d_qty6 value = 0 } } } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes }
+	effect = { custom_tooltip = REMOVE hidden_effect = { from = { rbg_ssm_remove = { INDEX = rbg_ssm_d_last6 } } } }
+}
+
+rbg_ssm_summary = {
+	potential = { from = { has_country_flag = rbg_ssm_open } rbg_ssm_target = yes }
+	allow = { always = yes }
+	effect = { }
+}
+
+rbg_ssm_column_index = {
+	potential = { from = { has_country_flag = rbg_ssm_open } rbg_ssm_target = yes }
+	allow = { always = yes }
+	effect = { }
+}
+
+rbg_ssm_column_component = {
+	potential = { from = { has_country_flag = rbg_ssm_open } rbg_ssm_target = yes }
+	allow = { always = yes }
+	effect = { }
+}
+
+rbg_ssm_column_slot = {
+	potential = { from = { has_country_flag = rbg_ssm_open } rbg_ssm_target = yes }
+	allow = { always = yes }
+	effect = { }
+}
+
+rbg_ssm_column_quantity = {
+	potential = { from = { has_country_flag = rbg_ssm_open } rbg_ssm_target = yes }
+	allow = { always = yes }
+	effect = { }
+}
+
+rbg_ssm_column_order = {
+	potential = { from = { has_country_flag = rbg_ssm_open } rbg_ssm_target = yes }
+	allow = { always = yes }
+	effect = { }
+}
+
+rbg_ssm_v1_strip = {
+	potential = { from = { rbg_ssm_editable = yes check_variable = { which = rbg_ssm_d_v1 value > 0 } } rbg_ssm_target = yes }
+	allow = { always = yes }
+	effect = { }
+}
+
+rbg_ssm_v1_index = {
+	potential = { from = { rbg_ssm_editable = yes check_variable = { which = rbg_ssm_d_v1 value > 0 } } rbg_ssm_target = yes }
+	allow = { always = yes }
+	effect = { }
+}
+
+rbg_ssm_v1_shipyard = {
+	potential = { from = { rbg_ssm_editable = yes check_variable = { which = rbg_ssm_d_v1 value = 1 } } rbg_ssm_target = yes }
+	allow = { always = yes }
+	effect = { }
+}
+
+rbg_ssm_v1_anchorage = {
+	potential = { from = { rbg_ssm_editable = yes check_variable = { which = rbg_ssm_d_v1 value = 2 } } rbg_ssm_target = yes }
+	allow = { always = yes }
+	effect = { }
+}
+
+rbg_ssm_v1_trading_hub = {
+	potential = { from = { rbg_ssm_editable = yes check_variable = { which = rbg_ssm_d_v1 value = 3 } } rbg_ssm_target = yes }
+	allow = { always = yes }
+	effect = { }
+}
+
+rbg_ssm_v1_fleet_academy = {
+	potential = { from = { rbg_ssm_editable = yes check_variable = { which = rbg_ssm_d_v1 value = 4 } } rbg_ssm_target = yes }
+	allow = { always = yes }
+	effect = { }
+}
+
+rbg_ssm_v1_crew_quarters = {
+	potential = { from = { rbg_ssm_editable = yes check_variable = { which = rbg_ssm_d_v1 value = 5 } } rbg_ssm_target = yes }
+	allow = { always = yes }
+	effect = { }
+}
+
+rbg_ssm_v1_hydroponics_bay = {
+	potential = { from = { rbg_ssm_editable = yes check_variable = { which = rbg_ssm_d_v1 value = 6 } } rbg_ssm_target = yes }
+	allow = { always = yes }
+	effect = { }
+}
+
+rbg_ssm_v1_name = {
+	potential = { from = { rbg_ssm_editable = yes check_variable = { which = rbg_ssm_d_v1 value > 0 } } rbg_ssm_target = yes }
+	allow = { always = yes }
+	effect = { }
+}
+
+rbg_ssm_v1_slot = {
+	potential = { from = { rbg_ssm_editable = yes check_variable = { which = rbg_ssm_d_v1 value > 0 } } rbg_ssm_target = yes }
+	allow = { always = yes }
+	effect = { }
+}
+
+rbg_ssm_v1_minus = {
+	potential = { from = { rbg_ssm_editable = yes check_variable = { which = rbg_ssm_d_v1 value > 0 } check_variable = { which = rbg_ssm_d_v1 value <= 3 } } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes }
+	effect = { custom_tooltip = rbg_ssm_remove_last hidden_effect = { from = { rbg_ssm_remove = { INDEX = rbg_ssm_d_tail1 } } } }
+}
+
+rbg_ssm_v1_count = {
+	potential = { from = { rbg_ssm_editable = yes check_variable = { which = rbg_ssm_d_v1 value > 0 } check_variable = { which = rbg_ssm_d_v1 value <= 3 } } rbg_ssm_target = yes }
+	allow = { always = yes }
+	effect = { }
+}
+
+rbg_ssm_v1_plus = {
+	potential = { from = { rbg_ssm_editable = yes check_variable = { which = rbg_ssm_d_v1 value > 0 } check_variable = { which = rbg_ssm_d_v1 value <= 3 } } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { rbg_ssm_room = yes } }
+	effect = { hidden_effect = { from = { rbg_ssm_append = { CODE = rbg_ssm_d_v1 } } } }
+}
+
+rbg_ssm_v1_up = {
+	potential = { from = { rbg_ssm_editable = yes check_variable = { which = rbg_ssm_d_v1 value > 0 } } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_at1 value > 1 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_move = { INDEX = rbg_ssm_d_at1 DELTA = -1 } } } }
+}
+
+rbg_ssm_v1_down = {
+	potential = { from = { rbg_ssm_editable = yes check_variable = { which = rbg_ssm_d_v1 value > 0 } } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_at1 value < rbg_ssm_d_n } } }
+	effect = { hidden_effect = { from = { rbg_ssm_move = { INDEX = rbg_ssm_d_at1 DELTA = 1 } } } }
+}
+
+rbg_ssm_v1_delete = {
+	potential = { from = { rbg_ssm_editable = yes check_variable = { which = rbg_ssm_d_v1 value > 0 } } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes }
+	effect = { custom_tooltip = REMOVE hidden_effect = { from = { rbg_ssm_remove = { INDEX = rbg_ssm_d_at1 } } } }
+}
+
+rbg_ssm_v2_strip = {
+	potential = { from = { rbg_ssm_editable = yes check_variable = { which = rbg_ssm_d_v2 value > 0 } } rbg_ssm_target = yes }
+	allow = { always = yes }
+	effect = { }
+}
+
+rbg_ssm_v2_index = {
+	potential = { from = { rbg_ssm_editable = yes check_variable = { which = rbg_ssm_d_v2 value > 0 } } rbg_ssm_target = yes }
+	allow = { always = yes }
+	effect = { }
+}
+
+rbg_ssm_v2_shipyard = {
+	potential = { from = { rbg_ssm_editable = yes check_variable = { which = rbg_ssm_d_v2 value = 1 } } rbg_ssm_target = yes }
+	allow = { always = yes }
+	effect = { }
+}
+
+rbg_ssm_v2_anchorage = {
+	potential = { from = { rbg_ssm_editable = yes check_variable = { which = rbg_ssm_d_v2 value = 2 } } rbg_ssm_target = yes }
+	allow = { always = yes }
+	effect = { }
+}
+
+rbg_ssm_v2_trading_hub = {
+	potential = { from = { rbg_ssm_editable = yes check_variable = { which = rbg_ssm_d_v2 value = 3 } } rbg_ssm_target = yes }
+	allow = { always = yes }
+	effect = { }
+}
+
+rbg_ssm_v2_fleet_academy = {
+	potential = { from = { rbg_ssm_editable = yes check_variable = { which = rbg_ssm_d_v2 value = 4 } } rbg_ssm_target = yes }
+	allow = { always = yes }
+	effect = { }
+}
+
+rbg_ssm_v2_crew_quarters = {
+	potential = { from = { rbg_ssm_editable = yes check_variable = { which = rbg_ssm_d_v2 value = 5 } } rbg_ssm_target = yes }
+	allow = { always = yes }
+	effect = { }
+}
+
+rbg_ssm_v2_hydroponics_bay = {
+	potential = { from = { rbg_ssm_editable = yes check_variable = { which = rbg_ssm_d_v2 value = 6 } } rbg_ssm_target = yes }
+	allow = { always = yes }
+	effect = { }
+}
+
+rbg_ssm_v2_name = {
+	potential = { from = { rbg_ssm_editable = yes check_variable = { which = rbg_ssm_d_v2 value > 0 } } rbg_ssm_target = yes }
+	allow = { always = yes }
+	effect = { }
+}
+
+rbg_ssm_v2_slot = {
+	potential = { from = { rbg_ssm_editable = yes check_variable = { which = rbg_ssm_d_v2 value > 0 } } rbg_ssm_target = yes }
+	allow = { always = yes }
+	effect = { }
+}
+
+rbg_ssm_v2_minus = {
+	potential = { from = { rbg_ssm_editable = yes check_variable = { which = rbg_ssm_d_v2 value > 0 } check_variable = { which = rbg_ssm_d_v2 value <= 3 } } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes }
+	effect = { custom_tooltip = rbg_ssm_remove_last hidden_effect = { from = { rbg_ssm_remove = { INDEX = rbg_ssm_d_tail2 } } } }
+}
+
+rbg_ssm_v2_count = {
+	potential = { from = { rbg_ssm_editable = yes check_variable = { which = rbg_ssm_d_v2 value > 0 } check_variable = { which = rbg_ssm_d_v2 value <= 3 } } rbg_ssm_target = yes }
+	allow = { always = yes }
+	effect = { }
+}
+
+rbg_ssm_v2_plus = {
+	potential = { from = { rbg_ssm_editable = yes check_variable = { which = rbg_ssm_d_v2 value > 0 } check_variable = { which = rbg_ssm_d_v2 value <= 3 } } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { rbg_ssm_room = yes } }
+	effect = { hidden_effect = { from = { rbg_ssm_append = { CODE = rbg_ssm_d_v2 } } } }
+}
+
+rbg_ssm_v2_up = {
+	potential = { from = { rbg_ssm_editable = yes check_variable = { which = rbg_ssm_d_v2 value > 0 } } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_at2 value > 1 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_move = { INDEX = rbg_ssm_d_at2 DELTA = -1 } } } }
+}
+
+rbg_ssm_v2_down = {
+	potential = { from = { rbg_ssm_editable = yes check_variable = { which = rbg_ssm_d_v2 value > 0 } } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_at2 value < rbg_ssm_d_n } } }
+	effect = { hidden_effect = { from = { rbg_ssm_move = { INDEX = rbg_ssm_d_at2 DELTA = 1 } } } }
+}
+
+rbg_ssm_v2_delete = {
+	potential = { from = { rbg_ssm_editable = yes check_variable = { which = rbg_ssm_d_v2 value > 0 } } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes }
+	effect = { custom_tooltip = REMOVE hidden_effect = { from = { rbg_ssm_remove = { INDEX = rbg_ssm_d_at2 } } } }
+}
+
+rbg_ssm_v3_strip = {
+	potential = { from = { rbg_ssm_editable = yes check_variable = { which = rbg_ssm_d_v3 value > 0 } } rbg_ssm_target = yes }
+	allow = { always = yes }
+	effect = { }
+}
+
+rbg_ssm_v3_index = {
+	potential = { from = { rbg_ssm_editable = yes check_variable = { which = rbg_ssm_d_v3 value > 0 } } rbg_ssm_target = yes }
+	allow = { always = yes }
+	effect = { }
+}
+
+rbg_ssm_v3_shipyard = {
+	potential = { from = { rbg_ssm_editable = yes check_variable = { which = rbg_ssm_d_v3 value = 1 } } rbg_ssm_target = yes }
+	allow = { always = yes }
+	effect = { }
+}
+
+rbg_ssm_v3_anchorage = {
+	potential = { from = { rbg_ssm_editable = yes check_variable = { which = rbg_ssm_d_v3 value = 2 } } rbg_ssm_target = yes }
+	allow = { always = yes }
+	effect = { }
+}
+
+rbg_ssm_v3_trading_hub = {
+	potential = { from = { rbg_ssm_editable = yes check_variable = { which = rbg_ssm_d_v3 value = 3 } } rbg_ssm_target = yes }
+	allow = { always = yes }
+	effect = { }
+}
+
+rbg_ssm_v3_fleet_academy = {
+	potential = { from = { rbg_ssm_editable = yes check_variable = { which = rbg_ssm_d_v3 value = 4 } } rbg_ssm_target = yes }
+	allow = { always = yes }
+	effect = { }
+}
+
+rbg_ssm_v3_crew_quarters = {
+	potential = { from = { rbg_ssm_editable = yes check_variable = { which = rbg_ssm_d_v3 value = 5 } } rbg_ssm_target = yes }
+	allow = { always = yes }
+	effect = { }
+}
+
+rbg_ssm_v3_hydroponics_bay = {
+	potential = { from = { rbg_ssm_editable = yes check_variable = { which = rbg_ssm_d_v3 value = 6 } } rbg_ssm_target = yes }
+	allow = { always = yes }
+	effect = { }
+}
+
+rbg_ssm_v3_name = {
+	potential = { from = { rbg_ssm_editable = yes check_variable = { which = rbg_ssm_d_v3 value > 0 } } rbg_ssm_target = yes }
+	allow = { always = yes }
+	effect = { }
+}
+
+rbg_ssm_v3_slot = {
+	potential = { from = { rbg_ssm_editable = yes check_variable = { which = rbg_ssm_d_v3 value > 0 } } rbg_ssm_target = yes }
+	allow = { always = yes }
+	effect = { }
+}
+
+rbg_ssm_v3_minus = {
+	potential = { from = { rbg_ssm_editable = yes check_variable = { which = rbg_ssm_d_v3 value > 0 } check_variable = { which = rbg_ssm_d_v3 value <= 3 } } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes }
+	effect = { custom_tooltip = rbg_ssm_remove_last hidden_effect = { from = { rbg_ssm_remove = { INDEX = rbg_ssm_d_tail3 } } } }
+}
+
+rbg_ssm_v3_count = {
+	potential = { from = { rbg_ssm_editable = yes check_variable = { which = rbg_ssm_d_v3 value > 0 } check_variable = { which = rbg_ssm_d_v3 value <= 3 } } rbg_ssm_target = yes }
+	allow = { always = yes }
+	effect = { }
+}
+
+rbg_ssm_v3_plus = {
+	potential = { from = { rbg_ssm_editable = yes check_variable = { which = rbg_ssm_d_v3 value > 0 } check_variable = { which = rbg_ssm_d_v3 value <= 3 } } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { rbg_ssm_room = yes } }
+	effect = { hidden_effect = { from = { rbg_ssm_append = { CODE = rbg_ssm_d_v3 } } } }
+}
+
+rbg_ssm_v3_up = {
+	potential = { from = { rbg_ssm_editable = yes check_variable = { which = rbg_ssm_d_v3 value > 0 } } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_at3 value > 1 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_move = { INDEX = rbg_ssm_d_at3 DELTA = -1 } } } }
+}
+
+rbg_ssm_v3_down = {
+	potential = { from = { rbg_ssm_editable = yes check_variable = { which = rbg_ssm_d_v3 value > 0 } } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_at3 value < rbg_ssm_d_n } } }
+	effect = { hidden_effect = { from = { rbg_ssm_move = { INDEX = rbg_ssm_d_at3 DELTA = 1 } } } }
+}
+
+rbg_ssm_v3_delete = {
+	potential = { from = { rbg_ssm_editable = yes check_variable = { which = rbg_ssm_d_v3 value > 0 } } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes }
+	effect = { custom_tooltip = REMOVE hidden_effect = { from = { rbg_ssm_remove = { INDEX = rbg_ssm_d_at3 } } } }
+}
+
+rbg_ssm_v4_strip = {
+	potential = { from = { rbg_ssm_editable = yes check_variable = { which = rbg_ssm_d_v4 value > 0 } } rbg_ssm_target = yes }
+	allow = { always = yes }
+	effect = { }
+}
+
+rbg_ssm_v4_index = {
+	potential = { from = { rbg_ssm_editable = yes check_variable = { which = rbg_ssm_d_v4 value > 0 } } rbg_ssm_target = yes }
+	allow = { always = yes }
+	effect = { }
+}
+
+rbg_ssm_v4_shipyard = {
+	potential = { from = { rbg_ssm_editable = yes check_variable = { which = rbg_ssm_d_v4 value = 1 } } rbg_ssm_target = yes }
+	allow = { always = yes }
+	effect = { }
+}
+
+rbg_ssm_v4_anchorage = {
+	potential = { from = { rbg_ssm_editable = yes check_variable = { which = rbg_ssm_d_v4 value = 2 } } rbg_ssm_target = yes }
+	allow = { always = yes }
+	effect = { }
+}
+
+rbg_ssm_v4_trading_hub = {
+	potential = { from = { rbg_ssm_editable = yes check_variable = { which = rbg_ssm_d_v4 value = 3 } } rbg_ssm_target = yes }
+	allow = { always = yes }
+	effect = { }
+}
+
+rbg_ssm_v4_fleet_academy = {
+	potential = { from = { rbg_ssm_editable = yes check_variable = { which = rbg_ssm_d_v4 value = 4 } } rbg_ssm_target = yes }
+	allow = { always = yes }
+	effect = { }
+}
+
+rbg_ssm_v4_crew_quarters = {
+	potential = { from = { rbg_ssm_editable = yes check_variable = { which = rbg_ssm_d_v4 value = 5 } } rbg_ssm_target = yes }
+	allow = { always = yes }
+	effect = { }
+}
+
+rbg_ssm_v4_hydroponics_bay = {
+	potential = { from = { rbg_ssm_editable = yes check_variable = { which = rbg_ssm_d_v4 value = 6 } } rbg_ssm_target = yes }
+	allow = { always = yes }
+	effect = { }
+}
+
+rbg_ssm_v4_name = {
+	potential = { from = { rbg_ssm_editable = yes check_variable = { which = rbg_ssm_d_v4 value > 0 } } rbg_ssm_target = yes }
+	allow = { always = yes }
+	effect = { }
+}
+
+rbg_ssm_v4_slot = {
+	potential = { from = { rbg_ssm_editable = yes check_variable = { which = rbg_ssm_d_v4 value > 0 } } rbg_ssm_target = yes }
+	allow = { always = yes }
+	effect = { }
+}
+
+rbg_ssm_v4_minus = {
+	potential = { from = { rbg_ssm_editable = yes check_variable = { which = rbg_ssm_d_v4 value > 0 } check_variable = { which = rbg_ssm_d_v4 value <= 3 } } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes }
+	effect = { custom_tooltip = rbg_ssm_remove_last hidden_effect = { from = { rbg_ssm_remove = { INDEX = rbg_ssm_d_tail4 } } } }
+}
+
+rbg_ssm_v4_count = {
+	potential = { from = { rbg_ssm_editable = yes check_variable = { which = rbg_ssm_d_v4 value > 0 } check_variable = { which = rbg_ssm_d_v4 value <= 3 } } rbg_ssm_target = yes }
+	allow = { always = yes }
+	effect = { }
+}
+
+rbg_ssm_v4_plus = {
+	potential = { from = { rbg_ssm_editable = yes check_variable = { which = rbg_ssm_d_v4 value > 0 } check_variable = { which = rbg_ssm_d_v4 value <= 3 } } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { rbg_ssm_room = yes } }
+	effect = { hidden_effect = { from = { rbg_ssm_append = { CODE = rbg_ssm_d_v4 } } } }
+}
+
+rbg_ssm_v4_up = {
+	potential = { from = { rbg_ssm_editable = yes check_variable = { which = rbg_ssm_d_v4 value > 0 } } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_at4 value > 1 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_move = { INDEX = rbg_ssm_d_at4 DELTA = -1 } } } }
+}
+
+rbg_ssm_v4_down = {
+	potential = { from = { rbg_ssm_editable = yes check_variable = { which = rbg_ssm_d_v4 value > 0 } } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_at4 value < rbg_ssm_d_n } } }
+	effect = { hidden_effect = { from = { rbg_ssm_move = { INDEX = rbg_ssm_d_at4 DELTA = 1 } } } }
+}
+
+rbg_ssm_v4_delete = {
+	potential = { from = { rbg_ssm_editable = yes check_variable = { which = rbg_ssm_d_v4 value > 0 } } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes }
+	effect = { custom_tooltip = REMOVE hidden_effect = { from = { rbg_ssm_remove = { INDEX = rbg_ssm_d_at4 } } } }
+}
+
+rbg_ssm_v5_strip = {
+	potential = { from = { rbg_ssm_editable = yes check_variable = { which = rbg_ssm_d_v5 value > 0 } } rbg_ssm_target = yes }
+	allow = { always = yes }
+	effect = { }
+}
+
+rbg_ssm_v5_index = {
+	potential = { from = { rbg_ssm_editable = yes check_variable = { which = rbg_ssm_d_v5 value > 0 } } rbg_ssm_target = yes }
+	allow = { always = yes }
+	effect = { }
+}
+
+rbg_ssm_v5_shipyard = {
+	potential = { from = { rbg_ssm_editable = yes check_variable = { which = rbg_ssm_d_v5 value = 1 } } rbg_ssm_target = yes }
+	allow = { always = yes }
+	effect = { }
+}
+
+rbg_ssm_v5_anchorage = {
+	potential = { from = { rbg_ssm_editable = yes check_variable = { which = rbg_ssm_d_v5 value = 2 } } rbg_ssm_target = yes }
+	allow = { always = yes }
+	effect = { }
+}
+
+rbg_ssm_v5_trading_hub = {
+	potential = { from = { rbg_ssm_editable = yes check_variable = { which = rbg_ssm_d_v5 value = 3 } } rbg_ssm_target = yes }
+	allow = { always = yes }
+	effect = { }
+}
+
+rbg_ssm_v5_fleet_academy = {
+	potential = { from = { rbg_ssm_editable = yes check_variable = { which = rbg_ssm_d_v5 value = 4 } } rbg_ssm_target = yes }
+	allow = { always = yes }
+	effect = { }
+}
+
+rbg_ssm_v5_crew_quarters = {
+	potential = { from = { rbg_ssm_editable = yes check_variable = { which = rbg_ssm_d_v5 value = 5 } } rbg_ssm_target = yes }
+	allow = { always = yes }
+	effect = { }
+}
+
+rbg_ssm_v5_hydroponics_bay = {
+	potential = { from = { rbg_ssm_editable = yes check_variable = { which = rbg_ssm_d_v5 value = 6 } } rbg_ssm_target = yes }
+	allow = { always = yes }
+	effect = { }
+}
+
+rbg_ssm_v5_name = {
+	potential = { from = { rbg_ssm_editable = yes check_variable = { which = rbg_ssm_d_v5 value > 0 } } rbg_ssm_target = yes }
+	allow = { always = yes }
+	effect = { }
+}
+
+rbg_ssm_v5_slot = {
+	potential = { from = { rbg_ssm_editable = yes check_variable = { which = rbg_ssm_d_v5 value > 0 } } rbg_ssm_target = yes }
+	allow = { always = yes }
+	effect = { }
+}
+
+rbg_ssm_v5_minus = {
+	potential = { from = { rbg_ssm_editable = yes check_variable = { which = rbg_ssm_d_v5 value > 0 } check_variable = { which = rbg_ssm_d_v5 value <= 3 } } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes }
+	effect = { custom_tooltip = rbg_ssm_remove_last hidden_effect = { from = { rbg_ssm_remove = { INDEX = rbg_ssm_d_tail5 } } } }
+}
+
+rbg_ssm_v5_count = {
+	potential = { from = { rbg_ssm_editable = yes check_variable = { which = rbg_ssm_d_v5 value > 0 } check_variable = { which = rbg_ssm_d_v5 value <= 3 } } rbg_ssm_target = yes }
+	allow = { always = yes }
+	effect = { }
+}
+
+rbg_ssm_v5_plus = {
+	potential = { from = { rbg_ssm_editable = yes check_variable = { which = rbg_ssm_d_v5 value > 0 } check_variable = { which = rbg_ssm_d_v5 value <= 3 } } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { rbg_ssm_room = yes } }
+	effect = { hidden_effect = { from = { rbg_ssm_append = { CODE = rbg_ssm_d_v5 } } } }
+}
+
+rbg_ssm_v5_up = {
+	potential = { from = { rbg_ssm_editable = yes check_variable = { which = rbg_ssm_d_v5 value > 0 } } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_at5 value > 1 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_move = { INDEX = rbg_ssm_d_at5 DELTA = -1 } } } }
+}
+
+rbg_ssm_v5_down = {
+	potential = { from = { rbg_ssm_editable = yes check_variable = { which = rbg_ssm_d_v5 value > 0 } } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_at5 value < rbg_ssm_d_n } } }
+	effect = { hidden_effect = { from = { rbg_ssm_move = { INDEX = rbg_ssm_d_at5 DELTA = 1 } } } }
+}
+
+rbg_ssm_v5_delete = {
+	potential = { from = { rbg_ssm_editable = yes check_variable = { which = rbg_ssm_d_v5 value > 0 } } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes }
+	effect = { custom_tooltip = REMOVE hidden_effect = { from = { rbg_ssm_remove = { INDEX = rbg_ssm_d_at5 } } } }
+}
+
+rbg_ssm_page_up = {
+	potential = { from = { rbg_ssm_editable = yes } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_top value > 1 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_scroll = { STEP = -5 } } } }
+}
+
+rbg_ssm_scroll_up = {
+	potential = { from = { rbg_ssm_editable = yes } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_top value > 1 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_scroll = { STEP = -1 } } } }
+}
+
+rbg_ssm_scroll_down = {
+	potential = { from = { rbg_ssm_editable = yes } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_top value < rbg_ssm_d_end } } }
+	effect = { hidden_effect = { from = { rbg_ssm_scroll = { STEP = 1 } } } }
+}
+
+rbg_ssm_page_down = {
+	potential = { from = { rbg_ssm_editable = yes } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_top value < rbg_ssm_d_end } } }
+	effect = { hidden_effect = { from = { rbg_ssm_scroll = { STEP = 5 } } } }
+}
+
+rbg_ssm_empty = {
+	potential = { from = { rbg_ssm_editable = yes check_variable = { which = rbg_ssm_d_n value = 0 } } rbg_ssm_target = yes }
+	allow = { always = yes }
+	effect = { }
+}
+
+rbg_ssm_draft = {
+	potential = { from = { rbg_ssm_editable = yes } rbg_ssm_target = yes }
+	allow = { always = yes }
+	effect = { }
+}
+
+rbg_ssm_save = {
+	potential = { from = { rbg_ssm_editable = yes } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes }
+	effect = { hidden_effect = { from = { rbg_ssm_commit = yes rbg_ssm_finish = yes } } }
+}
+
+rbg_ssm_cancel = {
+	potential = { from = { rbg_ssm_editable = yes } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes }
+	effect = { hidden_effect = { from = { rbg_ssm_finish = yes } } }
+}
+
+rbg_ssm_confirm = {
+	potential = { from = { has_country_flag = rbg_ssm_open is_variable_set = rbg_ssm_pending } rbg_ssm_target = yes }
+	allow = { always = yes }
+	effect = { }
+}
+
+rbg_ssm_save_switch = {
+	potential = { from = { has_country_flag = rbg_ssm_open is_variable_set = rbg_ssm_pending } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes }
+	effect = { hidden_effect = { from = { rbg_ssm_commit = yes rbg_ssm_navigate = yes } } }
+}
+
+rbg_ssm_discard = {
+	potential = { from = { has_country_flag = rbg_ssm_open is_variable_set = rbg_ssm_pending } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes }
+	effect = { hidden_effect = { from = { rbg_ssm_navigate = yes } } }
+}
+
+rbg_ssm_stay = {
+	potential = { from = { has_country_flag = rbg_ssm_open is_variable_set = rbg_ssm_pending } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes }
+	effect = { hidden_effect = { from = { clear_variable = rbg_ssm_pending } } }
+}
+
+rbg_ssm_keys_frame = {
+	potential = { from = { rbg_ssm_typing = yes } rbg_ssm_target = yes }
+	allow = { always = yes }
+	effect = { }
+}
+
+rbg_ssm_key_49 = {
+	potential = { from = { rbg_ssm_typing = yes } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 49 } } } }
+}
+
+rbg_ssm_key_50 = {
+	potential = { from = { rbg_ssm_typing = yes } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 50 } } } }
+}
+
+rbg_ssm_key_51 = {
+	potential = { from = { rbg_ssm_typing = yes } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 51 } } } }
+}
+
+rbg_ssm_key_52 = {
+	potential = { from = { rbg_ssm_typing = yes } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 52 } } } }
+}
+
+rbg_ssm_key_53 = {
+	potential = { from = { rbg_ssm_typing = yes } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 53 } } } }
+}
+
+rbg_ssm_key_54 = {
+	potential = { from = { rbg_ssm_typing = yes } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 54 } } } }
+}
+
+rbg_ssm_key_55 = {
+	potential = { from = { rbg_ssm_typing = yes } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 55 } } } }
+}
+
+rbg_ssm_key_56 = {
+	potential = { from = { rbg_ssm_typing = yes } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 56 } } } }
+}
+
+rbg_ssm_key_57 = {
+	potential = { from = { rbg_ssm_typing = yes } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 57 } } } }
+}
+
+rbg_ssm_key_48 = {
+	potential = { from = { rbg_ssm_typing = yes } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 48 } } } }
+}
+
+rbg_ssm_backspace = {
+	potential = { from = { rbg_ssm_typing = yes } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value > 0 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_erase = yes } } }
+}
+
+rbg_ssm_key_1105 = {
+	potential = { from = { rbg_ssm_typing = yes NOT = { has_country_flag = rbg_ssm_latin } NOT = { has_country_flag = rbg_ssm_upper } } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 1105 } } } }
+}
+
+rbg_ssm_key_1025 = {
+	potential = { from = { rbg_ssm_typing = yes NOT = { has_country_flag = rbg_ssm_latin } has_country_flag = rbg_ssm_upper } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 1025 } } } }
+}
+
+rbg_ssm_key_1081 = {
+	potential = { from = { rbg_ssm_typing = yes NOT = { has_country_flag = rbg_ssm_latin } NOT = { has_country_flag = rbg_ssm_upper } } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 1081 } } } }
+}
+
+rbg_ssm_key_1049 = {
+	potential = { from = { rbg_ssm_typing = yes NOT = { has_country_flag = rbg_ssm_latin } has_country_flag = rbg_ssm_upper } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 1049 } } } }
+}
+
+rbg_ssm_key_113 = {
+	potential = { from = { rbg_ssm_typing = yes has_country_flag = rbg_ssm_latin NOT = { has_country_flag = rbg_ssm_upper } } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 113 } } } }
+}
+
+rbg_ssm_key_81 = {
+	potential = { from = { rbg_ssm_typing = yes has_country_flag = rbg_ssm_latin has_country_flag = rbg_ssm_upper } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 81 } } } }
+}
+
+rbg_ssm_key_1094 = {
+	potential = { from = { rbg_ssm_typing = yes NOT = { has_country_flag = rbg_ssm_latin } NOT = { has_country_flag = rbg_ssm_upper } } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 1094 } } } }
+}
+
+rbg_ssm_key_1062 = {
+	potential = { from = { rbg_ssm_typing = yes NOT = { has_country_flag = rbg_ssm_latin } has_country_flag = rbg_ssm_upper } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 1062 } } } }
+}
+
+rbg_ssm_key_119 = {
+	potential = { from = { rbg_ssm_typing = yes has_country_flag = rbg_ssm_latin NOT = { has_country_flag = rbg_ssm_upper } } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 119 } } } }
+}
+
+rbg_ssm_key_87 = {
+	potential = { from = { rbg_ssm_typing = yes has_country_flag = rbg_ssm_latin has_country_flag = rbg_ssm_upper } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 87 } } } }
+}
+
+rbg_ssm_key_1091 = {
+	potential = { from = { rbg_ssm_typing = yes NOT = { has_country_flag = rbg_ssm_latin } NOT = { has_country_flag = rbg_ssm_upper } } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 1091 } } } }
+}
+
+rbg_ssm_key_1059 = {
+	potential = { from = { rbg_ssm_typing = yes NOT = { has_country_flag = rbg_ssm_latin } has_country_flag = rbg_ssm_upper } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 1059 } } } }
+}
+
+rbg_ssm_key_101 = {
+	potential = { from = { rbg_ssm_typing = yes has_country_flag = rbg_ssm_latin NOT = { has_country_flag = rbg_ssm_upper } } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 101 } } } }
+}
+
+rbg_ssm_key_69 = {
+	potential = { from = { rbg_ssm_typing = yes has_country_flag = rbg_ssm_latin has_country_flag = rbg_ssm_upper } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 69 } } } }
+}
+
+rbg_ssm_key_1082 = {
+	potential = { from = { rbg_ssm_typing = yes NOT = { has_country_flag = rbg_ssm_latin } NOT = { has_country_flag = rbg_ssm_upper } } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 1082 } } } }
+}
+
+rbg_ssm_key_1050 = {
+	potential = { from = { rbg_ssm_typing = yes NOT = { has_country_flag = rbg_ssm_latin } has_country_flag = rbg_ssm_upper } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 1050 } } } }
+}
+
+rbg_ssm_key_114 = {
+	potential = { from = { rbg_ssm_typing = yes has_country_flag = rbg_ssm_latin NOT = { has_country_flag = rbg_ssm_upper } } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 114 } } } }
+}
+
+rbg_ssm_key_82 = {
+	potential = { from = { rbg_ssm_typing = yes has_country_flag = rbg_ssm_latin has_country_flag = rbg_ssm_upper } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 82 } } } }
+}
+
+rbg_ssm_key_1077 = {
+	potential = { from = { rbg_ssm_typing = yes NOT = { has_country_flag = rbg_ssm_latin } NOT = { has_country_flag = rbg_ssm_upper } } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 1077 } } } }
+}
+
+rbg_ssm_key_1045 = {
+	potential = { from = { rbg_ssm_typing = yes NOT = { has_country_flag = rbg_ssm_latin } has_country_flag = rbg_ssm_upper } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 1045 } } } }
+}
+
+rbg_ssm_key_116 = {
+	potential = { from = { rbg_ssm_typing = yes has_country_flag = rbg_ssm_latin NOT = { has_country_flag = rbg_ssm_upper } } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 116 } } } }
+}
+
+rbg_ssm_key_84 = {
+	potential = { from = { rbg_ssm_typing = yes has_country_flag = rbg_ssm_latin has_country_flag = rbg_ssm_upper } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 84 } } } }
+}
+
+rbg_ssm_key_1085 = {
+	potential = { from = { rbg_ssm_typing = yes NOT = { has_country_flag = rbg_ssm_latin } NOT = { has_country_flag = rbg_ssm_upper } } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 1085 } } } }
+}
+
+rbg_ssm_key_1053 = {
+	potential = { from = { rbg_ssm_typing = yes NOT = { has_country_flag = rbg_ssm_latin } has_country_flag = rbg_ssm_upper } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 1053 } } } }
+}
+
+rbg_ssm_key_121 = {
+	potential = { from = { rbg_ssm_typing = yes has_country_flag = rbg_ssm_latin NOT = { has_country_flag = rbg_ssm_upper } } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 121 } } } }
+}
+
+rbg_ssm_key_89 = {
+	potential = { from = { rbg_ssm_typing = yes has_country_flag = rbg_ssm_latin has_country_flag = rbg_ssm_upper } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 89 } } } }
+}
+
+rbg_ssm_key_1075 = {
+	potential = { from = { rbg_ssm_typing = yes NOT = { has_country_flag = rbg_ssm_latin } NOT = { has_country_flag = rbg_ssm_upper } } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 1075 } } } }
+}
+
+rbg_ssm_key_1043 = {
+	potential = { from = { rbg_ssm_typing = yes NOT = { has_country_flag = rbg_ssm_latin } has_country_flag = rbg_ssm_upper } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 1043 } } } }
+}
+
+rbg_ssm_key_117 = {
+	potential = { from = { rbg_ssm_typing = yes has_country_flag = rbg_ssm_latin NOT = { has_country_flag = rbg_ssm_upper } } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 117 } } } }
+}
+
+rbg_ssm_key_85 = {
+	potential = { from = { rbg_ssm_typing = yes has_country_flag = rbg_ssm_latin has_country_flag = rbg_ssm_upper } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 85 } } } }
+}
+
+rbg_ssm_key_1096 = {
+	potential = { from = { rbg_ssm_typing = yes NOT = { has_country_flag = rbg_ssm_latin } NOT = { has_country_flag = rbg_ssm_upper } } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 1096 } } } }
+}
+
+rbg_ssm_key_1064 = {
+	potential = { from = { rbg_ssm_typing = yes NOT = { has_country_flag = rbg_ssm_latin } has_country_flag = rbg_ssm_upper } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 1064 } } } }
+}
+
+rbg_ssm_key_105 = {
+	potential = { from = { rbg_ssm_typing = yes has_country_flag = rbg_ssm_latin NOT = { has_country_flag = rbg_ssm_upper } } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 105 } } } }
+}
+
+rbg_ssm_key_73 = {
+	potential = { from = { rbg_ssm_typing = yes has_country_flag = rbg_ssm_latin has_country_flag = rbg_ssm_upper } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 73 } } } }
+}
+
+rbg_ssm_key_1097 = {
+	potential = { from = { rbg_ssm_typing = yes NOT = { has_country_flag = rbg_ssm_latin } NOT = { has_country_flag = rbg_ssm_upper } } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 1097 } } } }
+}
+
+rbg_ssm_key_1065 = {
+	potential = { from = { rbg_ssm_typing = yes NOT = { has_country_flag = rbg_ssm_latin } has_country_flag = rbg_ssm_upper } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 1065 } } } }
+}
+
+rbg_ssm_key_111 = {
+	potential = { from = { rbg_ssm_typing = yes has_country_flag = rbg_ssm_latin NOT = { has_country_flag = rbg_ssm_upper } } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 111 } } } }
+}
+
+rbg_ssm_key_79 = {
+	potential = { from = { rbg_ssm_typing = yes has_country_flag = rbg_ssm_latin has_country_flag = rbg_ssm_upper } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 79 } } } }
+}
+
+rbg_ssm_key_1079 = {
+	potential = { from = { rbg_ssm_typing = yes NOT = { has_country_flag = rbg_ssm_latin } NOT = { has_country_flag = rbg_ssm_upper } } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 1079 } } } }
+}
+
+rbg_ssm_key_1047 = {
+	potential = { from = { rbg_ssm_typing = yes NOT = { has_country_flag = rbg_ssm_latin } has_country_flag = rbg_ssm_upper } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 1047 } } } }
+}
+
+rbg_ssm_key_112 = {
+	potential = { from = { rbg_ssm_typing = yes has_country_flag = rbg_ssm_latin NOT = { has_country_flag = rbg_ssm_upper } } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 112 } } } }
+}
+
+rbg_ssm_key_80 = {
+	potential = { from = { rbg_ssm_typing = yes has_country_flag = rbg_ssm_latin has_country_flag = rbg_ssm_upper } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 80 } } } }
+}
+
+rbg_ssm_key_1093 = {
+	potential = { from = { rbg_ssm_typing = yes NOT = { has_country_flag = rbg_ssm_latin } NOT = { has_country_flag = rbg_ssm_upper } } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 1093 } } } }
+}
+
+rbg_ssm_key_1061 = {
+	potential = { from = { rbg_ssm_typing = yes NOT = { has_country_flag = rbg_ssm_latin } has_country_flag = rbg_ssm_upper } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 1061 } } } }
+}
+
+rbg_ssm_key_1098 = {
+	potential = { from = { rbg_ssm_typing = yes NOT = { has_country_flag = rbg_ssm_latin } NOT = { has_country_flag = rbg_ssm_upper } } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 1098 } } } }
+}
+
+rbg_ssm_key_1066 = {
+	potential = { from = { rbg_ssm_typing = yes NOT = { has_country_flag = rbg_ssm_latin } has_country_flag = rbg_ssm_upper } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 1066 } } } }
+}
+
+rbg_ssm_key_1092 = {
+	potential = { from = { rbg_ssm_typing = yes NOT = { has_country_flag = rbg_ssm_latin } NOT = { has_country_flag = rbg_ssm_upper } } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 1092 } } } }
+}
+
+rbg_ssm_key_1060 = {
+	potential = { from = { rbg_ssm_typing = yes NOT = { has_country_flag = rbg_ssm_latin } has_country_flag = rbg_ssm_upper } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 1060 } } } }
+}
+
+rbg_ssm_key_97 = {
+	potential = { from = { rbg_ssm_typing = yes has_country_flag = rbg_ssm_latin NOT = { has_country_flag = rbg_ssm_upper } } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 97 } } } }
+}
+
+rbg_ssm_key_65 = {
+	potential = { from = { rbg_ssm_typing = yes has_country_flag = rbg_ssm_latin has_country_flag = rbg_ssm_upper } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 65 } } } }
+}
+
+rbg_ssm_key_1099 = {
+	potential = { from = { rbg_ssm_typing = yes NOT = { has_country_flag = rbg_ssm_latin } NOT = { has_country_flag = rbg_ssm_upper } } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 1099 } } } }
+}
+
+rbg_ssm_key_1067 = {
+	potential = { from = { rbg_ssm_typing = yes NOT = { has_country_flag = rbg_ssm_latin } has_country_flag = rbg_ssm_upper } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 1067 } } } }
+}
+
+rbg_ssm_key_115 = {
+	potential = { from = { rbg_ssm_typing = yes has_country_flag = rbg_ssm_latin NOT = { has_country_flag = rbg_ssm_upper } } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 115 } } } }
+}
+
+rbg_ssm_key_83 = {
+	potential = { from = { rbg_ssm_typing = yes has_country_flag = rbg_ssm_latin has_country_flag = rbg_ssm_upper } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 83 } } } }
+}
+
+rbg_ssm_key_1074 = {
+	potential = { from = { rbg_ssm_typing = yes NOT = { has_country_flag = rbg_ssm_latin } NOT = { has_country_flag = rbg_ssm_upper } } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 1074 } } } }
+}
+
+rbg_ssm_key_1042 = {
+	potential = { from = { rbg_ssm_typing = yes NOT = { has_country_flag = rbg_ssm_latin } has_country_flag = rbg_ssm_upper } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 1042 } } } }
+}
+
+rbg_ssm_key_100 = {
+	potential = { from = { rbg_ssm_typing = yes has_country_flag = rbg_ssm_latin NOT = { has_country_flag = rbg_ssm_upper } } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 100 } } } }
+}
+
+rbg_ssm_key_68 = {
+	potential = { from = { rbg_ssm_typing = yes has_country_flag = rbg_ssm_latin has_country_flag = rbg_ssm_upper } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 68 } } } }
+}
+
+rbg_ssm_key_1072 = {
+	potential = { from = { rbg_ssm_typing = yes NOT = { has_country_flag = rbg_ssm_latin } NOT = { has_country_flag = rbg_ssm_upper } } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 1072 } } } }
+}
+
+rbg_ssm_key_1040 = {
+	potential = { from = { rbg_ssm_typing = yes NOT = { has_country_flag = rbg_ssm_latin } has_country_flag = rbg_ssm_upper } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 1040 } } } }
+}
+
+rbg_ssm_key_102 = {
+	potential = { from = { rbg_ssm_typing = yes has_country_flag = rbg_ssm_latin NOT = { has_country_flag = rbg_ssm_upper } } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 102 } } } }
+}
+
+rbg_ssm_key_70 = {
+	potential = { from = { rbg_ssm_typing = yes has_country_flag = rbg_ssm_latin has_country_flag = rbg_ssm_upper } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 70 } } } }
+}
+
+rbg_ssm_key_1087 = {
+	potential = { from = { rbg_ssm_typing = yes NOT = { has_country_flag = rbg_ssm_latin } NOT = { has_country_flag = rbg_ssm_upper } } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 1087 } } } }
+}
+
+rbg_ssm_key_1055 = {
+	potential = { from = { rbg_ssm_typing = yes NOT = { has_country_flag = rbg_ssm_latin } has_country_flag = rbg_ssm_upper } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 1055 } } } }
+}
+
+rbg_ssm_key_103 = {
+	potential = { from = { rbg_ssm_typing = yes has_country_flag = rbg_ssm_latin NOT = { has_country_flag = rbg_ssm_upper } } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 103 } } } }
+}
+
+rbg_ssm_key_71 = {
+	potential = { from = { rbg_ssm_typing = yes has_country_flag = rbg_ssm_latin has_country_flag = rbg_ssm_upper } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 71 } } } }
+}
+
+rbg_ssm_key_1088 = {
+	potential = { from = { rbg_ssm_typing = yes NOT = { has_country_flag = rbg_ssm_latin } NOT = { has_country_flag = rbg_ssm_upper } } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 1088 } } } }
+}
+
+rbg_ssm_key_1056 = {
+	potential = { from = { rbg_ssm_typing = yes NOT = { has_country_flag = rbg_ssm_latin } has_country_flag = rbg_ssm_upper } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 1056 } } } }
+}
+
+rbg_ssm_key_104 = {
+	potential = { from = { rbg_ssm_typing = yes has_country_flag = rbg_ssm_latin NOT = { has_country_flag = rbg_ssm_upper } } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 104 } } } }
+}
+
+rbg_ssm_key_72 = {
+	potential = { from = { rbg_ssm_typing = yes has_country_flag = rbg_ssm_latin has_country_flag = rbg_ssm_upper } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 72 } } } }
+}
+
+rbg_ssm_key_1086 = {
+	potential = { from = { rbg_ssm_typing = yes NOT = { has_country_flag = rbg_ssm_latin } NOT = { has_country_flag = rbg_ssm_upper } } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 1086 } } } }
+}
+
+rbg_ssm_key_1054 = {
+	potential = { from = { rbg_ssm_typing = yes NOT = { has_country_flag = rbg_ssm_latin } has_country_flag = rbg_ssm_upper } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 1054 } } } }
+}
+
+rbg_ssm_key_106 = {
+	potential = { from = { rbg_ssm_typing = yes has_country_flag = rbg_ssm_latin NOT = { has_country_flag = rbg_ssm_upper } } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 106 } } } }
+}
+
+rbg_ssm_key_74 = {
+	potential = { from = { rbg_ssm_typing = yes has_country_flag = rbg_ssm_latin has_country_flag = rbg_ssm_upper } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 74 } } } }
+}
+
+rbg_ssm_key_1083 = {
+	potential = { from = { rbg_ssm_typing = yes NOT = { has_country_flag = rbg_ssm_latin } NOT = { has_country_flag = rbg_ssm_upper } } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 1083 } } } }
+}
+
+rbg_ssm_key_1051 = {
+	potential = { from = { rbg_ssm_typing = yes NOT = { has_country_flag = rbg_ssm_latin } has_country_flag = rbg_ssm_upper } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 1051 } } } }
+}
+
+rbg_ssm_key_107 = {
+	potential = { from = { rbg_ssm_typing = yes has_country_flag = rbg_ssm_latin NOT = { has_country_flag = rbg_ssm_upper } } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 107 } } } }
+}
+
+rbg_ssm_key_75 = {
+	potential = { from = { rbg_ssm_typing = yes has_country_flag = rbg_ssm_latin has_country_flag = rbg_ssm_upper } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 75 } } } }
+}
+
+rbg_ssm_key_1076 = {
+	potential = { from = { rbg_ssm_typing = yes NOT = { has_country_flag = rbg_ssm_latin } NOT = { has_country_flag = rbg_ssm_upper } } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 1076 } } } }
+}
+
+rbg_ssm_key_1044 = {
+	potential = { from = { rbg_ssm_typing = yes NOT = { has_country_flag = rbg_ssm_latin } has_country_flag = rbg_ssm_upper } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 1044 } } } }
+}
+
+rbg_ssm_key_108 = {
+	potential = { from = { rbg_ssm_typing = yes has_country_flag = rbg_ssm_latin NOT = { has_country_flag = rbg_ssm_upper } } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 108 } } } }
+}
+
+rbg_ssm_key_76 = {
+	potential = { from = { rbg_ssm_typing = yes has_country_flag = rbg_ssm_latin has_country_flag = rbg_ssm_upper } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 76 } } } }
+}
+
+rbg_ssm_key_1078 = {
+	potential = { from = { rbg_ssm_typing = yes NOT = { has_country_flag = rbg_ssm_latin } NOT = { has_country_flag = rbg_ssm_upper } } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 1078 } } } }
+}
+
+rbg_ssm_key_1046 = {
+	potential = { from = { rbg_ssm_typing = yes NOT = { has_country_flag = rbg_ssm_latin } has_country_flag = rbg_ssm_upper } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 1046 } } } }
+}
+
+rbg_ssm_key_1101 = {
+	potential = { from = { rbg_ssm_typing = yes NOT = { has_country_flag = rbg_ssm_latin } NOT = { has_country_flag = rbg_ssm_upper } } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 1101 } } } }
+}
+
+rbg_ssm_key_1069 = {
+	potential = { from = { rbg_ssm_typing = yes NOT = { has_country_flag = rbg_ssm_latin } has_country_flag = rbg_ssm_upper } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 1069 } } } }
+}
+
+rbg_ssm_key_1103 = {
+	potential = { from = { rbg_ssm_typing = yes NOT = { has_country_flag = rbg_ssm_latin } NOT = { has_country_flag = rbg_ssm_upper } } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 1103 } } } }
+}
+
+rbg_ssm_key_1071 = {
+	potential = { from = { rbg_ssm_typing = yes NOT = { has_country_flag = rbg_ssm_latin } has_country_flag = rbg_ssm_upper } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 1071 } } } }
+}
+
+rbg_ssm_key_122 = {
+	potential = { from = { rbg_ssm_typing = yes has_country_flag = rbg_ssm_latin NOT = { has_country_flag = rbg_ssm_upper } } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 122 } } } }
+}
+
+rbg_ssm_key_90 = {
+	potential = { from = { rbg_ssm_typing = yes has_country_flag = rbg_ssm_latin has_country_flag = rbg_ssm_upper } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 90 } } } }
+}
+
+rbg_ssm_key_1095 = {
+	potential = { from = { rbg_ssm_typing = yes NOT = { has_country_flag = rbg_ssm_latin } NOT = { has_country_flag = rbg_ssm_upper } } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 1095 } } } }
+}
+
+rbg_ssm_key_1063 = {
+	potential = { from = { rbg_ssm_typing = yes NOT = { has_country_flag = rbg_ssm_latin } has_country_flag = rbg_ssm_upper } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 1063 } } } }
+}
+
+rbg_ssm_key_120 = {
+	potential = { from = { rbg_ssm_typing = yes has_country_flag = rbg_ssm_latin NOT = { has_country_flag = rbg_ssm_upper } } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 120 } } } }
+}
+
+rbg_ssm_key_88 = {
+	potential = { from = { rbg_ssm_typing = yes has_country_flag = rbg_ssm_latin has_country_flag = rbg_ssm_upper } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 88 } } } }
+}
+
+rbg_ssm_key_1089 = {
+	potential = { from = { rbg_ssm_typing = yes NOT = { has_country_flag = rbg_ssm_latin } NOT = { has_country_flag = rbg_ssm_upper } } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 1089 } } } }
+}
+
+rbg_ssm_key_1057 = {
+	potential = { from = { rbg_ssm_typing = yes NOT = { has_country_flag = rbg_ssm_latin } has_country_flag = rbg_ssm_upper } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 1057 } } } }
+}
+
+rbg_ssm_key_99 = {
+	potential = { from = { rbg_ssm_typing = yes has_country_flag = rbg_ssm_latin NOT = { has_country_flag = rbg_ssm_upper } } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 99 } } } }
+}
+
+rbg_ssm_key_67 = {
+	potential = { from = { rbg_ssm_typing = yes has_country_flag = rbg_ssm_latin has_country_flag = rbg_ssm_upper } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 67 } } } }
+}
+
+rbg_ssm_key_1084 = {
+	potential = { from = { rbg_ssm_typing = yes NOT = { has_country_flag = rbg_ssm_latin } NOT = { has_country_flag = rbg_ssm_upper } } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 1084 } } } }
+}
+
+rbg_ssm_key_1052 = {
+	potential = { from = { rbg_ssm_typing = yes NOT = { has_country_flag = rbg_ssm_latin } has_country_flag = rbg_ssm_upper } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 1052 } } } }
+}
+
+rbg_ssm_key_118 = {
+	potential = { from = { rbg_ssm_typing = yes has_country_flag = rbg_ssm_latin NOT = { has_country_flag = rbg_ssm_upper } } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 118 } } } }
+}
+
+rbg_ssm_key_86 = {
+	potential = { from = { rbg_ssm_typing = yes has_country_flag = rbg_ssm_latin has_country_flag = rbg_ssm_upper } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 86 } } } }
+}
+
+rbg_ssm_key_1080 = {
+	potential = { from = { rbg_ssm_typing = yes NOT = { has_country_flag = rbg_ssm_latin } NOT = { has_country_flag = rbg_ssm_upper } } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 1080 } } } }
+}
+
+rbg_ssm_key_1048 = {
+	potential = { from = { rbg_ssm_typing = yes NOT = { has_country_flag = rbg_ssm_latin } has_country_flag = rbg_ssm_upper } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 1048 } } } }
+}
+
+rbg_ssm_key_98 = {
+	potential = { from = { rbg_ssm_typing = yes has_country_flag = rbg_ssm_latin NOT = { has_country_flag = rbg_ssm_upper } } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 98 } } } }
+}
+
+rbg_ssm_key_66 = {
+	potential = { from = { rbg_ssm_typing = yes has_country_flag = rbg_ssm_latin has_country_flag = rbg_ssm_upper } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 66 } } } }
+}
+
+rbg_ssm_key_1090 = {
+	potential = { from = { rbg_ssm_typing = yes NOT = { has_country_flag = rbg_ssm_latin } NOT = { has_country_flag = rbg_ssm_upper } } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 1090 } } } }
+}
+
+rbg_ssm_key_1058 = {
+	potential = { from = { rbg_ssm_typing = yes NOT = { has_country_flag = rbg_ssm_latin } has_country_flag = rbg_ssm_upper } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 1058 } } } }
+}
+
+rbg_ssm_key_110 = {
+	potential = { from = { rbg_ssm_typing = yes has_country_flag = rbg_ssm_latin NOT = { has_country_flag = rbg_ssm_upper } } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 110 } } } }
+}
+
+rbg_ssm_key_78 = {
+	potential = { from = { rbg_ssm_typing = yes has_country_flag = rbg_ssm_latin has_country_flag = rbg_ssm_upper } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 78 } } } }
+}
+
+rbg_ssm_key_1100 = {
+	potential = { from = { rbg_ssm_typing = yes NOT = { has_country_flag = rbg_ssm_latin } NOT = { has_country_flag = rbg_ssm_upper } } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 1100 } } } }
+}
+
+rbg_ssm_key_1068 = {
+	potential = { from = { rbg_ssm_typing = yes NOT = { has_country_flag = rbg_ssm_latin } has_country_flag = rbg_ssm_upper } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 1068 } } } }
+}
+
+rbg_ssm_key_109 = {
+	potential = { from = { rbg_ssm_typing = yes has_country_flag = rbg_ssm_latin NOT = { has_country_flag = rbg_ssm_upper } } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 109 } } } }
+}
+
+rbg_ssm_key_77 = {
+	potential = { from = { rbg_ssm_typing = yes has_country_flag = rbg_ssm_latin has_country_flag = rbg_ssm_upper } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 77 } } } }
+}
+
+rbg_ssm_key_1073 = {
+	potential = { from = { rbg_ssm_typing = yes NOT = { has_country_flag = rbg_ssm_latin } NOT = { has_country_flag = rbg_ssm_upper } } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 1073 } } } }
+}
+
+rbg_ssm_key_1041 = {
+	potential = { from = { rbg_ssm_typing = yes NOT = { has_country_flag = rbg_ssm_latin } has_country_flag = rbg_ssm_upper } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 1041 } } } }
+}
+
+rbg_ssm_key_1102 = {
+	potential = { from = { rbg_ssm_typing = yes NOT = { has_country_flag = rbg_ssm_latin } NOT = { has_country_flag = rbg_ssm_upper } } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 1102 } } } }
+}
+
+rbg_ssm_key_1070 = {
+	potential = { from = { rbg_ssm_typing = yes NOT = { has_country_flag = rbg_ssm_latin } has_country_flag = rbg_ssm_upper } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 1070 } } } }
+}
+
+rbg_ssm_language = {
+	potential = { from = { rbg_ssm_typing = yes } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes }
+	effect = { hidden_effect = { from = { if = { limit = { has_country_flag = rbg_ssm_latin } remove_country_flag = rbg_ssm_latin } else = { set_country_flag = rbg_ssm_latin } } } }
+}
+
+rbg_ssm_case = {
+	potential = { from = { rbg_ssm_typing = yes } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes }
+	effect = { hidden_effect = { from = { if = { limit = { has_country_flag = rbg_ssm_upper } remove_country_flag = rbg_ssm_upper } else = { set_country_flag = rbg_ssm_upper } } } }
+}
+
+rbg_ssm_space = {
+	potential = { from = { rbg_ssm_typing = yes } rbg_ssm_target = yes }
+	allow = { rbg_ssm_target = yes from = { check_variable = { which = rbg_ssm_d_len value < 32 } } }
+	effect = { hidden_effect = { from = { rbg_ssm_type = { CHAR = 32 } } } }
+}

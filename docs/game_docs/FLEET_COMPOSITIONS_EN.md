@@ -2,6 +2,8 @@
 
 ## Contents
 
+- [Fleets with battleships and titans](#fleets-with-battleships-and-titans)
+  - [Counts by design](#counts-by-design)
 - [Cruiser stage fleets](#cruiser-stage-fleets)
   - [Shipyard order for 43 ships](#shipyard-order-for-43-ships)
   - [Target composition of the four fleets](#target-composition-of-the-four-fleets)
@@ -12,6 +14,66 @@
   - [Two torpedo attack ranges](#two-torpedo-attack-ranges)
 - [Starbase defense perimeter](#starbase-defense-perimeter)
   - [90-platform standard with proton launchers](#90-platform-standard-with-proton-launchers)
+
+## Fleets with battleships and titans
+
+**The four fleets have 497 ships in service.** These counts come from the Commonwealth of Man save `GAME.sav` dated 2208.11.10 in Stellaris 4.6.2. Every design count matches its fleet template. All four reinforcement queues are empty.
+
+| Fleet | Corvettes | Frigates | Destroyers | Cruisers | Battleships | Titans | Ships | Naval capacity |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1st Defense | 146 | 49 | 118 | 52 | 30 | 7 | **402** | 5,102 |
+| 1st Reconnaissance | 23 | 2 | — | — | — | — | **25** | 131 |
+| 2nd Reconnaissance | 23 | 2 | — | — | — | — | **25** | 131 |
+| 3rd Reconnaissance (combat reconnaissance) | — | 6 | 39 | — | — | — | **45** | 438 |
+| **Total** | **192** | **59** | **157** | **52** | **30** | **7** | **497** | **5,802** |
+
+The four fleets have **81 more ships** than the [cruiser stage](#cruiser-stage-fleets) target. The 1st Defense Fleet gained 75 ships, including all 30 battleships and 7 titans. The 3rd Reconnaissance Fleet gained three Kopyos, two Sinops and one Kronstadt. The 1st and 2nd Reconnaissance Fleets kept their previous composition.
+
+The 1st Experimental Fleet operates one F79 destroyer and Strike Force Cerberus operates one Derelict cruiser. These separate forces use another 10 and 20 naval capacity respectively, bringing the empire's usage to **5,832**. Defense platforms are counted separately.
+
+### Counts by design
+
+Each fleet has its own column. The 1st Defense Fleet includes all 36 designs. Links lead to the cruiser-stage descriptions.
+
+| Class | Design | 1st Defense | 1st Recon | 2nd Recon | 3rd Recon | Total |
+|---|---|---:|---:|---:|---:|---:|
+| Corvette | [Brosok](FLEET_TYPES_EN.md#brosok-interceptor-corvette) | 33 | 4 | 4 | — | 41 |
+| Corvette | [Razyezd](FLEET_TYPES_EN.md#razyezd-scout-corvette) | 29 | 6 | 6 | — | 41 |
+| Corvette | [Zaslon](FLEET_TYPES_EN.md#zaslon-missile-defense-corvette) | 22 | 4 | 4 | — | 30 |
+| Corvette | [Zavesa](FLEET_TYPES_EN.md#zavesa-flak-corvette) | 18 | 3 | 3 | — | 24 |
+| Corvette | [Prolom](FLEET_TYPES_EN.md#prolom-strike-corvette) | 16 | 2 | 2 | — | 20 |
+| Corvette | [Shkval](FLEET_TYPES_EN.md#shkval-strike-corvette) | 16 | 2 | 2 | — | 20 |
+| Corvette | [Ukol](FLEET_TYPES_EN.md#ukol-close-combat-corvette) | 12 | 2 | 2 | — | 16 |
+| Frigate | [Zalp](FLEET_TYPES_EN.md#zalp-torpedo-frigate) | 29 | 2 | 2 | — | 33 |
+| Frigate | [Kopyo](FLEET_TYPES_EN.md#kopyo-artillery-torpedo-frigate) | 20 | — | — | 6 | 26 |
+| Destroyer | [Leningrad](FLEET_TYPES_EN.md#leningrad-escort-destroyer) | 21 | — | — | 8 | 29 |
+| Destroyer | [Sinop](FLEET_TYPES_EN.md#sinop-long-range-fire-support-destroyer) | 16 | — | — | 8 | 24 |
+| Destroyer | [Kronstadt](FLEET_TYPES_EN.md#kronstadt-long-range-escort-destroyer) | 20 | — | — | 4 | 24 |
+| Destroyer | [Rymnik](FLEET_TYPES_EN.md#rymnik-multirole-destroyer) | 12 | — | — | 6 | 18 |
+| Destroyer | [Borodino](FLEET_TYPES_EN.md#borodino-line-destroyer) | 12 | — | — | 4 | 16 |
+| Destroyer | [Chesma](FLEET_TYPES_EN.md#chesma-missile-destroyer) | 10 | — | — | 2 | 12 |
+| Destroyer | [Gangut](FLEET_TYPES_EN.md#gangut-anti-corvette-destroyer) | 13 | — | — | 5 | 18 |
+| Destroyer | [Königsberg](FLEET_TYPES_EN.md#königsberg-artillery-destroyer) | 8 | — | — | — | 8 |
+| Destroyer | [Izmail](FLEET_TYPES_EN.md#izmail-assault-destroyer) | 6 | — | — | 2 | 8 |
+| Cruiser | [Nizhny Tagil](FLEET_TYPES_EN.md#nizhny-tagil-assault-torpedo-cruiser) | 13 | — | — | — | 13 |
+| Cruiser | [Samara](FLEET_TYPES_EN.md#samara-carrier-cruiser) | 8 | — | — | — | 8 |
+| Cruiser | [Chelyabinsk](FLEET_TYPES_EN.md#chelyabinsk-line-cruiser) | 12 | — | — | — | 12 |
+| Cruiser | [Novosibirsk](FLEET_TYPES_EN.md#novosibirsk-artillery-torpedo-cruiser) | 14 | — | — | — | 14 |
+| Cruiser | [Magnitogorsk](FLEET_TYPES_EN.md#magnitogorsk-heavy-artillery-cruiser) | 5 | — | — | — | 5 |
+| Battleship | Energia | 8 | — | — | — | 8 |
+| Battleship | Proton | 6 | — | — | — | 6 |
+| Battleship | Buran | 4 | — | — | — | 4 |
+| Battleship | Vostok | 4 | — | — | — | 4 |
+| Battleship | Zenit | 4 | — | — | — | 4 |
+| Battleship | Molniya | 4 | — | — | — | 4 |
+| Titan | Vladimir Lenin | 1 | — | — | — | 1 |
+| Titan | Peter the Great | 1 | — | — | — | 1 |
+| Titan | Rurik | 1 | — | — | — | 1 |
+| Titan | Alexander Nevsky | 1 | — | — | — | 1 |
+| Titan | Dmitry Donskoy | 1 | — | — | — | 1 |
+| Titan | Ivan III | 1 | — | — | — | 1 |
+| Titan | Catherine the Great | 1 | — | — | — | 1 |
+| **Total** | — | **402** | **25** | **25** | **45** | **497** |
 
 ## Cruiser stage fleets
 

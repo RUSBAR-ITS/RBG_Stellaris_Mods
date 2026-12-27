@@ -8,7 +8,7 @@
 
 ## Источники
 
-[build.py](build.py) готовит отдельные сборки [PDE 2.2.1](../../docs/PDE_4K/TZ_RU.md), [PCE 2.0.2](../../docs/PCE/TZ_CONSTRUCTION_TEAMS_RU.md) и [RB_LE 1.1.0](../../docs/RB_LE_4K/TZ_RU.md). Список файлов берётся из поставки обычного мода. Оригиналы PNG находятся в `docs/<проект>/artwork/`, обложка с надписью 4K — в `docs/<проект>_4K/artwork/workshop_cover.png`. При смене версии сверяйте решения в ТЗ с таблицей `ORIGINALS` и обновляйте перечень исходников.
+[build.py](build.py) готовит отдельные сборки [PDE 2.2.1](../../docs/PDE_4K/TZ_RU.md), [PCE 2.0.2](../../docs/PCE/TZ_CONSTRUCTION_TEAMS_RU.md) и [RB_LE 1.1.1](../../docs/RB_LE_4K/TZ_RU.md). Список файлов берётся из поставки обычного мода. Оригиналы PNG находятся в `docs/<проект>/artwork/`, обложка с надписью 4K — в `docs/<проект>_4K/artwork/workshop_cover.png`. При смене версии сверяйте решения в ТЗ с таблицей `ORIGINALS` и обновляйте перечень исходников.
 
 Для PCE 2.0.2 используйте оригиналы [«Сбор стройотрядов»](../../docs/PCE/artwork/interface/pce_team_assembly.png) и [«Стройотряды»](../../docs/PCE/artwork/deposits/pce_construction_teams.png). Сборщик читает панораму по записи `pce_team_assembly` в `ORIGINALS`, а иконку — по имени DDS в каталоге `deposits/`. Остальные варианты перечислены в [исходном ТЗ на PCE 4K](../../docs/PCE_4K/TZ_RU.md).
 
@@ -25,7 +25,7 @@ python -B Instruments/Proper_4K_Artwork/build.py PCE --work TMP/PCE_4K/candidate
 python -B Instruments/Proper_4K_Artwork/build.py RB_LE --traits TMP/RB_LE_4K/traits/candidate --work TMP/RB_LE_4K/candidate
 ```
 
-Сборщик берёт от кандидата RB_LE только значки 43 × 43. В Leader Editor 4K 1.1.0 [три фона портретов](../../docs/RB_LE_4K/TZ_PORTRAIT_ROOMS_RU.md) копируются из `RB_LE/mod/gfx/portraits/city_sets/` побайтно. Proper 4K UI масштабирует комнату вместе с лидером. Игровые определения, локализация и привязки спрайтов копируются из обычной версии.
+Сборщик берёт от кандидата RB_LE только значки 43 × 43. В Leader Editor 4K 1.1.1 [три фона портретов](../../docs/RB_LE_4K/TZ_PORTRAIT_ROOMS_RU.md) копируются из `RB_LE/mod/gfx/portraits/city_sets/` побайтно. Proper 4K UI масштабирует комнату вместе с лидером. Игровые определения, локализация и привязки спрайтов копируются из обычной версии.
 
 ## Контроль результата
 

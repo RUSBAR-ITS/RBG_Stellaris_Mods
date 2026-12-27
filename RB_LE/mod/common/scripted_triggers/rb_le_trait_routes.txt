@@ -1,5 +1,6 @@
 # Leader scope. Each alternative represents a present-day recipient and grant route.
 rb_le_backup_clone_route = {
+	optimize_memory
 	OR = {
 		leader_can_have_backup_clone = yes
 		AND = {
@@ -36,6 +37,7 @@ rb_le_backup_clone_route = {
 }
 
 rb_le_synthetic_route = {
+	optimize_memory
 	OR = {
 		AND = {
 			OR = { is_leader_tier = leader_tier_default has_leader_flag = leader_golden_generation }

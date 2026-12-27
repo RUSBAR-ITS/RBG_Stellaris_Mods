@@ -1,0 +1,103 @@
+# Store actual objects, never a name, a system lookup or a save-specific numeric ID.
+rbg_ssm_4k_probe_@LANE@_pin = {
+	optimize_memory
+	save_global_event_target_as = rbg_ssm_4k_probe_@LANE@_station
+	ship = { save_global_event_target_as = rbg_ssm_4k_probe_@LANE@_ship }
+	fleet = { save_global_event_target_as = rbg_ssm_4k_probe_@LANE@_fleet }
+	owner = { save_global_event_target_as = rbg_ssm_4k_probe_@LANE@_owner }
+	rbg_ssm_4k_probe_@LANE@_prepare = yes
+}
+
+rbg_ssm_4k_probe_@LANE@_prepare = {
+	optimize_memory
+	log = "RBG_SSM_4K probe @LANE@ SELECT station=\\[This.GetName] owner=\\[This.Owner.GetName] system=\\[This.GetStarName]"
+	ship = { log = "RBG_SSM_4K probe @LANE@ SHIP name=\\[This.GetName] size=\\[This.GetShipSizeName]" }
+	if = {
+		limit = { is_orbital_ring = yes exists = planet }
+		planet = { log = "RBG_SSM_4K probe @LANE@ PLANET name=\\[This.GetName]" }
+	}
+	owner = {
+		rbg_ssm_4k_grant = { LABEL = probe_@LANE@ HULL = rbg_ssm_4k_probe_@LANE@ DESIGN = "rbg_ssm_4k_probe_@LANE@_design" }
+		rbg_ssm_4k_grant = { LABEL = probe_echo HULL = rbg_ssm_4k_probe_echo DESIGN = "rbg_ssm_4k_probe_echo_design" }
+	}
+	if = {
+		limit = { rbg_ssm_4k_probe_@LANE@_visible = yes }
+		log = "RBG_SSM_4K probe @LANE@ READY"
+	}
+	else = { log = "RBG_SSM_4K probe @LANE@ FAIL binding or design" }
+}
+
+# Root is the constructed service ship. Never route through the selected UI or system.
+rbg_ssm_4k_probe_@LANE@_finish = {
+	optimize_memory
+	log = "RBG_SSM_4K probe @LANE@ BUILT"
+	if = {
+		limit = { exists = fleet.starbase }
+		fleet.starbase = { log = "RBG_SSM_4K probe @LANE@ RETURN station=\\[This.GetName]" }
+	}
+	if = {
+		limit = {
+			exists = owner
+			exists = event_target:rbg_ssm_4k_probe_@LANE@_owner
+			owner = { is_same_value = event_target:rbg_ssm_4k_probe_@LANE@_owner }
+			exists = fleet.starbase
+			exists = event_target:rbg_ssm_4k_probe_@LANE@_fleet
+			fleet = { is_same_value = event_target:rbg_ssm_4k_probe_@LANE@_fleet }
+			fleet.starbase = { rbg_ssm_4k_probe_@LANE@_bound = yes }
+		}
+		log = "RBG_SSM_4K probe @LANE@ MATCH owner station ship fleet"
+		fleet.starbase = { rbg_ssm_4k_probe_@LANE@_spawn = yes }
+		clear_global_event_target = rbg_ssm_4k_probe_@LANE@_station
+		clear_global_event_target = rbg_ssm_4k_probe_@LANE@_ship
+		clear_global_event_target = rbg_ssm_4k_probe_@LANE@_fleet
+		clear_global_event_target = rbg_ssm_4k_probe_@LANE@_owner
+	}
+	else = { log = "RBG_SSM_4K probe @LANE@ FAIL owner or return route" }
+}
+
+# Exercise the same fleet.create_ship path as defense delivery with an unorderable test hull.
+rbg_ssm_4k_probe_@LANE@_spawn = {
+	optimize_memory
+	if = {
+		limit = {
+			owner = { count_owned_design = { count = 1 limit = { is_ship_size = rbg_ssm_4k_probe_echo } } }
+			fleet = { NOT = { any_owned_ship = { is_ship_size = rbg_ssm_4k_probe_echo } } }
+		}
+		owner = {
+			random_owned_design = {
+				limit = { is_ship_size = rbg_ssm_4k_probe_echo }
+				save_event_target_as = rbg_ssm_4k_probe_sample
+			}
+		}
+		fleet = {
+			create_ship = { name = random design = event_target:rbg_ssm_4k_probe_sample graphical_culture = owner }
+		}
+		if = {
+			limit = {
+				exists = last_created_ship
+				last_created_ship = {
+					is_ship_size = rbg_ssm_4k_probe_echo
+					exists = design
+					design = { is_same_value = event_target:rbg_ssm_4k_probe_sample }
+					NOT = { is_same_value = root }
+				}
+			}
+			last_created_ship = { save_event_target_as = rbg_ssm_4k_probe_copy }
+			if = {
+				limit = {
+					fleet = { any_owned_ship = { is_same_value = event_target:rbg_ssm_4k_probe_copy } }
+					event_target:rbg_ssm_4k_probe_copy = {
+						exists = fleet.starbase
+						fleet.starbase = { rbg_ssm_4k_probe_@LANE@_bound = yes }
+						is_owned_by = event_target:rbg_ssm_4k_probe_@LANE@_owner
+					}
+				}
+				log = "RBG_SSM_4K probe @LANE@ PASS exact defense destination"
+			}
+			else = { log = "RBG_SSM_4K probe @LANE@ FAIL defense destination" }
+			delete_ship = { target = event_target:rbg_ssm_4k_probe_copy kill_leader = no }
+		}
+		else = { log = "RBG_SSM_4K probe @LANE@ FAIL test ship creation" }
+	}
+	else = { log = "RBG_SSM_4K probe @LANE@ FAIL test design or occupied fleet" }
+}

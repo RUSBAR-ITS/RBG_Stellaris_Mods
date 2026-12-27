@@ -2,6 +2,7 @@
 
 ## Contents
 
+- [Version 1.1.1](#version-111)
 - [Version 1.1.0](#version-110)
 - [Preparation for Stellaris 4.6.2](#preparation-for-stellaris-462)
 - [Dossier menu design](#dossier-menu-design)
@@ -45,6 +46,12 @@
 - [Version 0.0.2](#version-002)
 - [Version 0.0.1](#version-001)
 - [Vanilla research](#vanilla-research)
+
+## Version 1.1.1
+
+- Enabled shared storage with `optimize_memory` for 115 parameterless effects and 1,545 parameterless triggers. This covers repeated checks and actions in trait, occupation, portrait and dossier menus. [Specification and memory measurements](TZ_MEMORY_EN.md)
+- Updated authored scripts, trait and occupation generation, pagination checks, descriptors and local Workshop description. Added a [directive check](../../Instruments/RB_LE_Build_Support/check_memory.py). Static analysis counted 8,191,286 assignment nodes with full expansion and 1,353,478 with sharing.
+- The repeat build matched byte for byte. Only directives in 21 files and the version number changed in the package compared with 1.1.0. Checks covered 793 grant options, 797 removals, 101 occupations and 31,494 preview variants. Actual memory usage requires in-game measurement.
 
 ## Version 1.1.0
 

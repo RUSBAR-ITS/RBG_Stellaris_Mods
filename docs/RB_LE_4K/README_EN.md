@@ -9,7 +9,7 @@
 
 ## Installation
 
-Version **1.1.0** for Stellaris `v4.6.*`. Set the UI scale to **100% (1.0)**. Target resolutions are 3840 × 2160 and 3840 × 2400. Enable this edition and disable the [regular edition 1.1.0](https://steamcommunity.com/sharedfiles/filedetails/?id=3852124885) in your playset. Both use the same game identifiers. Load order
+Version **1.1.1** for Stellaris `v4.6.*`. Set the UI scale to **100% (1.0)**. Target resolutions are 3840 × 2160 and 3840 × 2400. Enable this edition and disable the [regular edition 1.1.1](https://steamcommunity.com/sharedfiles/filedetails/?id=3852124885) in your playset. Both use the same game identifiers. Load order
 
 1. [UI Overhaul Dynamic](https://steamcommunity.com/sharedfiles/filedetails/?id=1623423360)
 2. [UI Overhaul Dynamic - Improved Text](https://steamcommunity.com/sharedfiles/filedetails/?id=2830996776)

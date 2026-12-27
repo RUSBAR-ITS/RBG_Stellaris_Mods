@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[2]
 PROJECTS = {
     "PDE": ("(Cheat/Debug) Planetary Deposits Editor", "2.2.1", "cdpd_decision_editor", "2.2.1"),
     "PCE": ("Planetary Capacity Extender", "2.0.2", "interface/pce_decision_new_tier", "2.0.2"),
-    "RB_LE": ("Leader Editor", "1.1.0", "rb_le_decision_personnel_department", "1.1.0"),
+    "RB_LE": ("Leader Editor", "1.1.1", "rb_le_decision_personnel_department", "1.1.1"),
 }
 ORIGINALS = {
     "pce_capacity_extension": "interface/pce_menu_planning_center",

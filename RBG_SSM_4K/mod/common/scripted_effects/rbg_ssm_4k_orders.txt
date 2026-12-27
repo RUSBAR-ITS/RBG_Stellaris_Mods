@@ -1,0 +1,63 @@
+# Country scope. Grant only missing hulls.
+rbg_ssm_4k_grant = {
+	optimize_memory
+	if = {
+		limit = { NOT = { any_owned_design = { is_ship_size = $HULL$ } } }
+		# Initialize the global preset before requesting its country copy in an existing game.
+		add_global_ship_design = $DESIGN$
+		create_ship_design = { design = $DESIGN$ }
+		if = {
+			limit = {
+				exists = last_created_design
+				last_created_design = { is_ship_size = $HULL$ }
+			}
+			last_created_design = { set_auto_upgrade_components = no }
+			add_ship_design = last_created_design
+		}
+		else = { log = "RBG_SSM_4K: $LABEL$ creation failed or wrong hull" }
+	}
+	if = {
+		limit = { NOT = { any_owned_design = { is_ship_size = $HULL$ } } }
+		log = "RBG_SSM_4K: $LABEL$ missing from owner"
+	}
+	else_if = {
+		limit = { NOT = { count_owned_design = { count = 1 limit = { is_ship_size = $HULL$ } } } }
+		log = "RBG_SSM_4K: $LABEL$ duplicate designs"
+	}
+}
+
+# Ship scope, called only from the completion event. Never delete the station fleet.
+rbg_ssm_4k_finish_order = {
+	optimize_memory
+	set_ship_flag = rbg_ssm_4k_processed
+	if = {
+		limit = {
+			exists = owner
+			exists = fleet.starbase
+			fleet.starbase = { is_owned_by = root.owner }
+		}
+		fleet.starbase = { rbg_ssm_4k_install = { SLOT = $SLOT$ } }
+	}
+	else = {
+		log = "RBG_SSM_4K: record $SLOT$ rejected, missing base or owner mismatch"
+		if = {
+			limit = { exists = owner exists = root.solar_system }
+			rbg_ssm_4k_report = { REASON = station }
+		}
+	}
+	delete_ship = { target = root kill_leader = no }
+}
+
+# The completed ship still exists here. Target its system so the message survives cleanup.
+rbg_ssm_4k_report = {
+	optimize_memory
+	owner = {
+		create_message = {
+			type = FLEET_BUILD_ORDER_CANCELED_MESSAGE_TYPE
+			localization = rbg_ssm_4k_report_$REASON$
+			days = 30
+			target = root.solar_system
+			variable = { type = name localization = rbg_ssm_4k_system scope = root.solar_system }
+		}
+	}
+}

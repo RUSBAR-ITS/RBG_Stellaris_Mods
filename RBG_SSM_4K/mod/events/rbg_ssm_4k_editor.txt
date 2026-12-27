@@ -1,0 +1,41 @@
+namespace = rbg_ssm_4k
+
+# The starbase launcher has already bound the session and loaded the draft.
+country_event = {
+	id = rbg_ssm_4k.2
+	title = rbg_ssm_heading
+	desc = BLANK_STRING
+	is_triggered_only = yes
+	diplomatic = yes
+	custom_gui = "rbg_ssm_panel"
+	custom_gui_option = "rbg_ssm_4k_option"
+	force_open = yes
+	auto_opens = yes
+
+	option = {
+		name = CANCEL
+		default_hide_option = yes
+	}
+
+	option = {
+		name = SAVE
+		allow = {
+			rbg_ssm_4k_session = yes
+			rbg_ssm_editable = yes rbg_ssm_4k_writable = yes rbg_ssm_4k_valid_gear = yes
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					rbg_ssm_4k_session = yes
+					rbg_ssm_editable = yes rbg_ssm_4k_writable = yes rbg_ssm_4k_valid_gear = yes
+				}
+				rbg_ssm_commit = yes
+				event_target:rbg_ssm_4k_focus = { rbg_ssm_4k_quote = yes }
+			}
+		}
+	}
+
+	after = {
+		hidden_effect = { rbg_ssm_finish = yes }
+	}
+}

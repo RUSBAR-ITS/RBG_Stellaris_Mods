@@ -1,4 +1,5 @@
 rb_le_safe_probe = {
+	optimize_memory
 	rb_le_has_selected = yes
 	exists = event_target:rb_le_portrait_probe
 	event_target:rb_le_portrait_probe = {
@@ -8,11 +9,13 @@ rb_le_safe_probe = {
 }
 
 rb_le_can_edit_portrait = {
+	optimize_memory
 	rb_le_has_selected = yes
 	check_variable = { which = rb_le_detected value > 0 }
 }
 
 rb_le_portrait_session = {
+	optimize_memory
 	rb_le_safe_probe = yes
 	exists = event_target:rb_le_portrait_subject
 	event_target:rb_le_selected_leader = { is_same_value = event_target:rb_le_portrait_subject }
@@ -20,6 +23,7 @@ rb_le_portrait_session = {
 }
 
 rb_le_has_preview = {
+	optimize_memory
 	rb_le_portrait_session = yes
 	has_country_flag = rb_le_preview_ready
 }

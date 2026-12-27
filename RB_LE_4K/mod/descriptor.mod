@@ -1,5 +1,5 @@
 name="Leader Editor 4K"
-version="1.1.0"
+version="1.1.1"
 picture="thumbnail.png"
 tags={
     "Utilities"

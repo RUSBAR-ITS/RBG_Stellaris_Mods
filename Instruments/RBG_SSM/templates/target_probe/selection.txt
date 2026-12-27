@@ -1,0 +1,34 @@
+# Reserve one route per destination. Never replace the identity of a pending route.
+rbg_ssm_4k_probe_ring_select = {
+	optimize_memory
+	if = {
+		limit = { NOT = { exists = event_target:rbg_ssm_4k_probe_ring_station } }
+		rbg_ssm_4k_probe_ring_pin = yes
+	}
+	else_if = {
+		limit = { rbg_ssm_4k_probe_ring_bound = yes }
+		rbg_ssm_4k_probe_ring_prepare = yes
+	}
+	else = { log = "RBG_SSM_4K probe busy ring" }
+}
+
+rbg_ssm_4k_probe_deep_select = {
+	optimize_memory
+	if = {
+		limit = { rbg_ssm_4k_probe_a_bound = yes }
+		rbg_ssm_4k_probe_a_prepare = yes
+	}
+	else_if = {
+		limit = { rbg_ssm_4k_probe_b_bound = yes }
+		rbg_ssm_4k_probe_b_prepare = yes
+	}
+	else_if = {
+		limit = { NOT = { exists = event_target:rbg_ssm_4k_probe_a_station } }
+		rbg_ssm_4k_probe_a_pin = yes
+	}
+	else_if = {
+		limit = { NOT = { exists = event_target:rbg_ssm_4k_probe_b_station } }
+		rbg_ssm_4k_probe_b_pin = yes
+	}
+	else = { log = "RBG_SSM_4K probe busy deep" }
+}

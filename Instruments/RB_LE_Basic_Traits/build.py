@@ -199,6 +199,14 @@ def branch_outputs(catalog, preparations, branch, number):
             f"common/scripted_triggers/rb_le_{branch}_traits.txt": rules}
 
 
+def share_trait_script(section, single_use):
+    # A preview belongs to one option. Index helpers receive per-option parameters.
+    name, body = section.split(" = {\n", 1)
+    if name in single_use or name.startswith("rb_le_preview_") or "$" in body:
+        return section
+    return name + " = {\n\toptimize_memory\n" + body
+
+
 def build(game, icon_size=24):
     defs = basic_traits(game)
     catalog = Catalog(defs, game)
@@ -314,7 +322,11 @@ def build(game, icon_size=24):
         "common/scripted_loc/rb_le_trait_tooltips.txt": tips.selectors,
         "common/scripted_effects/rb_le_trait_tooltips.txt": tips.effects,
     }
+    single_use = {"rb_le_reopen_" + name for name, folder in catalog.folders.items()
+                  if len(folder.entries) == 1}
     for path, sections in outputs.items():
+        if path.startswith(("common/scripted_effects/", "common/scripted_triggers/")):
+            sections = [share_trait_script(section, single_use) for section in sections]
         files[path] = ("\n\n".join(sections) + "\n").encode("utf8")
     files["interface/rb_le_trait_texticons.gfx"] = ("spriteTypes = {\n" + "\n".join(icons.registry) + "\n}\n").encode()
     for lang in ("english", "russian"):

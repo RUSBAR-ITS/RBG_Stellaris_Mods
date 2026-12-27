@@ -1,4 +1,5 @@
 rb_le_has_destiny = {
+	optimize_memory
 	OR = {
 		rb_le_has_destiny_level = yes
 		rb_le_has_destiny_origin = yes
@@ -8,6 +9,7 @@ rb_le_has_destiny = {
 }
 
 rb_le_has_destiny_level = {
+	optimize_memory
 	OR = {
 		rb_le_can_leader_trait_master_gunner = yes
 		rb_le_can_leader_trait_destiny_engineer = yes
@@ -53,6 +55,7 @@ rb_le_has_destiny_level = {
 }
 
 rb_le_can_leader_trait_master_gunner = {
+	optimize_memory
 	leader_class = commander
 	has_paragon_dlc = yes has_trait = subclass_commander_admiral
 	owner = { is_gestalt = no is_crisis_faction = no }
@@ -60,6 +63,7 @@ rb_le_can_leader_trait_master_gunner = {
 }
 
 rb_le_can_leader_trait_destiny_engineer = {
+	optimize_memory
 	leader_class = commander
 	has_paragon_dlc = yes has_trait = subclass_commander_admiral
 	owner = { is_gestalt = no is_crisis_faction = no }
@@ -67,6 +71,7 @@ rb_le_can_leader_trait_destiny_engineer = {
 }
 
 rb_le_can_leader_trait_guerilla_tactics = {
+	optimize_memory
 	leader_class = commander
 	has_paragon_dlc = yes has_trait = subclass_commander_admiral
 	owner = { is_gestalt = no is_crisis_faction = no }
@@ -74,6 +79,7 @@ rb_le_can_leader_trait_guerilla_tactics = {
 }
 
 rb_le_can_leader_trait_survivalist = {
+	optimize_memory
 	leader_class = commander
 	owner = { is_nomadic = no } has_paragon_dlc = yes has_trait = subclass_commander_admiral
 	owner = { is_gestalt = no is_crisis_faction = no }
@@ -81,6 +87,7 @@ rb_le_can_leader_trait_survivalist = {
 }
 
 rb_le_can_leader_trait_fortress_cracker = {
+	optimize_memory
 	leader_class = commander
 	has_paragon_dlc = yes has_trait = subclass_commander_general
 	owner = { is_gestalt = no is_crisis_faction = no }
@@ -88,6 +95,7 @@ rb_le_can_leader_trait_fortress_cracker = {
 }
 
 rb_le_can_leader_trait_supreme_warrior = {
+	optimize_memory
 	leader_class = commander
 	has_paragon_dlc = yes has_trait = subclass_commander_general
 	owner = { is_gestalt = no is_crisis_faction = no }
@@ -95,6 +103,7 @@ rb_le_can_leader_trait_supreme_warrior = {
 }
 
 rb_le_can_leader_trait_chainbreaker = {
+	optimize_memory
 	leader_class = commander
 	has_paragon_dlc = yes has_trait = subclass_commander_general has_ethic = ethic_egalitarian
 	owner = { is_gestalt = no is_crisis_faction = no }
@@ -102,6 +111,7 @@ rb_le_can_leader_trait_chainbreaker = {
 }
 
 rb_le_can_leader_trait_xeno_cataloger = {
+	optimize_memory
 	leader_class = scientist
 	has_paragon_dlc = yes has_trait = subclass_scientist_explorer
 	owner = { is_gestalt = no is_crisis_faction = no }
@@ -109,6 +119,7 @@ rb_le_can_leader_trait_xeno_cataloger = {
 }
 
 rb_le_can_leader_trait_frontier_adventurer = {
+	optimize_memory
 	leader_class = scientist
 	has_paragon_dlc = yes has_ancrel = yes has_trait = subclass_scientist_explorer
 	owner = { is_gestalt = no is_crisis_faction = no }
@@ -116,6 +127,7 @@ rb_le_can_leader_trait_frontier_adventurer = {
 }
 
 rb_le_can_leader_trait_midas_touch = {
+	optimize_memory
 	leader_class = scientist
 	has_paragon_dlc = yes has_trait = subclass_scientist_scholar
 	owner = { is_gestalt = no is_crisis_faction = no }
@@ -123,6 +135,7 @@ rb_le_can_leader_trait_midas_touch = {
 }
 
 rb_le_can_leader_trait_collective_wisdom = {
+	optimize_memory
 	leader_class = scientist
 	OR = { has_paragon_dlc = no has_trait = subclass_scientist_scholar }
 	owner = { is_gestalt = no is_crisis_faction = no }
@@ -130,6 +143,7 @@ rb_le_can_leader_trait_collective_wisdom = {
 }
 
 rb_le_can_leader_trait_surveyor = {
+	optimize_memory
 	OR = { leader_class = commander leader_class = scientist }
 	has_paragon_dlc = yes has_governor_subclass = yes
 	owner = { is_gestalt = no is_crisis_faction = no }
@@ -137,6 +151,7 @@ rb_le_can_leader_trait_surveyor = {
 }
 
 rb_le_can_leader_trait_mediator = {
+	optimize_memory
 	OR = { leader_class = commander leader_class = official leader_class = scientist }
 	has_paragon_dlc = yes has_governor_subclass = yes has_ethic = ethic_xenophile
 	owner = { is_gestalt = no is_crisis_faction = no }
@@ -144,6 +159,7 @@ rb_le_can_leader_trait_mediator = {
 }
 
 rb_le_can_leader_trait_shroud_preacher = {
+	optimize_memory
 	OR = { leader_class = official leader_class = scientist leader_class = commander }
 	has_paragon_dlc = yes owner = { NOT = { has_origin = origin_mindwardens } } NOT = { has_leader_flag = mindwarden_commander } OR = { has_trait = subclass_scientist_governor has_trait = subclass_official_governor has_trait = subclass_commander_governor }
 	owner = { is_gestalt = no is_crisis_faction = no }
@@ -152,6 +168,7 @@ rb_le_can_leader_trait_shroud_preacher = {
 }
 
 rb_le_can_leader_trait_robotist = {
+	optimize_memory
 	OR = { leader_class = official leader_class = scientist leader_class = commander }
 	has_paragon_dlc = yes OR = { has_trait = subclass_scientist_governor has_trait = subclass_official_governor has_trait = subclass_commander_governor } exists = owner owner = { OR = { has_technology = tech_robotic_workers has_cybernetic_ascension = yes is_individual_machine = yes } }
 	owner = { is_gestalt = no is_crisis_faction = no }
@@ -159,6 +176,7 @@ rb_le_can_leader_trait_robotist = {
 }
 
 rb_le_can_leader_trait_truth_seeker = {
+	optimize_memory
 	leader_class = scientist
 	has_paragon_dlc = yes has_trait = subclass_scientist_governor
 	owner = { is_gestalt = no is_crisis_faction = no }
@@ -167,6 +185,7 @@ rb_le_can_leader_trait_truth_seeker = {
 }
 
 rb_le_can_leader_trait_taskmaster = {
+	optimize_memory
 	leader_class = commander
 	has_paragon_dlc = yes has_trait = subclass_commander_governor
 	owner = { is_gestalt = no is_crisis_faction = no }
@@ -174,6 +193,7 @@ rb_le_can_leader_trait_taskmaster = {
 }
 
 rb_le_can_leader_trait_arbiter = {
+	optimize_memory
 	leader_class = commander
 	has_paragon_dlc = yes has_trait = subclass_commander_governor
 	owner = { is_gestalt = no is_crisis_faction = no }
@@ -181,6 +201,7 @@ rb_le_can_leader_trait_arbiter = {
 }
 
 rb_le_can_leader_trait_honored_warmaster = {
+	optimize_memory
 	leader_class = commander
 	has_paragon_dlc = yes has_trait = subclass_commander_governor has_ethic = ethic_xenophile
 	owner = { is_gestalt = no is_crisis_faction = no }
@@ -188,6 +209,7 @@ rb_le_can_leader_trait_honored_warmaster = {
 }
 
 rb_le_can_leader_trait_academia_recruiter = {
+	optimize_memory
 	leader_class = commander
 	has_paragon_dlc = yes has_trait = subclass_commander_governor has_ethic = ethic_materialist
 	owner = { is_gestalt = no is_crisis_faction = no }
@@ -195,6 +217,7 @@ rb_le_can_leader_trait_academia_recruiter = {
 }
 
 rb_le_can_leader_trait_urbanist = {
+	optimize_memory
 	leader_class = official
 	has_paragon_dlc = yes has_trait = subclass_official_governor
 	owner = { is_gestalt = no is_crisis_faction = no }
@@ -202,6 +225,7 @@ rb_le_can_leader_trait_urbanist = {
 }
 
 rb_le_can_leader_trait_efficient = {
+	optimize_memory
 	leader_class = official
 	has_paragon_dlc = yes has_trait = subclass_official_governor
 	owner = { is_gestalt = no is_crisis_faction = no }
@@ -209,6 +233,7 @@ rb_le_can_leader_trait_efficient = {
 }
 
 rb_le_can_leader_trait_utopian_idealist = {
+	optimize_memory
 	leader_class = official
 	has_paragon_dlc = yes has_trait = subclass_official_governor
 	owner = { is_gestalt = no is_crisis_faction = no }
@@ -216,6 +241,7 @@ rb_le_can_leader_trait_utopian_idealist = {
 }
 
 rb_le_can_leader_trait_galvanizer = {
+	optimize_memory
 	leader_class = official
 	has_paragon_dlc = yes has_trait = subclass_official_governor
 	owner = { is_gestalt = no is_crisis_faction = no }
@@ -223,6 +249,7 @@ rb_le_can_leader_trait_galvanizer = {
 }
 
 rb_le_can_leader_trait_educator = {
+	optimize_memory
 	OR = { leader_class = commander leader_class = scientist leader_class = official }
 	has_paragon_dlc = yes has_council_subclass = yes
 	owner = { is_gestalt = no is_crisis_faction = no }
@@ -230,6 +257,7 @@ rb_le_can_leader_trait_educator = {
 }
 
 rb_le_can_leader_trait_master_bureaucrat = {
+	optimize_memory
 	OR = { leader_class = commander leader_class = scientist leader_class = official }
 	has_paragon_dlc = yes has_council_subclass = yes
 	owner = { is_gestalt = no is_crisis_faction = no }
@@ -237,6 +265,7 @@ rb_le_can_leader_trait_master_bureaucrat = {
 }
 
 rb_le_can_leader_trait_military_overseer = {
+	optimize_memory
 	leader_class = commander
 	has_paragon_dlc = yes has_trait = subclass_commander_councilor
 	owner = { is_gestalt = no is_crisis_faction = no }
@@ -244,6 +273,7 @@ rb_le_can_leader_trait_military_overseer = {
 }
 
 rb_le_can_leader_trait_armorer = {
+	optimize_memory
 	leader_class = commander
 	has_paragon_dlc = yes has_trait = subclass_commander_councilor
 	owner = { is_gestalt = no is_crisis_faction = no }
@@ -251,6 +281,7 @@ rb_le_can_leader_trait_armorer = {
 }
 
 rb_le_can_leader_trait_maven_of_war = {
+	optimize_memory
 	leader_class = commander
 	has_paragon_dlc = yes has_trait = subclass_commander_councilor
 	owner = { is_gestalt = no is_crisis_faction = no }
@@ -258,6 +289,7 @@ rb_le_can_leader_trait_maven_of_war = {
 }
 
 rb_le_can_leader_trait_bellicose = {
+	optimize_memory
 	leader_class = commander
 	has_paragon_dlc = yes has_trait = subclass_commander_councilor
 	owner = { is_gestalt = no is_crisis_faction = no }
@@ -265,6 +297,7 @@ rb_le_can_leader_trait_bellicose = {
 }
 
 rb_le_can_leader_trait_peacekeeper = {
+	optimize_memory
 	OR = { leader_class = commander leader_class = official }
 	has_paragon_dlc = yes OR = { has_trait = subclass_official_economy_councilor has_trait = subclass_commander_councilor }
 	owner = { is_gestalt = no is_crisis_faction = no }
@@ -272,6 +305,7 @@ rb_le_can_leader_trait_peacekeeper = {
 }
 
 rb_le_can_leader_trait_spymaster = {
+	optimize_memory
 	leader_class = official
 	has_paragon_dlc = yes has_trait = subclass_official_diplomacy_councilor
 	owner = { is_gestalt = no is_crisis_faction = no }
@@ -279,6 +313,7 @@ rb_le_can_leader_trait_spymaster = {
 }
 
 rb_le_can_leader_trait_master_diplomat = {
+	optimize_memory
 	leader_class = official
 	has_paragon_dlc = yes has_trait = subclass_official_diplomacy_councilor exists = owner owner = { is_homicidal = no }
 	owner = { is_gestalt = no is_crisis_faction = no }
@@ -286,6 +321,7 @@ rb_le_can_leader_trait_master_diplomat = {
 }
 
 rb_le_can_leader_trait_totalitarian = {
+	optimize_memory
 	leader_class = official
 	has_paragon_dlc = yes has_trait = subclass_official_diplomacy_councilor has_ethic = ethic_authoritarian
 	owner = { is_gestalt = no is_crisis_faction = no }
@@ -293,6 +329,7 @@ rb_le_can_leader_trait_totalitarian = {
 }
 
 rb_le_can_leader_trait_supreme_organizer = {
+	optimize_memory
 	leader_class = official
 	has_paragon_dlc = yes owner = { is_wilderness_empire = no } has_trait = subclass_official_economy_councilor
 	owner = { is_gestalt = no is_crisis_faction = no }
@@ -300,6 +337,7 @@ rb_le_can_leader_trait_supreme_organizer = {
 }
 
 rb_le_can_leader_trait_diplo_weight = {
+	optimize_memory
 	leader_class = official
 	has_paragon_dlc = yes has_trait = subclass_official_delegate
 	owner = { is_gestalt = no is_crisis_faction = no }
@@ -307,6 +345,7 @@ rb_le_can_leader_trait_diplo_weight = {
 }
 
 rb_le_can_leader_trait_supporting_voter = {
+	optimize_memory
 	leader_class = official
 	has_paragon_dlc = yes has_trait = subclass_official_delegate
 	owner = { is_gestalt = no is_crisis_faction = no }
@@ -314,6 +353,7 @@ rb_le_can_leader_trait_supporting_voter = {
 }
 
 rb_le_can_leader_trait_knowledge_for_the_masses = {
+	optimize_memory
 	leader_class = scientist
 	has_paragon_dlc = yes has_trait = subclass_scientist_councilor
 	owner = { is_gestalt = no is_crisis_faction = no }
@@ -321,6 +361,7 @@ rb_le_can_leader_trait_knowledge_for_the_masses = {
 }
 
 rb_le_can_leader_trait_great_researcher = {
+	optimize_memory
 	leader_class = scientist
 	has_paragon_dlc = yes has_trait = subclass_scientist_councilor
 	owner = { is_gestalt = no is_crisis_faction = no }
@@ -328,6 +369,7 @@ rb_le_can_leader_trait_great_researcher = {
 }
 
 rb_le_can_leader_trait_brilliant_shipwright = {
+	optimize_memory
 	leader_class = scientist
 	has_paragon_dlc = yes has_trait = subclass_scientist_councilor
 	owner = { is_gestalt = no is_crisis_faction = no }
@@ -335,6 +377,7 @@ rb_le_can_leader_trait_brilliant_shipwright = {
 }
 
 rb_le_has_destiny_origin = {
+	optimize_memory
 	OR = {
 		rb_le_can_leader_trait_tactical_algorithms = yes
 		rb_le_can_trait_ruler_apex_predator = yes
@@ -342,6 +385,7 @@ rb_le_has_destiny_origin = {
 }
 
 rb_le_can_leader_trait_tactical_algorithms = {
+	optimize_memory
 	leader_class = commander
 	is_gestalt_node = no
 	has_machine_age_dlc = yes
@@ -350,6 +394,7 @@ rb_le_can_leader_trait_tactical_algorithms = {
 }
 
 rb_le_can_trait_ruler_apex_predator = {
+	optimize_memory
 	OR = { leader_class = scientist leader_class = official leader_class = commander }
 	is_ruler = yes
 	has_biogenesis_dlc = yes
@@ -358,6 +403,7 @@ rb_le_can_trait_ruler_apex_predator = {
 }
 
 rb_le_has_destiny_event = {
+	optimize_memory
 	OR = {
 		rb_le_can_leader_trait_foreign_consciousness = yes
 		rb_le_can_leader_trait_admiral_warform_node = yes
@@ -367,6 +413,7 @@ rb_le_has_destiny_event = {
 }
 
 rb_le_can_leader_trait_foreign_consciousness = {
+	optimize_memory
 	leader_class = scientist
 	has_astral_planes_dlc = yes
 	owner = { is_gestalt = no has_technology = tech_rift_sphere }
@@ -375,6 +422,7 @@ rb_le_can_leader_trait_foreign_consciousness = {
 }
 
 rb_le_can_leader_trait_admiral_warform_node = {
+	optimize_memory
 	leader_class = commander
 	has_distar = yes
 	is_councilor_type = councilor_gestalt_legion
@@ -383,6 +431,7 @@ rb_le_can_leader_trait_admiral_warform_node = {
 }
 
 rb_le_can_leader_trait_govenor_caretaker_node = {
+	optimize_memory
 	leader_class = official
 	has_distar = yes
 	is_councilor_type = councilor_gestalt_growth
@@ -391,6 +440,7 @@ rb_le_can_leader_trait_govenor_caretaker_node = {
 }
 
 rb_le_can_leader_trait_unholy_node = {
+	optimize_memory
 	leader_class = commander
 	has_machine_age_dlc = yes
 	is_councilor_type = councilor_gestalt_legion
@@ -399,6 +449,7 @@ rb_le_can_leader_trait_unholy_node = {
 }
 
 rb_le_has_destiny_unique = {
+	optimize_memory
 	OR = {
 		rb_le_can_leader_trait_aturion_organizer = yes
 		rb_le_can_leader_trait_tzrynn_tithe = yes
@@ -443,18 +494,21 @@ rb_le_has_destiny_unique = {
 }
 
 rb_le_can_leader_trait_aturion_organizer = {
+	optimize_memory
 	leader_class = commander
 	has_paragon_dlc = yes
 	NOR = { has_trait = leader_trait_aturion_organizer }
 }
 
 rb_le_can_leader_trait_tzrynn_tithe = {
+	optimize_memory
 	leader_class = commander
 	has_paragon_dlc = yes
 	NOR = { has_trait = leader_trait_tzrynn_tithe }
 }
 
 rb_le_can_leader_trait_admiral_hells_heart = {
+	optimize_memory
 	leader_class = commander
 	has_distar = yes
 	always = no
@@ -462,6 +516,7 @@ rb_le_can_leader_trait_admiral_hells_heart = {
 }
 
 rb_le_can_leader_trait_admiral_warform = {
+	optimize_memory
 	leader_class = commander
 	has_distar = yes
 	exists = event_target:warform_leader is_same_value = event_target:warform_leader
@@ -469,6 +524,7 @@ rb_le_can_leader_trait_admiral_warform = {
 }
 
 rb_le_can_leader_trait_govenor_caretaker = {
+	optimize_memory
 	leader_class = official
 	has_distar = yes
 	always = no
@@ -476,24 +532,28 @@ rb_le_can_leader_trait_govenor_caretaker = {
 }
 
 rb_le_can_leader_trait_unholy = {
+	optimize_memory
 	leader_class = commander
 	has_machine_age_dlc = yes
 	NOR = { has_trait = leader_trait_unholy }
 }
 
 rb_le_can_leader_trait_spacebender = {
+	optimize_memory
 	leader_class = commander
 	has_astral_planes_dlc = yes
 	NOR = { has_trait = leader_trait_spacebender }
 }
 
 rb_le_can_leader_trait_blorg_insight = {
+	optimize_memory
 	leader_class = official
 	has_astral_planes_dlc = yes
 	NOR = { has_trait = leader_trait_blorg_insight }
 }
 
 rb_le_can_leader_trait_pirate_queen = {
+	optimize_memory
 	leader_class = commander
 	has_trait = subclass_commander_admiral
 	has_grand_archive_dlc = yes
@@ -501,6 +561,7 @@ rb_le_can_leader_trait_pirate_queen = {
 }
 
 rb_le_can_leader_trait_trophy_hunter = {
+	optimize_memory
 	leader_class = commander
 	has_trait = subclass_commander_admiral
 	has_grand_archive_dlc = yes
@@ -508,6 +569,7 @@ rb_le_can_leader_trait_trophy_hunter = {
 }
 
 rb_le_can_leader_trait_gifted_trapper = {
+	optimize_memory
 	leader_class = scientist
 	has_trait = subclass_scientist_explorer
 	has_grand_archive_dlc = yes
@@ -515,42 +577,49 @@ rb_le_can_leader_trait_gifted_trapper = {
 }
 
 rb_le_can_leader_trait_hardened_survivalist = {
+	optimize_memory
 	leader_class = scientist
 	has_shroud_dlc = yes
 	NOR = { has_trait = leader_trait_hardened_survivalist }
 }
 
 rb_le_can_leader_trait_judicial_subjugation = {
+	optimize_memory
 	leader_class = official
 	has_shroud_dlc = yes
 	NOR = { has_trait = leader_trait_judicial_subjugation }
 }
 
 rb_le_can_leader_trait_judicial_execution = {
+	optimize_memory
 	leader_class = commander
 	has_shroud_dlc = yes
 	NOR = { has_trait = leader_trait_judicial_execution }
 }
 
 rb_le_can_leader_trait_disciple_of_the_cradle = {
+	optimize_memory
 	leader_class = official
 	has_shroud_dlc = yes
 	NOR = { has_trait = leader_trait_disciple_of_the_cradle }
 }
 
 rb_le_can_leader_trait_disciple_of_the_eater = {
+	optimize_memory
 	leader_class = commander
 	has_shroud_dlc = yes
 	NOR = { has_trait = leader_trait_disciple_of_the_eater }
 }
 
 rb_le_can_leader_trait_disciple_of_the_instrument = {
+	optimize_memory
 	leader_class = official
 	has_shroud_dlc = yes
 	NOR = { has_trait = leader_trait_disciple_of_the_instrument }
 }
 
 rb_le_can_leader_trait_disciple_of_the_composer = {
+	optimize_memory
 	leader_class = scientist
 	has_shroud_dlc = yes
 	has_leader_flag = kronen
@@ -558,6 +627,7 @@ rb_le_can_leader_trait_disciple_of_the_composer = {
 }
 
 rb_le_can_leader_trait_disciple_of_the_composer_2 = {
+	optimize_memory
 	leader_class = scientist
 	has_shroud_dlc = yes
 	has_leader_flag = kronen
@@ -566,12 +636,14 @@ rb_le_can_leader_trait_disciple_of_the_composer_2 = {
 }
 
 rb_le_can_leader_trait_disciple_of_the_whisperers = {
+	optimize_memory
 	leader_class = scientist
 	has_shroud_dlc = yes
 	NOR = { has_trait = leader_trait_disciple_of_the_whisperers }
 }
 
 rb_le_can_leader_trait_disciple_of_the_end = {
+	optimize_memory
 	leader_class = commander
 	has_shroud_dlc = yes
 	has_leader_flag = ouwron
@@ -579,6 +651,7 @@ rb_le_can_leader_trait_disciple_of_the_end = {
 }
 
 rb_le_can_leader_trait_nomadic_revenant = {
+	optimize_memory
 	leader_class = commander
 	has_nomads_dlc = yes has_trait = subclass_commander_admiral
 	has_nomads_dlc = yes
@@ -586,6 +659,7 @@ rb_le_can_leader_trait_nomadic_revenant = {
 }
 
 rb_le_can_leader_trait_nomadic_sage = {
+	optimize_memory
 	leader_class = official
 	has_nomads_dlc = yes OR = { has_trait = subclass_official_governor AND = { has_leader_flag = nomadic_sage has_trait = subclass_official_economy_councilor } }
 	has_nomads_dlc = yes
@@ -593,6 +667,7 @@ rb_le_can_leader_trait_nomadic_sage = {
 }
 
 rb_le_can_leader_trait_nomadic_naturalist = {
+	optimize_memory
 	leader_class = scientist
 	has_nomads_dlc = yes has_trait = subclass_scientist_councilor
 	has_nomads_dlc = yes
@@ -600,6 +675,7 @@ rb_le_can_leader_trait_nomadic_naturalist = {
 }
 
 rb_le_can_leader_trait_nomadic_caregiver = {
+	optimize_memory
 	leader_class = official
 	has_nomads_dlc = yes has_trait = subclass_official_governor
 	has_nomads_dlc = yes
@@ -608,6 +684,7 @@ rb_le_can_leader_trait_nomadic_caregiver = {
 }
 
 rb_le_can_leader_trait_nomadic_champion = {
+	optimize_memory
 	leader_class = commander
 	has_nomads_dlc = yes has_trait = subclass_commander_general
 	has_nomads_dlc = yes
@@ -615,6 +692,7 @@ rb_le_can_leader_trait_nomadic_champion = {
 }
 
 rb_le_can_leader_trait_amnesiac = {
+	optimize_memory
 	leader_class = official
 	has_nomads_dlc = yes has_trait = subclass_official_delegate
 	has_nomads_dlc = yes
@@ -622,6 +700,7 @@ rb_le_can_leader_trait_amnesiac = {
 }
 
 rb_le_can_leader_trait_nomadic_princess_1 = {
+	optimize_memory
 	leader_class = official
 	has_nomads_dlc = yes has_trait = subclass_official_delegate
 	has_nomads_dlc = yes
@@ -629,6 +708,7 @@ rb_le_can_leader_trait_nomadic_princess_1 = {
 }
 
 rb_le_can_leader_trait_nomadic_princess_2 = {
+	optimize_memory
 	leader_class = official
 	has_nomads_dlc = yes has_trait = subclass_official_delegate
 	has_nomads_dlc = yes
@@ -636,60 +716,70 @@ rb_le_can_leader_trait_nomadic_princess_2 = {
 }
 
 rb_le_can_leader_trait_spiritual_prodigy = {
+	optimize_memory
 	leader_class = official
 	has_force_of_will_dlc = yes
 	NOR = { has_trait = leader_trait_spiritual_prodigy }
 }
 
 rb_le_can_leader_trait_abduction_protocol = {
+	optimize_memory
 	leader_class = commander
 	has_force_of_will_dlc = yes
 	NOR = { has_trait = leader_trait_abduction_protocol }
 }
 
 rb_le_can_leader_trait_harmonist = {
+	optimize_memory
 	leader_class = official
 	has_force_of_will_dlc = yes
 	NOR = { has_trait = leader_trait_harmonist }
 }
 
 rb_le_can_leader_trait_unitary_admin = {
+	optimize_memory
 	leader_class = official
 	has_force_of_will_dlc = yes
 	NOR = { has_trait = leader_trait_unitary_admin }
 }
 
 rb_le_can_leader_trait_harkaloid_organ = {
+	optimize_memory
 	leader_class = commander
 	has_force_of_will_dlc = yes
 	NOR = { has_trait = leader_trait_harkaloid_organ }
 }
 
 rb_le_can_leader_trait_citizen_advocate = {
+	optimize_memory
 	leader_class = official
 	has_force_of_will_dlc = yes
 	NOR = { has_trait = leader_trait_citizen_advocate }
 }
 
 rb_le_can_leader_trait_the_last_word = {
+	optimize_memory
 	leader_class = scientist
 	has_force_of_will_dlc = yes
 	NOR = { has_trait = leader_trait_the_last_word }
 }
 
 rb_le_can_leader_trait_tranquil_steward = {
+	optimize_memory
 	leader_class = official
 	has_force_of_will_dlc = yes
 	NOR = { has_trait = leader_trait_tranquil_steward }
 }
 
 rb_le_can_leader_trait_awakener = {
+	optimize_memory
 	leader_class = scientist
 	has_force_of_will_dlc = yes
 	NOR = { has_trait = leader_trait_awakener }
 }
 
 rb_le_can_leader_trait_great_khan = {
+	optimize_memory
 	leader_class = commander
 	has_apocalypse_dlc = yes
 	has_leader_flag = great_khan

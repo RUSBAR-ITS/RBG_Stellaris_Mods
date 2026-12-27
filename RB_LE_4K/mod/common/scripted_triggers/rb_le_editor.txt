@@ -1,5 +1,6 @@
 # Country scope. Validate the selected object again when applying an edit.
 rb_le_has_selected = {
+	optimize_memory
 	exists = event_target:rb_le_selected_leader
 	event_target:rb_le_selected_leader = {
 		is_owned_by = root
@@ -8,6 +9,7 @@ rb_le_has_selected = {
 }
 
 rb_le_can_edit_ethic = {
+	optimize_memory
 	rb_le_has_selected = yes
 	event_target:rb_le_selected_leader = { is_gestalt = no }
 }
@@ -15,6 +17,7 @@ rb_le_can_edit_ethic = {
 # The unrestricted domestic commander pool has multiple occupations. Even a
 # leader with one of them always has another selectable entry in the catalogue.
 rb_le_can_edit_occupation = {
+	optimize_memory
 	rb_le_has_selected = yes
 	event_target:rb_le_selected_leader = { NOT = { has_ethic = ethic_gestalt_consciousness } }
 }
@@ -46,7 +49,7 @@ rb_le_can_rejuvenate = {
 	}
 }
 
-rb_le_can_rejuvenate_one_year = { rb_le_can_rejuvenate = { STEP = 1 } }
+rb_le_can_rejuvenate_one_year = { optimize_memory rb_le_can_rejuvenate = { STEP = 1 } }
 
 rb_le_age_step_available = {
 	rb_le_has_selected = yes
@@ -57,11 +60,13 @@ rb_le_age_step_available = {
 }
 
 rb_le_can_grant_xp = {
+	optimize_memory
 	rb_le_has_selected = yes
 	event_target:rb_le_selected_leader = { has_base_skill < 10 }
 }
 
 rb_le_can_remove_xp = {
+	optimize_memory
 	rb_le_has_selected = yes
 	event_target:rb_le_selected_leader = { has_experience > 0 }
 }

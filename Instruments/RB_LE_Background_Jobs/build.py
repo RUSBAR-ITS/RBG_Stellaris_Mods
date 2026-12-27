@@ -415,12 +415,15 @@ def readable(test):
     return "\n".join(lines)
 
 
-def trigger_file(dictionary):
-    return "\n\n".join(f"{k} = {{\n{readable(v)}\n}}" for k, v in sorted(dictionary.items())) + "\n"
+def trigger_file(dictionary, *, shared=False):
+    # Only triggers support the directive. Numeric script values use the same formatter.
+    directive = "\toptimize_memory\n" if shared else ""
+    return "\n\n".join(f"{k} = {{\n{directive}{readable(v)}\n}}" for k, v in sorted(dictionary.items())) + "\n"
 
 
-write("common/scripted_triggers/rb_le_occupation_sources.txt", trigger_file(rules))
-write("common/scripted_triggers/rb_le_occupations.txt", trigger_file({"rb_le_job_" + k: v for k, v in job_rules.items()}))
+write("common/scripted_triggers/rb_le_occupation_sources.txt", trigger_file(rules, shared=True))
+write("common/scripted_triggers/rb_le_occupations.txt",
+      trigger_file({"rb_le_job_" + k: v for k, v in job_rules.items()}, shared=True))
 cap_values["rb_le_subject_holding_limit"] = (
     "{ base = 0 add = modifier:subject_holding_target_max_buildings_add "
     "add = overlord.modifier:subject_holding_owner_max_buildings_add max = 4 }")
