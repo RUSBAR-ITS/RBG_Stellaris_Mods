@@ -1,0 +1,20 @@
+{
+  "inventory": ["starbase", "orbital_ring", "waystation", "arkship"],
+  "resources": ["alloys", "minor_artifacts", "sr_zro", "rare_crystals", "sr_dark_matter", "exotic_gases", "influence", "volatile_motes"],
+  "gates": ["potential", "possible", "abort_construction_trigger", "abort_trigger", "destroy_trigger"],
+  "finish": [1, 12, 13, 18, 39, 49, 64, 65, 70, 71, 72, 73, 74, 77, 83, 92, 97],
+  "constants": ["common/scripted_variables/*.txt", "common/economic_categories/*.txt"],
+  "references": ["common/technology/*.txt", "common/scripted_triggers/*.txt"],
+  "level_files": ["00_starbase_levels", "02_orbital_ring_levels", "04_space_citadel_levels"],
+  "hull_files": ["00_starbases", "00_ship_sizes", "00_orbital_rings", "00_space_citadel"],
+  "levels": {
+    "s": ["starbase_outpost", "starbase_starport", "starbase_starhold", "starbase_starfortress", "starbase_citadel"],
+    "r": ["orbital_ring_tier_1", "orbital_ring_tier_2", "orbital_ring_tier_3"],
+    "d": ["starbase_deep_space_citadel_1", "starbase_deep_space_citadel_2", "starbase_deep_space_citadel_3"]
+  },
+  "defense": {"military_station_small": [1, 60], "ion_cannon": [8, 480]},
+  "bounds": {"s": [22, 55], "r": [18, 45], "d": [0, 18]},
+  "capacity": [3, 6, 9, 12, 15, 2, 4, 6, 9, 12, 15],
+  "excluded_ring": [28, 33, 38, 42],
+  "incompatible": [[1, 13], [64, 65], [92, 83], [22, 25], [22, 37], [22, 21]]
+}

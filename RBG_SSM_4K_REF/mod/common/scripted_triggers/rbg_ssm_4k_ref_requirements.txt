@@ -1,0 +1,778 @@
+# Starbase scope. Keep station and owner conditions in their original scopes.
+rbg_ssm_4k_ref_allowed_1 = {
+	optimize_memory
+	rbg_ssm_4k_ref_open_1 = yes
+	rbg_ssm_4k_ref_gear_1 = { REC = $REC$ }
+}
+
+rbg_ssm_4k_ref_allowed_2 = {
+	optimize_memory
+	rbg_ssm_4k_ref_has_count = { REC = $REC$ }
+	rbg_ssm_4k_ref_open_2 = yes
+}
+
+rbg_ssm_4k_ref_allowed_3 = {
+	optimize_memory
+	rbg_ssm_4k_ref_has_count = { REC = $REC$ }
+	rbg_ssm_4k_ref_open_3 = yes
+}
+
+rbg_ssm_4k_ref_allowed_4 = {
+	optimize_memory
+	rbg_ssm_4k_ref_open_4 = yes
+	rbg_ssm_4k_ref_gear_4 = { REC = $REC$ }
+}
+
+rbg_ssm_4k_ref_allowed_5 = {
+	optimize_memory
+	rbg_ssm_4k_ref_has_count = { REC = $REC$ }
+	rbg_ssm_4k_ref_open_5 = yes
+}
+
+rbg_ssm_4k_ref_allowed_6 = {
+	optimize_memory
+	rbg_ssm_4k_ref_has_count = { REC = $REC$ }
+	rbg_ssm_4k_ref_open_6 = yes
+	exists = owner
+	OR = { owner = { is_ai = no } owner = { country_uses_food = yes } }
+}
+
+rbg_ssm_4k_ref_allowed_7 = {
+	optimize_memory
+	rbg_ssm_4k_ref_has_count = { REC = $REC$ }
+	rbg_ssm_4k_ref_open_7 = yes
+}
+
+rbg_ssm_4k_ref_allowed_8 = {
+	optimize_memory
+	rbg_ssm_4k_ref_has_count = { REC = $REC$ }
+	rbg_ssm_4k_ref_open_8 = yes
+}
+
+rbg_ssm_4k_ref_allowed_9 = {
+	optimize_memory
+	rbg_ssm_4k_ref_has_count = { REC = $REC$ }
+	rbg_ssm_4k_ref_open_9 = yes
+	has_starbase_size >= starbase_starport
+	solar_system = { has_star_flag = enclave any_fleet_in_system = { exists = owner owner = { is_same_value = event_target:artist_enclave_country has_country_flag = art_college@prevprevprev.owner } } }
+}
+
+rbg_ssm_4k_ref_allowed_10 = {
+	optimize_memory
+	rbg_ssm_4k_ref_has_count = { REC = $REC$ }
+	rbg_ssm_4k_ref_open_10 = yes
+}
+
+rbg_ssm_4k_ref_allowed_11 = {
+	optimize_memory
+	rbg_ssm_4k_ref_open_11 = yes
+	rbg_ssm_4k_ref_gear_11 = { REC = $REC$ }
+}
+
+rbg_ssm_4k_ref_allowed_12 = {
+	optimize_memory
+	rbg_ssm_4k_ref_has_count = { REC = $REC$ }
+	rbg_ssm_4k_ref_open_12 = yes
+}
+
+rbg_ssm_4k_ref_allowed_13 = {
+	optimize_memory
+	rbg_ssm_4k_ref_open_13 = yes
+	rbg_ssm_4k_ref_gear_13 = { REC = $REC$ }
+}
+
+rbg_ssm_4k_ref_allowed_14 = {
+	optimize_memory
+	rbg_ssm_4k_ref_has_count = { REC = $REC$ }
+	rbg_ssm_4k_ref_open_14 = yes
+	OR = { has_starbase_size >= starbase_starport is_orbital_ring = yes }
+}
+
+rbg_ssm_4k_ref_allowed_15 = {
+	optimize_memory
+	rbg_ssm_4k_ref_open_15 = yes
+	has_starbase_size >= starbase_citadel
+	rbg_ssm_4k_ref_gear_15 = { REC = $REC$ }
+}
+
+rbg_ssm_4k_ref_allowed_16 = {
+	optimize_memory
+	rbg_ssm_4k_ref_has_count = { REC = $REC$ }
+	rbg_ssm_4k_ref_open_16 = yes
+	OR = { has_starbase_size >= starbase_starfortress has_starbase_size >= orbital_ring_tier_3 }
+	solar_system = { count_starbase_buildings = { type = command_center count < 1 include_being_constructed = yes } }
+	OR = {
+		is_orbital_ring = yes
+		NOT = {
+			solar_system = { count_starbase_buildings = { type = communications_jammer count > 1 include_being_constructed = yes } }
+		}
+	}
+}
+
+rbg_ssm_4k_ref_allowed_17 = {
+	optimize_memory
+	rbg_ssm_4k_ref_has_count = { REC = $REC$ }
+	rbg_ssm_4k_ref_open_17 = yes
+	OR = { has_starbase_size >= starbase_starport is_orbital_ring = yes }
+	solar_system = { count_starbase_buildings = { type = communications_jammer count < 1 include_being_constructed = yes } }
+	NOT = {
+		solar_system = { count_starbase_buildings = { type = communications_jammer count > 1 include_being_constructed = yes } }
+	}
+}
+
+rbg_ssm_4k_ref_allowed_18 = {
+	optimize_memory
+	rbg_ssm_4k_ref_has_count = { REC = $REC$ }
+	rbg_ssm_4k_ref_open_18 = yes
+}
+
+rbg_ssm_4k_ref_allowed_19 = {
+	optimize_memory
+	rbg_ssm_4k_ref_has_count = { REC = $REC$ }
+	rbg_ssm_4k_ref_open_19 = yes
+	has_starbase_size >= starbase_starport
+	solar_system = { has_star_flag = enclave any_fleet_in_system = { exists = owner owner = { has_country_flag = curator_enclave_country has_country_flag = think_tank@prevprevprev.owner } } }
+}
+
+rbg_ssm_4k_ref_allowed_20 = {
+	optimize_memory
+	rbg_ssm_4k_ref_has_count = { REC = $REC$ }
+	rbg_ssm_4k_ref_open_20 = yes
+}
+
+rbg_ssm_4k_ref_allowed_21 = {
+	optimize_memory
+	rbg_ssm_4k_ref_open_21 = yes
+	rbg_ssm_4k_ref_gear_21 = { REC = $REC$ }
+}
+
+rbg_ssm_4k_ref_allowed_22 = {
+	optimize_memory
+	rbg_ssm_4k_ref_open_22 = yes
+	rbg_ssm_4k_ref_gear_22 = { REC = $REC$ }
+}
+
+rbg_ssm_4k_ref_allowed_23 = {
+	optimize_memory
+	rbg_ssm_4k_ref_has_count = { REC = $REC$ }
+	rbg_ssm_4k_ref_open_23 = yes
+	OR = { has_starbase_size >= starbase_starport is_space_citadel = yes }
+}
+
+rbg_ssm_4k_ref_allowed_24 = {
+	optimize_memory
+	rbg_ssm_4k_ref_has_count = { REC = $REC$ }
+	rbg_ssm_4k_ref_open_24 = yes
+	OR = { has_starbase_size >= starbase_starport is_orbital_ring = yes is_space_citadel = yes }
+}
+
+rbg_ssm_4k_ref_allowed_25 = {
+	optimize_memory
+	rbg_ssm_4k_ref_open_25 = yes
+	rbg_ssm_4k_ref_gear_25 = { REC = $REC$ }
+}
+
+rbg_ssm_4k_ref_allowed_26 = {
+	optimize_memory
+	rbg_ssm_4k_ref_has_count = { REC = $REC$ }
+	rbg_ssm_4k_ref_open_26 = yes
+	OR = { is_scope_valid = no has_starbase_size >= starbase_starport is_orbital_ring = yes is_space_citadel = yes }
+}
+
+rbg_ssm_4k_ref_allowed_27 = {
+	optimize_memory
+	rbg_ssm_4k_ref_has_count = { REC = $REC$ }
+	rbg_ssm_4k_ref_open_27 = yes
+	OR = { has_starbase_size >= starbase_starport is_orbital_ring = yes }
+	solar_system = { count_starbase_buildings = { type = disruption_field count < 1 include_being_constructed = yes } }
+	NOT = {
+		solar_system = { count_starbase_buildings = { type = disruption_field count > 1 include_being_constructed = yes } }
+	}
+}
+
+rbg_ssm_4k_ref_allowed_28 = {
+	optimize_memory
+	rbg_ssm_4k_ref_open_28 = yes
+	has_starbase_size >= starbase_citadel
+	rbg_ssm_4k_ref_gear_28 = { REC = $REC$ }
+}
+
+rbg_ssm_4k_ref_allowed_29 = {
+	optimize_memory
+	rbg_ssm_4k_ref_has_count = { REC = $REC$ }
+	rbg_ssm_4k_ref_open_29 = yes
+	exists = owner
+}
+
+rbg_ssm_4k_ref_allowed_30 = {
+	optimize_memory
+	rbg_ssm_4k_ref_has_count = { REC = $REC$ }
+	rbg_ssm_4k_ref_open_30 = yes
+}
+
+rbg_ssm_4k_ref_allowed_31 = {
+	optimize_memory
+	rbg_ssm_4k_ref_open_31 = yes
+	rbg_ssm_4k_ref_gear_31 = { REC = $REC$ }
+}
+
+rbg_ssm_4k_ref_allowed_32 = {
+	optimize_memory
+	rbg_ssm_4k_ref_has_count = { REC = $REC$ }
+	rbg_ssm_4k_ref_open_32 = yes
+}
+
+rbg_ssm_4k_ref_allowed_33 = {
+	optimize_memory
+	rbg_ssm_4k_ref_has_count = { REC = $REC$ }
+	rbg_ssm_4k_ref_open_33 = yes
+	has_starbase_size >= starbase_starport
+}
+
+rbg_ssm_4k_ref_allowed_34 = {
+	optimize_memory
+	rbg_ssm_4k_ref_has_count = { REC = $REC$ }
+	rbg_ssm_4k_ref_open_34 = yes
+	OR = { has_starbase_size >= starbase_starport is_space_citadel = yes }
+	owner = { exists = ideology }
+}
+
+rbg_ssm_4k_ref_allowed_35 = {
+	optimize_memory
+	rbg_ssm_4k_ref_has_count = { REC = $REC$ }
+	rbg_ssm_4k_ref_open_35 = yes
+	NOT = {
+		owner = { is_open_stars_sovereignty_empire = no }
+	}
+}
+
+rbg_ssm_4k_ref_allowed_36 = {
+	optimize_memory
+	rbg_ssm_4k_ref_open_36 = yes
+	rbg_ssm_4k_ref_gear_36 = { REC = $REC$ }
+}
+
+rbg_ssm_4k_ref_allowed_37 = {
+	optimize_memory
+	rbg_ssm_4k_ref_open_37 = yes
+	rbg_ssm_4k_ref_gear_37 = { REC = $REC$ }
+}
+
+rbg_ssm_4k_ref_allowed_38 = {
+	optimize_memory
+	rbg_ssm_4k_ref_has_count = { REC = $REC$ }
+	rbg_ssm_4k_ref_open_38 = yes
+	has_starbase_size >= starbase_starport
+	owner = { has_country_flag = mercenary_enclave_bought_mercenary_garrison }
+	solar_system = { count_starbase_buildings = { type = mercenary_garrison count < 1 include_being_constructed = yes } }
+	NOT = {
+		solar_system = { count_starbase_buildings = { type = mercenary_garrison count > 1 include_being_constructed = yes } }
+	}
+}
+
+rbg_ssm_4k_ref_allowed_39 = {
+	optimize_memory
+	rbg_ssm_4k_ref_has_count = { REC = $REC$ }
+	rbg_ssm_4k_ref_open_39 = yes
+	has_starbase_size >= starbase_starport
+}
+
+rbg_ssm_4k_ref_allowed_40 = {
+	optimize_memory
+	rbg_ssm_4k_ref_open_40 = yes
+	rbg_ssm_4k_ref_gear_40 = { REC = $REC$ }
+}
+
+rbg_ssm_4k_ref_allowed_41 = {
+	optimize_memory
+	rbg_ssm_4k_ref_has_count = { REC = $REC$ }
+	rbg_ssm_4k_ref_open_41 = yes
+	OR = { has_starbase_size >= starbase_starport is_orbital_ring = yes }
+}
+
+rbg_ssm_4k_ref_allowed_42 = {
+	optimize_memory
+	rbg_ssm_4k_ref_has_count = { REC = $REC$ }
+	rbg_ssm_4k_ref_open_42 = yes
+	has_starbase_size >= starbase_starport
+}
+
+rbg_ssm_4k_ref_allowed_43 = {
+	optimize_memory
+	rbg_ssm_4k_ref_open_43 = yes
+	has_starbase_size >= starbase_starport
+	rbg_ssm_4k_ref_gear_43 = { REC = $REC$ }
+}
+
+rbg_ssm_4k_ref_allowed_44 = {
+	optimize_memory
+	rbg_ssm_4k_ref_has_count = { REC = $REC$ }
+	rbg_ssm_4k_ref_open_44 = yes
+}
+
+rbg_ssm_4k_ref_allowed_45 = {
+	optimize_memory
+	rbg_ssm_4k_ref_has_count = { REC = $REC$ }
+	rbg_ssm_4k_ref_open_45 = yes
+}
+
+rbg_ssm_4k_ref_allowed_46 = {
+	optimize_memory
+	rbg_ssm_4k_ref_has_count = { REC = $REC$ }
+	rbg_ssm_4k_ref_open_46 = yes
+	OR = { has_starbase_size >= starbase_starport is_orbital_ring = yes is_space_citadel = yes }
+}
+
+rbg_ssm_4k_ref_allowed_47 = {
+	optimize_memory
+	rbg_ssm_4k_ref_has_count = { REC = $REC$ }
+	rbg_ssm_4k_ref_open_47 = yes
+}
+
+rbg_ssm_4k_ref_allowed_48 = {
+	optimize_memory
+	rbg_ssm_4k_ref_has_count = { REC = $REC$ }
+	rbg_ssm_4k_ref_open_48 = yes
+	OR = { has_starbase_size >= starbase_starport is_space_citadel = yes }
+	solar_system = { has_star_flag = enclave any_fleet_in_system = { exists = owner owner = { has_country_flag = salvager_enclave_country has_country_flag = salvage_works@prevprevprev.owner } } }
+}
+
+rbg_ssm_4k_ref_allowed_49 = {
+	optimize_memory
+	rbg_ssm_4k_ref_has_count = { REC = $REC$ }
+	rbg_ssm_4k_ref_open_49 = yes
+	has_starbase_size >= starbase_starport
+	OR = { owner = { NOT = { any_system_within_border = { OR = { has_star_flag = spawned_shroud_tunnel starbase = { has_starbase_building = shroud_beacon } } } } } AND = { solar_system = { has_star_flag = spawned_shroud_tunnel } NOT = { has_starbase_building = shroud_beacon } } }
+	OR = { AND = { exists = event_target:shroudwalker_enclave_country event_target:shroudwalker_enclave_country = { has_country_flag = shroud_beacon@prev.owner } } owner = { has_country_flag = shroud_beacon } }
+}
+
+rbg_ssm_4k_ref_allowed_50 = {
+	optimize_memory
+	rbg_ssm_4k_ref_has_count = { REC = $REC$ }
+	rbg_ssm_4k_ref_open_50 = yes
+}
+
+rbg_ssm_4k_ref_allowed_51 = {
+	optimize_memory
+	rbg_ssm_4k_ref_has_count = { REC = $REC$ }
+	rbg_ssm_4k_ref_open_51 = yes
+}
+
+rbg_ssm_4k_ref_allowed_52 = {
+	optimize_memory
+	rbg_ssm_4k_ref_has_count = { REC = $REC$ }
+	rbg_ssm_4k_ref_open_52 = yes
+}
+
+rbg_ssm_4k_ref_allowed_53 = {
+	optimize_memory
+	rbg_ssm_4k_ref_has_count = { REC = $REC$ }
+	rbg_ssm_4k_ref_open_53 = yes
+}
+
+rbg_ssm_4k_ref_allowed_54 = {
+	optimize_memory
+	rbg_ssm_4k_ref_has_count = { REC = $REC$ }
+	rbg_ssm_4k_ref_open_54 = yes
+}
+
+rbg_ssm_4k_ref_allowed_55 = {
+	optimize_memory
+	rbg_ssm_4k_ref_has_count = { REC = $REC$ }
+	rbg_ssm_4k_ref_open_55 = yes
+}
+
+rbg_ssm_4k_ref_allowed_56 = {
+	optimize_memory
+	rbg_ssm_4k_ref_has_count = { REC = $REC$ }
+	rbg_ssm_4k_ref_open_56 = yes
+}
+
+rbg_ssm_4k_ref_allowed_57 = {
+	optimize_memory
+	rbg_ssm_4k_ref_has_count = { REC = $REC$ }
+	rbg_ssm_4k_ref_open_57 = yes
+}
+
+rbg_ssm_4k_ref_allowed_58 = {
+	optimize_memory
+	rbg_ssm_4k_ref_has_count = { REC = $REC$ }
+	rbg_ssm_4k_ref_open_58 = yes
+}
+
+rbg_ssm_4k_ref_allowed_59 = {
+	optimize_memory
+	rbg_ssm_4k_ref_has_count = { REC = $REC$ }
+	rbg_ssm_4k_ref_open_59 = yes
+}
+
+rbg_ssm_4k_ref_allowed_60 = {
+	optimize_memory
+	rbg_ssm_4k_ref_has_count = { REC = $REC$ }
+	rbg_ssm_4k_ref_open_60 = yes
+}
+
+rbg_ssm_4k_ref_allowed_61 = {
+	optimize_memory
+	rbg_ssm_4k_ref_has_count = { REC = $REC$ }
+	rbg_ssm_4k_ref_open_61 = yes
+}
+
+rbg_ssm_4k_ref_allowed_62 = {
+	optimize_memory
+	rbg_ssm_4k_ref_has_count = { REC = $REC$ }
+	rbg_ssm_4k_ref_open_62 = yes
+}
+
+rbg_ssm_4k_ref_allowed_63 = {
+	optimize_memory
+	rbg_ssm_4k_ref_has_count = { REC = $REC$ }
+	rbg_ssm_4k_ref_open_63 = yes
+}
+
+rbg_ssm_4k_ref_allowed_64 = {
+	optimize_memory
+	rbg_ssm_4k_ref_open_64 = yes
+	rbg_ssm_4k_ref_gear_64 = { REC = $REC$ }
+}
+
+rbg_ssm_4k_ref_allowed_65 = {
+	optimize_memory
+	rbg_ssm_4k_ref_open_65 = yes
+	rbg_ssm_4k_ref_gear_65 = { REC = $REC$ }
+}
+
+rbg_ssm_4k_ref_allowed_66 = {
+	optimize_memory
+	rbg_ssm_4k_ref_has_count = { REC = $REC$ }
+	rbg_ssm_4k_ref_open_66 = yes
+	OR = { has_starbase_size >= starbase_starport is_orbital_ring = yes is_space_citadel = yes }
+}
+
+rbg_ssm_4k_ref_allowed_67 = {
+	optimize_memory
+	rbg_ssm_4k_ref_has_count = { REC = $REC$ }
+	rbg_ssm_4k_ref_open_67 = yes
+	has_starbase_size >= starbase_starport
+}
+
+rbg_ssm_4k_ref_allowed_68 = {
+	optimize_memory
+	rbg_ssm_4k_ref_has_count = { REC = $REC$ }
+	rbg_ssm_4k_ref_open_68 = yes
+	OR = { has_starbase_size >= starbase_starport is_orbital_ring = yes }
+	solar_system = { count_starbase_buildings = { type = transit_hub count < 1 include_being_constructed = yes } }
+	OR = {
+		is_orbital_ring = yes
+		NOT = {
+			solar_system = { count_starbase_buildings = { type = communications_jammer count > 1 include_being_constructed = yes } }
+		}
+	}
+}
+
+rbg_ssm_4k_ref_allowed_69 = {
+	optimize_memory
+	rbg_ssm_4k_ref_has_count = { REC = $REC$ }
+	rbg_ssm_4k_ref_open_69 = yes
+}
+
+rbg_ssm_4k_ref_allowed_70 = {
+	optimize_memory
+	rbg_ssm_4k_ref_has_count = { REC = $REC$ }
+	rbg_ssm_4k_ref_open_70 = yes
+}
+
+rbg_ssm_4k_ref_allowed_71 = {
+	optimize_memory
+	rbg_ssm_4k_ref_has_count = { REC = $REC$ }
+	rbg_ssm_4k_ref_open_71 = yes
+}
+
+rbg_ssm_4k_ref_allowed_72 = {
+	optimize_memory
+	rbg_ssm_4k_ref_has_count = { REC = $REC$ }
+	rbg_ssm_4k_ref_open_72 = yes
+}
+
+rbg_ssm_4k_ref_allowed_73 = {
+	optimize_memory
+	rbg_ssm_4k_ref_has_count = { REC = $REC$ }
+	rbg_ssm_4k_ref_open_73 = yes
+}
+
+rbg_ssm_4k_ref_allowed_74 = {
+	optimize_memory
+	rbg_ssm_4k_ref_has_count = { REC = $REC$ }
+	rbg_ssm_4k_ref_open_74 = yes
+}
+
+rbg_ssm_4k_ref_allowed_75 = {
+	optimize_memory
+	rbg_ssm_4k_ref_has_count = { REC = $REC$ }
+	rbg_ssm_4k_ref_open_75 = yes
+	has_starbase_size >= starbase_starport
+}
+
+rbg_ssm_4k_ref_allowed_76 = {
+	optimize_memory
+	rbg_ssm_4k_ref_has_count = { REC = $REC$ }
+	rbg_ssm_4k_ref_open_76 = yes
+}
+
+rbg_ssm_4k_ref_allowed_77 = {
+	optimize_memory
+	rbg_ssm_4k_ref_has_count = { REC = $REC$ }
+	rbg_ssm_4k_ref_open_77 = yes
+}
+
+rbg_ssm_4k_ref_allowed_78 = {
+	optimize_memory
+	rbg_ssm_4k_ref_has_count = { REC = $REC$ }
+	rbg_ssm_4k_ref_open_78 = yes
+}
+
+rbg_ssm_4k_ref_allowed_79 = {
+	optimize_memory
+	rbg_ssm_4k_ref_has_count = { REC = $REC$ }
+	rbg_ssm_4k_ref_open_79 = yes
+}
+
+rbg_ssm_4k_ref_allowed_80 = {
+	optimize_memory
+	rbg_ssm_4k_ref_has_count = { REC = $REC$ }
+	rbg_ssm_4k_ref_open_80 = yes
+}
+
+rbg_ssm_4k_ref_allowed_81 = {
+	optimize_memory
+	rbg_ssm_4k_ref_has_count = { REC = $REC$ }
+	rbg_ssm_4k_ref_open_81 = yes
+}
+
+rbg_ssm_4k_ref_allowed_82 = {
+	optimize_memory
+	rbg_ssm_4k_ref_has_count = { REC = $REC$ }
+	rbg_ssm_4k_ref_open_82 = yes
+}
+
+rbg_ssm_4k_ref_allowed_83 = {
+	optimize_memory
+	rbg_ssm_4k_ref_open_83 = yes
+	rbg_ssm_4k_ref_gear_83 = { REC = $REC$ }
+}
+
+rbg_ssm_4k_ref_allowed_84 = {
+	optimize_memory
+	rbg_ssm_4k_ref_has_count = { REC = $REC$ }
+	rbg_ssm_4k_ref_open_84 = yes
+}
+
+rbg_ssm_4k_ref_allowed_85 = {
+	optimize_memory
+	rbg_ssm_4k_ref_has_count = { REC = $REC$ }
+	rbg_ssm_4k_ref_open_85 = yes
+}
+
+rbg_ssm_4k_ref_allowed_86 = {
+	optimize_memory
+	rbg_ssm_4k_ref_has_count = { REC = $REC$ }
+	rbg_ssm_4k_ref_open_86 = yes
+}
+
+rbg_ssm_4k_ref_allowed_87 = {
+	optimize_memory
+	rbg_ssm_4k_ref_has_count = { REC = $REC$ }
+	rbg_ssm_4k_ref_open_87 = yes
+}
+
+rbg_ssm_4k_ref_allowed_88 = {
+	optimize_memory
+	rbg_ssm_4k_ref_has_count = { REC = $REC$ }
+	rbg_ssm_4k_ref_open_88 = yes
+}
+
+rbg_ssm_4k_ref_allowed_89 = {
+	optimize_memory
+	rbg_ssm_4k_ref_has_count = { REC = $REC$ }
+	rbg_ssm_4k_ref_open_89 = yes
+}
+
+rbg_ssm_4k_ref_allowed_90 = {
+	optimize_memory
+	rbg_ssm_4k_ref_has_count = { REC = $REC$ }
+	rbg_ssm_4k_ref_open_90 = yes
+}
+
+rbg_ssm_4k_ref_allowed_91 = {
+	optimize_memory
+	rbg_ssm_4k_ref_has_count = { REC = $REC$ }
+	rbg_ssm_4k_ref_open_91 = yes
+}
+
+rbg_ssm_4k_ref_allowed_92 = {
+	optimize_memory
+	rbg_ssm_4k_ref_open_92 = yes
+	rbg_ssm_4k_ref_gear_92 = { REC = $REC$ }
+}
+
+rbg_ssm_4k_ref_allowed_93 = {
+	optimize_memory
+	rbg_ssm_4k_ref_has_count = { REC = $REC$ }
+	rbg_ssm_4k_ref_open_93 = yes
+}
+
+rbg_ssm_4k_ref_allowed_94 = {
+	optimize_memory
+	rbg_ssm_4k_ref_has_count = { REC = $REC$ }
+	rbg_ssm_4k_ref_open_94 = yes
+}
+
+rbg_ssm_4k_ref_allowed_95 = {
+	optimize_memory
+	rbg_ssm_4k_ref_has_count = { REC = $REC$ }
+	rbg_ssm_4k_ref_open_95 = yes
+}
+
+rbg_ssm_4k_ref_allowed_96 = {
+	optimize_memory
+	rbg_ssm_4k_ref_has_count = { REC = $REC$ }
+	rbg_ssm_4k_ref_open_96 = yes
+}
+
+rbg_ssm_4k_ref_allowed_97 = {
+	optimize_memory
+	rbg_ssm_4k_ref_has_count = { REC = $REC$ }
+	rbg_ssm_4k_ref_open_97 = yes
+}
+
+rbg_ssm_4k_ref_allowed_98 = {
+	optimize_memory
+	rbg_ssm_4k_ref_has_count = { REC = $REC$ }
+	rbg_ssm_4k_ref_open_98 = yes
+}
+
+rbg_ssm_4k_ref_allowed_99 = {
+	optimize_memory
+	rbg_ssm_4k_ref_has_count = { REC = $REC$ }
+	rbg_ssm_4k_ref_open_99 = yes
+}
+
+rbg_ssm_4k_ref_allowed_100 = {
+	optimize_memory
+	rbg_ssm_4k_ref_has_count = { REC = $REC$ }
+	rbg_ssm_4k_ref_open_100 = yes
+	planet = { NOR = { has_building_construction = building_embassy has_building = building_embassy has_building_construction = building_grand_embassy has_building = building_grand_embassy } }
+	NOT = {
+		OR = { AND = { exists = owner owner = { is_regular_empire = no } } planet = { is_capital = no } }
+	}
+	NOT = {
+		OR = { AND = { exists = owner owner = { is_regular_empire = no } } planet = { is_capital = no } }
+	}
+}
+
+rbg_ssm_4k_ref_allowed_101 = {
+	optimize_memory
+	rbg_ssm_4k_ref_has_count = { REC = $REC$ }
+	rbg_ssm_4k_ref_open_101 = yes
+}
+
+rbg_ssm_4k_ref_allowed_102 = {
+	optimize_memory
+	rbg_ssm_4k_ref_has_count = { REC = $REC$ }
+	rbg_ssm_4k_ref_open_102 = yes
+}
+
+rbg_ssm_4k_ref_allowed_103 = {
+	optimize_memory
+	rbg_ssm_4k_ref_has_count = { REC = $REC$ }
+	rbg_ssm_4k_ref_open_103 = yes
+}
+
+rbg_ssm_4k_ref_allowed_104 = {
+	optimize_memory
+	rbg_ssm_4k_ref_has_count = { REC = $REC$ }
+	rbg_ssm_4k_ref_open_104 = yes
+	planet = { NOR = { has_building_construction = building_galactic_stock_exchange has_building = building_galactic_stock_exchange } }
+	NAND = {
+		exists = planet planet = { exists = owner OR = { owner = { is_regular_empire = no } has_modifier = slave_colony has_modifier = resort_colony } }
+	}
+	NAND = {
+		exists = planet planet = { exists = owner OR = { owner = { is_regular_empire = no } has_modifier = slave_colony has_modifier = resort_colony } }
+	}
+}
+
+rbg_ssm_4k_ref_allowed_105 = {
+	optimize_memory
+	rbg_ssm_4k_ref_open_105 = yes
+	rbg_ssm_4k_ref_gear_105 = { REC = $REC$ }
+}
+
+rbg_ssm_4k_ref_allowed_106 = {
+	optimize_memory
+	rbg_ssm_4k_ref_has_count = { REC = $REC$ }
+	rbg_ssm_4k_ref_open_106 = yes
+}
+
+rbg_ssm_4k_ref_allowed_107 = {
+	optimize_memory
+	rbg_ssm_4k_ref_has_count = { REC = $REC$ }
+	rbg_ssm_4k_ref_open_107 = yes
+}
+
+rbg_ssm_4k_ref_allowed_108 = {
+	optimize_memory
+	rbg_ssm_4k_ref_has_count = { REC = $REC$ }
+	rbg_ssm_4k_ref_open_108 = yes
+	planet = { NOR = { has_building_construction = building_noble_estates has_building = building_noble_estates } }
+	NAND = {
+		exists = owner NOT = { owner = { has_civic = civic_aristocratic_elite } }
+	}
+	NAND = {
+		exists = owner NOT = { owner = { has_civic = civic_aristocratic_elite } }
+	}
+}
+
+rbg_ssm_4k_ref_allowed_109 = {
+	optimize_memory
+	rbg_ssm_4k_ref_has_count = { REC = $REC$ }
+	rbg_ssm_4k_ref_open_109 = yes
+	planet = { NOR = { has_building_construction = building_planetary_shield_generator has_building = building_planetary_shield_generator } }
+}
+
+rbg_ssm_4k_ref_allowed_110 = {
+	optimize_memory
+	rbg_ssm_4k_ref_has_count = { REC = $REC$ }
+	rbg_ssm_4k_ref_open_110 = yes
+	planet = { NOR = { has_building_construction = building_psi_corps has_building = building_psi_corps } }
+	NAND = {
+		exists = owner owner = { has_psi_corps_tradition = no }
+	}
+	NAND = {
+		exists = owner owner = { has_psi_corps_tradition = no }
+	}
+}
+
+rbg_ssm_4k_ref_allowed_111 = {
+	optimize_memory
+	rbg_ssm_4k_ref_has_count = { REC = $REC$ }
+	rbg_ssm_4k_ref_open_111 = yes
+	planet = { NOR = { has_building_construction = building_slave_processing has_building = building_slave_processing } }
+	NAND = {
+		exists = owner OR = { owner = { NOR = { is_regular_empire = yes has_policy_flag = slavery_allowed has_exploited_disconnected_drones = yes } } AND = { exists = planet planet = { has_modifier = resort_colony } } }
+	}
+	NAND = {
+		exists = owner OR = { owner = { NOR = { is_regular_empire = yes has_policy_flag = slavery_allowed has_exploited_disconnected_drones = yes } } AND = { exists = planet planet = { has_modifier = resort_colony } } }
+	}
+}
+
+rbg_ssm_4k_ref_allowed_112 = {
+	optimize_memory
+	rbg_ssm_4k_ref_has_count = { REC = $REC$ }
+	rbg_ssm_4k_ref_open_112 = yes
+}
+
+rbg_ssm_4k_ref_allowed_113 = {
+	optimize_memory
+	rbg_ssm_4k_ref_has_count = { REC = $REC$ }
+	rbg_ssm_4k_ref_open_113 = yes
+}

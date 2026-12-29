@@ -1,0 +1,128 @@
+# The owner keeps the registry. A design is live only while the exact revision
+# and its recorded size still belong to this country, even beyond catalog row 30.
+rbg_ssm_4k_ref_current_design = {
+	optimize_memory
+	is_variable_set = rbg_ssm_4k_ref_r$R$_kind
+	exists = event_target:rbg_ssm_4k_ref_r$R$_design@this
+	any_owned_design = {
+		has_ship_owner_type = country
+		is_same_value = event_target:rbg_ssm_4k_ref_r$R$_design@prev
+		OR = {
+			AND = { is_ship_size = military_station_small prev = { check_variable = { which = rbg_ssm_4k_ref_r$R$_kind value = 1 } } }
+			AND = { is_ship_size = ion_cannon prev = { check_variable = { which = rbg_ssm_4k_ref_r$R$_kind value = 8 } } }
+		}
+	}
+}
+
+rbg_ssm_4k_ref_titans_known = {
+	optimize_memory
+	if = { limit = { is_scope_type = starbase } owner = { has_technology = tech_titans } }
+	else = { has_technology = tech_titans }
+}
+
+rbg_ssm_4k_ref_saved_header = {
+	optimize_memory
+	rbg_ssm_4k_ref_record_header = { N = $N$ }
+	check_variable = { which = rbg_ssm_4k_ref_s$N$_n value >= 0 }
+	check_variable = { which = rbg_ssm_4k_ref_s$N$_n value <= $MAX$ }
+	if = {
+		limit = { is_variable_set = rbg_ssm_4k_ref_s$N$_arms }
+		rbg_ssm_4k_ref_whole = { FIELD = rbg_ssm_4k_ref_s$N$_arms MIN = 0 }
+		check_variable = { which = rbg_ssm_4k_ref_s$N$_arms value <= 30 }
+	}
+	if = {
+		limit = { check_variable = { which = rbg_ssm_4k_ref_s$N$_n value = 0 } }
+		is_variable_set = rbg_ssm_4k_ref_s$N$_arms
+		check_variable = { which = rbg_ssm_4k_ref_s$N$_arms value > 0 }
+	}
+}
+
+# Read-only comparison. The registry commit advances all affected template
+# revisions when a price or a design binding changes.
+rbg_ssm_4k_ref_same_saved_row = {
+	optimize_memory
+	if = {
+		limit = { check_variable = { which = rbg_ssm_4k_ref_q$N$_arms value >= $J$ } }
+		is_variable_set = rbg_ssm_4k_ref_q$N$_key$J$
+		is_variable_set = rbg_ssm_4k_ref_q$N$_goal$J$
+		is_variable_set = rbg_ssm_4k_ref_q$N$_due_d$J$
+		is_variable_set = rbg_ssm_4k_ref_q$N$_have_d$J$
+		if = {
+			limit = {
+				OR = {
+					check_variable = { which = rbg_ssm_4k_ref_q$N$_have_d$J$ value >= rbg_ssm_4k_ref_q$N$_goal$J$ }
+					check_variable = { which = rbg_ssm_4k_ref_q$N$_why_d$J$ value = 10 }
+				}
+			}
+			check_variable = { which = rbg_ssm_4k_ref_q$N$_due_d$J$ value = 0 }
+		}
+		else = {
+			check_variable_arithmetic = { which = value:rbg_ssm_4k_ref_row_target|N|$N$|J|$J$| value = rbg_ssm_4k_ref_q$N$_goal$J$ }
+		}
+		owner = { is_variable_set = rbg_ssm_4k_ref_s$N$_reg$J$ is_variable_set = rbg_ssm_4k_ref_s$N$_goal$J$ }
+		check_variable = { which = rbg_ssm_4k_ref_q$N$_key$J$ value = owner.rbg_ssm_4k_ref_s$N$_reg$J$ }
+		check_variable = { which = rbg_ssm_4k_ref_q$N$_goal$J$ value = owner.rbg_ssm_4k_ref_s$N$_goal$J$ }
+	}
+	else = {
+		owner = { NOT = { is_variable_set = rbg_ssm_4k_ref_s$N$_reg$J$ } NOT = { is_variable_set = rbg_ssm_4k_ref_s$N$_goal$J$ } }
+	}
+}
+
+rbg_ssm_4k_ref_same_saved_design = {
+	optimize_memory
+	if = {
+		limit = { is_variable_set = rbg_ssm_4k_ref_q$N$_count$R$ }
+		owner = { rbg_ssm_4k_ref_current_design = { R = $R$ } }
+		check_variable_arithmetic = {
+			which = fleet.value:rbg_ssm_4k_ref_defense_have|REF|rbg_ssm_4k_ref_r$R$_design@prev.owner|
+			value = rbg_ssm_4k_ref_q$N$_count$R$
+		}
+	}
+}
+
+rbg_ssm_4k_ref_same_saved_plan = {
+	optimize_memory
+	is_variable_set = rbg_ssm_4k_ref_q$N$_arms
+	if = {
+		limit = { owner = { is_variable_set = rbg_ssm_4k_ref_s$N$_arms } }
+		check_variable = { which = rbg_ssm_4k_ref_q$N$_arms value = owner.rbg_ssm_4k_ref_s$N$_arms }
+	}
+	else = { check_variable = { which = rbg_ssm_4k_ref_q$N$_arms value = 0 } }
+	if = {
+		limit = { check_variable = { which = rbg_ssm_4k_ref_q$N$_arms value > 0 } }
+		rbg_ssm_4k_ref_same_saved_rows = { N = $N$ }
+		if = {
+			limit = { check_variable = { which = rbg_ssm_4k_ref_q$N$_n8 value > 0 } }
+			owner = { has_technology = tech_titans }
+		}
+		if = {
+			limit = { check_variable = { which = rbg_ssm_4k_ref_q$N$_extra value > 0 } }
+			rbg_ssm_4k_ref_same_capacity_inputs = { N = $N$ }
+			check_variable = { which = rbg_ssm_4k_ref_q$N$_limit value > 0 }
+			check_variable_arithmetic = {
+				which = value:rbg_ssm_4k_ref_defense_limit|HULL|rbg_ssm_4k_ref_q$N$_hull|BONUS|rbg_ssm_4k_ref_q$N$_installed_bonus|
+				value = rbg_ssm_4k_ref_q$N$_limit
+			}
+			check_variable_arithmetic = { which = fleet.value:rbg_ssm_4k_ref_defense_used value = rbg_ssm_4k_ref_q$N$_used }
+			check_variable_arithmetic = { which = value:rbg_ssm_4k_ref_defense_target|N|$N$| value <= rbg_ssm_4k_ref_q$N$_limit }
+		}
+	}
+}
+
+# The native queue changes this fraction between purchase and delivery.
+rbg_ssm_4k_ref_same_saved_defense = {
+	optimize_memory
+	rbg_ssm_4k_ref_same_saved_plan = { N = $N$ }
+	if = {
+		limit = { check_variable = { which = rbg_ssm_4k_ref_q$N$_extra value > 0 } }
+		check_variable_arithmetic = { which = value:rbg_ssm_4k_ref_defense_fraction value = rbg_ssm_4k_ref_q$N$_fraction }
+	}
+	else = {
+		# An equipment-only order still needs current capacity for the service hull.
+		rbg_ssm_4k_ref_same_capacity_inputs = { N = $N$ }
+		check_variable_arithmetic = {
+			which = value:rbg_ssm_4k_ref_defense_limit|HULL|rbg_ssm_4k_ref_q$N$_hull|BONUS|rbg_ssm_4k_ref_q$N$_installed_bonus|
+			value = rbg_ssm_4k_ref_q$N$_limit
+		}
+	}
+}

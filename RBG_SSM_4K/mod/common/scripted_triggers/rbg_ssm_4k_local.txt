@@ -1,0 +1,725 @@
+# Starbase scope. Keep station and owner conditions in their original scopes.
+rbg_ssm_4k_local_1 = {
+	optimize_memory
+	always = yes
+}
+
+rbg_ssm_4k_local_2 = {
+	optimize_memory
+	always = yes
+}
+
+rbg_ssm_4k_local_3 = {
+	optimize_memory
+	always = yes
+}
+
+rbg_ssm_4k_local_4 = {
+	optimize_memory
+	always = yes
+}
+
+rbg_ssm_4k_local_5 = {
+	optimize_memory
+	always = yes
+}
+
+rbg_ssm_4k_local_6 = {
+	optimize_memory
+	always = yes
+}
+
+rbg_ssm_4k_local_7 = {
+	optimize_memory
+	always = yes
+}
+
+rbg_ssm_4k_local_8 = {
+	optimize_memory
+	always = yes
+}
+
+rbg_ssm_4k_local_9 = {
+	optimize_memory
+	solar_system = { has_star_flag = enclave any_fleet_in_system = { exists = owner owner = { is_same_value = event_target:artist_enclave_country } } }
+}
+
+rbg_ssm_4k_local_10 = {
+	optimize_memory
+	always = yes
+}
+
+rbg_ssm_4k_local_11 = {
+	optimize_memory
+	always = yes
+}
+
+rbg_ssm_4k_local_12 = {
+	optimize_memory
+	always = yes
+}
+
+rbg_ssm_4k_local_13 = {
+	optimize_memory
+	always = yes
+}
+
+rbg_ssm_4k_local_14 = {
+	optimize_memory
+	always = yes
+}
+
+rbg_ssm_4k_local_15 = {
+	optimize_memory
+	always = yes
+}
+
+rbg_ssm_4k_ring_system_limit_16 = {
+	optimize_memory
+	solar_system = { count_starbase_buildings = { type = command_center count < 1 include_being_constructed = yes } }
+}
+
+rbg_ssm_4k_ring_ring_level_16 = {
+	optimize_memory
+	has_starbase_size = orbital_ring_tier_3
+}
+
+rbg_ssm_4k_local_16 = {
+	optimize_memory
+	OR = {
+		is_orbital_ring = no
+		rbg_ssm_4k_ring_system_limit_16 = yes
+	}
+	OR = {
+		is_orbital_ring = no
+		rbg_ssm_4k_ring_ring_level_16 = yes
+	}
+}
+
+rbg_ssm_4k_ring_system_limit_17 = {
+	optimize_memory
+	solar_system = { count_starbase_buildings = { type = communications_jammer count < 1 include_being_constructed = yes } }
+}
+
+rbg_ssm_4k_local_17 = {
+	optimize_memory
+	OR = {
+		is_orbital_ring = no
+		rbg_ssm_4k_ring_system_limit_17 = yes
+	}
+}
+
+rbg_ssm_4k_local_18 = {
+	optimize_memory
+	star.solar_system = { OR = { has_star_flag = tiyanki_graveyard_system has_star_flag = tiyanki_spawn_system has_star_flag = amoeba_home_system } }
+}
+
+rbg_ssm_4k_local_19 = {
+	optimize_memory
+	solar_system = { has_star_flag = enclave any_fleet_in_system = { exists = owner owner = { has_country_flag = curator_enclave_country } } }
+}
+
+rbg_ssm_4k_local_20 = {
+	optimize_memory
+	always = yes
+}
+
+rbg_ssm_4k_local_21 = {
+	optimize_memory
+	always = yes
+}
+
+rbg_ssm_4k_local_22 = {
+	optimize_memory
+	always = yes
+}
+
+rbg_ssm_4k_local_23 = {
+	optimize_memory
+	solar_system = { any_system_planet_colony = { is_owned_by = prevprev.owner } }
+}
+
+rbg_ssm_4k_local_24 = {
+	optimize_memory
+	always = yes
+}
+
+rbg_ssm_4k_local_25 = {
+	optimize_memory
+	always = yes
+}
+
+rbg_ssm_4k_local_26 = {
+	optimize_memory
+	if = { limit = { exists = solar_system } solar_system = { OR = { has_natural_wormhole = yes has_astral_rift = yes has_star_flag = lgate has_star_flag = lcluster_lgate has_star_flag = spawned_shroud_tunnel has_star_flag = shroudwalker_enclave_system any_system_planet = { is_astral_scar = yes } } } }
+}
+
+rbg_ssm_4k_ring_system_limit_27 = {
+	optimize_memory
+	solar_system = { count_starbase_buildings = { type = disruption_field count < 1 include_being_constructed = yes } }
+}
+
+rbg_ssm_4k_local_27 = {
+	optimize_memory
+	OR = {
+		is_orbital_ring = no
+		rbg_ssm_4k_ring_system_limit_27 = yes
+	}
+}
+
+rbg_ssm_4k_local_28 = {
+	optimize_memory
+	always = yes
+}
+
+rbg_ssm_4k_local_29 = {
+	optimize_memory
+	always = yes
+}
+
+rbg_ssm_4k_local_30 = {
+	optimize_memory
+	star = { OR = { is_star_class = sc_black_hole is_multiple_star = yes } }
+}
+
+rbg_ssm_4k_local_31 = {
+	optimize_memory
+	always = yes
+}
+
+rbg_ssm_4k_local_32 = {
+	optimize_memory
+	always = yes
+}
+
+rbg_ssm_4k_local_33 = {
+	optimize_memory
+	solar_system = { any_system_planet = { OR = { is_planet_class = pc_ice_asteroid is_planet_class = pc_frozen } NOT = { has_planet_flag = mercenary_enclave_planet } } }
+}
+
+rbg_ssm_4k_local_34 = {
+	optimize_memory
+	always = yes
+}
+
+rbg_ssm_4k_local_35 = {
+	optimize_memory
+	is_immigration_bureau_valid = yes
+}
+
+rbg_ssm_4k_local_36 = {
+	optimize_memory
+	always = yes
+}
+
+rbg_ssm_4k_local_37 = {
+	optimize_memory
+	always = yes
+}
+
+rbg_ssm_4k_local_38 = {
+	optimize_memory
+	always = yes
+}
+
+rbg_ssm_4k_local_39 = {
+	optimize_memory
+	solar_system = { any_system_planet = { can_have_mineral_deposits = yes NOT = { has_deposit = d_nanite_harvester_deposit } } }
+}
+
+rbg_ssm_4k_local_40 = {
+	optimize_memory
+	always = yes
+}
+
+rbg_ssm_4k_local_41 = {
+	optimize_memory
+	star = { is_inside_nebula = yes }
+}
+
+rbg_ssm_4k_local_42 = {
+	optimize_memory
+	always = yes
+}
+
+rbg_ssm_4k_local_43 = {
+	optimize_memory
+	always = yes
+}
+
+rbg_ssm_4k_local_44 = {
+	optimize_memory
+	always = yes
+}
+
+rbg_ssm_4k_local_45 = {
+	optimize_memory
+	owner = {
+		count_starbase_buildings = { type = recruitment_office count < 1 include_being_constructed = yes }
+	}
+}
+
+rbg_ssm_4k_local_46 = {
+	optimize_memory
+	always = yes
+}
+
+rbg_ssm_4k_local_47 = {
+	optimize_memory
+	always = yes
+}
+
+rbg_ssm_4k_local_48 = {
+	optimize_memory
+	solar_system = { has_star_flag = enclave any_fleet_in_system = { exists = owner owner = { has_country_flag = salvager_enclave_country } } }
+}
+
+rbg_ssm_4k_local_49 = {
+	optimize_memory
+	solar_system = { NOR = { has_star_flag = shroudwalker_enclave_system any_fleet_in_system = { exists = owner owner = { has_country_flag = shroudwalker_enclave_country } } } }
+	solar_system = { if = { limit = { NOT = { has_star_flag = spawned_shroud_tunnel } } has_natural_wormhole = no } }
+}
+
+rbg_ssm_4k_local_50 = {
+	optimize_memory
+	OR = { is_scope_valid = no solar_system? = { custom_tooltip = { fail_text = "requires_no_black_hole_or_dyson_sphere" NOR = { is_star_class = sc_black_hole has_megastructure = dyson_sphere_3 has_megastructure = dyson_sphere_4 has_megastructure = dyson_sphere_5 } } } }
+}
+
+rbg_ssm_4k_local_51 = {
+	optimize_memory
+	always = yes
+}
+
+rbg_ssm_4k_local_52 = {
+	optimize_memory
+	always = yes
+}
+
+rbg_ssm_4k_local_53 = {
+	optimize_memory
+	always = yes
+}
+
+rbg_ssm_4k_local_54 = {
+	optimize_memory
+	always = yes
+}
+
+rbg_ssm_4k_local_55 = {
+	optimize_memory
+	always = yes
+}
+
+rbg_ssm_4k_local_56 = {
+	optimize_memory
+	always = yes
+}
+
+rbg_ssm_4k_local_57 = {
+	optimize_memory
+	always = yes
+}
+
+rbg_ssm_4k_local_58 = {
+	optimize_memory
+	always = yes
+}
+
+rbg_ssm_4k_local_59 = {
+	optimize_memory
+	always = yes
+}
+
+rbg_ssm_4k_local_60 = {
+	optimize_memory
+	always = yes
+}
+
+rbg_ssm_4k_local_61 = {
+	optimize_memory
+	always = yes
+}
+
+rbg_ssm_4k_local_62 = {
+	optimize_memory
+	always = yes
+}
+
+rbg_ssm_4k_local_63 = {
+	optimize_memory
+	always = yes
+}
+
+rbg_ssm_4k_local_64 = {
+	optimize_memory
+	always = yes
+}
+
+rbg_ssm_4k_local_65 = {
+	optimize_memory
+	always = yes
+}
+
+rbg_ssm_4k_local_66 = {
+	optimize_memory
+	always = yes
+}
+
+rbg_ssm_4k_local_67 = {
+	optimize_memory
+	solar_system = { any_fleet_in_system = { has_fleet_flag = trader_enclave_station } }
+	solar_system = { has_star_flag = enclave any_fleet_in_system = { exists = owner owner = { has_country_flag = trader_enclave_country } } }
+}
+
+rbg_ssm_4k_ring_system_limit_68 = {
+	optimize_memory
+	solar_system = { count_starbase_buildings = { type = transit_hub count < 1 include_being_constructed = yes } }
+}
+
+rbg_ssm_4k_local_68 = {
+	optimize_memory
+	OR = {
+		is_orbital_ring = no
+		rbg_ssm_4k_ring_system_limit_68 = yes
+	}
+	solar_system = { any_system_planet_colony = { is_owned_by = prevprev.owner } }
+}
+
+rbg_ssm_4k_local_69 = {
+	optimize_memory
+	always = yes
+}
+
+rbg_ssm_4k_local_70 = {
+	optimize_memory
+	solar_system = { is_system_home_to_crystalline_entity = yes }
+}
+
+rbg_ssm_4k_local_71 = {
+	optimize_memory
+	solar_system = { is_system_home_to_cutholoid = yes }
+}
+
+rbg_ssm_4k_local_72 = {
+	optimize_memory
+	solar_system = { is_system_home_to_space_amoeba = yes }
+}
+
+rbg_ssm_4k_local_73 = {
+	optimize_memory
+	solar_system = { is_system_home_to_tiyanki = yes }
+}
+
+rbg_ssm_4k_local_74 = {
+	optimize_memory
+	solar_system = { is_system_home_to_voidworm = yes }
+}
+
+rbg_ssm_4k_local_75 = {
+	optimize_memory
+	always = yes
+}
+
+rbg_ssm_4k_local_76 = {
+	optimize_memory
+	always = yes
+}
+
+rbg_ssm_4k_local_77 = {
+	optimize_memory
+	always = yes
+}
+
+rbg_ssm_4k_local_78 = {
+	optimize_memory
+	always = yes
+}
+
+rbg_ssm_4k_local_79 = {
+	optimize_memory
+	always = yes
+}
+
+rbg_ssm_4k_local_80 = {
+	optimize_memory
+	always = yes
+}
+
+rbg_ssm_4k_local_81 = {
+	optimize_memory
+	always = yes
+}
+
+rbg_ssm_4k_local_82 = {
+	optimize_memory
+	always = yes
+}
+
+rbg_ssm_4k_local_83 = {
+	optimize_memory
+	always = yes
+}
+
+rbg_ssm_4k_local_84 = {
+	optimize_memory
+	always = yes
+}
+
+rbg_ssm_4k_local_85 = {
+	optimize_memory
+	always = yes
+}
+
+rbg_ssm_4k_local_86 = {
+	optimize_memory
+	always = yes
+}
+
+rbg_ssm_4k_local_87 = {
+	optimize_memory
+	always = yes
+}
+
+rbg_ssm_4k_local_88 = {
+	optimize_memory
+	always = yes
+}
+
+rbg_ssm_4k_local_89 = {
+	optimize_memory
+	always = yes
+}
+
+rbg_ssm_4k_local_90 = {
+	optimize_memory
+	always = yes
+}
+
+rbg_ssm_4k_local_91 = {
+	optimize_memory
+	always = yes
+}
+
+rbg_ssm_4k_local_92 = {
+	optimize_memory
+	always = yes
+}
+
+rbg_ssm_4k_local_93 = {
+	optimize_memory
+	always = yes
+}
+
+rbg_ssm_4k_local_94 = {
+	optimize_memory
+	always = yes
+}
+
+rbg_ssm_4k_local_95 = {
+	optimize_memory
+	always = yes
+}
+
+rbg_ssm_4k_local_96 = {
+	optimize_memory
+	always = yes
+}
+
+rbg_ssm_4k_local_97 = {
+	optimize_memory
+	always = yes
+}
+
+rbg_ssm_4k_local_98 = {
+	optimize_memory
+	always = yes
+}
+
+rbg_ssm_4k_local_99 = {
+	optimize_memory
+	always = yes
+}
+
+rbg_ssm_4k_ring_planet_limit_100 = {
+	optimize_memory
+	exists = planet planet = { NOR = { has_building_construction = building_embassy has_building = building_embassy has_building_construction = building_grand_embassy has_building = building_grand_embassy } }
+}
+
+rbg_ssm_4k_ring_capital_100 = {
+	optimize_memory
+	planet = {
+		is_capital = yes
+	}
+}
+
+rbg_ssm_4k_ring_planet_type_100 = {
+	optimize_memory
+	planet = {
+		NOR = { has_modifier = resort_colony has_modifier = slave_colony }
+	}
+}
+
+rbg_ssm_4k_local_100 = {
+	optimize_memory
+	OR = {
+		is_orbital_ring = no
+		rbg_ssm_4k_ring_planet_limit_100 = yes
+	}
+	OR = {
+		is_orbital_ring = no
+		rbg_ssm_4k_ring_capital_100 = yes
+	}
+	OR = {
+		is_orbital_ring = no
+		rbg_ssm_4k_ring_planet_type_100 = yes
+	}
+}
+
+rbg_ssm_4k_local_101 = {
+	optimize_memory
+	always = yes
+}
+
+rbg_ssm_4k_local_102 = {
+	optimize_memory
+	always = yes
+}
+
+rbg_ssm_4k_local_103 = {
+	optimize_memory
+	always = yes
+}
+
+rbg_ssm_4k_ring_planet_limit_104 = {
+	optimize_memory
+	exists = planet planet = { NOR = { has_building_construction = building_galactic_stock_exchange has_building = building_galactic_stock_exchange } }
+}
+
+rbg_ssm_4k_ring_planet_type_104 = {
+	optimize_memory
+	planet = {
+		NOR = { has_modifier = resort_colony has_modifier = slave_colony }
+	}
+}
+
+rbg_ssm_4k_local_104 = {
+	optimize_memory
+	OR = {
+		is_orbital_ring = no
+		rbg_ssm_4k_ring_planet_limit_104 = yes
+	}
+	OR = {
+		is_orbital_ring = no
+		rbg_ssm_4k_ring_planet_type_104 = yes
+	}
+}
+
+rbg_ssm_4k_local_105 = {
+	optimize_memory
+	always = yes
+}
+
+rbg_ssm_4k_local_106 = {
+	optimize_memory
+	always = yes
+}
+
+rbg_ssm_4k_local_107 = {
+	optimize_memory
+	always = yes
+}
+
+rbg_ssm_4k_ring_planet_limit_108 = {
+	optimize_memory
+	exists = planet planet = { NOR = { has_building_construction = building_noble_estates has_building = building_noble_estates } }
+}
+
+rbg_ssm_4k_ring_planet_type_108 = {
+	optimize_memory
+	planet = {
+		NOR = { has_modifier = slave_colony }
+	}
+}
+
+rbg_ssm_4k_local_108 = {
+	optimize_memory
+	OR = {
+		is_orbital_ring = no
+		rbg_ssm_4k_ring_planet_limit_108 = yes
+	}
+	OR = {
+		is_orbital_ring = no
+		rbg_ssm_4k_ring_planet_type_108 = yes
+	}
+}
+
+rbg_ssm_4k_ring_planet_limit_109 = {
+	optimize_memory
+	exists = planet planet = { NOR = { has_building_construction = building_planetary_shield_generator has_building = building_planetary_shield_generator } }
+}
+
+rbg_ssm_4k_local_109 = {
+	optimize_memory
+	OR = {
+		is_orbital_ring = no
+		rbg_ssm_4k_ring_planet_limit_109 = yes
+	}
+}
+
+rbg_ssm_4k_ring_planet_limit_110 = {
+	optimize_memory
+	exists = planet planet = { NOR = { has_building_construction = building_psi_corps has_building = building_psi_corps } }
+}
+
+rbg_ssm_4k_ring_planet_type_110 = {
+	optimize_memory
+	planet = {
+		OR = { NOR = { has_modifier = resort_colony has_modifier = slave_colony } AND = { has_modifier = resort_colony has_designation = col_pleasure } }
+	}
+}
+
+rbg_ssm_4k_local_110 = {
+	optimize_memory
+	OR = {
+		is_orbital_ring = no
+		rbg_ssm_4k_ring_planet_limit_110 = yes
+	}
+	OR = {
+		is_orbital_ring = no
+		rbg_ssm_4k_ring_planet_type_110 = yes
+	}
+}
+
+rbg_ssm_4k_ring_planet_limit_111 = {
+	optimize_memory
+	exists = planet planet = { NOR = { has_building_construction = building_slave_processing has_building = building_slave_processing } }
+}
+
+rbg_ssm_4k_ring_planet_type_111 = {
+	optimize_memory
+	planet = {
+		NOR = { has_modifier = resort_colony }
+	}
+}
+
+rbg_ssm_4k_local_111 = {
+	optimize_memory
+	OR = {
+		is_orbital_ring = no
+		rbg_ssm_4k_ring_planet_limit_111 = yes
+	}
+	OR = {
+		is_orbital_ring = no
+		rbg_ssm_4k_ring_planet_type_111 = yes
+	}
+}
+
+rbg_ssm_4k_local_112 = {
+	optimize_memory
+	always = yes
+}
+
+rbg_ssm_4k_local_113 = {
+	optimize_memory
+	always = yes
+}

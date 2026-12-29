@@ -1,0 +1,524 @@
+# Country scope. UI keys are immutable until another slot is loaded.
+rbg_ssm_4k_ref_stop_picking = {
+	optimize_memory
+	set_variable = { which = rbg_ssm_4k_ref_ui_rebind value = 0 }
+	clear_variable = rbg_ssm_4k_ref_ui_pick_kind
+	clear_variable = rbg_ssm_4k_ref_ui_pick_row
+	clear_variable = rbg_ssm_4k_ref_ui_pick_busy
+	clear_variables = rbg_ssm_4k_ref_ui_duplicate
+}
+
+rbg_ssm_4k_ref_release_caption = {
+	optimize_memory
+	if = {
+		limit = { exists = event_target:rbg_ssm_4k_ref_caption$H$ }
+		clear_global_event_target = rbg_ssm_4k_ref_caption$H$
+	}
+	if = {
+		limit = { exists = event_target:rbg_ssm_4k_ref_shown$H$ }
+		clear_global_event_target = rbg_ssm_4k_ref_shown$H$
+	}
+}
+
+# Ship designs have no localized GetName. Keep one short-lived display name
+# per visible revision. Never use a name or a fleet as the design identity.
+rbg_ssm_4k_ref_capture_caption = {
+	optimize_memory
+	if = {
+		limit = {
+			exists = event_target:rbg_ssm_4k_ref_shown$H$
+			NOT = { is_variable_set = rbg_ssm_4k_ref_ui_tried$H$ }
+		}
+		set_variable = { which = rbg_ssm_4k_ref_ui_tried$H$ value = 1 }
+		clear_variable = rbg_ssm_4k_ref_work_created
+		create_fleet = {
+			effect = {
+				if = {
+					limit = { rbg_ssm_4k_ref_empty_caption = yes }
+					set_fleet_flag = rbg_ssm_4k_ref_caption_created$H$
+					save_global_event_target_as = rbg_ssm_4k_ref_caption$H$
+					set_name = event_target:rbg_ssm_4k_ref_shown$H$
+					event_target:rbg_ssm_4k_ref_player = { set_variable = { which = rbg_ssm_4k_ref_work_created value = 1 } }
+				}
+			}
+		}
+		if = {
+			limit = {
+				is_variable_set = rbg_ssm_4k_ref_work_created
+				exists = event_target:rbg_ssm_4k_ref_caption$H$
+				event_target:rbg_ssm_4k_ref_caption$H$ = {
+					has_fleet_flag = rbg_ssm_4k_ref_caption_created$H$
+					rbg_ssm_4k_ref_empty_caption = yes
+				}
+			}
+			delete_fleet = {
+				target = event_target:rbg_ssm_4k_ref_caption$H$
+				kill_leader = no
+				destroy_template = no
+			}
+		}
+		clear_variable = rbg_ssm_4k_ref_work_created
+	}
+	if = {
+		limit = { exists = event_target:rbg_ssm_4k_ref_shown$H$ exists = event_target:rbg_ssm_4k_ref_caption$H$ }
+		set_variable = { which = rbg_ssm_4k_ref_ui_project$H$_named value = 1 }
+	}
+}
+
+rbg_ssm_4k_ref_mark_card = {
+	optimize_memory
+	if = {
+		limit = { is_variable_set = rbg_ssm_4k_ref_cat$K$_key }
+		rbg_ssm_4k_ref_index_address = { OP = mark_visible AT = rbg_ssm_4k_ref_cat$K$_key }
+	}
+	if = {
+		limit = { check_variable = { which = rbg_ssm_4k_ref_d_arms value >= $K$ } rbg_ssm_4k_ref_valid_key = { FIELD = rbg_ssm_4k_ref_d_key$K$ MAX = 60 } }
+		rbg_ssm_4k_ref_index_address = { OP = mark_visible AT = rbg_ssm_4k_ref_d_key$K$ }
+	}
+}
+
+rbg_ssm_4k_ref_mark_visible = {
+	optimize_memory
+	set_variable = { which = rbg_ssm_4k_ref_ui_visible$N$ value = 1 }
+}
+
+rbg_ssm_4k_ref_identity = {
+	optimize_memory
+	if = {
+		limit = {
+			is_variable_set = rbg_ssm_4k_ref_save$H$_kind
+			is_variable_set = rbg_ssm_4k_ref_ui_visible$H$
+		}
+		set_variable = { which = rbg_ssm_4k_ref_ui_project$H$_kind value = rbg_ssm_4k_ref_save$H$_kind }
+		if = {
+			limit = { is_variable_set = rbg_ssm_4k_ref_save$H$_live }
+			set_variable = { which = rbg_ssm_4k_ref_ui_project$H$_live value = 1 }
+		}
+		if = {
+			limit = { is_variable_set = rbg_ssm_4k_ref_save$H$_priced }
+			set_variable = { which = rbg_ssm_4k_ref_ui_project$H$_priced value = 1 }
+		}
+		if = {
+			limit = { exists = event_target:rbg_ssm_4k_ref_$SOURCE$_design@this }
+			if = {
+				limit = { NOT = { exists = event_target:rbg_ssm_4k_ref_shown$H$ } }
+				event_target:rbg_ssm_4k_ref_$SOURCE$_design@this = { save_global_event_target_as = rbg_ssm_4k_ref_shown$H$ }
+			}
+			set_variable = { which = rbg_ssm_4k_ref_ui_original_kind$H$ value = rbg_ssm_4k_ref_save$H$_kind }
+			if = {
+				limit = { rbg_ssm_4k_ref_defense_tab = yes }
+				rbg_ssm_4k_ref_capture_caption = { H = $H$ }
+			}
+		}
+		else_if = {
+			limit = { exists = event_target:rbg_ssm_4k_ref_shown$H$ }
+			clear_global_event_target = rbg_ssm_4k_ref_shown$H$
+		}
+	}
+}
+
+# A candidate is a duplicate if another final row in ANY affected
+# template uses it. Pending replacements have already been applied.
+rbg_ssm_4k_ref_mark_conflict = {
+	optimize_memory
+	if = {
+		limit = { is_variable_set = rbg_ssm_4k_ref_work_seen$H$ }
+		set_variable = { which = rbg_ssm_4k_ref_ui_duplicate$H$ value = 1 }
+	}
+}
+
+rbg_ssm_4k_ref_inspect_source = {
+	optimize_memory
+	if = {
+		limit = {
+			rbg_ssm_4k_ref_picking = yes
+			check_variable = { which = rbg_ssm_4k_ref_ui_rebind value = $R$ }
+		}
+		set_variable = { which = rbg_ssm_4k_ref_ui_pick_busy value = rbg_ssm_4k_ref_use$R$_busy }
+		if = {
+			limit = { OR = { is_variable_set = rbg_ssm_4k_ref_save$R$_live NOT = { is_variable_set = rbg_ssm_4k_ref_save$R$_kind } } }
+			set_variable = { which = rbg_ssm_4k_ref_ui_pick_busy value = 2 }
+		}
+	}
+}
+
+# Starbase scope. Read the actual hull from the same dictionary as the editor.
+rbg_ssm_4k_ref_defense_level = {
+	optimize_memory
+	if = {
+		limit = { has_starbase_size = $HULL$ }
+		set_variable = { which = rbg_ssm_4k_ref_work_hull value = $CAPACITY$ }
+	}
+}
+
+rbg_ssm_4k_ref_start_defense = {
+	optimize_memory
+	event_target:rbg_ssm_4k_ref_focus = {
+		set_variable = { which = rbg_ssm_4k_ref_work_rate1 value = value:rbg_ssm_4k_ref_defense_speed|SIZE|military_station_small| }
+		set_variable = { which = rbg_ssm_4k_ref_work_rate8 value = value:rbg_ssm_4k_ref_defense_speed|SIZE|ion_cannon| }
+		owner = {
+			set_variable = { which = rbg_ssm_4k_ref_v_rate1 value = prev.rbg_ssm_4k_ref_work_rate1 }
+			set_variable = { which = rbg_ssm_4k_ref_v_rate8 value = prev.rbg_ssm_4k_ref_work_rate8 }
+		}
+		clear_variable = rbg_ssm_4k_ref_work_rate1
+		clear_variable = rbg_ssm_4k_ref_work_rate8
+		set_variable = { which = rbg_ssm_4k_ref_work_hull value = 0 }
+		rbg_ssm_4k_ref_defense_levels = yes
+		set_variable = { which = rbg_ssm_4k_ref_work_limit value = value:rbg_ssm_4k_ref_defense_limit|HULL|rbg_ssm_4k_ref_work_hull|BONUS|owner.rbg_ssm_4k_ref_v_installed_bonus| }
+		set_variable = { which = rbg_ssm_4k_ref_work_used value = fleet.value:rbg_ssm_4k_ref_defense_used }
+		set_variable = { which = rbg_ssm_4k_ref_work_fraction value = 0 }
+		if = {
+			limit = { check_variable = { which = rbg_ssm_4k_ref_work_limit value > 0 } }
+			set_variable = { which = rbg_ssm_4k_ref_work_fraction value = value:rbg_ssm_4k_ref_defense_fraction }
+		}
+		owner = {
+			set_variable = { which = rbg_ssm_4k_ref_v_limit value = prev.rbg_ssm_4k_ref_work_limit }
+			set_variable = { which = rbg_ssm_4k_ref_v_used value = prev.rbg_ssm_4k_ref_work_used }
+			set_variable = { which = rbg_ssm_4k_ref_v_fraction value = prev.rbg_ssm_4k_ref_work_fraction }
+		}
+		clear_variable = rbg_ssm_4k_ref_work_fraction
+		clear_variable = rbg_ssm_4k_ref_work_used
+		clear_variable = rbg_ssm_4k_ref_work_limit
+		clear_variable = rbg_ssm_4k_ref_work_hull
+	}
+	clear_variables = rbg_ssm_4k_ref_work_due
+	clear_variable = rbg_ssm_4k_ref_ui_slow_defense
+	set_variable = { which = rbg_ssm_4k_ref_v_n1 value = 0 }
+	set_variable = { which = rbg_ssm_4k_ref_v_n8 value = 0 }
+	set_variable = { which = rbg_ssm_4k_ref_v_priced value = 1 }
+	rbg_ssm_4k_ref_reset_bill = yes
+	set_variable = { which = rbg_ssm_4k_ref_ui_platforms value = 0 }
+	set_variable = { which = rbg_ssm_4k_ref_ui_cannons value = 0 }
+	set_variable = { which = rbg_ssm_4k_ref_ui_weight value = 0 }
+	set_variable = { which = rbg_ssm_4k_ref_v_extra value = 0 }
+	clear_variables = rbg_ssm_4k_ref_v_key
+	clear_variables = rbg_ssm_4k_ref_v_have_d
+	clear_variables = rbg_ssm_4k_ref_v_due_d
+	clear_variables = rbg_ssm_4k_ref_v_why_d
+	clear_variables = rbg_ssm_4k_ref_ui_arm_
+	clear_variables = rbg_ssm_4k_ref_ui_card_
+	clear_variables = rbg_ssm_4k_ref_ui_position
+	clear_variable = rbg_ssm_4k_ref_ui_stale
+	clear_variable = rbg_ssm_4k_ref_ui_unpriced
+	clear_variable = rbg_ssm_4k_ref_ui_skip_gun
+	clear_variable = rbg_ssm_4k_ref_ui_need_titans
+	clear_variable = rbg_ssm_4k_ref_ui_supports_gun
+	if = {
+		limit = { event_target:rbg_ssm_4k_ref_focus = { rbg_ssm_4k_ref_cannon_level = yes } }
+		set_variable = { which = rbg_ssm_4k_ref_ui_supports_gun value = 1 }
+	}
+}
+
+rbg_ssm_4k_ref_read_card = {
+	optimize_memory
+	if = {
+		limit = { is_variable_set = rbg_ssm_4k_ref_cat_$B$_$P$ }
+		clear_variable = rbg_ssm_4k_ref_work_key
+		rbg_ssm_4k_ref_index_address = { OP = card_key AT = rbg_ssm_4k_ref_cat_$B$_$P$ }
+		if = {
+			limit = { is_variable_set = rbg_ssm_4k_ref_work_key }
+			set_variable = { which = rbg_ssm_4k_ref_ui_card_$B$_$P$ value = rbg_ssm_4k_ref_work_key }
+			set_variable = { which = rbg_ssm_4k_ref_work_kind value = $B$ }
+			rbg_ssm_4k_ref_address = { OP = card_state AT = rbg_ssm_4k_ref_work_key COL = $B$_$P$ }
+		}
+	}
+}
+
+rbg_ssm_4k_ref_card_key = {
+	optimize_memory
+	clear_variable = rbg_ssm_4k_ref_work_current
+	if = {
+		limit = { is_variable_set = rbg_ssm_4k_ref_cat$N$_key }
+		set_variable = { which = rbg_ssm_4k_ref_work_key value = rbg_ssm_4k_ref_cat$N$_key }
+		if = {
+			limit = { is_variable_set = rbg_ssm_4k_ref_cat$N$_current exists = event_target:rbg_ssm_4k_ref_cat$N$_design@this }
+			set_variable = { which = rbg_ssm_4k_ref_work_current value = 1 }
+		}
+	}
+}
+
+rbg_ssm_4k_ref_card_state = {
+	optimize_memory
+	if = {
+		limit = {
+			NOT = {
+				AND = {
+					is_variable_set = rbg_ssm_4k_ref_work_current
+					is_variable_set = rbg_ssm_4k_ref_ui_project$N$_live
+					check_variable = { which = rbg_ssm_4k_ref_ui_project$N$_kind value = rbg_ssm_4k_ref_work_kind }
+				}
+			}
+		}
+		set_variable = { which = rbg_ssm_4k_ref_ui_card_$COL$_stop value = 6 }
+	}
+	else_if = {
+		limit = { rbg_ssm_4k_ref_picking = yes }
+		if = {
+			limit = { NOT = { check_variable = { which = rbg_ssm_4k_ref_ui_pick_kind value = rbg_ssm_4k_ref_work_kind } } }
+			set_variable = { which = rbg_ssm_4k_ref_ui_card_$COL$_stop value = 22 }
+		}
+		else_if = {
+			limit = { NOT = { AND = { is_variable_set = rbg_ssm_4k_ref_ui_pick_busy check_variable = { which = rbg_ssm_4k_ref_ui_pick_busy value = 0 } } } }
+			set_variable = { which = rbg_ssm_4k_ref_ui_card_$COL$_stop value = 2 }
+		}
+		else_if = {
+			limit = { OR = { is_variable_set = rbg_ssm_4k_ref_ui_duplicate$N$ is_variable_set = rbg_ssm_4k_ref_ui_position$N$ } }
+			set_variable = { which = rbg_ssm_4k_ref_ui_card_$COL$_stop value = 5 }
+		}
+	}
+	else_if = {
+		limit = { check_variable = { which = rbg_ssm_4k_ref_d_arms value >= 30 } NOT = { is_variable_set = rbg_ssm_4k_ref_ui_position$N$ } }
+		set_variable = { which = rbg_ssm_4k_ref_ui_card_$COL$_stop value = 3 }
+	}
+	if = {
+		limit = { is_variable_set = rbg_ssm_4k_ref_ui_position$N$ }
+		set_variable = { which = rbg_ssm_4k_ref_ui_card_$COL$_selected value = 1 }
+	}
+}
+
+rbg_ssm_4k_ref_read_arm = {
+	optimize_memory
+	if = {
+		limit = {
+			check_variable = { which = rbg_ssm_4k_ref_d_arms value >= $J$ }
+			rbg_ssm_4k_ref_valid_key = { FIELD = rbg_ssm_4k_ref_d_key$J$ MAX = 60 }
+			rbg_ssm_4k_ref_whole = { FIELD = rbg_ssm_4k_ref_d_goal$J$ MIN = 1 }
+		}
+		rbg_ssm_4k_ref_address = { OP = arm_state AT = rbg_ssm_4k_ref_d_key$J$ COL = $J$ }
+	}
+}
+
+# Country preview uses H. A starbase uses R and the counts captured once per refresh.
+# Both paths resolve the same row J and feed the same billing rules.
+rbg_ssm_4k_ref_arm_state = {
+	optimize_memory
+	set_variable = { which = rbg_ssm_4k_ref_v_key$COL$ value = $N$ }
+	if = {
+		limit = { is_scope_type = starbase is_variable_set = rbg_ssm_4k_ref_ui_position$N$ }
+		set_variable = { which = rbg_ssm_4k_ref_v_broken value = 1 }
+	}
+	set_variable = { which = rbg_ssm_4k_ref_ui_position$N$ value = $COL$ }
+	if = {
+		limit = { is_variable_set = rbg_ssm_4k_ref_ui_project$N$_kind }
+		set_variable = { which = rbg_ssm_4k_ref_ui_arm_$COL$_kind value = rbg_ssm_4k_ref_ui_project$N$_kind }
+	}
+	else_if = {
+		limit = { is_variable_set = rbg_ssm_4k_ref_ui_visible$N$ is_variable_set = rbg_ssm_4k_ref_ui_original_kind$N$ }
+		set_variable = { which = rbg_ssm_4k_ref_ui_arm_$COL$_kind value = rbg_ssm_4k_ref_ui_original_kind$N$ }
+	}
+	else = { set_variable = { which = rbg_ssm_4k_ref_ui_arm_$COL$_kind value = 0 } }
+	if = {
+		limit = { is_scope_type = starbase }
+		if = {
+			limit = { is_variable_set = rbg_ssm_4k_ref_scan_have$N$ }
+			set_variable = { which = rbg_ssm_4k_ref_v_have_d$COL$ value = rbg_ssm_4k_ref_scan_have$N$ }
+		}
+	}
+	else = {
+		if = {
+			limit = { is_variable_set = rbg_ssm_4k_ref_use$N$_count }
+			set_variable = { which = rbg_ssm_4k_ref_ui_arm_$COL$_uses value = rbg_ssm_4k_ref_use$N$_count }
+			set_variable = { which = rbg_ssm_4k_ref_ui_arm_$COL$_busy value = rbg_ssm_4k_ref_use$N$_busy }
+		}
+		if = {
+			limit = { exists = event_target:rbg_ssm_4k_ref_shown$N$ }
+			event_target:rbg_ssm_4k_ref_focus = {
+				set_variable = { which = rbg_ssm_4k_ref_work_count value = fleet.value:rbg_ssm_4k_ref_defense_have|REF|rbg_ssm_4k_ref_shown$N$| }
+				owner = { set_variable = { which = rbg_ssm_4k_ref_v_have_d$COL$ value = prev.rbg_ssm_4k_ref_work_count } }
+				clear_variable = rbg_ssm_4k_ref_work_count
+			}
+		}
+		set_variable = { which = rbg_ssm_4k_ref_work_weight value = rbg_ssm_4k_ref_d_goal$COL$ }
+		if = {
+			limit = { check_variable = { which = rbg_ssm_4k_ref_ui_arm_$COL$_kind value = 8 } }
+			change_variable = { which = rbg_ssm_4k_ref_ui_cannons value = rbg_ssm_4k_ref_d_goal$COL$ }
+			multiply_variable = { which = rbg_ssm_4k_ref_work_weight value = 8 }
+		}
+		else_if = {
+			limit = { check_variable = { which = rbg_ssm_4k_ref_ui_arm_$COL$_kind value = 1 } }
+			change_variable = { which = rbg_ssm_4k_ref_ui_platforms value = rbg_ssm_4k_ref_d_goal$COL$ }
+		}
+		change_variable = { which = rbg_ssm_4k_ref_ui_weight value = rbg_ssm_4k_ref_work_weight }
+	}
+	if = {
+		limit = { OR = { NOT = { is_variable_set = rbg_ssm_4k_ref_ui_project$N$_live } NOT = { is_variable_set = rbg_ssm_4k_ref_v_have_d$COL$ } } }
+		set_variable = { which = rbg_ssm_4k_ref_v_why_d$COL$ value = 8 }
+		set_variable = { which = rbg_ssm_4k_ref_ui_stale value = 1 }
+	}
+	else = {
+		set_variable = { which = rbg_ssm_4k_ref_ui_arm_$COL$_live value = 1 }
+		set_variable = { which = rbg_ssm_4k_ref_v_due_d$COL$ value = 0 }
+		if = {
+			limit = { check_variable = { which = rbg_ssm_4k_ref_v_have_d$COL$ value >= rbg_ssm_4k_ref_d_goal$COL$ } }
+			set_variable = { which = rbg_ssm_4k_ref_v_why_d$COL$ value = 19 }
+		}
+		else_if = {
+			limit = { check_variable = { which = rbg_ssm_4k_ref_ui_arm_$COL$_kind value = 8 } NOT = { is_variable_set = rbg_ssm_4k_ref_ui_supports_gun } }
+			set_variable = { which = rbg_ssm_4k_ref_v_why_d$COL$ value = 10 }
+			set_variable = { which = rbg_ssm_4k_ref_ui_skip_gun value = 1 }
+		}
+		else = {
+			set_variable = { which = rbg_ssm_4k_ref_v_due_d$COL$ value = rbg_ssm_4k_ref_d_goal$COL$ }
+			subtract_variable = { which = rbg_ssm_4k_ref_v_due_d$COL$ value = rbg_ssm_4k_ref_v_have_d$COL$ }
+			set_variable = { which = rbg_ssm_4k_ref_work_weight value = rbg_ssm_4k_ref_v_due_d$COL$ }
+			if = {
+				limit = { check_variable = { which = rbg_ssm_4k_ref_ui_arm_$COL$_kind value = 8 } }
+				multiply_variable = { which = rbg_ssm_4k_ref_work_weight value = 8 }
+			}
+			change_variable = { which = rbg_ssm_4k_ref_v_extra value = rbg_ssm_4k_ref_work_weight }
+			if = {
+				limit = { check_variable = { which = rbg_ssm_4k_ref_ui_arm_$COL$_kind value = 8 } rbg_ssm_4k_ref_titans_known = no }
+				set_variable = { which = rbg_ssm_4k_ref_v_why_d$COL$ value = 21 }
+				set_variable = { which = rbg_ssm_4k_ref_ui_need_titans value = 1 }
+			}
+			else = {
+				set_variable = { which = rbg_ssm_4k_ref_work_due$N$ value = rbg_ssm_4k_ref_v_due_d$COL$ }
+				set_variable = { which = rbg_ssm_4k_ref_v_why_d$COL$ value = 0 }
+			}
+			if = {
+				limit = { NOT = { is_variable_set = rbg_ssm_4k_ref_ui_project$N$_priced } }
+				set_variable = { which = rbg_ssm_4k_ref_v_priced value = 0 }
+				if = {
+					limit = { is_variable_set = rbg_ssm_4k_ref_work_due$N$ }
+					set_variable = { which = rbg_ssm_4k_ref_v_why_d$COL$ value = 9 }
+				}
+				set_variable = { which = rbg_ssm_4k_ref_ui_unpriced value = 1 }
+			}
+		}
+	}
+}
+
+# Recheck current catalog bindings before a click. A second click increases
+# the existing goal. A replacement changes the key only.
+rbg_ssm_4k_ref_select_arm = {
+	optimize_memory
+	if = {
+		limit = {
+			is_variable_set = rbg_ssm_4k_ref_ui_expected
+			is_variable_set = rbg_ssm_4k_ref_ui_card_$B$_$P$
+			check_variable = { which = rbg_ssm_4k_ref_ui_card_$B$_$P$ value = rbg_ssm_4k_ref_ui_expected }
+			NOT = { is_variable_set = rbg_ssm_4k_ref_ui_card_$B$_$P$_stop }
+		}
+		if = {
+			limit = { rbg_ssm_4k_ref_picking = yes }
+			rbg_ssm_4k_ref_index_address = { OP = replace_arm AT = rbg_ssm_4k_ref_ui_pick_row }
+			if = {
+				limit = { is_variable_set = rbg_ssm_4k_ref_ui_replaced }
+				rbg_ssm_4k_ref_index_address = { OP = remember_replacement AT = rbg_ssm_4k_ref_ui_rebind }
+				clear_variable = rbg_ssm_4k_ref_ui_replaced
+				rbg_ssm_4k_ref_stop_picking = yes
+			}
+		}
+		else = {
+			rbg_ssm_4k_ref_index_address = { OP = add_arm AT = rbg_ssm_4k_ref_ui_expected }
+			if = {
+				limit = { is_variable_set = rbg_ssm_4k_ref_work_more }
+				rbg_ssm_4k_ref_index_address = { OP = increase_arm AT = rbg_ssm_4k_ref_work_more }
+			}
+			else_if = {
+				limit = { is_variable_set = rbg_ssm_4k_ref_work_insert }
+				rbg_ssm_4k_ref_index_address = { OP = append_arm AT = rbg_ssm_4k_ref_work_insert }
+			}
+		}
+	}
+	else = {
+		if = {
+			limit = { is_variable_set = rbg_ssm_4k_ref_ui_card_$B$_$P$_stop }
+			set_variable = { which = rbg_ssm_4k_ref_ui_defense_error value = rbg_ssm_4k_ref_ui_card_$B$_$P$_stop }
+		}
+		else = { set_variable = { which = rbg_ssm_4k_ref_ui_defense_error value = 6 } }
+	}
+	clear_variable = rbg_ssm_4k_ref_ui_expected
+}
+
+rbg_ssm_4k_ref_replace_arm = {
+	optimize_memory
+	if = {
+		limit = {
+			rbg_ssm_4k_ref_arm_row = { J = $N$ }
+			check_variable = { which = rbg_ssm_4k_ref_d_key$N$ value = rbg_ssm_4k_ref_ui_rebind }
+			check_variable = { which = rbg_ssm_4k_ref_ui_arm_$N$_kind value = rbg_ssm_4k_ref_ui_pick_kind }
+			NOT = { is_variable_set = rbg_ssm_4k_ref_ui_arm_$N$_live }
+		}
+		set_variable = { which = rbg_ssm_4k_ref_d_key$N$ value = rbg_ssm_4k_ref_ui_expected }
+		set_variable = { which = rbg_ssm_4k_ref_ui_replaced value = 1 }
+	}
+}
+
+rbg_ssm_4k_ref_remember_replacement = {
+	optimize_memory
+	set_variable = { which = rbg_ssm_4k_ref_d_replace$N$ value = rbg_ssm_4k_ref_ui_expected }
+}
+
+rbg_ssm_4k_ref_add_arm = {
+	optimize_memory
+	if = {
+		limit = { is_variable_set = rbg_ssm_4k_ref_ui_position$N$ }
+		set_variable = { which = rbg_ssm_4k_ref_work_more value = rbg_ssm_4k_ref_ui_position$N$ }
+	}
+	else_if = {
+		limit = { check_variable = { which = rbg_ssm_4k_ref_d_arms value < 30 } }
+		change_variable = { which = rbg_ssm_4k_ref_d_arms value = 1 }
+		set_variable = { which = rbg_ssm_4k_ref_work_insert value = rbg_ssm_4k_ref_d_arms }
+	}
+}
+
+rbg_ssm_4k_ref_append_arm = {
+	optimize_memory
+	set_variable = { which = rbg_ssm_4k_ref_d_key$N$ value = rbg_ssm_4k_ref_ui_expected }
+	set_variable = { which = rbg_ssm_4k_ref_d_goal$N$ value = 1 }
+}
+
+rbg_ssm_4k_ref_increase_arm = {
+	optimize_memory
+	if = {
+		limit = { is_variable_set = rbg_ssm_4k_ref_ui_arm_$N$_live }
+		change_variable = { which = rbg_ssm_4k_ref_d_goal$N$ value = 1 }
+	}
+}
+
+rbg_ssm_4k_ref_begin_rebind = {
+	optimize_memory
+	if = {
+		limit = {
+			rbg_ssm_4k_ref_arm_row = { J = $J$ }
+			NOT = { is_variable_set = rbg_ssm_4k_ref_ui_arm_$J$_live }
+			is_variable_set = rbg_ssm_4k_ref_ui_arm_$J$_uses
+			check_variable = { which = rbg_ssm_4k_ref_ui_arm_$J$_busy value = 0 }
+		}
+		set_variable = { which = rbg_ssm_4k_ref_ui_rebind value = rbg_ssm_4k_ref_d_key$J$ }
+		set_variable = { which = rbg_ssm_4k_ref_ui_pick_row value = $J$ }
+		set_variable = { which = rbg_ssm_4k_ref_ui_pick_kind value = rbg_ssm_4k_ref_ui_arm_$J$_kind }
+	}
+}
+
+rbg_ssm_4k_ref_reduce_arm = {
+	optimize_memory
+	if = {
+		limit = { check_variable = { which = rbg_ssm_4k_ref_d_goal$J$ value = 1 } }
+		set_variable = { which = rbg_ssm_4k_ref_work_delete value = $J$ }
+	}
+	else = { change_variable = { which = rbg_ssm_4k_ref_d_goal$J$ value = -1 } }
+}
+
+rbg_ssm_4k_ref_shift_arm = {
+	optimize_memory
+	if = {
+		limit = {
+			check_variable = { which = rbg_ssm_4k_ref_work_delete value <= $J$ }
+			check_variable = { which = rbg_ssm_4k_ref_d_arms value >= $NEXT$ }
+			is_variable_set = rbg_ssm_4k_ref_d_key$NEXT$
+			is_variable_set = rbg_ssm_4k_ref_d_goal$NEXT$
+		}
+		set_variable = { which = rbg_ssm_4k_ref_d_key$J$ value = rbg_ssm_4k_ref_d_key$NEXT$ }
+		set_variable = { which = rbg_ssm_4k_ref_d_goal$J$ value = rbg_ssm_4k_ref_d_goal$NEXT$ }
+	}
+}
+
+rbg_ssm_4k_ref_drop_arm = {
+	optimize_memory
+	clear_variable = rbg_ssm_4k_ref_d_key$N$
+	clear_variable = rbg_ssm_4k_ref_d_goal$N$
+	change_variable = { which = rbg_ssm_4k_ref_d_arms value = -1 }
+	clear_variable = rbg_ssm_4k_ref_work_delete
+}

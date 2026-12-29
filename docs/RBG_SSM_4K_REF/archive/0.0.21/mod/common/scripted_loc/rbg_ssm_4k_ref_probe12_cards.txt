@@ -1,0 +1,36 @@
+# Bound to the country that owns the open draft.
+defined_text = {
+	name = rbg_ssm_4k_ref_probe12_describe_groups
+	random = no
+	text = {
+		trigger = { check_variable = { which = rbg_ssm_4k_ref_probe12_d_gear1 value = 4 } }
+		localization_key = rbg_ssm_4k_ref_probe12_reversed
+	}
+	text = {
+		trigger = { check_variable = { which = rbg_ssm_4k_ref_probe12_d_gear2 value = 4 } }
+		localization_key = rbg_ssm_4k_ref_probe12_both
+	}
+	text = {
+		trigger = { check_variable = { which = rbg_ssm_4k_ref_probe12_d_gear1 value = 1 } }
+		localization_key = rbg_ssm_4k_ref_probe12_yards
+	}
+	text = { localization_key = rbg_ssm_4k_ref_probe12_empty }
+}
+
+defined_text = {
+	name = rbg_ssm_4k_ref_probe12_describe_status
+	random = no
+	text = {
+		trigger = { check_variable = { which = rbg_ssm_4k_ref_probe12_d_msg value = 3 } }
+		localization_key = rbg_ssm_4k_ref_probe12_invalid
+	}
+	text = {
+		trigger = { check_variable = { which = rbg_ssm_4k_ref_probe12_d_msg value = 2 } }
+		localization_key = rbg_ssm_4k_ref_probe12_rejected
+	}
+	text = {
+		trigger = { check_variable = { which = rbg_ssm_4k_ref_probe12_d_msg value = 1 } }
+		localization_key = rbg_ssm_4k_ref_probe12_saved
+	}
+	text = { localization_key = rbg_ssm_4k_ref_probe12_hint }
+}

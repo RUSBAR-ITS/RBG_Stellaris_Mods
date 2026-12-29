@@ -1,0 +1,68 @@
+# These selectors only read country state. Names resolve in the event itself.
+defined_text = {
+	name = rbg_ssm_4k_ref_probe12_nm_kind_text_a
+	random = no
+	text = {
+		trigger = { check_variable = { which = rbg_ssm_4k_ref_probe12_nm_kind_a value = 2 } }
+		localization_key = ion_cannon
+	}
+	text = { localization_key = military_station_small }
+}
+
+defined_text = {
+	name = rbg_ssm_4k_ref_probe12_nm_kind_text_b
+	random = no
+	text = {
+		trigger = { check_variable = { which = rbg_ssm_4k_ref_probe12_nm_kind_b value = 2 } }
+		localization_key = ion_cannon
+	}
+	text = { localization_key = military_station_small }
+}
+
+defined_text = {
+	name = rbg_ssm_4k_ref_probe12_nm_kind_text_old
+	random = no
+	text = {
+		trigger = { check_variable = { which = rbg_ssm_4k_ref_probe12_old_kind value = 2 } }
+		localization_key = ion_cannon
+	}
+	text = { localization_key = military_station_small }
+}
+
+defined_text = {
+	name = rbg_ssm_4k_ref_probe12_nm_instruction
+	random = no
+	text = {
+		trigger = { check_variable = { which = rbg_ssm_4k_ref_probe12_nm_total value < 2 } }
+		localization_key = rbg_ssm_4k_ref_probe12_nm_shortage
+	}
+	text = { localization_key = rbg_ssm_4k_ref_probe12_nm_hint }
+}
+
+defined_text = {
+	name = rbg_ssm_4k_ref_probe12_nm_revision
+	random = no
+	text = {
+		trigger = { NOT = { exists = event_target:rbg_ssm_4k_ref_probe12_nm_row_old@this } }
+		localization_key = rbg_ssm_4k_ref_probe12_nm_missing
+	}
+	text = {
+		trigger = { is_variable_set = rbg_ssm_4k_ref_probe12_nm_current }
+		localization_key = rbg_ssm_4k_ref_probe12_nm_unchanged
+	}
+	text = { localization_key = rbg_ssm_4k_ref_probe12_nm_obsolete }
+}
+
+defined_text = {
+	name = rbg_ssm_4k_ref_probe12_nm_reason_b
+	random = no
+	text = {
+		trigger = { is_variable_set = rbg_ssm_4k_ref_probe12_nm_sim }
+		localization_key = rbg_ssm_4k_ref_probe12_nm_simulated
+	}
+	text = {
+		trigger = { NOT = { exists = event_target:rbg_ssm_4k_ref_probe12_nm_row_b@this } }
+		localization_key = rbg_ssm_4k_ref_probe12_nm_missing
+	}
+	text = { localization_key = rbg_ssm_4k_ref_probe12_nm_unavailable }
+}

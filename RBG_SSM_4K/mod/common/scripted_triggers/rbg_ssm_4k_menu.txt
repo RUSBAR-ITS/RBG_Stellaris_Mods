@@ -1,0 +1,134 @@
+# The menu reads the country record even when the editor is closed.
+rbg_ssm_4k_menu_base = {
+	optimize_memory
+	is_orbital_ring = no
+	is_space_citadel = no
+	is_normal_starbase = yes
+}
+
+rbg_ssm_4k_menu_ring = {
+	optimize_memory
+	is_orbital_ring = yes
+}
+
+rbg_ssm_4k_menu_deep = {
+	optimize_memory
+	is_orbital_ring = no
+	is_space_citadel = yes
+}
+
+rbg_ssm_4k_menu_visible = {
+	optimize_memory
+	rbg_ssm_4k_station = yes
+	$FAMILY$ = yes
+	owner = {
+		is_variable_set = rbg_ssm_4k_s$N$_show
+		check_variable = { which = rbg_ssm_4k_s$N$_show value = 1 }
+		count_owned_design = {
+			count = 1
+			limit = { is_ship_size = rbg_ssm_4k_template_$ID$ }
+		}
+	}
+}
+
+rbg_ssm_4k_menu_bound = {
+	optimize_memory
+	is_variable_set = rbg_ssm_4k_q$N$_rev
+	is_variable_set = rbg_ssm_4k_q$N$_reason
+	is_variable_set = rbg_ssm_4k_q$N$_ok
+	owner = { is_variable_set = rbg_ssm_4k_s$N$_rev }
+	check_variable = { which = rbg_ssm_4k_q$N$_rev value = owner.rbg_ssm_4k_s$N$_rev }
+}
+
+rbg_ssm_4k_menu_empty = {
+	optimize_memory
+	owner = {
+		is_variable_set = rbg_ssm_4k_s$N$_n
+		check_variable = { which = rbg_ssm_4k_s$N$_n value = 0 }
+		if = {
+			limit = { is_variable_set = rbg_ssm_4k_s$N$_arms }
+			check_variable = { which = rbg_ssm_4k_s$N$_arms value = 0 }
+		}
+	}
+}
+
+# Each branch supplies a single actionable tooltip to the native defense list.
+rbg_ssm_4k_menu_preview = {
+	optimize_memory
+	if = {
+		limit = { NOT = { rbg_ssm_4k_station = yes } }
+		custom_tooltip = { fail_text = rbg_ssm_4k_menu_refresh success_text = none always = no }
+	}
+	else_if = {
+		limit = { has_starbase_size = starbase_outpost }
+		custom_tooltip = { fail_text = rbg_ssm_4k_status_outpost success_text = none always = no }
+	}
+	else_if = {
+		limit = { rbg_ssm_4k_menu_empty = { N = $N$ } }
+		custom_tooltip = { fail_text = rbg_ssm_4k_status_empty success_text = none always = no }
+	}
+	else_if = {
+		limit = { NOT = { rbg_ssm_4k_menu_bound = { N = $N$ } } }
+		custom_tooltip = { fail_text = rbg_ssm_4k_menu_refresh success_text = none always = no }
+	}
+	else_if = {
+		limit = { check_variable = { which = rbg_ssm_4k_q$N$_ok value = 0 } }
+		rbg_ssm_4k_menu_problem = { N = $N$ }
+	}
+	else_if = {
+		limit = {
+			exists = event_target:rbg_ssm_4k_payer_$N$@this
+			is_owned_by = event_target:rbg_ssm_4k_payer_$N$@this
+			is_variable_set = rbg_ssm_4k_q$N$_class
+			check_variable_arithmetic = { which = value:rbg_ssm_4k_menu_class value = rbg_ssm_4k_q$N$_class }
+			$CURRENT$ = yes
+		}
+		custom_tooltip = {
+			fail_text = rbg_ssm_4k_menu_refresh
+			success_text = rbg_ssm_4k_menu_summary_$N$
+			rbg_ssm_4k_same_amounts = { N = $N$ ID = $ID$ }
+			owner = {
+				has_country_flag = rbg_ssm_4k_reserve_issued
+				resource_stockpile_compare = { resource = rbg_ssm_4k_reserve_$N$ value >= 1 }
+			}
+		}
+		custom_tooltip = { fail_text = rbg_ssm_4k_order_full success_text = none rbg_ssm_4k_order_room = { N = $N$ } }
+		rbg_ssm_4k_order_stock = { N = $N$ }
+		if = {
+			limit = { OR = { rbg_ssm_4k_order_gap = { N = $N$ KIND = module } rbg_ssm_4k_order_gap = { N = $N$ KIND = building } } }
+			custom_tooltip = { fail_text = none success_text = rbg_ssm_4k_order_gaps always = yes }
+		}
+	}
+	else = {
+		custom_tooltip = { fail_text = rbg_ssm_4k_menu_refresh success_text = none always = no }
+	}
+}
+
+rbg_ssm_4k_menu_problem = {
+	optimize_memory
+	if = {
+		limit = { check_variable = { which = rbg_ssm_4k_q$N$_reason value = 3 } }
+		custom_tooltip = { fail_text = rbg_ssm_4k_status_damaged success_text = none always = no }
+	}
+	else_if = {
+		limit = { check_variable = { which = rbg_ssm_4k_q$N$_reason value = 8 } }
+		custom_tooltip = { fail_text = rbg_ssm_4k_arm_reason8 success_text = none always = no }
+	}
+	else_if = {
+		limit = { check_variable = { which = rbg_ssm_4k_q$N$_reason value = 9 } }
+		custom_tooltip = { fail_text = rbg_ssm_4k_arm_reason9 success_text = none always = no }
+	}
+	else_if = {
+		limit = { check_variable = { which = rbg_ssm_4k_q$N$_reason value = 11 } }
+		custom_tooltip = { fail_text = rbg_ssm_4k_status_capacity success_text = none always = no }
+	}
+	else_if = {
+		limit = { check_variable = { which = rbg_ssm_4k_q$N$_reason value = 14 } }
+		custom_tooltip = { fail_text = rbg_ssm_4k_status_speed success_text = none always = no }
+	}
+	else_if = {
+		limit = { check_variable = { which = rbg_ssm_4k_q$N$_reason value = 19 } }
+		custom_tooltip = { fail_text = rbg_ssm_4k_status_done success_text = none always = no }
+	}
+	else = { custom_tooltip = { fail_text = rbg_ssm_4k_status_requirements success_text = none always = no } }
+}

@@ -73,6 +73,19 @@ def bind(e, key, var, items):
     return keys
 
 
+def row_limits(e, items):
+    """Filtering preserves category order. Draft rows can be reordered freely."""
+    positions, lengths = {}, {}
+    groups = e.catalogs_by_type.values() if e.stations else (items,)
+    for group in groups:
+        counts = {"module": 0, "building": 0}
+        for d in sorted(group, key=lambda item: item.code):
+            counts[d.kind] += 1
+            positions[d.code] = max(positions.get(d.code, 0), counts[d.kind])
+            lengths[d.code] = max(lengths.get(d.code, 0), len(group))
+    return positions, lengths
+
+
 def catalogs(e, items):
     import defense
     # Deep space citadels use the same two columns with an empty module catalogue.
@@ -88,7 +101,7 @@ def catalogs(e, items):
             for j in range(1, count+1):
                 field = f"d_{k}_id{j}"
                 row = f"catalog_{k}_{j}"
-                label = bind(e, row, field, choices[j-1:])
+                label = bind(e, row, field, [d for d in choices if e.catalog_limit[d.code] >= j])
                 show = EDIT+" "+check(f"d_{k}_count", ">=", j)
                 y = (j-1)*ROW
                 e.label(row+"_sprite", 4, y+1, ICON, ICON, label["icon"], show, transparent=True)
@@ -125,8 +138,8 @@ def composition(e, items):
             y = (j-1)*ROW
             visible = EDIT+" "+check("d_n", ">=", j)
             repeated = visible+" "+check(f"d_repeat{j}", "=", 1)
-            code = f"rbg_ssm_d_r{j}"
-            names = bind(e, f"row{j}", f"d_r{j}", items)
+            code = "rbg_ssm_d_r$ROW$"
+            names = bind(e, f"row{j}", f"d_r{j}", [d for d in items if e.row_limit[d.code] >= j])
             e.label(key+"strip", 0, y, 752, ROW-1, "", visible, gfx=TILE, transparent=True)
             # Collect the label columns separately without reordering script definitions.
             start = len(e.gui)
@@ -143,19 +156,19 @@ def composition(e, items):
             labels.extend(e.gui[start:])
             del e.gui[start:]
             e.button(key+"minus", 500, y+15, 34, 34, P+"minus",
-                     assign("d_code", code)+" rbg_ssm_decrement = yes", repeated, tip=P+"remove_last")
+                     assign("d_code", code)+" rbg_ssm_decrement = yes", repeated, tip=P+"remove_last", row=j)
             e.label(key+"count", 537, y+15, 49, 34, e.dynamic(key+"total", "§G"+ref(f"d_total{j}")+"§!"),
                     repeated, transparent=True)
             e.button(key+"plus", 589, y+15, 34, 34, P+"plus",
                      assign("d_code", code)+" rbg_ssm_append = yes", repeated,
-                     P+"room = yes "+check(f"d_available{j}", "=", 1), guard=add_guard(f"d_r{j}"))
+                     P+"room = yes "+check(f"d_available{j}", "=", 1), guard=add_guard("d_r$ROW$"), row=j)
             for name, delta, x, bound in (("up", -1, 640, "always = no" if j == 1 else "always = yes"),
                                           ("down", 1, 673, check("d_n", ">", j))):
                 e.button(key+name, x, y+18, 28, 28, action=" ".join([
-                    assign("d_pick", j), assign("d_delta", delta), "rbg_ssm_move = yes"]),
-                         show=visible, allow=bound, gfx="GFX_button_"+name, scale=1)
-            e.button(key+"delete", 711, y+15, 34, 34, P+"cross", assign("d_pick", j)+" rbg_ssm_remove = yes",
-                     visible, tip="REMOVE")
+                    assign("d_pick", "$ROW$"), assign("d_delta", "$DELTA$"), "rbg_ssm_move = yes"]),
+                         show=visible, allow=bound, gfx="GFX_button_"+name, scale=1, row=j, delta=delta)
+            e.button(key+"delete", 711, y+15, 34, 34, P+"cross", assign("d_pick", "$ROW$")+" rbg_ssm_remove = yes",
+                     visible, tip="REMOVE", row=j)
         # Only the outer list clips and scrolls. The label window must never add
         # more than one viewport of height when the composition is short.
         columns = "\n".join(labels).replace("\n", "\n\t")
@@ -198,6 +211,8 @@ def preview(e, items):
                                for reason, state in RING_STATES.items())
             detail, hints = [], []
             for d in items:
+                if j > e.row_limit[d.code]:
+                    continue
                 if d.empire_unique or d.name in SKIPS or d.name.startswith("voidlure_"):
                     reason = "empire" if d.empire_unique else SKIPS.get(d.name, "habitat")
                     if d.empire_unique:

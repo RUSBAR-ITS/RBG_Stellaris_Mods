@@ -1,4 +1,4 @@
-"""Trial ledger for two independent single-player template queues."""
+"""Track outstanding orders independently for each empire template."""
 from shutil import copyfile
 
 from records import assign, branch, check
@@ -14,6 +14,19 @@ PAYER = "event_target:"+PREFIX+"payer_"
 
 def full(n):
     return f"resource_stockpile_compare = {{ resource = {RESOURCE}{n} value >= {LIMIT} }}"
+
+
+def expand_labels(text):
+    """Reuse the translated reserve label and the existing template name keys."""
+    from families import slots
+    label, = (line for line in text.splitlines() if line.startswith(" "+RESOURCE+"1:"))
+    lines = [text.rstrip()]
+    for n in slots(0):
+        if n not in SLOTS:
+            lines.append(label.replace(RESOURCE+"1:", RESOURCE+str(n)+":")
+                         .replace("template_01$", f"template_{n:02}$"))
+            lines.append(f' {RESOURCE}{n}_desc: "${RESOURCE}1_desc$"')
+    return "\n".join(lines)
 
 
 def audit(n):
@@ -54,27 +67,31 @@ def icons(out, write, slots):
 
 def generate(out, write, stations=False):
     import families
-    slots = families.RESERVED if stations else SLOTS
+    slots = families.IDS if stations else SLOTS
     icons(out, write, slots)
-    resources, issue, guards, log = [], [], [], []
+    resources, guards, log = [], [], []
+    # Keep the three original grants separate from the new template numbers.
+    grants = {kind: [] for kind in families.KINDS}
+    grants["additional"] = []
     for n in slots:
         resources.append(block(RESOURCE+str(n), [
             "category = other", "tradable = no", "tradable_in_market = { always = no }",
             "visibility_prerequisite = { always = no }", "fixed_max_amount = yes", f"max = {LIMIT}"]))
-        issue.append(f"set_resource = {{ resource = {RESOURCE}{n} value = {LIMIT} }}")
+        pool = families.KINDS[families.bank(n)] if families.number(n) in SLOTS else "additional"
+        grants[pool].append(f"set_resource = {{ resource = {RESOURCE}{n} value = {LIMIT} }}")
         current = check("slot", "=", families.number(n))
         if stations:
             current = families.active(families.bank(n))+" "+current
         guards.append(block("OR", [("NAND" if stations else "NOT")+" = { "+current+" }", full(n)]))
         log.extend(audit(n))
+    issue = grants.pop("starbase")
     if stations:
-        # Existing base reserves may be held by a paid queue. Issue each additional pair once.
+        # Never top up a pool with a paid order. Each allocation has its own issuance flag.
         extra = []
-        for i in (1, 2):
-            flag = ACCOUNT+"_"+families.KINDS[i]
+        for suffix, allocation in grants.items():
+            flag = ACCOUNT+"_"+suffix
             extra.append(block("if", [block("limit", ["NOT = { has_country_flag = "+flag+" }"]),
-                                      *issue[2*i:2*i+2], "set_country_flag = "+flag]))
-        issue = issue[:2]
+                                      *allocation, "set_country_flag = "+flag]))
         log = extra+log
     issue.append("set_country_flag = "+ACCOUNT)
     init = define("reserve_init", [

@@ -1,0 +1,51 @@
+# Country scope. Each slot has an independent event-local reference.
+rbg_ssm_4k_ref_name_capture = {
+	create_fleet = {
+		effect = {
+			save_event_target_as = rbg_ssm_4k_ref_name_fleet_$SLOT$
+			if = {
+				limit = { rbg_ssm_4k_ref_name_empty = yes }
+				set_fleet_flag = rbg_ssm_4k_ref_name_created_$SLOT$
+				log = "RBG_SSM_4K_REF name created=1 empty=1"
+				set_name = event_target:rbg_ssm_4k_ref_name_player
+				log = "RBG_SSM_4K_REF name control=<\\[This.GetName]>"
+				set_name = event_target:rbg_ssm_4k_ref_name_design_$SLOT$
+				log = "RBG_SSM_4K_REF name live=<\\[This.GetName]> persistent=<\\[This.GetNamePersistent]>"
+				event_target:rbg_ssm_4k_ref_name_player = {
+					save_event_target_as = rbg_ssm_4k_ref_name_captured_$SLOT$
+				}
+			}
+			else = { log = "RBG_SSM_4K_REF name created=1 stop=unexpected_fleet" }
+		}
+	}
+
+	# Cleanup is independent of whether the copied names were readable.
+	if = {
+		limit = { NOT = { exists = event_target:rbg_ssm_4k_ref_name_fleet_$SLOT$ } }
+		if = {
+			limit = { exists = event_target:rbg_ssm_4k_ref_name_captured_$SLOT$ }
+			log = "RBG_SSM_4K_REF name delete=already_gone exists=0"
+		}
+		else = { log = "RBG_SSM_4K_REF name stop=no_capture exists=0" }
+	}
+	else_if = {
+		limit = {
+			event_target:rbg_ssm_4k_ref_name_fleet_$SLOT$ = {
+				rbg_ssm_4k_ref_name_empty = yes
+				has_fleet_flag = rbg_ssm_4k_ref_name_created_$SLOT$
+			}
+		}
+		delete_fleet = {
+			target = event_target:rbg_ssm_4k_ref_name_fleet_$SLOT$
+			kill_leader = no
+			destroy_template = no
+		}
+		if = {
+			limit = { exists = event_target:rbg_ssm_4k_ref_name_fleet_$SLOT$ }
+			# Record the verified request on the country. Only localization reads the fleet now.
+			save_event_target_as = rbg_ssm_4k_ref_name_pending_$SLOT$
+		}
+		else = { log = "RBG_SSM_4K_REF name delete=requested exists=0" }
+	}
+	else = { log = "RBG_SSM_4K_REF name exists=1 stop=unsafe_target" }
+}

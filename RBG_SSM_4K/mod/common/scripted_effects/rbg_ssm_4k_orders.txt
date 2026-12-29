@@ -1,63 +1,127 @@
-# Country scope. Grant only missing hulls.
-rbg_ssm_4k_grant = {
-	optimize_memory
-	if = {
-		limit = { NOT = { any_owned_design = { is_ship_size = $HULL$ } } }
-		# Initialize the global preset before requesting its country copy in an existing game.
-		add_global_ship_design = $DESIGN$
-		create_ship_design = { design = $DESIGN$ }
-		if = {
-			limit = {
-				exists = last_created_design
-				last_created_design = { is_ship_size = $HULL$ }
-			}
-			last_created_design = { set_auto_upgrade_components = no }
-			add_ship_design = last_created_design
-		}
-		else = { log = "RBG_SSM_4K: $LABEL$ creation failed or wrong hull" }
-	}
-	if = {
-		limit = { NOT = { any_owned_design = { is_ship_size = $HULL$ } } }
-		log = "RBG_SSM_4K: $LABEL$ missing from owner"
-	}
-	else_if = {
-		limit = { NOT = { count_owned_design = { count = 1 limit = { is_ship_size = $HULL$ } } } }
-		log = "RBG_SSM_4K: $LABEL$ duplicate designs"
-	}
-}
-
-# Ship scope, called only from the completion event. Never delete the station fleet.
-rbg_ssm_4k_finish_order = {
+# Ship scope. Only the station-specific payer can receive the reservation.
+rbg_ssm_4k_finish = {
 	optimize_memory
 	set_ship_flag = rbg_ssm_4k_processed
 	if = {
-		limit = {
-			exists = owner
-			exists = fleet.starbase
-			fleet.starbase = { is_owned_by = root.owner }
+		limit = { exists = fleet.starbase }
+		fleet.starbase = {
+			clear_variables = rbg_ssm_4k_job_
+			if = {
+				limit = { exists = event_target:rbg_ssm_4k_payer_$N$@this }
+				if = {
+					limit = {
+						exists = root.owner
+						rbg_ssm_4k_station = yes
+						$FAMILY$ = yes
+						is_owned_by = root.owner
+						is_owned_by = event_target:rbg_ssm_4k_payer_$N$@this
+						event_target:rbg_ssm_4k_payer_$N$@this = {
+							has_country_flag = rbg_ssm_4k_reserve_issued
+							NOT = { resource_stockpile_compare = { resource = rbg_ssm_4k_reserve_$N$ value >= 1000000 } }
+						}
+					}
+					rbg_ssm_4k_install = { N = $N$ MAX = $MAX$ GEAR = $GEAR$ }
+				}
+				else = {
+					log = "RBG_SSM_4K order rejected, station or payer mismatch"
+					event_target:rbg_ssm_4k_payer_$N$@this = { rbg_ssm_4k_order_report = { REASON = rbg_ssm_4k_order_station } }
+				}
+				event_target:rbg_ssm_4k_payer_$N$@this = {
+					if = {
+						limit = {
+							has_country_flag = rbg_ssm_4k_reserve_issued
+							NOT = { resource_stockpile_compare = { resource = rbg_ssm_4k_reserve_$N$ value >= 1000000 } }
+						}
+						add_resource = { rbg_ssm_4k_reserve_$N$ = 1 }
+					}
+				}
+			}
+			else = {
+				log = "RBG_SSM_4K order rejected, missing bound payer, reserve not credited"
+				if = {
+					limit = { exists = root.owner }
+					root.owner = { rbg_ssm_4k_order_report = { REASON = rbg_ssm_4k_order_station } }
+				}
+			}
+			clear_variables = rbg_ssm_4k_job_
 		}
-		fleet.starbase = { rbg_ssm_4k_install = { SLOT = $SLOT$ } }
 	}
 	else = {
-		log = "RBG_SSM_4K: record $SLOT$ rejected, missing base or owner mismatch"
+		log = "RBG_SSM_4K order rejected, missing station, reserve not credited"
 		if = {
-			limit = { exists = owner exists = root.solar_system }
-			rbg_ssm_4k_report = { REASON = station }
+			limit = { exists = owner }
+			owner = { rbg_ssm_4k_order_report = { REASON = rbg_ssm_4k_order_station } }
 		}
 	}
 	delete_ship = { target = root kill_leader = no }
 }
 
-# The completed ship still exists here. Target its system so the message survives cleanup.
-rbg_ssm_4k_report = {
+rbg_ssm_4k_order_report = {
 	optimize_memory
-	owner = {
+	if = {
+		limit = { exists = root.solar_system }
 		create_message = {
 			type = FLEET_BUILD_ORDER_CANCELED_MESSAGE_TYPE
-			localization = rbg_ssm_4k_report_$REASON$
+			localization = $REASON$
 			days = 30
 			target = root.solar_system
-			variable = { type = name localization = rbg_ssm_4k_system scope = root.solar_system }
+			variable = { type = name localization = rbg_ssm_4k_order_system scope = root.solar_system }
 		}
+	}
+}
+
+# Starbase scope. Validate the frozen plan without re-pricing paid units.
+rbg_ssm_4k_install = {
+	optimize_memory
+	if = {
+		limit = { is_variable_set = rbg_ssm_4k_q$N$_due45 }
+		set_variable = { which = rbg_ssm_4k_job_paid45 value = rbg_ssm_4k_q$N$_due45 }
+	}
+	if = {
+		limit = {
+			rbg_ssm_4k_menu_bound = { N = $N$ }
+			owner = { rbg_ssm_4k_saved_header = { N = $N$ MAX = $MAX$ } }
+			rbg_ssm_4k_same_hull = { N = $N$ }
+			$GEAR$ = yes
+			rbg_ssm_4k_same_saved_plan = { N = $N$ }
+		}
+		set_variable = { which = rbg_ssm_4k_job_failed value = 0 }
+		rbg_ssm_4k_collect_job = { N = $N$ }
+		if = {
+			limit = {
+				check_variable = { which = rbg_ssm_4k_job_failed value = 0 }
+				check_variable = { which = rbg_ssm_4k_job_count value = owner.rbg_ssm_4k_s$N$_n }
+			}
+			rbg_ssm_4k_apply_gear = yes
+			rbg_ssm_4k_deliver_defense = { N = $N$ }
+			rbg_ssm_4k_check_gear = yes
+			if = {
+				limit = { check_variable = { which = rbg_ssm_4k_job_failed value = 1 } }
+				owner = { rbg_ssm_4k_order_report = { REASON = rbg_ssm_4k_order_partial } }
+			}
+			else_if = {
+				limit = { is_variable_set = rbg_ssm_4k_job_skipped }
+				owner = { rbg_ssm_4k_order_report = { REASON = rbg_ssm_4k_order_unique } }
+			}
+			else = {
+				owner = {
+					create_message = {
+						type = rbg_ssm_4k_completed
+						localization = rbg_ssm_4k_completed_$N$
+						days = 30
+						target = root.solar_system
+						variable = { type = name localization = rbg_ssm_4k_completed_base scope = prev }
+					}
+				}
+			}
+		}
+		else = {
+			log = "RBG_SSM_4K order rejected, invalid equipment positions"
+			owner = { rbg_ssm_4k_order_report = { REASON = rbg_ssm_4k_order_positions } }
+		}
+	}
+	else = {
+		log = "RBG_SSM_4K order rejected, stale plan or station"
+		owner = { rbg_ssm_4k_order_report = { REASON = rbg_ssm_4k_order_stale } }
 	}
 }

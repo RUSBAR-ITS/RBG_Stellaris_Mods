@@ -1,0 +1,161 @@
+# Country scope. Keep technology results until the complete station command ends.
+rbg_ssm_4k_ref_clear_index = {
+	optimize_memory
+	clear_variables = rbg_ssm_4k_ref_pass_pos
+	clear_variables = rbg_ssm_4k_ref_pass_qty
+	clear_variable = rbg_ssm_4k_ref_pass_cursor
+	clear_variable = rbg_ssm_4k_ref_pass_count
+	clear_variable = rbg_ssm_4k_ref_pass_code
+	clear_variable = rbg_ssm_4k_ref_pass_total
+	clear_variable = rbg_ssm_4k_ref_pass_n
+	clear_variable = rbg_ssm_4k_ref_pass_error
+}
+
+rbg_ssm_4k_ref_begin_index = {
+	optimize_memory
+	rbg_ssm_4k_ref_clear_index = yes
+	set_variable = { which = rbg_ssm_4k_ref_pass_error value = 0 }
+	set_variable = { which = rbg_ssm_4k_ref_pass_n value = 0 }
+	set_variable = { which = rbg_ssm_4k_ref_pass_total value = 0 }
+	if = {
+		limit = { is_variable_set = rbg_ssm_4k_ref_d_n rbg_ssm_4k_ref_length_ok = yes }
+		set_variable = { which = rbg_ssm_4k_ref_pass_n value = rbg_ssm_4k_ref_d_n }
+	}
+	else = { set_variable = { which = rbg_ssm_4k_ref_pass_error value = 3 } }
+}
+
+rbg_ssm_4k_ref_index_row = {
+	optimize_memory
+	if = {
+		limit = { check_variable = { which = rbg_ssm_4k_ref_pass_n value >= $I$ } }
+		if = {
+			limit = {
+				is_variable_set = rbg_ssm_4k_ref_d_gear$I$
+				is_variable_set = rbg_ssm_4k_ref_d_qty$I$
+				check_variable = { which = rbg_ssm_4k_ref_d_gear$I$ value >= 1 }
+				check_variable = { which = rbg_ssm_4k_ref_d_gear$I$ value <= 113 }
+				check_variable_arithmetic = { which = rbg_ssm_4k_ref_d_gear$I$ modulo = 1 value = 0 }
+				check_variable = { which = rbg_ssm_4k_ref_d_qty$I$ value > 0 }
+				check_variable = { which = rbg_ssm_4k_ref_d_qty$I$ value <= 300 }
+				check_variable_arithmetic = { which = rbg_ssm_4k_ref_d_qty$I$ modulo = 1 value = 0 }
+			}
+			set_variable = { which = rbg_ssm_4k_ref_pass_cursor value = $I$ }
+			set_variable = { which = rbg_ssm_4k_ref_pass_code value = rbg_ssm_4k_ref_d_gear$I$ }
+			set_variable = { which = rbg_ssm_4k_ref_pass_count value = rbg_ssm_4k_ref_d_qty$I$ }
+			change_variable = { which = rbg_ssm_4k_ref_pass_total value = rbg_ssm_4k_ref_pass_count }
+			rbg_ssm_4k_ref_index_address = { OP = write_index AT = rbg_ssm_4k_ref_pass_code }
+		}
+		else = { set_variable = { which = rbg_ssm_4k_ref_pass_error value = 3 } }
+	}
+	else_if = {
+		limit = { OR = { is_variable_set = rbg_ssm_4k_ref_d_gear$I$ is_variable_set = rbg_ssm_4k_ref_d_qty$I$ } }
+		set_variable = { which = rbg_ssm_4k_ref_pass_error value = 3 }
+	}
+}
+
+rbg_ssm_4k_ref_write_index = {
+	optimize_memory
+	if = {
+		limit = { is_variable_set = rbg_ssm_4k_ref_pass_pos$N$ }
+		set_variable = { which = rbg_ssm_4k_ref_pass_error value = 3 }
+	}
+	else = {
+		set_variable = { which = rbg_ssm_4k_ref_pass_pos$N$ value = rbg_ssm_4k_ref_pass_cursor }
+		set_variable = { which = rbg_ssm_4k_ref_pass_qty$N$ value = rbg_ssm_4k_ref_pass_count }
+	}
+}
+
+# Check the complete index. Invalid order is repairable and keeps the preview available.
+rbg_ssm_4k_ref_validate_index = {
+	optimize_memory
+	if = {
+		limit = { is_variable_set = rbg_ssm_4k_ref_pass_pos$CODE$ }
+		if = {
+			limit = {
+				NOT = { rbg_ssm_4k_ref_target_$KIND$ = { REC = pass CODE = $CODE$ } }
+			}
+			set_variable = { which = rbg_ssm_4k_ref_pass_error value = 3 }
+		}
+		else_if = {
+			limit = {
+				check_variable = { which = rbg_ssm_4k_ref_pass_error value = 0 }
+				NOT = {
+					AND = {
+						exists = event_target:rbg_ssm_4k_ref_focus
+						event_target:rbg_ssm_4k_ref_focus = {
+							exists = owner
+							is_owned_by = event_target:rbg_ssm_4k_ref_player
+							$OPEN$ = yes
+						}
+					}
+				}
+			}
+			set_variable = { which = rbg_ssm_4k_ref_pass_error value = 21 }
+		}
+		else_if = {
+			limit = {
+				check_variable = { which = rbg_ssm_4k_ref_pass_error value = 0 }
+				event_target:rbg_ssm_4k_ref_focus = { NOT = { $GEAR$ = { REC = pass } } }
+			}
+			set_variable = { which = rbg_ssm_4k_ref_pass_error value = 4 }
+		}
+	}
+}
+
+# Read stored rows even if the station no longer offers the component.
+rbg_ssm_4k_ref_begin_load = {
+	optimize_memory
+	rbg_ssm_4k_ref_clear_index = yes
+	clear_variables = rbg_ssm_4k_ref_d_gear
+	clear_variables = rbg_ssm_4k_ref_d_qty
+	set_variable = { which = rbg_ssm_4k_ref_pass_error value = 0 }
+	set_variable = { which = rbg_ssm_4k_ref_pass_total value = 0 }
+	set_variable = { which = rbg_ssm_4k_ref_d_n value = 0 }
+	if = {
+		limit = { is_variable_set = rbg_ssm_4k_ref_$REC$_n }
+		set_variable = { which = rbg_ssm_4k_ref_d_n value = rbg_ssm_4k_ref_$REC$_n }
+	}
+	if = {
+		limit = { rbg_ssm_4k_ref_length_ok = no }
+		set_variable = { which = rbg_ssm_4k_ref_pass_error value = 3 }
+	}
+}
+
+rbg_ssm_4k_ref_load_pair = {
+	optimize_memory
+	if = {
+		limit = {
+			OR = { is_variable_set = rbg_ssm_4k_ref_$REC$_pos$CODE$ is_variable_set = rbg_ssm_4k_ref_$REC$_qty$CODE$ }
+		}
+		if = {
+			limit = {
+				is_variable_set = rbg_ssm_4k_ref_$REC$_pos$CODE$
+				is_variable_set = rbg_ssm_4k_ref_$REC$_qty$CODE$
+				check_variable = { which = rbg_ssm_4k_ref_$REC$_pos$CODE$ value > 0 }
+				check_variable = { which = rbg_ssm_4k_ref_$REC$_pos$CODE$ value <= rbg_ssm_4k_ref_d_n }
+				check_variable_arithmetic = { which = rbg_ssm_4k_ref_$REC$_pos$CODE$ modulo = 1 value = 0 }
+				check_variable_arithmetic = { which = rbg_ssm_4k_ref_$REC$_qty$CODE$ modulo = 1 value = 0 }
+				check_variable = { which = rbg_ssm_4k_ref_$REC$_qty$CODE$ value > 0 }
+				rbg_ssm_4k_ref_target_$KIND$ = { REC = $REC$ CODE = $CODE$ }
+			}
+			set_variable = { which = rbg_ssm_4k_ref_pass_cursor value = rbg_ssm_4k_ref_$REC$_pos$CODE$ }
+			set_variable = { which = rbg_ssm_4k_ref_pass_code value = $CODE$ }
+			set_variable = { which = rbg_ssm_4k_ref_pass_count value = rbg_ssm_4k_ref_$REC$_qty$CODE$ }
+			rbg_ssm_4k_ref_index_address = { OP = restore AT = rbg_ssm_4k_ref_pass_cursor }
+		}
+		else = { set_variable = { which = rbg_ssm_4k_ref_pass_error value = 3 } }
+	}
+}
+
+rbg_ssm_4k_ref_restore = {
+	optimize_memory
+	if = {
+		limit = { is_variable_set = rbg_ssm_4k_ref_d_gear$N$ }
+		set_variable = { which = rbg_ssm_4k_ref_pass_error value = 3 }
+	}
+	else = {
+		set_variable = { which = rbg_ssm_4k_ref_d_gear$N$ value = rbg_ssm_4k_ref_pass_code }
+		set_variable = { which = rbg_ssm_4k_ref_d_qty$N$ value = rbg_ssm_4k_ref_pass_count }
+		change_variable = { which = rbg_ssm_4k_ref_pass_total value = 1 }
+	}
+}

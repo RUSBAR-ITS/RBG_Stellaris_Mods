@@ -20,11 +20,13 @@ syntax = load_syntax(*(PARSER / "stellaris_parser/config" / (key + ".json")
 PROFILE = json.loads((HERE / "profile.json").read_text(encoding="utf-8"))
 GAME = Path(PROFILE["game"])
 ESS_4K = PROFILE["ess_4k"]
+STATIONS_VERSION = "0.4.0"
 
 
 def trial_path(reserve=True, soviet=True, stations=False):
     suffix = ("" if reserve else "_plain") + ("" if soviet else "_vanilla")
-    return WORK_4K / (("stations_036" if stations else "refinement_030") + suffix) / "mod"
+    name = "stations_" + STATIONS_VERSION.replace(".", "") if stations else "refinement_030"
+    return WORK_4K / (name + suffix) / "mod"
 
 
 def source(path, keys=None, *, root=GAME, work=WORK):

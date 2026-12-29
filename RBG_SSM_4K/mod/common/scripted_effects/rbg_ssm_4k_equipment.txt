@@ -1,0 +1,138 @@
+# Starbase scope. The caller checks paid-order protection before starting a quote.
+# For preview use the temporary station prefix v, then copy only its output to the owner.
+rbg_ssm_4k_preview_row = {
+	optimize_memory
+	if = {
+		limit = { prev = { is_variable_set = rbg_ssm_4k_v_due$CODE$ } }
+		set_variable = { which = rbg_ssm_4k_v_due$CODE$ value = prev.rbg_ssm_4k_v_due$CODE$ }
+		set_variable = { which = rbg_ssm_4k_v_have$CODE$ value = prev.rbg_ssm_4k_v_have$CODE$ }
+		set_variable = { which = rbg_ssm_4k_v_why$CODE$ value = prev.rbg_ssm_4k_v_why$CODE$ }
+	}
+}
+
+rbg_ssm_4k_start_equipment = {
+	optimize_memory
+	clear_variables = rbg_ssm_4k_$Z$_
+	set_variable = { which = rbg_ssm_4k_work_rows value = 0 }
+	set_variable = { which = rbg_ssm_4k_work_units value = 0 }
+	set_variable = { which = rbg_ssm_4k_$Z$_ok value = 1 }
+	set_variable = { which = rbg_ssm_4k_$Z$_reason value = 0 }
+	set_variable = { which = rbg_ssm_4k_$Z$_module_days value = 0 }
+	set_variable = { which = rbg_ssm_4k_$Z$_building_days value = 0 }
+	set_variable = { which = rbg_ssm_4k_$Z$_module_units value = 0 }
+	set_variable = { which = rbg_ssm_4k_$Z$_building_units value = 0 }
+	set_variable = { which = rbg_ssm_4k_$Z$_installed_bonus value = 0 }
+}
+
+rbg_ssm_4k_charge = {
+	optimize_memory
+	if = {
+		limit = { $RULE$ = yes }
+		set_variable = { which = rbg_ssm_4k_work_amount value = rbg_ssm_4k_$Z$_due$CODE$ }
+		multiply_variable = { which = rbg_ssm_4k_work_amount value = $AMOUNT$ }
+		change_variable = { which = rbg_ssm_4k_$Z$_$A$_base_$X$ value = rbg_ssm_4k_work_amount }
+		clear_variable = rbg_ssm_4k_work_amount
+	}
+}
+
+# A missing pair is an unused item. An incomplete pair invalidates the whole quote.
+rbg_ssm_4k_quote = {
+	optimize_memory
+	if = {
+		limit = { $CAPACITY_RULE$ = yes }
+		set_variable = { which = rbg_ssm_4k_work_bonus value = value:rbg_ssm_4k_have|KIND|$KIND$|KEY|$KEY$| }
+		multiply_variable = { which = rbg_ssm_4k_work_bonus value = $CAPACITY$ }
+		change_variable = { which = rbg_ssm_4k_$Z$_installed_bonus value = rbg_ssm_4k_work_bonus }
+		clear_variable = rbg_ssm_4k_work_bonus
+	}
+	if = {
+		limit = {
+			owner = {
+				OR = { is_variable_set = rbg_ssm_4k_$REC$_qty$CODE$ is_variable_set = rbg_ssm_4k_$REC$_pos$CODE$ }
+			}
+		}
+		if = {
+			limit = { NOT = { rbg_ssm_4k_valid_pair = { REC = $REC$ CODE = $CODE$ KIND = $KIND$ } } }
+			set_variable = { which = rbg_ssm_4k_$Z$_ok value = 0 }
+			set_variable = { which = rbg_ssm_4k_$Z$_reason value = 3 }
+		}
+		else = {
+			set_variable = { which = rbg_ssm_4k_work_pos value = owner.rbg_ssm_4k_$REC$_pos$CODE$ }
+			change_variable = { which = rbg_ssm_4k_work_units value = owner.rbg_ssm_4k_$REC$_qty$CODE$ }
+			rbg_ssm_4k_count_position = yes
+			set_variable = { which = rbg_ssm_4k_$Z$_have$CODE$ value = value:rbg_ssm_4k_have|KIND|$KIND$|KEY|$KEY$| }
+			set_variable = { which = rbg_ssm_4k_$Z$_due$CODE$ value = owner.rbg_ssm_4k_$REC$_qty$CODE$ }
+			subtract_variable = { which = rbg_ssm_4k_$Z$_due$CODE$ value = rbg_ssm_4k_$Z$_have$CODE$ }
+			set_variable = { which = rbg_ssm_4k_$Z$_why$CODE$ value = 0 }
+			if = {
+				limit = { check_variable = { which = rbg_ssm_4k_$Z$_due$CODE$ value <= 0 } }
+				set_variable = { which = rbg_ssm_4k_$Z$_due$CODE$ value = 0 }
+				set_variable = { which = rbg_ssm_4k_$Z$_why$CODE$ value = 19 }
+			}
+			else_if = {
+				limit = { $LOCAL$ = no }
+				set_variable = { which = rbg_ssm_4k_$Z$_due$CODE$ value = 0 }
+				set_variable = { which = rbg_ssm_4k_$Z$_why$CODE$ value = 10 }
+			}
+			else_if = {
+				limit = { NOT = { $ALLOWED$ = { REC = $REC$ } } }
+				set_variable = { which = rbg_ssm_4k_$Z$_ok value = 0 }
+				set_variable = { which = rbg_ssm_4k_$Z$_why$CODE$ value = 21 }
+				if = {
+					limit = { NOT = { $GEAR$ = { REC = $REC$ } } }
+					set_variable = { which = rbg_ssm_4k_$Z$_why$CODE$ value = 4 }
+				}
+				if = {
+					limit = { check_variable = { which = rbg_ssm_4k_$Z$_reason value = 0 } }
+					set_variable = { which = rbg_ssm_4k_$Z$_reason value = rbg_ssm_4k_$Z$_why$CODE$ }
+				}
+			}
+			else = {
+				change_variable = { which = rbg_ssm_4k_$Z$_$KIND$_units value = rbg_ssm_4k_$Z$_due$CODE$ }
+				set_variable = { which = rbg_ssm_4k_work_days value = rbg_ssm_4k_$Z$_due$CODE$ }
+				multiply_variable = { which = rbg_ssm_4k_work_days value = $DAYS$ }
+				change_variable = { which = rbg_ssm_4k_$Z$_$KIND$_days value = rbg_ssm_4k_work_days }
+				clear_variable = rbg_ssm_4k_work_days
+				rbg_ssm_4k_charge = { Z = $Z$ CODE = $CODE$ A = $ACCOUNT$ X = $RESOURCE1$ AMOUNT = $AMOUNT1$ RULE = $COST_RULE1$ }
+				rbg_ssm_4k_charge = { Z = $Z$ CODE = $CODE$ A = $ACCOUNT$ X = $RESOURCE2$ AMOUNT = $AMOUNT2$ RULE = $COST_RULE2$ }
+				rbg_ssm_4k_charge = { Z = $Z$ CODE = $CODE$ A = $ACCOUNT$ X = $RESOURCE3$ AMOUNT = $AMOUNT3$ RULE = $COST_RULE3$ }
+			}
+		}
+	}
+}
+
+rbg_ssm_4k_accounts = {
+	optimize_memory
+	set_variable = { which = rbg_ssm_4k_$Z$_$A$_factor_$X$ value = value:rbg_ssm_4k_factor|A|$A$|X|$X$| }
+	set_variable = { which = rbg_ssm_4k_$Z$_$A$_net_$X$ value = rbg_ssm_4k_$Z$_$A$_base_$X$ }
+	multiply_variable = { which = rbg_ssm_4k_$Z$_$A$_net_$X$ value = rbg_ssm_4k_$Z$_$A$_factor_$X$ }
+}
+
+rbg_ssm_4k_duration = {
+	optimize_memory
+	set_variable = { which = rbg_ssm_4k_$Z$_$KIND$_work value = 0 }
+	if = {
+		limit = { check_variable = { which = rbg_ssm_4k_$Z$_$KIND$_units value > 0 } }
+		if = {
+			limit = { NOT = { rbg_ssm_4k_space_available = { Z = $Z$ KIND = $KIND$ } } }
+			set_variable = { which = rbg_ssm_4k_$Z$_ok value = 0 }
+			if = {
+				limit = { check_variable = { which = rbg_ssm_4k_$Z$_reason value = 0 } }
+				set_variable = { which = rbg_ssm_4k_$Z$_reason value = 11 }
+			}
+		}
+		if = {
+			limit = { rbg_ssm_4k_can_time = { KIND = $KIND$ } }
+			set_variable = { which = rbg_ssm_4k_$Z$_$KIND$_work value = rbg_ssm_4k_$Z$_$KIND$_days }
+			multiply_variable = { which = rbg_ssm_4k_$Z$_$KIND$_work value = value:rbg_ssm_4k_time|KIND|$KIND$| }
+			divide_variable = { which = rbg_ssm_4k_$Z$_$KIND$_work value = value:rbg_ssm_4k_speed|KIND|$KIND$| }
+		}
+		else = {
+			set_variable = { which = rbg_ssm_4k_$Z$_ok value = 0 }
+			if = {
+				limit = { check_variable = { which = rbg_ssm_4k_$Z$_reason value = 0 } }
+				set_variable = { which = rbg_ssm_4k_$Z$_reason value = 14 }
+			}
+		}
+	}
+}

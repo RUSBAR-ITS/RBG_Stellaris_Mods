@@ -1,7 +1,10 @@
-# RBG_SSM_4K 0.3.6 — affected vanilla objects
+# RBG_SSM_4K 0.5.0 — affected vanilla objects
 
 ## Contents
 
+- [Redesign 0.5.0](#redesign-050)
+- [History through 0.4.0](#history-through-040)
+- [Stations 0.4.0](#stations-040)
 - [Stations 0.3.6](#stations-036)
 - [Station test 0.3.2](#station-test-032)
 - [Version 0.3.0](#version-030)
@@ -17,6 +20,22 @@
 - [Diagnostic copies 0.1.6 and 0.1.7](#diagnostic-copies-016-and-017)
 
 [Русский](VANILLA_CHANGES_RU.md) · [Instructions](README_EN.md) · Stellaris 4.6.2 (9281), `v4.6.*`
+
+## Redesign 0.5.0
+
+- The [station window](../../RBG_SSM_4K/mod/interface/zz_rbg_ssm_4k_starbase_view.gui) defines `starbase_view`. Buttons open the [editor](../../RBG_SSM_4K/mod/interface/rbg_ssm_4k_editor.gui) and [price window](../../RBG_SSM_4K/mod/interface/rbg_ssm_4k_manual_price.gui) through `custom_gui` and events `rbg_ssm_4k.1` and `rbg_ssm_4k.2`.
+- [Class sheets](../../RBG_SSM_4K/mod/interface/zz_rbg_ssm_4k_ship_classes.gfx) define `GFX_ship_class_medium` and `GFX_ship_class_small`. Frame 71 identifies a template design. [Icons](../../RBG_SSM_4K/mod/interface/rbg_ssm_4k_icons.gfx) and [reservation resources](../../RBG_SSM_4K/mod/interface/rbg_ssm_4k_reserve.gfx) reference game and mod textures.
+- [Service hulls](../../RBG_SSM_4K/mod/common/ship_sizes/rbg_ssm_4k_orders.txt) use `starbase_defenses`. Visibility and purchases use `potential_construction` and `possible_construction`. The native queue charges the cost and the reservation and handles cancellation. Separate categories, modifiers and resources serve all 30 slots.
+- The [hook](../../RBG_SSM_4K/mod/common/on_actions/rbg_ssm_4k_orders.txt) registers [event](../../RBG_SSM_4K/mod/events/rbg_ssm_4k_order_bindings.txt) `rbg_ssm_4k.3` with `on_ship_built`. [Completion](../../RBG_SSM_4K/mod/common/scripted_effects/rbg_ssm_4k_orders.txt) uses `fleet.starbase`, `set_starbase_module`, `set_starbase_building`, `create_ship`, `add_resource`, `delete_ship` and `create_message`.
+- [Notifications](../../RBG_SSM_4K/mod/common/message_types/rbg_ssm_4k_orders.txt) use `GFX_message_other_construction_spaceport`. Rejections and skips use `FLEET_BUILD_ORDER_CANCELED_MESSAGE_TYPE`. The [source redesign impact list](../RBG_SSM_4K_REF/VANILLA_CHANGES_EN.md) records the original bindings before the prefix change.
+
+## History through 0.4.0
+
+The following material describes previous releases. Build, activation and test instructions apply only to the versions indicated.
+
+## Stations 0.4.0
+
+SSM uses the existing game hooks. In the main release the 30 resources `rbg_ssm_4k_reserve_1` … `rbg_ssm_4k_reserve_30` in `common/strategic_resources` form part of the native costs of the 30 order designs. The native queue debits one unit on purchase and refunds it on cancellation. On completion SSM returns one unit to the payer. The mod supplies the icons and labels. Ordinary platforms and ion cannons, vanilla files and both builds without reserves receive none of these resources. Shared effects, purchase checks and localization change only SSM definitions.
 
 ## Stations 0.3.6
 
@@ -89,7 +108,7 @@ In 0.0.20 `alien_message` has `maxHeight` and `scrollbartype = "standardtext_sli
 
 ## Game data and functions
 
-- [0.1.8 recalculation](../../RBG_SSM_4K/mod/events/rbg_ssm_4k_platform.txt) subscribes to `on_single_player_save_game_load` and `on_tech_increased` in a separate file. It uses `every_country`, `is_ai`, `is_multiplayer`, `last_increased_tech` and `has_technology` and stores results in country variables. New text uses `TECH_BASE_COST` and existing defense type keys.
+- 0.1.8 recalculation (`events/rbg_ssm_4k_platform.txt`) subscribes to `on_single_player_save_game_load` and `on_tech_increased` in a separate file. It uses `every_country`, `is_ai`, `is_multiplayer`, `last_increased_tech` and `has_technology` and stores results in country variables. New text uses `TECH_BASE_COST` and existing defense type keys.
 - The [platform model](../../Instruments/RBG_SSM/platform_parts.py) reads `ship_sizes`, `section_templates`, `component_slot_templates`, `component_templates` including `weapon_components.csv`, `inline_scripts`, `technology` and `scripted_variables` under `common/`. It uses the owner's `starbase_defenses_build` and `ship_military_station_small` categories from `common/economic_categories/00_common_categories.txt`, including resource adjustments. The class modifier `shipclass_military_station_build_cost_mult` is read from the owner and the station ship. Vanilla files remain unchanged.
 - The [0.1.9 calculation](TZ_PLATFORM_ORDER_EN.md) uses the standard `ion_cannon` and `ION_CANNON_CORE`, a mandatory T weapon, `tech_titans` and component unlocks including `tech_archaeo_titan_beam`. Cannons exclude `ship_military_station_small_cost_mult`. Both rates refresh on the same game events.
 
@@ -115,14 +134,14 @@ As of [0.1.4](TZ_DEFENSE_LAYOUT_EN.md#corrections-in-014), `NAND` detects a miss
 - All designs follow the usual rules for selecting a culture. None specifies `graphical_culture`.
 - All hulls use `potential_construction` to check the base, the owner’s saved checkbox and exactly one matching design. The `possible_construction` block checks loadout, missing quantities, row availability and `used_defense_platform_capacity_percent` through the [order conditions](../../RBG_SSM_4K/mod/common/scripted_triggers/rbg_ssm_4k_orders.txt). In 0.1.1 each slot checks its own quote for the selected base and the available resources. For defenses, `log` records the expected and actual counts for each ordered design.
 - Completion retains checks for `is_scope_type`, `has_starbase_size`, the ESS value `rbg_ess_capacity`, `count_starbase_modules` and `count_starbase_buildings`. Station selection follows `military_station_small` in `common/ship_sizes/00_ship_sizes.txt` and `ion_cannon` in `common/ship_sizes/00_starbases.txt`.
-- [Calculations](../../RBG_SSM_4K/mod/common/script_values/rbg_ssm_4k_plan.txt) use `complex_trigger_modifier`, `check_variable_arithmetic` and `rbg_ess_count_committed` to compare counts with and without queued construction. [Conditions](../../RBG_SSM_4K/mod/common/scripted_triggers/rbg_ssm_4k_plan.txt) check `has_technology`, `tech_hydroponics`, `tech_interstellar_fleet_traditions`, `has_starbase_module` and the regular `beastport` in `solar_system`. The check excludes `orbital_ring_beastport`. Regular bases use `potential`, `possible`, `empire_limit` and `abort_construction_trigger`. References to `starbase_buildable_is_in_queue_before` account for group order. Purchases requiring an unverified `on_finished` are disabled.
+- Calculations (`common/script_values/rbg_ssm_4k_plan.txt`) use `complex_trigger_modifier`, `check_variable_arithmetic` and `rbg_ess_count_committed` to compare counts with and without queued construction. Conditions (`common/scripted_triggers/rbg_ssm_4k_plan.txt`) check `has_technology`, `tech_hydroponics`, `tech_interstellar_fleet_traditions`, `has_starbase_module` and the regular `beastport` in `solar_system`. The check excludes `orbital_ring_beastport`. Regular bases use `potential`, `possible`, `empire_limit` and `abort_construction_trigger`. References to `starbase_buildable_is_in_queue_before` account for group order. Purchases requiring an unverified `on_finished` are disabled.
 - For `empire_limit = 1` from `common/starbase_buildings/00_starbase_buildings.txt`, the [skip rule](TZ_EMPIRE_LIMIT_EN.md) uses `count_starbase_buildings` in `owner` scope with `type` and `include_being_constructed = yes`. This replaces the `any_system_within_border` loop. The installed count still uses `starbase` scope and excludes queued buildings.
-- An [additional handler](../../RBG_SSM_4K/mod/common/on_actions/rbg_ssm_4k_orders.txt) extends `on_ship_built` from `common/on_actions/00_on_actions.txt`. The [event](../../RBG_SSM_4K/mod/events/rbg_ssm_4k_orders.txt) flags the processed ship, checks `fleet.starbase` and ownership, calls `set_starbase_module` or `set_starbase_building` with literal `slot` indices from 1 to 300 and removes only the service instance via `delete_ship`. Native handlers remain in place.
+- An [additional handler](../../RBG_SSM_4K/mod/common/on_actions/rbg_ssm_4k_orders.txt) extends `on_ship_built` from `common/on_actions/00_on_actions.txt`. The event (`events/rbg_ssm_4k_orders.txt`) flags the processed ship, checks `fleet.starbase` and ownership, calls `set_starbase_module` or `set_starbase_building` with literal `slot` indices from 1 to 300 and removes only the service instance via `delete_ship`. Native handlers remain in place.
 - On `on_ship_built` the combined order checks outstanding quantities and capacity. In the starbase `fleet` scope, `create_ship` receives `design` through a saved `event_target` and `graphical_culture = owner`. `count_owned_ship` checks each design after delivery. The new defenses stay in the starbase fleet.
-- [Installation](../../RBG_SSM_4K/mod/common/scripted_effects/rbg_ssm_4k_plan.txt) uses starbase variables and `while`. For each group with a positive shortfall, `count` reads the starbase variable. See `events/assimilation_events.txt` for an example of a variable count. On rejection or a shortfall, `create_message` notifies the owner via `FLEET_BUILD_ORDER_CANCELED_MESSAGE_TYPE` from `common/message_types/00_message_types.txt` targeting `root.solar_system`.
+- Installation (`common/scripted_effects/rbg_ssm_4k_plan.txt`) uses starbase variables and `while`. For each group with a positive shortfall, `count` reads the starbase variable. See `events/assimilation_events.txt` for an example of a variable count. On rejection or a shortfall, `create_message` notifies the owner via `FLEET_BUILD_ORDER_CANCELED_MESSAGE_TYPE` from `common/message_types/00_message_types.txt` targeting `root.solar_system`.
 
 - [Order categories](../../RBG_SSM_4K/mod/common/economic_categories/rbg_ssm_4k_orders.txt) are independent of vanilla categories. All ten designs use `generate_add_modifiers = { cost }` and [local modifiers](../../RBG_SSM_4K/mod/common/static_modifiers/rbg_ssm_4k_orders.txt) for ten resources and individual speed modifiers from `shipsize_rbg_ssm_template_01_build_speed_mult` through `shipsize_rbg_ssm_template_10_build_speed_mult`. Inputs are `resources.cost`, `resources.category`, `construction_days` and [component modifiers](../RBG_SSM/TZ_CATALOG_EN.md#selected-starbase-modifiers).
-- [Station pricing](../../RBG_SSM_4K/mod/common/scripted_effects/rbg_ssm_4k_economy.txt) and [order validation](../../RBG_SSM_4K/mod/common/scripted_triggers/rbg_ssm_4k_economy.txt) use `owner.modifier:`, `ship.modifier:` for comparison, `shipclass_military_station_build_speed_mult`, `hide_presence_starbase_modifier`, `add_modifier`, `has_modifier`, `remove_modifier` and `clear_on_owner_change`. Before purchase, `resource_stockpile_compare` checks each required resource and `CANNOT_AFFORD` is shown with its name. The native queue handles payment.
+- Station pricing (`common/scripted_effects/rbg_ssm_4k_economy.txt`) and order validation (`common/scripted_triggers/rbg_ssm_4k_economy.txt`) use `owner.modifier:`, `ship.modifier:` for comparison, `shipclass_military_station_build_speed_mult`, `hide_presence_starbase_modifier`, `add_modifier`, `has_modifier`, `remove_modifier` and `clear_on_owner_change`. Before purchase, `resource_stockpile_compare` checks each required resource and `CANNOT_AFFORD` is shown with its name. The native queue handles payment.
 
 ## Localization
 

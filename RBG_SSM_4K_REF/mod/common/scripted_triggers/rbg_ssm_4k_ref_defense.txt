@@ -1,0 +1,40 @@
+rbg_ssm_4k_ref_defense_tab = {
+	optimize_memory
+	is_variable_set = rbg_ssm_4k_ref_ui_tab
+	check_variable = { which = rbg_ssm_4k_ref_ui_tab value = 1 }
+}
+
+rbg_ssm_4k_ref_arm_row = {
+	optimize_memory
+	is_variable_set = rbg_ssm_4k_ref_d_arms
+	check_variable = { which = rbg_ssm_4k_ref_d_arms value >= $J$ }
+	is_variable_set = rbg_ssm_4k_ref_d_key$J$
+	is_variable_set = rbg_ssm_4k_ref_d_goal$J$
+	is_variable_set = rbg_ssm_4k_ref_ui_arm_$J$_kind
+}
+
+rbg_ssm_4k_ref_picking = {
+	optimize_memory
+	is_variable_set = rbg_ssm_4k_ref_ui_rebind
+	check_variable = { which = rbg_ssm_4k_ref_ui_rebind value > 0 }
+}
+
+# Only the unowned empty object created in this call may be deleted.
+rbg_ssm_4k_ref_empty_caption = {
+	optimize_memory
+	is_scope_type = fleet
+	num_ships = 0
+	NOT = { exists = owner }
+	NOT = { exists = leader }
+}
+
+rbg_ssm_4k_ref_cannon_level = {
+	optimize_memory
+	OR = {
+		has_starbase_size = starbase_citadel
+		has_starbase_size = orbital_ring_tier_3
+		has_starbase_size = starbase_deep_space_citadel_1
+		has_starbase_size = starbase_deep_space_citadel_2
+		has_starbase_size = starbase_deep_space_citadel_3
+	}
+}

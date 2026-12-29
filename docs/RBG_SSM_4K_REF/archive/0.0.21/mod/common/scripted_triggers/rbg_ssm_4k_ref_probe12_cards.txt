@@ -1,0 +1,65 @@
+rbg_ssm_4k_ref_probe12_can_edit = {
+	NOT = { check_variable = { which = rbg_ssm_4k_ref_probe12_d_msg value = 3 } }
+	NOT = { check_variable = { which = rbg_ssm_4k_ref_probe12_d_gear1 value = 4 } }
+}
+
+# The fixed test station has no shipyard. A saved prerequisite must come first.
+rbg_ssm_4k_ref_probe12_accept_shipyard = {
+	check_variable = { which = rbg_ssm_4k_ref_probe12_s1_pos$CODE$ value = 1 }
+	check_variable = { which = rbg_ssm_4k_ref_probe12_s1_qty$CODE$ value > 0 }
+	# The first group must not require another group.
+	check_variable_arithmetic = {
+		which = rbg_ssm_4k_ref_probe12_s1_pos$CODE$
+		add = $PRIOR$
+		value = 1
+	}
+}
+
+rbg_ssm_4k_ref_probe12_accept_fleet_academy = {
+	check_variable = { which = rbg_ssm_4k_ref_probe12_s1_qty$CODE$ value = 1 }
+	check_variable = { which = rbg_ssm_4k_ref_probe12_s1_pos$CODE$ value = 2 }
+	is_variable_set = rbg_ssm_4k_ref_probe12_s1_pos$PRIOR$
+	check_variable = {
+		which = rbg_ssm_4k_ref_probe12_s1_pos$PRIOR$
+		value < rbg_ssm_4k_ref_probe12_s1_pos$CODE$
+	}
+}
+
+# Read the card again in trigger scope. No draft, audit totals or station writes.
+rbg_ssm_4k_ref_probe12_check_card = {
+	is_variable_set = rbg_ssm_4k_ref_probe12_s1_pos$CODE$
+	is_variable_set = rbg_ssm_4k_ref_probe12_s1_qty$CODE$
+	rbg_ssm_4k_ref_probe12_accept_$KEY$ = { CODE = $CODE$ PRIOR = $PRIOR$ }
+	check_variable_arithmetic = {
+		which = rbg_ssm_4k_ref_probe12_s1_qty$CODE$
+		multiply = $ALLOYS$
+		value > 0
+	}
+	check_variable_arithmetic = {
+		which = rbg_ssm_4k_ref_probe12_s1_qty$CODE$
+		multiply = $DAYS$
+		value > 0
+	}
+}
+
+rbg_ssm_4k_ref_probe12_record_valid = {
+	is_variable_set = rbg_ssm_4k_ref_probe12_s1_n
+	inline_script = {
+		script = rbg_ssm_4k_ref/equipment/c1
+		READ = rbg_ssm_4k_ref_probe12_check_card
+	}
+	OR = {
+		AND = {
+			check_variable = { which = rbg_ssm_4k_ref_probe12_s1_n value = 1 }
+			NOT = { is_variable_set = rbg_ssm_4k_ref_probe12_s1_pos4 }
+			NOT = { is_variable_set = rbg_ssm_4k_ref_probe12_s1_qty4 }
+		}
+		AND = {
+			check_variable = { which = rbg_ssm_4k_ref_probe12_s1_n value = 2 }
+			inline_script = {
+				script = rbg_ssm_4k_ref/equipment/c4
+				READ = rbg_ssm_4k_ref_probe12_check_card
+			}
+		}
+	}
+}

@@ -1,0 +1,49 @@
+# Fleet scope. Count the exact revision, including any surplus.
+rbg_ssm_4k_ref_defense_have = {
+	base = 0
+	complex_trigger_modifier = {
+		trigger = count_owned_ship
+		mode = add
+		parameters = {
+			limit = { exists = design design = { is_same_value = event_target:$REF$ } }
+		}
+	}
+}
+
+# Fleet scope. Include ships whose design is absent from the template or the catalog.
+rbg_ssm_4k_ref_defense_used = {
+	base = 0
+	complex_trigger_modifier = {
+		trigger = count_owned_ship
+		mode = add
+		parameters = { limit = { is_ship_size = ion_cannon } }
+	}
+	mult = 8
+	complex_trigger_modifier = {
+		trigger = count_owned_ship
+		mode = add
+		parameters = { limit = { is_ship_size = military_station_small } }
+	}
+}
+
+# Starbase scope. The native fraction can include reservations outside the fleet.
+rbg_ssm_4k_ref_defense_fraction = {
+	base = 0
+	add = trigger:used_defense_platform_capacity_percent
+}
+
+# Starbase scope. The equipment preview counts all installed bonuses once.
+rbg_ssm_4k_ref_defense_factor = {
+	base = 1
+	add = owner.modifier:starbase_defense_platform_capacity_mult
+}
+
+rbg_ssm_4k_ref_defense_limit = {
+	base = 0
+	add = $HULL$
+	add = $BONUS$
+	add = owner.modifier:starbase_defense_platform_capacity_add
+	mult = value:rbg_ssm_4k_ref_defense_factor
+	min = 0
+	ceiling = yes
+}

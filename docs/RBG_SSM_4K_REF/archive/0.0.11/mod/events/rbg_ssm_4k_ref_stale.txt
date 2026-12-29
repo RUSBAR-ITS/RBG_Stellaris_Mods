@@ -1,0 +1,259 @@
+namespace = rbg_ssm_4k_ref
+
+# REF-COPY has exactly one unbuilt platform revision. This is not a successor rule.
+country_event = {
+	id = rbg_ssm_4k_ref.30
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = { rbg_ssm_4k_ref_probe_player = yes }
+	immediate = {
+		log = "RBG_SSM_4K_REF stale command=30 date=[GetDate] version=0.0.11"
+		if = {
+			limit = { NOT = { rbg_ssm_4k_ref_probe_player = yes } }
+			log = "RBG_SSM_4K_REF stale stop=player_required"
+		}
+		else_if = {
+			limit = { NOT = { rbg_ssm_4k_ref_probe_running = yes } }
+			log = "RBG_SSM_4K_REF stale stop=probe_owner_or_state_mismatch"
+		}
+		else_if = {
+			limit = { NOT = { exists = event_target:rbg_ssm_4k_ref_probe_original } }
+			log = "RBG_SSM_4K_REF stale stop=original_missing exists=0"
+		}
+		else = {
+			event_target:rbg_ssm_4k_ref_probe_original = {
+				save_event_target_as = rbg_ssm_4k_ref_name_design_a
+			}
+			if = {
+				limit = {
+					NOT = { event_target:rbg_ssm_4k_ref_name_design_a = { rbg_ssm_4k_ref_stale_platform = yes } }
+				}
+				log = "RBG_SSM_4K_REF stale stop=invalid_original"
+			}
+			else_if = {
+				limit = { rbg_ssm_4k_ref_stale_owned = { SLOT = a } }
+				log = "RBG_SSM_4K_REF stale stop=original_still_owned"
+			}
+			else = {
+				# A is outside the catalog. B must be unique inside it.
+				every_owned_design = {
+					limit = { rbg_ssm_4k_ref_probe_platform = yes }
+					if = {
+						limit = {
+							NOT = { exists = event_target:rbg_ssm_4k_ref_stale_extra_control }
+							root = {
+								NOT = {
+									any_owned_ship = {
+										exists = design
+										design = { is_same_value = prevprevprev }
+									}
+								}
+							}
+						}
+						if = {
+							limit = { NOT = { exists = event_target:rbg_ssm_4k_ref_name_design_b } }
+							save_event_target_as = rbg_ssm_4k_ref_name_design_b
+						}
+						else_if = {
+							limit = { NOT = { is_same_value = event_target:rbg_ssm_4k_ref_name_design_b } }
+							save_event_target_as = rbg_ssm_4k_ref_stale_extra_control
+						}
+					}
+				}
+				if = {
+					limit = { exists = event_target:rbg_ssm_4k_ref_stale_extra_control }
+					log = "RBG_SSM_4K_REF stale stop=control_ambiguous"
+					save_event_target_as = rbg_ssm_4k_ref_stale_control_error
+					country_event = { id = rbg_ssm_4k_ref.35 }
+				}
+				else_if = {
+					limit = { NOT = { exists = event_target:rbg_ssm_4k_ref_name_design_b } }
+					log = "RBG_SSM_4K_REF stale stop=control_missing"
+					save_event_target_as = rbg_ssm_4k_ref_stale_control_error
+					country_event = { id = rbg_ssm_4k_ref.35 }
+				}
+				else = {
+					log = "RBG_SSM_4K_REF stale control=unique_unbuilt"
+					rbg_ssm_4k_ref_stale_show = yes
+				}
+			}
+		}
+	}
+}
+
+# Start a separate unbuilt sample without using or changing the flag probe.
+country_event = {
+	id = rbg_ssm_4k_ref.31
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = { rbg_ssm_4k_ref_probe_player = yes }
+	immediate = {
+		log = "RBG_SSM_4K_REF stale command=31 date=[GetDate]"
+		if = {
+			limit = { NOT = { rbg_ssm_4k_ref_probe_player = yes } }
+			log = "RBG_SSM_4K_REF stale stop=player_required"
+		}
+		else_if = {
+			limit = { rbg_ssm_4k_ref_stale_pending = yes }
+			log = "RBG_SSM_4K_REF stale stop=already_started"
+		}
+		else = {
+			every_owned_design = {
+				limit = { rbg_ssm_4k_ref_probe_platform = yes }
+				# In the ship's design scope PREVPREVPREV is the catalog candidate.
+				if = {
+					limit = {
+						NOT = { exists = event_target:rbg_ssm_4k_ref_name_design_a }
+						root = {
+							NOT = {
+								any_owned_ship = {
+									exists = design
+									design = { is_same_value = prevprevprev }
+								}
+							}
+						}
+					}
+					save_event_target_as = rbg_ssm_4k_ref_name_design_a
+				}
+			}
+			if = {
+				limit = { exists = event_target:rbg_ssm_4k_ref_name_design_a }
+				save_global_event_target_as = rbg_ssm_4k_ref_stale_owner
+				event_target:rbg_ssm_4k_ref_name_design_a = {
+					save_global_event_target_as = rbg_ssm_4k_ref_stale_original
+				}
+				set_country_flag = rbg_ssm_4k_ref_stale_active
+				rbg_ssm_4k_ref_stale_show = yes
+			}
+			else = { log = "RBG_SSM_4K_REF stale stop=no_sample" }
+		}
+	}
+}
+
+# Read the same target before and after reloading. Never fall back to the catalog.
+country_event = {
+	id = rbg_ssm_4k_ref.32
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = { rbg_ssm_4k_ref_probe_player = yes }
+	immediate = {
+		log = "RBG_SSM_4K_REF stale command=32 date=[GetDate]"
+		if = {
+			limit = { NOT = { rbg_ssm_4k_ref_probe_player = yes } }
+			log = "RBG_SSM_4K_REF stale stop=player_required"
+		}
+		else_if = {
+			limit = { NOT = { rbg_ssm_4k_ref_stale_running = yes } }
+			log = "RBG_SSM_4K_REF stale stop=owner_or_state_mismatch"
+		}
+		else_if = {
+			limit = { NOT = { exists = event_target:rbg_ssm_4k_ref_stale_original } }
+			log = "RBG_SSM_4K_REF stale row=A exists=0 owned=unknown built=unknown display=fallback"
+			save_event_target_as = rbg_ssm_4k_ref_stale_lost
+			country_event = { id = rbg_ssm_4k_ref.34 }
+		}
+		else_if = {
+			limit = {
+				event_target:rbg_ssm_4k_ref_stale_original = { rbg_ssm_4k_ref_stale_platform = yes }
+			}
+			event_target:rbg_ssm_4k_ref_stale_original = {
+				save_event_target_as = rbg_ssm_4k_ref_name_design_a
+			}
+			rbg_ssm_4k_ref_stale_show = yes
+		}
+		else = { log = "RBG_SSM_4K_REF stale stop=invalid_original exists=1" }
+	}
+}
+
+# A missing original must not prevent teardown.
+country_event = {
+	id = rbg_ssm_4k_ref.33
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = { rbg_ssm_4k_ref_probe_player = yes }
+	immediate = {
+		log = "RBG_SSM_4K_REF stale command=33 date=[GetDate]"
+		if = {
+			limit = { NOT = { rbg_ssm_4k_ref_probe_player = yes } }
+			log = "RBG_SSM_4K_REF stale stop=player_required"
+		}
+		else_if = {
+			limit = { rbg_ssm_4k_ref_stale_running = yes }
+			clear_global_event_target = rbg_ssm_4k_ref_stale_original
+			clear_global_event_target = rbg_ssm_4k_ref_stale_owner
+			remove_country_flag = rbg_ssm_4k_ref_stale_active
+			log = "RBG_SSM_4K_REF stale cleanup=done"
+		}
+		else_if = {
+			limit = { rbg_ssm_4k_ref_stale_pending = yes }
+			log = "RBG_SSM_4K_REF stale stop=owner_or_state_mismatch"
+		}
+		else = { log = "RBG_SSM_4K_REF stale cleanup=already_clear" }
+	}
+}
+
+# Only a validated capture or an explicit lost-reference marker can open the result.
+country_event = {
+	id = rbg_ssm_4k_ref.34
+	is_triggered_only = yes
+	auto_opens = yes
+	title = rbg_ssm_4k_ref_stale_title
+	picture = GFX_evt_space_station
+	trigger = { rbg_ssm_4k_ref_stale_display = yes }
+	desc = {
+		trigger = { exists = event_target:rbg_ssm_4k_ref_stale_lost }
+		text = rbg_ssm_4k_ref_stale_missing
+	}
+	desc = {
+		trigger = {
+			exists = event_target:rbg_ssm_4k_ref_name_captured_a
+			NOT = { exists = event_target:rbg_ssm_4k_ref_name_captured_b }
+		}
+		text = rbg_ssm_4k_ref_name_single
+	}
+	desc = {
+		trigger = {
+			exists = event_target:rbg_ssm_4k_ref_name_captured_a
+			exists = event_target:rbg_ssm_4k_ref_name_captured_b
+		}
+		text = rbg_ssm_4k_ref_name_pair
+	}
+	immediate = {
+		if = {
+			limit = { exists = event_target:rbg_ssm_4k_ref_name_pending_a }
+			log = "RBG_SSM_4K_REF stale slot=a post_delete=<[event_target:rbg_ssm_4k_ref_name_fleet_a.GetName]>"
+		}
+		if = {
+			limit = { exists = event_target:rbg_ssm_4k_ref_name_pending_b }
+			log = "RBG_SSM_4K_REF stale slot=b post_delete=<[event_target:rbg_ssm_4k_ref_name_fleet_b.GetName]>"
+		}
+	}
+	option = {
+		name = CLOSE
+		default_hide_option = yes
+		log = "RBG_SSM_4K_REF stale end=closed"
+	}
+}
+
+# A failed control selection has no fleet references to localize.
+country_event = {
+	id = rbg_ssm_4k_ref.35
+	is_triggered_only = yes
+	auto_opens = yes
+	title = rbg_ssm_4k_ref_stale_title
+	picture = GFX_evt_space_station
+	trigger = {
+		rbg_ssm_4k_ref_probe_player = yes
+		exists = event_target:rbg_ssm_4k_ref_stale_control_error
+		is_same_value = event_target:rbg_ssm_4k_ref_stale_control_error
+	}
+	desc = {
+		trigger = { NOT = { exists = event_target:rbg_ssm_4k_ref_stale_extra_control } }
+		text = rbg_ssm_4k_ref_stale_control_missing
+	}
+	desc = {
+		trigger = { exists = event_target:rbg_ssm_4k_ref_stale_extra_control }
+		text = rbg_ssm_4k_ref_stale_control_ambiguous
+	}
+	option = { name = CLOSE default_hide_option = yes }
+}

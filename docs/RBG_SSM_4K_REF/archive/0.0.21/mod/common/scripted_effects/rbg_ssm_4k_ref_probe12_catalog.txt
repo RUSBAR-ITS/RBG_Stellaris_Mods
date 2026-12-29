@@ -1,0 +1,165 @@
+# Country side of .104. A new fixture is loaded only on open, family change or filtering.
+rbg_ssm_4k_ref_probe12_load_catalog = {
+	clear_variables = rbg_ssm_4k_ref_probe12_cat_
+	change_variable = { which = rbg_ssm_4k_ref_probe12_ui_fills value = 1 }
+	set_variable = { which = rbg_ssm_4k_ref_probe12_ui_gap value = 0 }
+	set_variable = { which = rbg_ssm_4k_ref_probe12_ui_selected value = 0 }
+	if = {
+		limit = { check_variable = { which = rbg_ssm_4k_ref_probe12_ui_family value = 0 } }
+		if = { limit = { check_variable = { which = rbg_ssm_4k_ref_probe12_ui_cut value = 0 } } inline_script = rbg_ssm_4k_ref/probe12/s0 }
+		else = { inline_script = rbg_ssm_4k_ref/probe12/s1 }
+	}
+	else_if = {
+		limit = { check_variable = { which = rbg_ssm_4k_ref_probe12_ui_family value = 1 } }
+		if = { limit = { check_variable = { which = rbg_ssm_4k_ref_probe12_ui_cut value = 0 } } inline_script = rbg_ssm_4k_ref/probe12/r0 }
+		else = { inline_script = rbg_ssm_4k_ref/probe12/r1 }
+	}
+	else = {
+		if = { limit = { check_variable = { which = rbg_ssm_4k_ref_probe12_ui_cut value = 0 } } inline_script = rbg_ssm_4k_ref/probe12/d0 }
+		else = { inline_script = rbg_ssm_4k_ref/probe12/d1 }
+	}
+	rbg_ssm_4k_ref_probe12_layout = { COL = m }
+	rbg_ssm_4k_ref_probe12_layout = { COL = b }
+	log = "RBG_SSM_4K_REF probe12 03 .104 family=\\[This.rbg_ssm_4k_ref_probe12_ui_family] cut=\\[This.rbg_ssm_4k_ref_probe12_ui_cut] fills=\\[This.rbg_ssm_4k_ref_probe12_ui_fills] modules=\\[This.rbg_ssm_4k_ref_probe12_cat_m_n] buildings=\\[This.rbg_ssm_4k_ref_probe12_cat_b_n]"
+}
+
+# The logical entries stay in P order even when an entire section is collapsed.
+rbg_ssm_4k_ref_probe12_layout = {
+	clear_variables = rbg_ssm_4k_ref_probe12_ui_$COL$
+	set_variable = { which = rbg_ssm_4k_ref_probe12_work_p value = 0 }
+	set_variable = { which = rbg_ssm_4k_ref_probe12_work_y value = 0 }
+	set_variable = { which = rbg_ssm_4k_ref_probe12_work_previous value = 0 }
+	while = {
+		limit = { check_variable = { which = rbg_ssm_4k_ref_probe12_work_p value < rbg_ssm_4k_ref_probe12_cat_$COL$_n } }
+		change_variable = { which = rbg_ssm_4k_ref_probe12_work_p value = 1 }
+		rbg_ssm_4k_ref_probe12_address = { OP = catalog_read AT = rbg_ssm_4k_ref_probe12_work_p COL = $COL$ }
+		if = {
+			limit = {
+				# A button can evaluate this condition outside the running layout loop.
+				is_variable_set = rbg_ssm_4k_ref_probe12_work_group
+				NOT = { check_variable = { which = rbg_ssm_4k_ref_probe12_work_previous value = rbg_ssm_4k_ref_probe12_work_group } }
+			}
+			set_variable = { which = rbg_ssm_4k_ref_probe12_work_previous value = rbg_ssm_4k_ref_probe12_work_group }
+			set_variable = { which = rbg_ssm_4k_ref_probe12_work_value value = rbg_ssm_4k_ref_probe12_work_group }
+			change_variable = { which = rbg_ssm_4k_ref_probe12_work_y value = 1 }
+			rbg_ssm_4k_ref_probe12_address = { OP = write AT = rbg_ssm_4k_ref_probe12_work_y COL = $COL$ }
+		}
+		if = {
+			limit = { NOT = { rbg_ssm_4k_ref_probe12_folded = { COL = $COL$ } } }
+			set_variable = { which = rbg_ssm_4k_ref_probe12_work_value value = rbg_ssm_4k_ref_probe12_work_code }
+			# Omit one half of C=27 on request without shifting the following entries.
+			change_variable = { which = rbg_ssm_4k_ref_probe12_work_y value = 1 }
+			if = {
+				limit = { NOT = { AND = { check_variable = { which = rbg_ssm_4k_ref_probe12_work_code value = 27 } check_variable = { which = rbg_ssm_4k_ref_probe12_ui_gap value = 1 } } } }
+				rbg_ssm_4k_ref_probe12_address = { OP = write AT = rbg_ssm_4k_ref_probe12_work_y COL = $COL$ }
+			}
+			change_variable = { which = rbg_ssm_4k_ref_probe12_work_y value = 1 }
+			if = {
+				limit = { NOT = { AND = { check_variable = { which = rbg_ssm_4k_ref_probe12_work_code value = 27 } check_variable = { which = rbg_ssm_4k_ref_probe12_ui_gap value = 2 } } } }
+				rbg_ssm_4k_ref_probe12_address = { OP = write AT = rbg_ssm_4k_ref_probe12_work_y COL = $COL$ }
+			}
+		}
+	}
+	set_variable = { which = rbg_ssm_4k_ref_probe12_ui_$COL$_height value = rbg_ssm_4k_ref_probe12_work_y }
+	multiply_variable = { which = rbg_ssm_4k_ref_probe12_ui_$COL$_height value = 56 }
+	rbg_ssm_4k_ref_probe12_log_height_$COL$ = yes
+	clear_variables = rbg_ssm_4k_ref_probe12_work_
+}
+
+# Keep macro parameters out of quoted log strings. The engine shifted the replacements by one character.
+rbg_ssm_4k_ref_probe12_log_height_m = {
+	log = "RBG_SSM_4K_REF probe12 04 .104 column=m height=\\[This.rbg_ssm_4k_ref_probe12_ui_m_height] fills=\\[This.rbg_ssm_4k_ref_probe12_ui_fills] gap=\\[This.rbg_ssm_4k_ref_probe12_ui_gap]"
+}
+
+rbg_ssm_4k_ref_probe12_log_height_b = {
+	log = "RBG_SSM_4K_REF probe12 04 .104 column=b height=\\[This.rbg_ssm_4k_ref_probe12_ui_b_height] fills=\\[This.rbg_ssm_4k_ref_probe12_ui_fills] gap=\\[This.rbg_ssm_4k_ref_probe12_ui_gap]"
+}
+
+# Buttons retain physical coordinates. Re-read both cells and locate C in the current logical catalog.
+rbg_ssm_4k_ref_probe12_pick = {
+	set_variable = { which = rbg_ssm_4k_ref_probe12_ui_selected value = 0 }
+	set_variable = { which = rbg_ssm_4k_ref_probe12_work_y value = $Y$ }
+	if = {
+		limit = { rbg_ssm_4k_ref_probe12_pair = { COL = $COL$ Y = $Y$ NEXT = $NEXT$ } }
+		set_variable = { which = rbg_ssm_4k_ref_probe12_work_p value = 0 }
+		while = {
+			limit = { check_variable = { which = rbg_ssm_4k_ref_probe12_work_p value < rbg_ssm_4k_ref_probe12_cat_$COL$_n } check_variable = { which = rbg_ssm_4k_ref_probe12_ui_selected value = 0 } }
+			change_variable = { which = rbg_ssm_4k_ref_probe12_work_p value = 1 }
+			rbg_ssm_4k_ref_probe12_address = { OP = catalog_read AT = rbg_ssm_4k_ref_probe12_work_p COL = $COL$ }
+			if = {
+				limit = { check_variable = { which = rbg_ssm_4k_ref_probe12_work_code value = rbg_ssm_4k_ref_probe12_ui_$COL$$Y$ } NOT = { rbg_ssm_4k_ref_probe12_folded = { COL = $COL$ } } }
+				set_variable = { which = rbg_ssm_4k_ref_probe12_ui_selected value = rbg_ssm_4k_ref_probe12_work_code }
+			}
+		}
+	}
+	rbg_ssm_4k_ref_probe12_log_pick_$COL$ = yes
+	clear_variables = rbg_ssm_4k_ref_probe12_work_
+}
+
+rbg_ssm_4k_ref_probe12_log_pick_m = {
+	if = {
+		limit = { check_variable = { which = rbg_ssm_4k_ref_probe12_ui_selected value > 0 } }
+		log = "RBG_SSM_4K_REF probe12 03 .104 click column=m Y=\\[This.rbg_ssm_4k_ref_probe12_work_y] P=\\[This.rbg_ssm_4k_ref_probe12_work_p] C=\\[This.rbg_ssm_4k_ref_probe12_ui_selected] key=\\[This.rbg_ssm_4k_ref_probe12_get_chosen]"
+	}
+	else = { log = "RBG_SSM_4K_REF probe12 03 .104 rejected column=m Y=\\[This.rbg_ssm_4k_ref_probe12_work_y] no matching visible component" }
+}
+
+rbg_ssm_4k_ref_probe12_log_pick_b = {
+	if = {
+		limit = { check_variable = { which = rbg_ssm_4k_ref_probe12_ui_selected value > 0 } }
+		log = "RBG_SSM_4K_REF probe12 03 .104 click column=b Y=\\[This.rbg_ssm_4k_ref_probe12_work_y] P=\\[This.rbg_ssm_4k_ref_probe12_work_p] C=\\[This.rbg_ssm_4k_ref_probe12_ui_selected] key=\\[This.rbg_ssm_4k_ref_probe12_get_chosen]"
+	}
+	else = { log = "RBG_SSM_4K_REF probe12 03 .104 rejected column=b Y=\\[This.rbg_ssm_4k_ref_probe12_work_y] no matching visible component" }
+}
+
+rbg_ssm_4k_ref_probe12_toggle_section = {
+	if = {
+		limit = { has_country_flag = rbg_ssm_4k_ref_probe12_ui_fold_$COL$_$GROUP$ }
+		remove_country_flag = rbg_ssm_4k_ref_probe12_ui_fold_$COL$_$GROUP$
+	}
+	else = { set_country_flag = rbg_ssm_4k_ref_probe12_ui_fold_$COL$_$GROUP$ }
+	log = "RBG_SSM_4K_REF probe12 04 .104 toggle group=\\[This.rbg_ssm_4k_ref_probe12_work_group] fills=\\[This.rbg_ssm_4k_ref_probe12_ui_fills]"
+}
+
+rbg_ssm_4k_ref_probe12_fold = {
+	if = {
+		limit = { rbg_ssm_4k_ref_probe12_header = { COL = $COL$ Y = $Y$ } }
+		set_variable = { which = rbg_ssm_4k_ref_probe12_ui_selected value = 0 }
+		set_variable = { which = rbg_ssm_4k_ref_probe12_work_group value = rbg_ssm_4k_ref_probe12_ui_$COL$$Y$ }
+		if = { limit = { check_variable = { which = rbg_ssm_4k_ref_probe12_work_group value = -1 } } rbg_ssm_4k_ref_probe12_toggle_section = { COL = $COL$ GROUP = sm_enclave_cat } }
+		else_if = { limit = { check_variable = { which = rbg_ssm_4k_ref_probe12_work_group value = -2 } } rbg_ssm_4k_ref_probe12_toggle_section = { COL = $COL$ GROUP = sm_aura_cat } }
+		else_if = { limit = { check_variable = { which = rbg_ssm_4k_ref_probe12_work_group value = -3 } } rbg_ssm_4k_ref_probe12_toggle_section = { COL = $COL$ GROUP = sm_defense_cat } }
+		else_if = { limit = { check_variable = { which = rbg_ssm_4k_ref_probe12_work_group value = -4 } } rbg_ssm_4k_ref_probe12_toggle_section = { COL = $COL$ GROUP = sm_colony_cat } }
+		else_if = { limit = { check_variable = { which = rbg_ssm_4k_ref_probe12_work_group value = -5 } } rbg_ssm_4k_ref_probe12_toggle_section = { COL = $COL$ GROUP = sm_utility_cat } }
+		else_if = { limit = { check_variable = { which = rbg_ssm_4k_ref_probe12_work_group value = -6 } } rbg_ssm_4k_ref_probe12_toggle_section = { COL = $COL$ GROUP = sm_naval_support_cat } }
+		else_if = { limit = { check_variable = { which = rbg_ssm_4k_ref_probe12_work_group value = -7 } } rbg_ssm_4k_ref_probe12_toggle_section = { COL = $COL$ GROUP = sm_economy_cat } }
+		rbg_ssm_4k_ref_probe12_layout = { COL = $COL$ }
+	}
+}
+
+rbg_ssm_4k_ref_probe12_unfold = {
+	remove_country_flag = rbg_ssm_4k_ref_probe12_ui_fold_$COL$_sm_enclave_cat
+	remove_country_flag = rbg_ssm_4k_ref_probe12_ui_fold_$COL$_sm_aura_cat
+	remove_country_flag = rbg_ssm_4k_ref_probe12_ui_fold_$COL$_sm_defense_cat
+	remove_country_flag = rbg_ssm_4k_ref_probe12_ui_fold_$COL$_sm_colony_cat
+	remove_country_flag = rbg_ssm_4k_ref_probe12_ui_fold_$COL$_sm_utility_cat
+	remove_country_flag = rbg_ssm_4k_ref_probe12_ui_fold_$COL$_sm_naval_support_cat
+	remove_country_flag = rbg_ssm_4k_ref_probe12_ui_fold_$COL$_sm_economy_cat
+}
+
+rbg_ssm_4k_ref_probe12_variants = {
+	set_variable = { which = rbg_ssm_4k_ref_probe12_ui_variant70 value = $VALUE$ }
+	set_variable = { which = rbg_ssm_4k_ref_probe12_ui_variant71 value = $VALUE$ }
+	set_variable = { which = rbg_ssm_4k_ref_probe12_ui_variant72 value = $VALUE$ }
+	set_variable = { which = rbg_ssm_4k_ref_probe12_ui_variant73 value = $VALUE$ }
+	set_variable = { which = rbg_ssm_4k_ref_probe12_ui_variant74 value = $VALUE$ }
+	log = "RBG_SSM_4K_REF probe12 03 .104 variant=\\[This.rbg_ssm_4k_ref_probe12_ui_variant70]"
+}
+
+rbg_ssm_4k_ref_probe12_clear_catalog = {
+	rbg_ssm_4k_ref_probe12_unfold = { COL = m }
+	rbg_ssm_4k_ref_probe12_unfold = { COL = b }
+	clear_variables = rbg_ssm_4k_ref_probe12_ui_
+	clear_variables = rbg_ssm_4k_ref_probe12_cat_
+	clear_variables = rbg_ssm_4k_ref_probe12_work_
+}

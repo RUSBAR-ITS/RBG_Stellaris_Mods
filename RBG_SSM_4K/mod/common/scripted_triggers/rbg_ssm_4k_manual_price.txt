@@ -1,0 +1,14 @@
+rbg_ssm_4k_price_active = {
+	optimize_memory
+	rbg_ssm_4k_session = yes
+	rbg_ssm_4k_defense_tab = yes
+	is_variable_set = rbg_ssm_4k_ui_price
+	is_variable_set = rbg_ssm_4k_ui_resource
+}
+
+rbg_ssm_4k_price_writable = {
+	optimize_memory
+	rbg_ssm_4k_price_active = yes
+	rbg_ssm_4k_writable = yes
+	NOT = { is_variable_set = rbg_ssm_4k_ui_price_busy }
+}

@@ -1,0 +1,42 @@
+namespace = rbg_ssm_4k_ref
+
+country_event = {
+	id = rbg_ssm_4k_ref.1
+	title = rbg_ssm_4k_ref_catalog_title
+	desc = BLANK_STRING
+	is_triggered_only = yes
+	diplomatic = yes
+	custom_gui = "rbg_ssm_4k_ref_editor"
+	custom_gui_option = "rbg_ssm_4k_ref_option"
+	force_open = yes
+	auto_opens = yes
+
+	option = {
+		name = CANCEL
+		default_hide_option = yes
+	}
+	option = {
+		name = SAVE
+		allow = { rbg_ssm_4k_ref_idle = yes rbg_ssm_4k_ref_saveable = yes }
+		hidden_effect = {
+			if = {
+				limit = { rbg_ssm_4k_ref_idle = yes }
+				inline_script = rbg_ssm_4k_ref_commands/save
+				if = {
+					limit = { check_variable = { which = rbg_ssm_4k_ref_ui_action value > 0 } }
+					set_variable = { which = rbg_ssm_4k_ref_ui_retry value = 1 }
+				}
+			}
+		}
+	}
+	after = {
+		hidden_effect = {
+			if = {
+				limit = { is_variable_set = rbg_ssm_4k_ref_ui_retry rbg_ssm_4k_ref_session = yes }
+				clear_variable = rbg_ssm_4k_ref_ui_retry
+				country_event = { id = rbg_ssm_4k_ref.1 }
+			}
+			else = { rbg_ssm_4k_ref_release = yes }
+		}
+	}
+}

@@ -1,0 +1,8 @@
+# Country scope. Run after the registry scan and before clearing its plan.
+clear_variables = rbg_ssm_4k_ui_project
+clear_variables = rbg_ssm_4k_ui_visible
+clear_variable = rbg_ssm_4k_ui_pick_busy
+rbg_ssm_4k_inspect_defense = yes
+set_variable = { which = rbg_ssm_4k_ui_reviewed value = 1 }
+rbg_ssm_4k_draw_defense = yes
+clear_variables = rbg_ssm_4k_work_

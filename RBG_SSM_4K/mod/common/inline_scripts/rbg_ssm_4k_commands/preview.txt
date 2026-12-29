@@ -1,0 +1,20 @@
+if = {
+	limit = { rbg_ssm_4k_session = yes }
+	rbg_ssm_4k_draft_index = yes
+	event_target:rbg_ssm_4k_focus = { rbg_ssm_4k_equipment_pass = yes }
+	rbg_ssm_4k_feedback = yes
+	rbg_ssm_4k_preview_fields = yes
+	rbg_ssm_4k_layout = { COL = m }
+	rbg_ssm_4k_layout = { COL = b }
+	rbg_ssm_4k_totals = { Z = v }
+	rbg_ssm_4k_gear_bill = yes
+	set_variable = { which = rbg_ssm_4k_v_rev value = rbg_ssm_4k_d_rev }
+	rbg_ssm_4k_diff = yes
+	rbg_ssm_4k_clear_index = yes
+	# The equipment pass clears v_. Restore defense projections in the same draft.
+	if = {
+		limit = { is_variable_set = rbg_ssm_4k_ui_reviewed check_variable = { which = rbg_ssm_4k_d_arms value > 0 } }
+		rbg_ssm_4k_draw_defense = yes
+		clear_variables = rbg_ssm_4k_work_
+	}
+}

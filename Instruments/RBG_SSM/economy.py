@@ -120,17 +120,22 @@ def order_tooltip(editor, items, slot):
         skipped += f" {PREFIX}local_{i} = no }}"
         due = lookup(f"due{i}", [*ring_reasons,
             (skipped, text(f"skip_{reason}", "0 §Y($"+PREFIX+"skip_"+reason+"$)§!")),
-            ("starbase = { "+need(i, rec, "=", 0)+" }", "rbg_ssm_digit_0")],
+            ("starbase = { "+need(i, rec, "=", 0)+" }", "rbg_ssm_digit_0"),
+            *([("NOT = { is_variable_set = "+PREFIX+quote+f"due{i} }}", PREFIX+"quote_refresh")]
+              if editor.stations else [])],
             text(f"count{i}", ref(quote+f"due{i}")))
         groups[i] = text(f"group{i}", r"\n"+name+f" ×[This.Owner.rbg_ssm_{rec}_qty{i}], $rbg_ssm_4k_tip_build$ "+due)
 
     rows = []
-    for pos in range(1, len(items)+1):
-        # Short-circuit unused rows before looking up the component code.
-        choices = [("owner = { "+check(rec+"_n", "<", pos)+" }", "BLANK_STRING")]
-        choices.extend(("owner = { "+check(f"{rec}_r{pos}", "=", i)+" }", group)
-                       for i, group in groups.items())
-        rows.append(lookup(f"row{pos}", choices))
+    if editor.stations:
+        for i, group in groups.items():
+            rows.append(lookup(f"row{i}", [("owner = { "+check(f"{rec}_qty{i}", ">", 0)+" }", group)]))
+    else:
+        for pos in range(1, len(items)+1):
+            choices = [("owner = { "+check(rec+"_n", "<", pos)+" }", "BLANK_STRING")]
+            choices.extend(("owner = { "+check(f"{rec}_r{pos}", "=", i)+" }", group)
+                           for i, group in groups.items())
+            rows.append(lookup(f"row{pos}", choices))
     rows_key = text("rows", r"§H$rbg_ssm_4k_tip_composition$§!"+"".join(rows))
     summary = text("values", "§H$COST$§! "+"".join(prices)+r"\n§H$rbg_ssm_4k_tip_time$§! §Y"+
                    ref(quote+"days")+r"§! $DAYS$\n$"+rows_key+"$")
@@ -146,8 +151,22 @@ def order_tooltip(editor, items, slot):
     return text("summary", available), text("unavailable", reason), defense.tooltip(editor, slot, rows_key)
 
 
+def selected_counts(editor, rec, q):
+    """Store an explicit zero for selected skips. Clear removed fields before this effect."""
+    from families import KINDS, station
+    from orders import block, val, wanted
+    for index, kind in enumerate(KINDS):
+        counts = []
+        for d in editor.catalogs_by_type[kind]:
+            field = q + f"due{d.code}"
+            counts.append(block("if", [block("limit", [wanted(d.code, rec)]),
+                assign(field, val(f"need_{d.code}", rec)),
+                block("ship?", [assign(field, "prev.rbg_ssm_"+field)])]))
+        yield block("if" if not index else "else_if", [block("limit", [station(index)]), *counts])
+
+
 def write_quote(editor, items, write):
-    from orders import KINDS, HEADER, PREFIX, SLOT_IDS, block, compare, define, val, resource_shortage
+    from orders import KINDS, HEADER, PREFIX, block, compare, define, val, resource_shortage, wanted
     categories, modifiers, updates = [], [], []
     resources = gear_resources(items)
     combined = order_resources(items)
@@ -167,32 +186,62 @@ def write_quote(editor, items, write):
             same = block("OR", [same, block("AND", [
                 f"is_variable_set = {PREFIX}job_paid{i}", check(f"4k_job_paid{i}", "=", 1),
                 block("owner", [check(f"s$SLOT$_qty{i}", "=", 1)]), f"{PREFIX}local_{i} = no"])])
-        snapshot.append(same)
+        if editor.stations:
+            # Never dereference an absent field, even when an order tooltip is evaluated.
+            selected = wanted(i, "s$SLOT$")
+            snapshot.append(block("if", [block("limit", [f"is_variable_set = {PREFIX}q$SLOT$_due{i}"]),
+                                         selected, same]))
+            snapshot.append(block("else", [block("NOT", [selected])]))
+        else:
+            snapshot.append(same)
     gates.append(define("same_plan", snapshot))
     import families
+    from reserve import preserve
     groups = {index: [] for index in families.BANKS}
+    effects = []
+    def modifier_names(suffix):
+        return {**{r: f"cost_{suffix}_{r}" for r in combined}, "speed": "speed_"+suffix}
+
+    # Static definitions and localized keys are distinct for every hull.
+    tips = {}
     for n in editor.ids:
-        if editor.stations:
-            updates = groups[families.bank(n)]
-        suffix, rec, q = f"{n:02}", f"s{n}", f"4k_q{n}_"
+        suffix = f"{n:02}"
         category = "order_"+suffix
         categories.append(define(category, ["generate_add_modifiers = { cost }", "modifier_category = starbase"]))
         selected = editor.catalogs_by_type[families.KINDS[families.bank(n)]] if editor.stations else items
-        summary, unavailable, defense_tip = order_tooltip(editor, selected, n)
+        tips[n] = (*order_tooltip(editor, selected, n), [resource_shortage(editor, n, r) for r in combined])
         # Test absolute resource amounts separately so a zero resource stays at zero.
-        names = {r: f"cost_{suffix}_{r}" for r in combined}
-        names["speed"] = "speed_"+suffix
-        for r, key in names.items():
+        for r, key in modifier_names(suffix).items():
             target = (f"shipsize_rbg_ssm_template_{suffix}_build_speed_mult" if r == "speed"
                       else PREFIX+category+"_"+r+"_cost_add")
             modifiers.append(define(key, [target+" = 1"]))
+        if editor.stations:
+            args = f" = {{ SLOT = {n} ID = {suffix} }}"
+            # Keep the defense effect at its original depth in the call tree.
+            steps = [PREFIX+"quote_clear"+args, PREFIX+f"df_quote = {{ REC = s{n} }}", PREFIX+"quote_save"+args]
+            groups[families.bank(n)].extend([preserve(n, steps)] if n in editor.reserved else steps)
+
+    # The release uses literal keys. Station builds share one parameterized body.
+    for n in (["$SLOT$"] if editor.stations else editor.ids):
+        suffix = "$ID$" if editor.stations else f"{n:02}"
+        rec, q = f"s{n}", f"4k_q{n}_"
+        names = modifier_names(suffix)
+        if editor.stations:
+            tip = PREFIX+"tip_"+suffix+"_"
+            summary, unavailable, defense_tip = tip+"summary", tip+"unavailable", tip+"df_summary"
+            shortages = [tip+"shortage_"+r for r in combined]
+        else:
+            summary, unavailable, defense_tip, shortages = tips[n]
         clear, save, verify, native = [], [], [], []
         for key in names.values():
             clear.append(branch("has_modifier = "+PREFIX+key, "remove_modifier = "+PREFIX+key))
         clear.append("clear_variables = rbg_ssm_"+q)
         # A blocked mixed order still needs the per-component shortfalls in its tooltip.
-        counts = [assign(q+f"due{d.code}", val(f"need_{d.code}", rec)) for d in items]
-        counts.append(block("ship?", [assign(q+f"due{d.code}", "prev.rbg_ssm_"+q+f"due{d.code}") for d in items]))
+        if editor.stations:
+            counts = list(selected_counts(editor, rec, q))
+        else:
+            counts = [assign(q+f"due{d.code}", val(f"need_{d.code}", rec)) for d in items]
+            counts.append(block("ship?", [assign(q+f"due{d.code}", "prev.rbg_ssm_"+q+f"due{d.code}") for d in items]))
         df = f"4k_df_{rec}_"
         defended = "owner = { rbg_ssm_4k_df_present = { REC = "+rec+" } }"
         defense_values, gear_values, gear_verify = [], [], []
@@ -240,40 +289,44 @@ def write_quote(editor, items, write):
                         check(df+"adjusted", "=", 1), check(df+"duration", ">", 0), *capacity]
         quote_limit = [block("OR", [
             block("AND", [defended, *defense_work]), block("AND", [block("NOT", [defended]), *work])])]
-        needs_counts = block("OR", [defended, block("AND", work)])
-        steps = clear + ["rbg_ssm_4k_df_quote = { REC = "+rec+" }",
-                            block("if", [block("limit", ["exists = owner", "owner? = "+record, needs_counts]), *counts,
-                                          block("if", [block("limit", quote_limit), *save, *native])])]
-        if editor.reserve and n in families.RESERVED:
-            from reserve import preserve
-            updates.append(preserve(n, steps))
+        valid = ["exists = owner", "owner? = "+record]
+        if not editor.stations:
+            valid.append(block("OR", [defended, block("AND", work)]))
+        populate = block("if", [block("limit", valid), *counts,
+                                 block("if", [block("limit", quote_limit), *save, *native])])
+        if editor.stations:
+            effects.extend([define("quote_clear", clear), define("quote_save", [populate])])
         else:
-            updates.extend(steps)
+            steps = clear + ["rbg_ssm_4k_df_quote = { REC = "+rec+" }", populate]
+            updates.extend([preserve(n, steps)] if n in editor.reserved else steps)
         # Check available stock only when buying. Payment itself belongs to the native queue.
         stock = []
-        for r in combined:
+        for r, shortage in zip(combined, shortages, strict=True):
             amount = "rbg_ssm_"+q+r
             stock.append(block("custom_tooltip", [
-                "fail_text = "+resource_shortage(editor, n, r), "success_text = none",
+                "fail_text = "+shortage, "success_text = none",
                 block("OR", ["NOT = { is_variable_set = "+amount+" }", check(q+r, "=", 0),
                     block("owner", [block("resource_stockpile_compare", [
                         "resource = "+r, "value >= prev."+amount])])])]))
         equipment_gate = [
             "rbg_ssm_4k_common_purchase = { SLOT = $SLOT$ }",
             block("custom_tooltip", ["fail_text = "+unavailable, "success_text = "+summary,
-                  "rbg_ssm_4k_same_plan = { SLOT = $SLOT$ }", "owner = "+record, *work, *gear_verify, *verify]), *stock]
+                  "rbg_ssm_4k_same_plan = { SLOT = $SLOT$ }", "owner = "+record, *work, *gear_verify, *verify])]
         defense_gate = [block("custom_tooltip", [
             "fail_text = "+defense_tip, "success_text = "+defense_tip,
             "rbg_ssm_4k_df_fresh = { REC = "+rec+" }", "rbg_ssm_4k_same_plan = { SLOT = $SLOT$ }",
-            *defense_work, *verify]), equipment_gate[0], *stock]
-        gates.append(define("purchase_"+suffix, [
+            *defense_work, *verify]), equipment_gate[0]]
+        if not editor.stations:
+            equipment_gate.extend(stock)
+            defense_gate.extend(stock)
+        gates.append(define("purchase" if editor.stations else "purchase_"+suffix, [
             *([PREFIX+f"target_{n} = yes"] if editor.stations else []),
             block("if", [block("limit", [defended]), *defense_gate]),
-            block("else", equipment_gate)]))
+            block("else", equipment_gate), *(stock if editor.stations else [])]))
     if editor.stations:
         updates = [block("if" if not i else "else_if", [block("limit", [families.station(i)]), *steps])
                    for i, steps in groups.items()]
     for folder, lines in (("economic_categories", categories), ("static_modifiers", modifiers),
-                          ("scripted_triggers", gates), ("scripted_effects", [define("quote", updates)])):
+                          ("scripted_triggers", gates), ("scripted_effects", [*effects, define("quote", updates)])):
         filename = "rbg_ssm_4k_orders.txt" if folder in ("economic_categories", "static_modifiers") else "rbg_ssm_4k_economy.txt"
         write("common/"+folder+"/"+filename, HEADER+"\n\n".join(lines)+"\n")

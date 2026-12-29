@@ -1,0 +1,65 @@
+# Starbase scope. Station counts never include unfinished items.
+rbg_ssm_4k_have = {
+	base = 0
+	complex_trigger_modifier = {
+		trigger = count_starbase_$KIND$s
+		parameters = { include_being_constructed = no type = $KEY$ }
+		mode = add
+	}
+}
+
+rbg_ssm_4k_missing = {
+	base = 0
+	modifier = {
+		owner = { is_variable_set = rbg_ssm_4k_$REC$_qty$CODE$ }
+		add = owner.rbg_ssm_4k_$REC$_qty$CODE$
+	}
+	subtract = value:rbg_ssm_4k_have|KIND|$KIND$|KEY|$KEY$|
+	min = 0
+}
+
+rbg_ssm_4k_installed = {
+	base = 0
+	complex_trigger_modifier = {
+		trigger = count_starbase_$KIND$s
+		parameters = { include_being_constructed = no }
+		mode = add
+	}
+}
+
+rbg_ssm_4k_busy = {
+	base = 0
+	add = value:rbg_ess_count_committed|COUNT|count_starbase_$KIND$s|
+	subtract = value:rbg_ssm_4k_installed|KIND|$KIND$|
+}
+
+rbg_ssm_4k_space = {
+	base = 0
+	add = value:rbg_ess_capacity|KIND|$KIND$|
+	max = 300
+	floor = yes
+}
+
+rbg_ssm_4k_free = {
+	base = 0
+	add = value:rbg_ssm_4k_space|KIND|$KIND$|
+	subtract = value:rbg_ssm_4k_installed|KIND|$KIND$|
+}
+
+# Group costs by economic category, work by the physical row.
+rbg_ssm_4k_factor = {
+	base = 1
+	add = owner.modifier:starbase_$A$s_cost_mult
+	add = owner.modifier:starbase_$A$s_$X$_cost_mult
+	min = 0
+}
+
+rbg_ssm_4k_time = {
+	base = 1
+	add = owner.modifier:starbase_$KIND$_build_time_mult
+}
+
+rbg_ssm_4k_speed = {
+	base = 1
+	add = owner.modifier:starbase_$KIND$_build_speed_mult
+}

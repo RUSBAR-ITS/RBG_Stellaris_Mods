@@ -1,0 +1,56 @@
+# Country scope. Project the preview by draft position, independently of catalog cells.
+rbg_ssm_4k_ref_present = {
+	optimize_memory
+	if = {
+		limit = { is_variable_set = rbg_ssm_4k_ref_pass_pos$CODE$ is_variable_set = rbg_ssm_4k_ref_v_why$CODE$ }
+		set_variable = { which = rbg_ssm_4k_ref_ui_has$CODE$ value = 1 }
+		set_variable = { which = rbg_ssm_4k_ref_work_have value = rbg_ssm_4k_ref_v_have$CODE$ }
+		set_variable = { which = rbg_ssm_4k_ref_work_due value = rbg_ssm_4k_ref_v_due$CODE$ }
+		set_variable = { which = rbg_ssm_4k_ref_work_why value = rbg_ssm_4k_ref_v_why$CODE$ }
+		set_variable = { which = rbg_ssm_4k_ref_work_repeat value = $REPEAT$ }
+		if = {
+			limit = { check_variable = { which = rbg_ssm_4k_ref_work_why value = 10 } }
+			change_variable = { which = rbg_ssm_4k_ref_ui_skipped value = 1 }
+		}
+		set_variable = { which = rbg_ssm_4k_ref_work_detail value = 0 }
+		if = {
+			limit = { is_variable_set = rbg_ssm_4k_ref_ui_diag$CODE$ }
+			set_variable = { which = rbg_ssm_4k_ref_work_detail value = rbg_ssm_4k_ref_ui_diag$CODE$ }
+		}
+		clear_variable = rbg_ssm_4k_ref_work_stop
+		if = {
+			limit = { is_variable_set = rbg_ssm_4k_ref_ui_stop$CODE$ }
+			set_variable = { which = rbg_ssm_4k_ref_work_stop value = rbg_ssm_4k_ref_ui_stop$CODE$ }
+		}
+		rbg_ssm_4k_ref_index_address = { OP = project AT = rbg_ssm_4k_ref_pass_pos$CODE$ }
+	}
+}
+
+rbg_ssm_4k_ref_project = {
+	optimize_memory
+	set_variable = { which = rbg_ssm_4k_ref_ui_have$N$ value = rbg_ssm_4k_ref_work_have }
+	set_variable = { which = rbg_ssm_4k_ref_ui_due$N$ value = rbg_ssm_4k_ref_work_due }
+	set_variable = { which = rbg_ssm_4k_ref_ui_why$N$ value = rbg_ssm_4k_ref_work_why }
+	set_variable = { which = rbg_ssm_4k_ref_ui_detail$N$ value = rbg_ssm_4k_ref_work_detail }
+	if = {
+		limit = { is_variable_set = rbg_ssm_4k_ref_work_stop }
+		set_variable = { which = rbg_ssm_4k_ref_ui_plus_stop$N$ value = rbg_ssm_4k_ref_work_stop }
+	}
+	set_variable = { which = rbg_ssm_4k_ref_ui_repeat$N$ value = rbg_ssm_4k_ref_work_repeat }
+}
+
+rbg_ssm_4k_ref_preview_fields = {
+	optimize_memory
+	clear_variables = rbg_ssm_4k_ref_ui_has
+	clear_variables = rbg_ssm_4k_ref_ui_have
+	clear_variables = rbg_ssm_4k_ref_ui_due
+	clear_variables = rbg_ssm_4k_ref_ui_why
+	clear_variables = rbg_ssm_4k_ref_ui_repeat
+	clear_variables = rbg_ssm_4k_ref_ui_detail
+	clear_variables = rbg_ssm_4k_ref_ui_plus_stop
+	set_variable = { which = rbg_ssm_4k_ref_ui_skipped value = 0 }
+	set_variable = { which = rbg_ssm_4k_ref_ui_invalid value = rbg_ssm_4k_ref_pass_error }
+	inline_script = { script = rbg_ssm_4k_ref/order/modules READ = rbg_ssm_4k_ref_present REC = pass Z = v }
+	inline_script = { script = rbg_ssm_4k_ref/order/buildings READ = rbg_ssm_4k_ref_present REC = pass Z = v }
+	clear_variables = rbg_ssm_4k_ref_work_
+}

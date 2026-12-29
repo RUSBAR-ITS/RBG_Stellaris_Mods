@@ -1,0 +1,161 @@
+# All checks run at the station except the technology lookup (country).
+rbg_ssm_4k_ref_technology = {
+	optimize_memory
+	OR = {
+		AND = {
+			is_variable_set = rbg_ssm_4k_ref_pass_tech$T$
+			check_variable = { which = rbg_ssm_4k_ref_pass_tech$T$ value = 1 }
+		}
+		AND = {
+			NOT = { is_variable_set = rbg_ssm_4k_ref_pass_tech$T$ }
+			has_technology = $KEY$
+		}
+	}
+}
+
+rbg_ssm_4k_ref_unconditional = { optimize_memory always = yes }
+
+# A component without dependencies still requires a live composition index.
+rbg_ssm_4k_ref_has_count = {
+	optimize_memory
+	owner = { is_variable_set = rbg_ssm_4k_ref_$REC$_n }
+}
+
+rbg_ssm_4k_ref_crystal_cost = {
+	optimize_memory
+	exists = owner
+	NOT = { owner = { has_origin = origin_storm_chasers } }
+}
+
+rbg_ssm_4k_ref_ring_bonus = {
+	optimize_memory
+	planet? = {
+		exists = owner.overlord
+		has_holding = { holding = holding_orbital_assembly_complex owner = owner.overlord }
+	}
+}
+
+# Pass the composition index (pass, s1...s30). An absent destination is an append.
+rbg_ssm_4k_ref_before = {
+	optimize_memory
+	OR = {
+		has_starbase_module = $MODULE$
+		owner = {
+			is_variable_set = rbg_ssm_4k_ref_$REC$_qty$FIRST$
+			is_variable_set = rbg_ssm_4k_ref_$REC$_pos$FIRST$
+			check_variable = { which = rbg_ssm_4k_ref_$REC$_qty$FIRST$ value > 0 }
+			check_variable = { which = rbg_ssm_4k_ref_$REC$_pos$FIRST$ value > 0 }
+			OR = {
+				NOT = { is_variable_set = rbg_ssm_4k_ref_$REC$_pos$LAST$ }
+				AND = {
+					is_variable_set = rbg_ssm_4k_ref_$REC$_pos$LAST$
+					check_variable = { which = rbg_ssm_4k_ref_$REC$_pos$FIRST$ value < rbg_ssm_4k_ref_$REC$_pos$LAST$ }
+				}
+			}
+		}
+	}
+}
+
+rbg_ssm_4k_ref_excludes = {
+	optimize_memory
+	owner = { NOT = { is_variable_set = rbg_ssm_4k_ref_$REC$_qty$OTHER$ } }
+}
+
+rbg_ssm_4k_ref_gear_1 = {
+	optimize_memory
+	rbg_ssm_4k_ref_excludes = { REC = $REC$ OTHER = 13 }
+	NOT = { has_starbase_module = beastport }
+	solar_system? = { count_starbase_modules = { type = beastport count < 1 include_being_constructed = yes } }
+}
+
+rbg_ssm_4k_ref_gear_4 = { optimize_memory rbg_ssm_4k_ref_before = { REC = $REC$ FIRST = 1 MODULE = shipyard LAST = 4 } }
+rbg_ssm_4k_ref_gear_11 = { optimize_memory rbg_ssm_4k_ref_before = { REC = $REC$ FIRST = 10 MODULE = astromining_bay LAST = 11 } }
+
+rbg_ssm_4k_ref_gear_13 = {
+	optimize_memory
+	rbg_ssm_4k_ref_excludes = { REC = $REC$ OTHER = 1 }
+	NOT = { has_starbase_module = shipyard }
+	solar_system? = { count_starbase_modules = { type = shipyard count < 1 include_being_constructed = yes } }
+}
+
+rbg_ssm_4k_ref_gear_15 = { optimize_memory rbg_ssm_4k_ref_before = { REC = $REC$ FIRST = 1 MODULE = shipyard LAST = 15 } }
+
+rbg_ssm_4k_ref_gear_21 = {
+	optimize_memory
+	rbg_ssm_4k_ref_before = { REC = $REC$ FIRST = 25 MODULE = detection_array LAST = 21 }
+	rbg_ssm_4k_ref_excludes = { REC = $REC$ OTHER = 22 }
+	NOT = { has_starbase_building = dark_matter_listening_post }
+}
+
+rbg_ssm_4k_ref_gear_22 = {
+	optimize_memory
+	rbg_ssm_4k_ref_excludes = { REC = $REC$ OTHER = 25 }
+	rbg_ssm_4k_ref_excludes = { REC = $REC$ OTHER = 37 }
+	rbg_ssm_4k_ref_excludes = { REC = $REC$ OTHER = 21 }
+	NOR = {
+		has_starbase_module = detection_array
+		has_starbase_building = listening_post
+		has_starbase_building = dark_matter_detector
+	}
+}
+
+rbg_ssm_4k_ref_gear_25 = {
+	optimize_memory
+	rbg_ssm_4k_ref_excludes = { REC = $REC$ OTHER = 22 }
+	NOT = { has_starbase_building = dark_matter_listening_post }
+}
+
+rbg_ssm_4k_ref_gear_28 = {
+	optimize_memory
+	OR = {
+		rbg_ssm_4k_ref_before = { REC = $REC$ FIRST = 1 MODULE = shipyard LAST = 28 }
+		rbg_ssm_4k_ref_before = { REC = $REC$ FIRST = 13 MODULE = beastport LAST = 28 }
+	}
+}
+
+rbg_ssm_4k_ref_gear_31 = { optimize_memory rbg_ssm_4k_ref_before = { REC = $REC$ FIRST = 1 MODULE = shipyard LAST = 31 } }
+rbg_ssm_4k_ref_gear_36 = { optimize_memory rbg_ssm_4k_ref_before = { REC = $REC$ FIRST = 1 MODULE = shipyard LAST = 36 } }
+
+rbg_ssm_4k_ref_gear_37 = {
+	optimize_memory
+	rbg_ssm_4k_ref_excludes = { REC = $REC$ OTHER = 22 }
+	NOT = { has_starbase_building = dark_matter_listening_post }
+}
+
+rbg_ssm_4k_ref_gear_40 = {
+	optimize_memory
+	OR = {
+		rbg_ssm_4k_ref_before = { REC = $REC$ FIRST = 2 MODULE = anchorage LAST = 40 }
+		rbg_ssm_4k_ref_before = { REC = $REC$ FIRST = 79 MODULE = orbital_ring_anchorage LAST = 40 }
+	}
+}
+
+rbg_ssm_4k_ref_gear_43 = { optimize_memory rbg_ssm_4k_ref_before = { REC = $REC$ FIRST = 3 MODULE = trading_hub LAST = 43 } }
+
+rbg_ssm_4k_ref_gear_64 = {
+	optimize_memory
+	rbg_ssm_4k_ref_excludes = { REC = $REC$ OTHER = 65 }
+	solar_system = { system_has_storm_repelling_tech = no }
+}
+
+rbg_ssm_4k_ref_gear_65 = {
+	optimize_memory
+	rbg_ssm_4k_ref_excludes = { REC = $REC$ OTHER = 64 }
+	solar_system = { system_has_storm_attraction_tech = no }
+}
+
+rbg_ssm_4k_ref_gear_83 = {
+	optimize_memory
+	rbg_ssm_4k_ref_excludes = { REC = $REC$ OTHER = 92 }
+	NOT = { has_starbase_module = orbital_ring_shipyard }
+	solar_system? = { count_starbase_modules = { type = orbital_ring_shipyard count < 1 include_being_constructed = yes } }
+}
+
+rbg_ssm_4k_ref_gear_92 = {
+	optimize_memory
+	rbg_ssm_4k_ref_excludes = { REC = $REC$ OTHER = 83 }
+	NOT = { has_starbase_module = orbital_ring_beastport }
+	solar_system? = { count_starbase_modules = { type = orbital_ring_beastport count < 1 include_being_constructed = yes } }
+}
+
+rbg_ssm_4k_ref_gear_105 = { optimize_memory rbg_ssm_4k_ref_before = { REC = $REC$ FIRST = 92 MODULE = orbital_ring_shipyard LAST = 105 } }

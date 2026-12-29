@@ -1,0 +1,129 @@
+# Country scope. The command owns the cache through refresh and initial load.
+rbg_ssm_4k_ref_cache = {
+	optimize_memory
+	set_variable = { which = rbg_ssm_4k_ref_pass_tech$T$ value = 0 }
+	if = {
+		limit = { has_technology = $KEY$ }
+		set_variable = { which = rbg_ssm_4k_ref_pass_tech$T$ value = 1 }
+	}
+}
+
+rbg_ssm_4k_ref_begin_technologies = {
+	optimize_memory
+	clear_variables = rbg_ssm_4k_ref_pass_tech
+	inline_script = { script = rbg_ssm_4k_ref/order/technologies READ = rbg_ssm_4k_ref_cache }
+}
+
+rbg_ssm_4k_ref_end_technologies = {
+	optimize_memory
+	clear_variables = rbg_ssm_4k_ref_pass_tech
+}
+
+rbg_ssm_4k_ref_lure = {
+	optimize_memory
+	set_variable = { which = rbg_ssm_4k_ref_ui_variant$CODE$ value = 1 }
+	if = {
+		limit = { has_encountered_$VARIANT_RULE$ = yes }
+		set_variable = { which = rbg_ssm_4k_ref_ui_variant$CODE$ value = 0 }
+	}
+}
+
+rbg_ssm_4k_ref_catalog_read = {
+	optimize_memory
+	set_variable = { which = rbg_ssm_4k_ref_work_code value = rbg_ssm_4k_ref_cat_$COL$$N$ }
+	set_variable = { which = rbg_ssm_4k_ref_work_group value = rbg_ssm_4k_ref_cat_$COL$_g$N$ }
+}
+
+rbg_ssm_4k_ref_append = {
+	optimize_memory
+	set_variable = { which = rbg_ssm_4k_ref_cat_$COL$$N$ value = rbg_ssm_4k_ref_work_code }
+	set_variable = { which = rbg_ssm_4k_ref_cat_$COL$_g$N$ value = rbg_ssm_4k_ref_work_group }
+}
+
+# Country scope. Project the current operation onto both halves of the same card.
+rbg_ssm_4k_ref_read_choice = {
+	optimize_memory
+	clear_variable = rbg_ssm_4k_ref_work_stop
+	clear_variable = rbg_ssm_4k_ref_work_tick
+	if = {
+		limit = { is_variable_set = rbg_ssm_4k_ref_ui_stop$N$ }
+		set_variable = { which = rbg_ssm_4k_ref_work_stop value = rbg_ssm_4k_ref_ui_stop$N$ }
+	}
+	if = {
+		limit = { is_variable_set = rbg_ssm_4k_ref_ui_has$N$ }
+		set_variable = { which = rbg_ssm_4k_ref_work_tick value = 1 }
+	}
+}
+
+rbg_ssm_4k_ref_write = {
+	optimize_memory
+	set_variable = { which = rbg_ssm_4k_ref_ui_$COL$$N$ value = rbg_ssm_4k_ref_work_value }
+	if = {
+		limit = { check_variable = { which = rbg_ssm_4k_ref_work_value value > 0 } }
+		if = {
+			limit = { is_variable_set = rbg_ssm_4k_ref_work_stop }
+			set_variable = { which = rbg_ssm_4k_ref_ui_$COL$_stop$N$ value = rbg_ssm_4k_ref_work_stop }
+		}
+		if = {
+			limit = { is_variable_set = rbg_ssm_4k_ref_work_tick }
+			set_variable = { which = rbg_ssm_4k_ref_ui_$COL$_tick$N$ value = 1 }
+		}
+	}
+}
+
+rbg_ssm_4k_ref_fill = {
+	optimize_memory
+	if = {
+		limit = { event_target:rbg_ssm_4k_ref_focus = { $OPEN$ = yes } }
+		set_variable = { which = rbg_ssm_4k_ref_ui_listed$CODE$ value = 1 }
+		change_variable = { which = rbg_ssm_4k_ref_cat_$COL$_n value = 1 }
+		set_variable = { which = rbg_ssm_4k_ref_work_code value = $CODE$ }
+		set_variable = { which = rbg_ssm_4k_ref_work_group value = -$G$ }
+		rbg_ssm_4k_ref_address = { OP = append AT = rbg_ssm_4k_ref_cat_$COL$_n COL = $COL$ }
+	}
+}
+
+# The station is bound to this player, never inferred from the selected system.
+rbg_ssm_4k_ref_catalog = {
+	optimize_memory
+	clear_variables = rbg_ssm_4k_ref_ui_listed
+	clear_variables = rbg_ssm_4k_ref_ui_stop
+	clear_variables = rbg_ssm_4k_ref_ui_diag
+	clear_variables = rbg_ssm_4k_ref_ui_has
+	clear_variables = rbg_ssm_4k_ref_cat_m
+	clear_variables = rbg_ssm_4k_ref_cat_b
+	clear_variables = rbg_ssm_4k_ref_ui_variant
+	set_variable = { which = rbg_ssm_4k_ref_cat_m_n value = 0 }
+	set_variable = { which = rbg_ssm_4k_ref_cat_b_n value = 0 }
+	set_variable = { which = rbg_ssm_4k_ref_ui_selected value = 0 }
+	if = {
+		limit = {
+			rbg_ssm_4k_ref_session = yes
+		}
+		inline_script = { script = rbg_ssm_4k_ref/equipment/c70 READ = rbg_ssm_4k_ref_lure REC = pass Z = v }
+		inline_script = { script = rbg_ssm_4k_ref/equipment/c71 READ = rbg_ssm_4k_ref_lure REC = pass Z = v }
+		inline_script = { script = rbg_ssm_4k_ref/equipment/c72 READ = rbg_ssm_4k_ref_lure REC = pass Z = v }
+		inline_script = { script = rbg_ssm_4k_ref/equipment/c73 READ = rbg_ssm_4k_ref_lure REC = pass Z = v }
+		inline_script = { script = rbg_ssm_4k_ref/equipment/c74 READ = rbg_ssm_4k_ref_lure REC = pass Z = v }
+		inline_script = { script = rbg_ssm_4k_ref/order/modules READ = rbg_ssm_4k_ref_fill REC = pass Z = v }
+		inline_script = { script = rbg_ssm_4k_ref/order/buildings READ = rbg_ssm_4k_ref_fill REC = pass Z = v }
+	}
+	rbg_ssm_4k_ref_layout = { COL = m }
+	rbg_ssm_4k_ref_layout = { COL = b }
+}
+
+rbg_ssm_4k_ref_release_catalog = {
+	optimize_memory
+	clear_variables = rbg_ssm_4k_ref_ui_listed
+	clear_variables = rbg_ssm_4k_ref_ui_stop
+	clear_variables = rbg_ssm_4k_ref_ui_diag
+	clear_variables = rbg_ssm_4k_ref_ui_has
+	clear_variables = rbg_ssm_4k_ref_cat_m
+	clear_variables = rbg_ssm_4k_ref_cat_b
+	clear_variables = rbg_ssm_4k_ref_ui_variant
+	clear_variables = rbg_ssm_4k_ref_ui_m
+	clear_variables = rbg_ssm_4k_ref_ui_b
+	clear_variable = rbg_ssm_4k_ref_ui_selected
+	rbg_ssm_4k_ref_unfold = { COL = m }
+	rbg_ssm_4k_ref_unfold = { COL = b }
+}

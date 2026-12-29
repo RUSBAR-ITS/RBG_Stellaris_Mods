@@ -1,0 +1,147 @@
+guiTypes = {
+	containerWindowType = {
+		name = "rbg_ssm_4k_manual_price"
+		position = { x = 0 y = 0 }
+		orientation = center
+		origo = center
+		size = { width = 1440 height = 500 }
+		moveable = yes
+		clipping = yes
+		background = { name = "background" quadTextureSprite = "GFX_plain_bg_tile" }
+
+		effectButtonType = {
+			name = "rbg_ssm_4k_price_heading"
+			position = { x = 32 y = 20 }
+			size = { x = 1280 y = 50 }
+			quadTextureSprite = "GFX_invisible"
+			buttonText = "rbg_ssm_4k_price_title"
+			alwaysTransparent = yes
+			buttonFont = "font_header_20"
+			effect = "rbg_ssm_4k_price_panel"
+		}
+		buttonType = {
+			name = "close"
+			position = { x = 1362 y = 10 }
+			spriteType = "GFX_close_square"
+			scale = 0.79
+			shortcut = "ESCAPE"
+			clicksound = "back_click"
+		}
+
+		effectButtonType = { name = "rbg_ssm_4k_price_alloys" position = { x = 22 y = 80 } size = { x = 136 y = 84 } quadTextureSprite = "GFX_button_dark" buttonText = "rbg_ssm_4k_price_alloys_icon" buttonFont = "font_text_16" effect = "rbg_ssm_4k_price_alloys" }
+		effectButtonType = { name = "rbg_ssm_4k_price_alloys_amount" position = { x = 22 y = 164 } size = { x = 136 y = 58 } quadTextureSprite = "GFX_tiles_frame" buttonText = "rbg_ssm_4k_price_alloys_amount" buttonFont = "font_text_16" effect = "rbg_ssm_4k_price_alloys" }
+		effectButtonType = { name = "rbg_ssm_4k_price_minerals" position = { x = 162 y = 80 } size = { x = 136 y = 84 } quadTextureSprite = "GFX_button_dark" buttonText = "rbg_ssm_4k_price_minerals_icon" buttonFont = "font_text_16" effect = "rbg_ssm_4k_price_minerals" }
+		effectButtonType = { name = "rbg_ssm_4k_price_minerals_amount" position = { x = 162 y = 164 } size = { x = 136 y = 58 } quadTextureSprite = "GFX_tiles_frame" buttonText = "rbg_ssm_4k_price_minerals_amount" buttonFont = "font_text_16" effect = "rbg_ssm_4k_price_minerals" }
+		effectButtonType = { name = "rbg_ssm_4k_price_rare_crystals" position = { x = 302 y = 80 } size = { x = 136 y = 84 } quadTextureSprite = "GFX_button_dark" buttonText = "rbg_ssm_4k_price_rare_crystals_icon" buttonFont = "font_text_16" effect = "rbg_ssm_4k_price_rare_crystals" }
+		effectButtonType = { name = "rbg_ssm_4k_price_rare_crystals_amount" position = { x = 302 y = 164 } size = { x = 136 y = 58 } quadTextureSprite = "GFX_tiles_frame" buttonText = "rbg_ssm_4k_price_rare_crystals_amount" buttonFont = "font_text_16" effect = "rbg_ssm_4k_price_rare_crystals" }
+		effectButtonType = { name = "rbg_ssm_4k_price_volatile_motes" position = { x = 442 y = 80 } size = { x = 136 y = 84 } quadTextureSprite = "GFX_button_dark" buttonText = "rbg_ssm_4k_price_volatile_motes_icon" buttonFont = "font_text_16" effect = "rbg_ssm_4k_price_volatile_motes" }
+		effectButtonType = { name = "rbg_ssm_4k_price_volatile_motes_amount" position = { x = 442 y = 164 } size = { x = 136 y = 58 } quadTextureSprite = "GFX_tiles_frame" buttonText = "rbg_ssm_4k_price_volatile_motes_amount" buttonFont = "font_text_16" effect = "rbg_ssm_4k_price_volatile_motes" }
+		effectButtonType = { name = "rbg_ssm_4k_price_exotic_gases" position = { x = 582 y = 80 } size = { x = 136 y = 84 } quadTextureSprite = "GFX_button_dark" buttonText = "rbg_ssm_4k_price_exotic_gases_icon" buttonFont = "font_text_16" effect = "rbg_ssm_4k_price_exotic_gases" }
+		effectButtonType = { name = "rbg_ssm_4k_price_exotic_gases_amount" position = { x = 582 y = 164 } size = { x = 136 y = 58 } quadTextureSprite = "GFX_tiles_frame" buttonText = "rbg_ssm_4k_price_exotic_gases_amount" buttonFont = "font_text_16" effect = "rbg_ssm_4k_price_exotic_gases" }
+		effectButtonType = { name = "rbg_ssm_4k_price_sr_dark_matter" position = { x = 722 y = 80 } size = { x = 136 y = 84 } quadTextureSprite = "GFX_button_dark" buttonText = "rbg_ssm_4k_price_sr_dark_matter_icon" buttonFont = "font_text_16" effect = "rbg_ssm_4k_price_sr_dark_matter" }
+		effectButtonType = { name = "rbg_ssm_4k_price_sr_dark_matter_amount" position = { x = 722 y = 164 } size = { x = 136 y = 58 } quadTextureSprite = "GFX_tiles_frame" buttonText = "rbg_ssm_4k_price_sr_dark_matter_amount" buttonFont = "font_text_16" effect = "rbg_ssm_4k_price_sr_dark_matter" }
+		effectButtonType = { name = "rbg_ssm_4k_price_sr_living_metal" position = { x = 862 y = 80 } size = { x = 136 y = 84 } quadTextureSprite = "GFX_button_dark" buttonText = "rbg_ssm_4k_price_sr_living_metal_icon" buttonFont = "font_text_16" effect = "rbg_ssm_4k_price_sr_living_metal" }
+		effectButtonType = { name = "rbg_ssm_4k_price_sr_living_metal_amount" position = { x = 862 y = 164 } size = { x = 136 y = 58 } quadTextureSprite = "GFX_tiles_frame" buttonText = "rbg_ssm_4k_price_sr_living_metal_amount" buttonFont = "font_text_16" effect = "rbg_ssm_4k_price_sr_living_metal" }
+		effectButtonType = { name = "rbg_ssm_4k_price_sr_zro" position = { x = 1002 y = 80 } size = { x = 136 y = 84 } quadTextureSprite = "GFX_button_dark" buttonText = "rbg_ssm_4k_price_sr_zro_icon" buttonFont = "font_text_16" effect = "rbg_ssm_4k_price_sr_zro" }
+		effectButtonType = { name = "rbg_ssm_4k_price_sr_zro_amount" position = { x = 1002 y = 164 } size = { x = 136 y = 58 } quadTextureSprite = "GFX_tiles_frame" buttonText = "rbg_ssm_4k_price_sr_zro_amount" buttonFont = "font_text_16" effect = "rbg_ssm_4k_price_sr_zro" }
+		effectButtonType = { name = "rbg_ssm_4k_price_nanites" position = { x = 1142 y = 80 } size = { x = 136 y = 84 } quadTextureSprite = "GFX_button_dark" buttonText = "rbg_ssm_4k_price_nanites_icon" buttonFont = "font_text_16" effect = "rbg_ssm_4k_price_nanites" }
+		effectButtonType = { name = "rbg_ssm_4k_price_nanites_amount" position = { x = 1142 y = 164 } size = { x = 136 y = 58 } quadTextureSprite = "GFX_tiles_frame" buttonText = "rbg_ssm_4k_price_nanites_amount" buttonFont = "font_text_16" effect = "rbg_ssm_4k_price_nanites" }
+		effectButtonType = { name = "rbg_ssm_4k_price_minor_artifacts" position = { x = 1282 y = 80 } size = { x = 136 y = 84 } quadTextureSprite = "GFX_button_dark" buttonText = "rbg_ssm_4k_price_minor_artifacts_icon" buttonFont = "font_text_16" effect = "rbg_ssm_4k_price_minor_artifacts" }
+		effectButtonType = { name = "rbg_ssm_4k_price_minor_artifacts_amount" position = { x = 1282 y = 164 } size = { x = 136 y = 58 } quadTextureSprite = "GFX_tiles_frame" buttonText = "rbg_ssm_4k_price_minor_artifacts_amount" buttonFont = "font_text_16" effect = "rbg_ssm_4k_price_minor_artifacts" }
+		effectButtonType = { name = "rbg_ssm_4k_price_minus1" position = { x = 22 y = 238 } size = { x = 148 y = 70 } quadTextureSprite = "GFX_button_dark" buttonText = "rbg_ssm_4k_price_minus1_text" buttonFont = "font_text_16" effect = "rbg_ssm_4k_price_minus1" }
+		effectButtonType = { name = "rbg_ssm_4k_price_minus10" position = { x = 178 y = 238 } size = { x = 148 y = 70 } quadTextureSprite = "GFX_button_dark" buttonText = "rbg_ssm_4k_price_minus10_text" buttonFont = "font_text_16" effect = "rbg_ssm_4k_price_minus10" }
+		effectButtonType = { name = "rbg_ssm_4k_price_minus100" position = { x = 334 y = 238 } size = { x = 148 y = 70 } quadTextureSprite = "GFX_button_dark" buttonText = "rbg_ssm_4k_price_minus100_text" buttonFont = "font_text_16" effect = "rbg_ssm_4k_price_minus100" }
+		effectButtonType = { name = "rbg_ssm_4k_price_minus1000" position = { x = 490 y = 238 } size = { x = 148 y = 70 } quadTextureSprite = "GFX_button_dark" buttonText = "rbg_ssm_4k_price_minus1000_text" buttonFont = "font_text_16" effect = "rbg_ssm_4k_price_minus1000" }
+		effectButtonType = { name = "rbg_ssm_4k_price_zero" position = { x = 646 y = 238 } size = { x = 148 y = 70 } quadTextureSprite = "GFX_button_dark" buttonText = "rbg_ssm_4k_price_zero_text" buttonFont = "font_text_16" effect = "rbg_ssm_4k_price_zero" }
+		effectButtonType = { name = "rbg_ssm_4k_price_plus1" position = { x = 802 y = 238 } size = { x = 148 y = 70 } quadTextureSprite = "GFX_button_dark" buttonText = "rbg_ssm_4k_price_plus1_text" buttonFont = "font_text_16" effect = "rbg_ssm_4k_price_plus1" }
+		effectButtonType = { name = "rbg_ssm_4k_price_plus10" position = { x = 958 y = 238 } size = { x = 148 y = 70 } quadTextureSprite = "GFX_button_dark" buttonText = "rbg_ssm_4k_price_plus10_text" buttonFont = "font_text_16" effect = "rbg_ssm_4k_price_plus10" }
+		effectButtonType = { name = "rbg_ssm_4k_price_plus100" position = { x = 1114 y = 238 } size = { x = 148 y = 70 } quadTextureSprite = "GFX_button_dark" buttonText = "rbg_ssm_4k_price_plus100_text" buttonFont = "font_text_16" effect = "rbg_ssm_4k_price_plus100" }
+		effectButtonType = { name = "rbg_ssm_4k_price_plus1000" position = { x = 1270 y = 238 } size = { x = 148 y = 70 } quadTextureSprite = "GFX_button_dark" buttonText = "rbg_ssm_4k_price_plus1000_text" buttonFont = "font_text_16" effect = "rbg_ssm_4k_price_plus1000" }
+		effectButtonType = { name = "rbg_ssm_4k_price_status" position = { x = 22 y = 324 } size = { x = 1396 y = 74 } quadTextureSprite = "GFX_tiles_frame" buttonText = "rbg_ssm_4k_price_status" buttonFont = "font_text_14" effect = "rbg_ssm_4k_price_panel" }
+		effectButtonType = { name = "rbg_ssm_4k_price_lost" position = { x = 22 y = 324 } size = { x = 1396 y = 74 } quadTextureSprite = "GFX_tiles_frame" buttonText = "rbg_ssm_4k_status_lost" buttonFont = "font_text_14" effect = "rbg_ssm_4k_price_lost" }
+
+		containerWindowType = {
+			name = "EVENT_DIPLO"
+			position = { x = 430 y = 414 }
+			size = { width = 580 height = 64 }
+			instantTextBoxType = { name = "action_title" position = { x = -2000 y = -2000 } font = "cg_16b" maxWidth = 300 }
+			instantTextBoxType = { name = "action_desc" position = { x = -2000 y = -2000 } font = "cg_16b" maxWidth = 300 }
+			listboxType = {
+				name = "option_list"
+				position = { x = 0 y = 0 }
+				size = { x = 580 y = 64 }
+				spacing = 4
+				borderSize = { x = 0 y = 0 }
+				scrollbartype = "standardlistbox_slider"
+				autohide_scrollbar = yes
+			}
+		}
+
+		# The native diplomatic event view looks up these fixed names even
+		# with an empty description and no counterpart. Keep them clipped.
+		instantTextBoxType = { name = "heading" position = { x = -2000 y = -2000 } font = "font_header_20" maxWidth = 500 maxHeight = 50 }
+		iconType = { name = "hex_bg" position = { x = -2000 y = -2000 } spriteType = "GFX_hex_bg" }
+		iconType = { name = "empire_header_line" position = { x = -2000 y = -2000 } quadTextureSprite = "GFX_line_long" }
+		buttonType = { name = "alien_message_background" position = { x = -2000 y = -2000 } spriteType = "GFX_tiles_dark_area_cut_8" size = { x = 485 y = 240 } }
+		instantTextBoxType = {
+			name = "alien_message"
+			position = { x = -2000 y = -2000 }
+			font = "cg_16b"
+			maxWidth = 465
+			maxHeight = 220
+			scrollbartype = "standardtext_slider"
+		}
+		buttonType = { name = "tts_button" position = { x = -2000 y = -2000 } spriteType = "GFX_button_tts_start" }
+		buttonType = { name = "confirm_button" position = { x = -2000 y = -2000 } quadTextureSprite = "GFX_standard_button_142_34_button" }
+		buttonType = { name = "focus_button" position = { x = -2000 y = -2000 } spriteType = "GFX_fleetview_focus" }
+		containerWindowType = {
+			name = "portrait_background"
+			position = { x = -2000 y = -2000 }
+			size = { width = 0 height = 0 }
+			clipping = yes
+			iconType = { name = "event_picture" spriteType = "GFX_diplomacy_portrait_frame" }
+			iconType = { name = "portrait" spriteType = "GFX_portrait_character" }
+		}
+		containerWindowType = {
+			name = "portrait"
+			position = { x = -2000 y = -2000 }
+			size = { width = 0 height = 0 }
+			clipping = yes
+			iconType = { name = "portrait" spriteType = "GFX_portrait_gamesetup_mask" }
+			iconType = { name = "black_frame" spriteType = "GFX_diplomacy_portrait_shadow_frame" }
+			iconType = { name = "stripes_1" spriteType = "GFX_diplomacy_stripes_2" }
+			iconType = { name = "city_frame" spriteType = "GFX_diplomacy_portrait_frame" }
+		}
+		containerWindowType = {
+			name = "opinion_window"
+			position = { x = -2000 y = -2000 }
+			size = { width = 0 height = 0 }
+			clipping = yes
+			background = { name = "opinion_bg" spriteType = "GFX_tiled_window_transparent" }
+			iconType = { name = "their_opinion_icon" spriteType = "GFX_their_opinion" }
+			instantTextBoxType = { name = "their_opinion" font = "cg_16b" maxWidth = 100 }
+		}
+		iconType = { name = "empire_info_bg" position = { x = -2000 y = -2000 } spriteType = "GFX_diplomacy_dark_fade_bg" }
+		instantTextBoxType = { name = "empire_name" position = { x = -2000 y = -2000 } font = "cg_16b" maxWidth = 300 }
+		instantTextBoxType = { name = "empire_government_type" position = { x = -2000 y = -2000 } font = "cg_16b" maxWidth = 300 }
+		instantTextBoxType = { name = "empire_personality_type" position = { x = -2000 y = -2000 } font = "cg_16b" maxWidth = 300 }
+		overlappingElementsBoxType = { name = "empire_ethics_icons" position = { x = -2000 y = -2000 } size = { x = 240 y = 30 } }
+		buttonType = { name = "empire_flag" position = { x = -2000 y = -2000 } quadTextureSprite = "GFX_empire_flag_128" }
+		containerWindowType = {
+			name = "leader_details"
+			position = { x = -2000 y = -2000 }
+			size = { width = 0 height = 0 }
+			clipping = yes
+			containerWindowType = {
+				name = "leader_traits_box"
+				size = { width = 210 height = 75 }
+				background = { name = "ethics_bg" spriteType = "GFX_tiles_dark_area_cut_8" }
+			}
+			instantTextBoxType = { name = "empire_traits_label" font = "cg_16b" maxWidth = 300 }
+			instantTextBoxType = { name = "leader_traits_label" font = "cg_16b" maxWidth = 230 maxHeight = 20 }
+			overlappingElementsBoxType = { name = "leader_traits" size = { x = 125 y = 330 } }
+			instantTextBoxType = { name = "leader_name" font = "cg_16b" maxWidth = 300 }
+			instantTextBoxType = { name = "leader_species" font = "cg_16b" maxWidth = 300 }
+		}
+	}
+}

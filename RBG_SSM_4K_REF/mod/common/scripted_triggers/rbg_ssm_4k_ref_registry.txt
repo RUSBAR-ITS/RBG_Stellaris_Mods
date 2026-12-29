@@ -1,0 +1,23 @@
+# Country scope. Read variable values only after confirming their presence.
+rbg_ssm_4k_ref_whole = {
+	optimize_memory
+	is_variable_set = $FIELD$
+	check_variable_arithmetic = { which = $FIELD$ modulo = 1 value = 0 }
+	check_variable = { which = $FIELD$ value >= $MIN$ }
+}
+
+rbg_ssm_4k_ref_valid_key = {
+	optimize_memory
+	rbg_ssm_4k_ref_whole = { FIELD = $FIELD$ MIN = 1 }
+	check_variable = { which = $FIELD$ value <= $MAX$ }
+}
+
+rbg_ssm_4k_ref_scan_slot = {
+	optimize_memory
+	OR = {
+		check_variable = { which = rbg_ssm_4k_ref_ui_id value = $N$ }
+		AND = { is_variable_set = rbg_ssm_4k_ref_s$N$_arms NOT = { check_variable = { which = rbg_ssm_4k_ref_s$N$_arms value = 0 } } }
+		is_variable_set = rbg_ssm_4k_ref_s$N$_reg1
+		is_variable_set = rbg_ssm_4k_ref_s$N$_goal1
+	}
+}

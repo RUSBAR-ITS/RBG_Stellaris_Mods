@@ -1,0 +1,124 @@
+# Starbase scratch only. The editor's country variables and event targets
+# are never rebound. In the fleet count, prev is the ship of the tested design.
+rbg_ssm_4k_ref_scan_design = {
+	optimize_memory
+	if = {
+		limit = {
+			is_scope_valid = yes
+			is_scope_type = starbase
+			exists = owner
+			owner? = { is_variable_set = rbg_ssm_4k_ref_r$R$_kind }
+		}
+		set_variable = { which = rbg_ssm_4k_ref_ui_project$R$_kind value = owner.rbg_ssm_4k_ref_r$R$_kind }
+		if = {
+			limit = { owner = { exists = event_target:rbg_ssm_4k_ref_r$R$_design@this } }
+			set_variable = { which = rbg_ssm_4k_ref_scan_have$R$ value = fleet.value:rbg_ssm_4k_ref_defense_have|REF|rbg_ssm_4k_ref_r$R$_design@prev.owner| }
+			if = {
+				limit = { owner = { rbg_ssm_4k_ref_current_design = { R = $R$ } rbg_ssm_4k_ref_saved_prices = { R = $R$ } } }
+				set_variable = { which = rbg_ssm_4k_ref_ui_project$R$_live value = 1 }
+				if = {
+					limit = { owner = { rbg_ssm_4k_ref_saved_priced = { R = $R$ } } }
+					set_variable = { which = rbg_ssm_4k_ref_ui_project$R$_priced value = 1 }
+				}
+			}
+		}
+	}
+}
+
+rbg_ssm_4k_ref_start_saved = {
+	optimize_memory
+	clear_variables = rbg_ssm_4k_ref_v_
+	clear_variables = rbg_ssm_4k_ref_d_
+	clear_variables = rbg_ssm_4k_ref_work_
+	clear_variables = rbg_ssm_4k_ref_ui_position
+	clear_variables = rbg_ssm_4k_ref_ui_arm_
+	clear_variable = rbg_ssm_4k_ref_ui_stale
+	clear_variable = rbg_ssm_4k_ref_ui_need_titans
+	clear_variable = rbg_ssm_4k_ref_ui_slow_defense
+	clear_variable = rbg_ssm_4k_ref_ui_unpriced
+	clear_variable = rbg_ssm_4k_ref_ui_skip_gun
+	set_variable = { which = rbg_ssm_4k_ref_d_arms value = 0 }
+	if = {
+		limit = { owner = { is_variable_set = rbg_ssm_4k_ref_s$N$_arms } }
+		set_variable = { which = rbg_ssm_4k_ref_d_arms value = owner.rbg_ssm_4k_ref_s$N$_arms }
+	}
+	set_variable = { which = rbg_ssm_4k_ref_v_extra value = 0 }
+	set_variable = { which = rbg_ssm_4k_ref_v_n1 value = 0 }
+	set_variable = { which = rbg_ssm_4k_ref_v_n8 value = 0 }
+	set_variable = { which = rbg_ssm_4k_ref_v_priced value = 1 }
+	set_variable = { which = rbg_ssm_4k_ref_v_rate1 value = rbg_ssm_4k_ref_scan_rate1 }
+	set_variable = { which = rbg_ssm_4k_ref_v_rate8 value = rbg_ssm_4k_ref_scan_rate8 }
+	set_variable = { which = rbg_ssm_4k_ref_v_used value = rbg_ssm_4k_ref_scan_used }
+	set_variable = { which = rbg_ssm_4k_ref_v_limit value = value:rbg_ssm_4k_ref_defense_limit|HULL|rbg_ssm_4k_ref_scan_hull|BONUS|rbg_ssm_4k_ref_q$N$_installed_bonus| }
+	set_variable = { which = rbg_ssm_4k_ref_v_fraction value = 0 }
+	if = {
+		limit = { check_variable = { which = rbg_ssm_4k_ref_v_limit value > 0 } }
+		set_variable = { which = rbg_ssm_4k_ref_v_fraction value = value:rbg_ssm_4k_ref_defense_fraction }
+	}
+	rbg_ssm_4k_ref_reset_bill = yes
+}
+
+rbg_ssm_4k_ref_saved_row = {
+	optimize_memory
+	if = {
+		limit = { check_variable = { which = rbg_ssm_4k_ref_d_arms value >= $J$ } }
+		if = {
+			limit = {
+				owner = {
+					rbg_ssm_4k_ref_valid_key = { FIELD = rbg_ssm_4k_ref_s$N$_reg$J$ MAX = 30 }
+					rbg_ssm_4k_ref_whole = { FIELD = rbg_ssm_4k_ref_s$N$_goal$J$ MIN = 1 }
+				}
+			}
+			set_variable = { which = rbg_ssm_4k_ref_d_key$J$ value = owner.rbg_ssm_4k_ref_s$N$_reg$J$ }
+			set_variable = { which = rbg_ssm_4k_ref_d_goal$J$ value = owner.rbg_ssm_4k_ref_s$N$_goal$J$ }
+		}
+		else = { set_variable = { which = rbg_ssm_4k_ref_v_broken value = 1 } }
+	}
+	else_if = {
+		limit = { owner = { OR = { is_variable_set = rbg_ssm_4k_ref_s$N$_reg$J$ is_variable_set = rbg_ssm_4k_ref_s$N$_goal$J$ } } }
+		set_variable = { which = rbg_ssm_4k_ref_v_broken value = 1 }
+	}
+}
+
+rbg_ssm_4k_ref_publish_row = {
+	optimize_memory
+	if = {
+		limit = { is_variable_set = rbg_ssm_4k_ref_v_key$J$ }
+		set_variable = { which = rbg_ssm_4k_ref_q$N$_key$J$ value = rbg_ssm_4k_ref_v_key$J$ }
+		set_variable = { which = rbg_ssm_4k_ref_q$N$_goal$J$ value = rbg_ssm_4k_ref_d_goal$J$ }
+		set_variable = { which = rbg_ssm_4k_ref_q$N$_why_d$J$ value = rbg_ssm_4k_ref_v_why_d$J$ }
+		if = {
+			limit = { is_variable_set = rbg_ssm_4k_ref_v_have_d$J$ }
+			set_variable = { which = rbg_ssm_4k_ref_q$N$_have_d$J$ value = rbg_ssm_4k_ref_v_have_d$J$ }
+		}
+		if = {
+			limit = { is_variable_set = rbg_ssm_4k_ref_v_due_d$J$ }
+			set_variable = { which = rbg_ssm_4k_ref_q$N$_due_d$J$ value = rbg_ssm_4k_ref_v_due_d$J$ }
+		}
+	}
+	# This second index is by registry key, independent of the row above.
+	if = {
+		limit = { is_variable_set = rbg_ssm_4k_ref_ui_position$J$ is_variable_set = rbg_ssm_4k_ref_scan_have$J$ }
+		set_variable = { which = rbg_ssm_4k_ref_q$N$_count$J$ value = rbg_ssm_4k_ref_scan_have$J$ }
+	}
+}
+
+rbg_ssm_4k_ref_saved_result = {
+	optimize_memory
+	if = {
+		limit = { is_variable_set = rbg_ssm_4k_ref_v_broken }
+		set_variable = { which = rbg_ssm_4k_ref_v_ok value = 0 }
+		set_variable = { which = rbg_ssm_4k_ref_v_reason value = 3 }
+	}
+	else_if = {
+		limit = {
+			check_variable = { which = rbg_ssm_4k_ref_v_ok value = 1 }
+			check_variable = { which = rbg_ssm_4k_ref_v_base_days value = 0 }
+		}
+		set_variable = { which = rbg_ssm_4k_ref_v_ok value = 0 }
+		set_variable = { which = rbg_ssm_4k_ref_v_reason value = 19 }
+	}
+	set_variable = { which = rbg_ssm_4k_ref_q$N$_arms value = rbg_ssm_4k_ref_d_arms }
+	set_variable = { which = rbg_ssm_4k_ref_q$N$_hull value = rbg_ssm_4k_ref_scan_hull }
+	set_variable = { which = rbg_ssm_4k_ref_q$N$_rev value = owner.rbg_ssm_4k_ref_s$N$_rev }
+}

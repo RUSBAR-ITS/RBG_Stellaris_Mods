@@ -1,0 +1,13 @@
+inline_script = rbg_ssm_4k_commands/resolve
+if = {
+	limit = { exists = event_target:rbg_ssm_4k_station }
+	event_target:rbg_ssm_4k_station = {
+		rbg_ssm_4k_bind = yes
+		owner = {
+			rbg_ssm_4k_catalog = yes
+			inline_script = rbg_ssm_4k_commands/load
+			rbg_ssm_4k_end_technologies = yes
+			country_event = { id = rbg_ssm_4k.1 }
+		}
+	}
+}

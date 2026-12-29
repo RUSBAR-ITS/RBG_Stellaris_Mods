@@ -1,0 +1,41 @@
+namespace = rbg_ssm_4k_ref
+
+country_event = {
+	id = rbg_ssm_4k_ref.104
+	title = rbg_ssm_4k_ref_probe12_catalog_title
+	desc = BLANK_STRING
+	is_triggered_only = yes
+	diplomatic = yes
+	custom_gui = "rbg_ssm_4k_ref_probe12_catalog"
+	custom_gui_option = "rbg_ssm_4k_ref_probe12_option"
+	force_open = yes
+	auto_opens = yes
+	trigger = {
+		is_ai = no
+		is_multiplayer = no
+		NOT = { exists = event_target:rbg_ssm_4k_ref_probe12_player }
+	}
+	immediate = {
+		rbg_ssm_4k_ref_probe12_clear_catalog = yes
+		save_global_event_target_as = rbg_ssm_4k_ref_probe12_player
+		set_variable = { which = rbg_ssm_4k_ref_probe12_ui_family value = 0 }
+		set_variable = { which = rbg_ssm_4k_ref_probe12_ui_cut value = 0 }
+		set_variable = { which = rbg_ssm_4k_ref_probe12_ui_fills value = 0 }
+		rbg_ssm_4k_ref_probe12_variants = { VALUE = 0 }
+		rbg_ssm_4k_ref_probe12_load_catalog = yes
+	}
+	option = {
+		name = CLOSE
+		default_hide_option = yes
+	}
+	after = {
+		hidden_effect = {
+			rbg_ssm_4k_ref_probe12_clear_catalog = yes
+			if = {
+				limit = { exists = event_target:rbg_ssm_4k_ref_probe12_player }
+				clear_global_event_target = rbg_ssm_4k_ref_probe12_player
+			}
+			log = "RBG_SSM_4K_REF probe12 03 .104 closed"
+		}
+	}
+}

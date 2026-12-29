@@ -1,0 +1,93 @@
+rbg_ssm_4k_layout = {
+	optimize_memory
+	clear_variables = rbg_ssm_4k_ui_$COL$
+	set_variable = { which = rbg_ssm_4k_work_p value = 0 }
+	set_variable = { which = rbg_ssm_4k_work_y value = 0 }
+	set_variable = { which = rbg_ssm_4k_work_previous value = 0 }
+	while = {
+		limit = { check_variable = { which = rbg_ssm_4k_work_p value < rbg_ssm_4k_cat_$COL$_n } }
+		change_variable = { which = rbg_ssm_4k_work_p value = 1 }
+		rbg_ssm_4k_address = { OP = catalog_read AT = rbg_ssm_4k_work_p COL = $COL$ }
+		if = {
+			limit = {
+				# A button can evaluate this condition outside the running layout loop.
+				is_variable_set = rbg_ssm_4k_work_group
+				NOT = { check_variable = { which = rbg_ssm_4k_work_previous value = rbg_ssm_4k_work_group } }
+			}
+			set_variable = { which = rbg_ssm_4k_work_previous value = rbg_ssm_4k_work_group }
+			set_variable = { which = rbg_ssm_4k_work_value value = rbg_ssm_4k_work_group }
+			change_variable = { which = rbg_ssm_4k_work_y value = 1 }
+			rbg_ssm_4k_address = { OP = write AT = rbg_ssm_4k_work_y COL = $COL$ }
+		}
+		if = {
+			limit = { NOT = { rbg_ssm_4k_folded = { COL = $COL$ } } }
+			rbg_ssm_4k_index_address = { OP = read_choice AT = rbg_ssm_4k_work_code }
+			set_variable = { which = rbg_ssm_4k_work_value value = rbg_ssm_4k_work_code }
+			change_variable = { which = rbg_ssm_4k_work_y value = 1 }
+			rbg_ssm_4k_address = { OP = write AT = rbg_ssm_4k_work_y COL = $COL$ }
+			change_variable = { which = rbg_ssm_4k_work_y value = 1 }
+			rbg_ssm_4k_address = { OP = write AT = rbg_ssm_4k_work_y COL = $COL$ }
+		}
+	}
+	set_variable = { which = rbg_ssm_4k_ui_$COL$_height value = rbg_ssm_4k_work_y }
+	multiply_variable = { which = rbg_ssm_4k_ui_$COL$_height value = 56 }
+	clear_variables = rbg_ssm_4k_work_
+}
+
+rbg_ssm_4k_pick = {
+	optimize_memory
+	set_variable = { which = rbg_ssm_4k_ui_selected value = 0 }
+	set_variable = { which = rbg_ssm_4k_work_y value = $Y$ }
+	if = {
+		limit = { rbg_ssm_4k_pair = { COL = $COL$ Y = $Y$ NEXT = $NEXT$ } }
+		set_variable = { which = rbg_ssm_4k_work_p value = 0 }
+		while = {
+			limit = { check_variable = { which = rbg_ssm_4k_work_p value < rbg_ssm_4k_cat_$COL$_n } check_variable = { which = rbg_ssm_4k_ui_selected value = 0 } }
+			change_variable = { which = rbg_ssm_4k_work_p value = 1 }
+			rbg_ssm_4k_address = { OP = catalog_read AT = rbg_ssm_4k_work_p COL = $COL$ }
+			if = {
+				limit = { check_variable = { which = rbg_ssm_4k_work_code value = rbg_ssm_4k_ui_$COL$$Y$ } NOT = { rbg_ssm_4k_folded = { COL = $COL$ } } }
+				set_variable = { which = rbg_ssm_4k_ui_selected value = rbg_ssm_4k_work_code }
+			}
+		}
+	}
+
+	clear_variables = rbg_ssm_4k_work_
+}
+
+rbg_ssm_4k_toggle_section = {
+	optimize_memory
+	if = {
+		limit = { has_country_flag = rbg_ssm_4k_ui_fold_$COL$_$GROUP$ }
+		remove_country_flag = rbg_ssm_4k_ui_fold_$COL$_$GROUP$
+	}
+	else = { set_country_flag = rbg_ssm_4k_ui_fold_$COL$_$GROUP$ }
+
+}
+
+rbg_ssm_4k_fold = {
+	optimize_memory
+	if = {
+		limit = { rbg_ssm_4k_header = { COL = $COL$ Y = $Y$ } }
+		set_variable = { which = rbg_ssm_4k_work_group value = rbg_ssm_4k_ui_$COL$$Y$ }
+		if = { limit = { check_variable = { which = rbg_ssm_4k_work_group value = -1 } } rbg_ssm_4k_toggle_section = { COL = $COL$ GROUP = sm_enclave_cat } }
+		else_if = { limit = { check_variable = { which = rbg_ssm_4k_work_group value = -2 } } rbg_ssm_4k_toggle_section = { COL = $COL$ GROUP = sm_aura_cat } }
+		else_if = { limit = { check_variable = { which = rbg_ssm_4k_work_group value = -3 } } rbg_ssm_4k_toggle_section = { COL = $COL$ GROUP = sm_defense_cat } }
+		else_if = { limit = { check_variable = { which = rbg_ssm_4k_work_group value = -4 } } rbg_ssm_4k_toggle_section = { COL = $COL$ GROUP = sm_colony_cat } }
+		else_if = { limit = { check_variable = { which = rbg_ssm_4k_work_group value = -5 } } rbg_ssm_4k_toggle_section = { COL = $COL$ GROUP = sm_utility_cat } }
+		else_if = { limit = { check_variable = { which = rbg_ssm_4k_work_group value = -6 } } rbg_ssm_4k_toggle_section = { COL = $COL$ GROUP = sm_naval_support_cat } }
+		else_if = { limit = { check_variable = { which = rbg_ssm_4k_work_group value = -7 } } rbg_ssm_4k_toggle_section = { COL = $COL$ GROUP = sm_economy_cat } }
+		rbg_ssm_4k_layout = { COL = $COL$ }
+	}
+}
+
+rbg_ssm_4k_unfold = {
+	optimize_memory
+	remove_country_flag = rbg_ssm_4k_ui_fold_$COL$_sm_enclave_cat
+	remove_country_flag = rbg_ssm_4k_ui_fold_$COL$_sm_aura_cat
+	remove_country_flag = rbg_ssm_4k_ui_fold_$COL$_sm_defense_cat
+	remove_country_flag = rbg_ssm_4k_ui_fold_$COL$_sm_colony_cat
+	remove_country_flag = rbg_ssm_4k_ui_fold_$COL$_sm_utility_cat
+	remove_country_flag = rbg_ssm_4k_ui_fold_$COL$_sm_naval_support_cat
+	remove_country_flag = rbg_ssm_4k_ui_fold_$COL$_sm_economy_cat
+}

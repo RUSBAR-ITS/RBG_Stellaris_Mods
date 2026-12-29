@@ -1,0 +1,147 @@
+namespace = rbg_ssm_4k_ref
+
+# Console entry point. Recheck the caller even if the console skips triggers.
+country_event = {
+	id = rbg_ssm_4k_ref.20
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = { is_ai = no is_multiplayer = no }
+	immediate = {
+		if = {
+			limit = { OR = { is_ai = yes is_multiplayer = yes } }
+			log = "RBG_SSM_4K_REF name rejected=single_player_required"
+		}
+		else = {
+			log = "RBG_SSM_4K_REF name begin version=0.0.11 date=[GetDate] country=<[This.GetName]>"
+			save_event_target_as = rbg_ssm_4k_ref_name_player
+			set_variable = { which = rbg_ssm_4k_ref_name_index value = 0 }
+			every_owned_design = {
+				limit = { has_ship_owner_type = country is_ship_size = military_station_small }
+				root = { change_variable = { which = rbg_ssm_4k_ref_name_index value = 1 } }
+				# From the ship's design, PREVPREVPREV is the catalog design.
+				if = {
+					limit = {
+						NOT = { exists = event_target:rbg_ssm_4k_ref_name_design_b }
+						root = {
+							NOT = {
+								any_owned_ship = {
+									exists = design
+									design = { is_same_value = prevprevprev }
+								}
+							}
+						}
+					}
+					if = {
+						limit = { NOT = { exists = event_target:rbg_ssm_4k_ref_name_design_a } }
+						save_event_target_as = rbg_ssm_4k_ref_name_design_a
+						root = { log = "RBG_SSM_4K_REF name sample=A ordinal=[This.rbg_ssm_4k_ref_name_index] built=0" }
+					}
+					else_if = {
+						limit = { NOT = { is_same_value = event_target:rbg_ssm_4k_ref_name_design_a } }
+						save_event_target_as = rbg_ssm_4k_ref_name_design_b
+						root = { log = "RBG_SSM_4K_REF name sample=B ordinal=[This.rbg_ssm_4k_ref_name_index] built=0" }
+					}
+				}
+			}
+			clear_variable = rbg_ssm_4k_ref_name_index
+			if = {
+				limit = { NOT = { exists = event_target:rbg_ssm_4k_ref_name_design_a } }
+				log = "RBG_SSM_4K_REF name end=no_sample"
+			}
+			else = {
+				log = "RBG_SSM_4K_REF name row=A"
+				rbg_ssm_4k_ref_name_capture = { SLOT = a }
+				# Keep target names literal in log strings. Slot substitution corrupts them in 4.6.2.
+				if = {
+					limit = { exists = event_target:rbg_ssm_4k_ref_name_pending_a }
+					log = "RBG_SSM_4K_REF name delete=requested exists=1 slot=a post_delete=<[event_target:rbg_ssm_4k_ref_name_fleet_a.GetName]>"
+				}
+				# A may still resolve after the verified deletion request.
+				if = {
+					limit = {
+						rbg_ssm_4k_ref_name_readable = { SLOT = a }
+						exists = event_target:rbg_ssm_4k_ref_name_design_b
+					}
+					log = "RBG_SSM_4K_REF name row=B"
+					rbg_ssm_4k_ref_name_capture = { SLOT = b }
+					if = {
+						limit = { exists = event_target:rbg_ssm_4k_ref_name_pending_b }
+						log = "RBG_SSM_4K_REF name delete=requested exists=1 slot=b post_delete=<[event_target:rbg_ssm_4k_ref_name_fleet_b.GetName]>"
+					}
+				}
+				if = {
+					limit = { rbg_ssm_4k_ref_name_display = yes }
+					log = "RBG_SSM_4K_REF name capture=end"
+					country_event = { id = rbg_ssm_4k_ref.21 }
+				}
+				else = { log = "RBG_SSM_4K_REF name end=incomplete" }
+			}
+		}
+	}
+}
+
+# Only localization reads the fleet references after the deletion request.
+# Select the row count from the capture markers on the country.
+country_event = {
+	id = rbg_ssm_4k_ref.21
+	is_triggered_only = yes
+	auto_opens = yes
+	title = rbg_ssm_4k_ref_name_first
+	picture = GFX_evt_space_station
+	trigger = { rbg_ssm_4k_ref_name_display = yes }
+	desc = {
+		trigger = {
+			exists = event_target:rbg_ssm_4k_ref_name_captured_a
+			NOT = { exists = event_target:rbg_ssm_4k_ref_name_captured_b }
+		}
+		text = rbg_ssm_4k_ref_name_single
+	}
+	desc = {
+		trigger = {
+			exists = event_target:rbg_ssm_4k_ref_name_captured_a
+			exists = event_target:rbg_ssm_4k_ref_name_captured_b
+		}
+		text = rbg_ssm_4k_ref_name_pair
+	}
+	immediate = { log = "RBG_SSM_4K_REF name display=first date=[GetDate]" }
+	option = {
+		name = rbg_ssm_4k_ref_name_repeat
+		trigger = { rbg_ssm_4k_ref_name_display = yes }
+		hidden_effect = { country_event = { id = rbg_ssm_4k_ref.22 } }
+	}
+	option = {
+		name = CLOSE
+		default_hide_option = yes
+		log = "RBG_SSM_4K_REF name end=closed_without_repeat"
+	}
+}
+
+# A second event forces a fresh localization request in the same chain.
+country_event = {
+	id = rbg_ssm_4k_ref.22
+	is_triggered_only = yes
+	auto_opens = yes
+	title = rbg_ssm_4k_ref_name_second
+	picture = GFX_evt_space_station
+	trigger = { rbg_ssm_4k_ref_name_display = yes }
+	desc = {
+		trigger = {
+			exists = event_target:rbg_ssm_4k_ref_name_captured_a
+			NOT = { exists = event_target:rbg_ssm_4k_ref_name_captured_b }
+		}
+		text = rbg_ssm_4k_ref_name_single
+	}
+	desc = {
+		trigger = {
+			exists = event_target:rbg_ssm_4k_ref_name_captured_a
+			exists = event_target:rbg_ssm_4k_ref_name_captured_b
+		}
+		text = rbg_ssm_4k_ref_name_pair
+	}
+	immediate = { log = "RBG_SSM_4K_REF name display=repeat date=[GetDate]" }
+	option = {
+		name = CLOSE
+		default_hide_option = yes
+		log = "RBG_SSM_4K_REF name end=closed_after_repeat"
+	}
+}

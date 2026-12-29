@@ -1,0 +1,44 @@
+# The menu and both price views belong to the same single-player event chain.
+rbg_ssm_4k_ref_probe12_names_open = {
+	is_ai = no
+	is_multiplayer = no
+	exists = event_target:rbg_ssm_4k_ref_probe12_player
+	is_same_value = event_target:rbg_ssm_4k_ref_probe12_player
+	exists = event_target:rbg_ssm_4k_ref_probe12_nm_caller
+	is_same_value = event_target:rbg_ssm_4k_ref_probe12_nm_caller
+	is_variable_set = rbg_ssm_4k_ref_probe12_nm_total
+}
+
+rbg_ssm_4k_ref_probe12_defense = {
+	has_ship_owner_type = country
+	OR = {
+		is_ship_size = military_station_small
+		is_ship_size = ion_cannon
+	}
+}
+
+# The fleet must still be the empty, unassigned object created by this call.
+rbg_ssm_4k_ref_probe12_empty_carrier = {
+	is_scope_type = fleet
+	num_ships = 0
+	NOT = { exists = owner }
+	NOT = { exists = leader }
+}
+
+# A slot can retain a carrier from a previous selection. Match the exact source.
+rbg_ssm_4k_ref_probe12_name_ready = {
+	is_variable_set = rbg_ssm_4k_ref_probe12_nm_ok_$SLOT$
+	exists = event_target:rbg_ssm_4k_ref_probe12_nm_fleet_$SLOT$
+	exists = event_target:rbg_ssm_4k_ref_probe12_nm_source_$SLOT$
+	exists = event_target:rbg_ssm_4k_ref_probe12_nm_row_$SLOT$@root
+	event_target:rbg_ssm_4k_ref_probe12_nm_row_$SLOT$@root = {
+		is_same_value = event_target:rbg_ssm_4k_ref_probe12_nm_source_$SLOT$
+	}
+}
+
+rbg_ssm_4k_ref_probe12_live_row = {
+	rbg_ssm_4k_ref_probe12_name_ready = { SLOT = $SLOT$ }
+	any_owned_design = {
+		is_same_value = event_target:rbg_ssm_4k_ref_probe12_nm_source_$SLOT$
+	}
+}

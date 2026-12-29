@@ -1,0 +1,58 @@
+# Country scope. Only the dispatcher maps a numeric choice to a literal card.
+rbg_ssm_4k_ref_probe12_select = {
+	clear_variables = rbg_ssm_4k_ref_probe12_card_
+	set_variable = { which = rbg_ssm_4k_ref_probe12_card_request value = $C$ }
+	if = {
+		limit = { check_variable = { which = rbg_ssm_4k_ref_probe12_card_request value = 1 } }
+		inline_script = {
+			script = rbg_ssm_4k_ref/equipment/c1
+			READ = rbg_ssm_4k_ref_probe12_read
+		}
+	}
+	else_if = {
+		limit = { check_variable = { which = rbg_ssm_4k_ref_probe12_card_request value = 4 } }
+		inline_script = {
+			script = rbg_ssm_4k_ref/equipment/c4
+			READ = rbg_ssm_4k_ref_probe12_read
+		}
+	}
+	else = {
+		log = "RBG_SSM_4K_REF probe12 01 select rejected unknown C=\\[This.rbg_ssm_4k_ref_probe12_card_request]"
+	}
+}
+
+rbg_ssm_4k_ref_probe12_read = {
+	if = {
+		limit = { check_variable = { which = rbg_ssm_4k_ref_probe12_card_request value = $CODE$ } }
+		set_variable = { which = rbg_ssm_4k_ref_probe12_card_code value = $CODE$ }
+		set_variable = { which = rbg_ssm_4k_ref_probe12_card_prior value = $PRIOR$ }
+		set_variable = { which = rbg_ssm_4k_ref_probe12_card_cost value = $ALLOYS$ }
+		set_variable = { which = rbg_ssm_4k_ref_probe12_card_days value = $DAYS$ }
+		log = "RBG_SSM_4K_REF probe12 01 read C=$CODE$ key=$KEY$ alloys=$ALLOYS$ days=$DAYS$ prior=$PRIOR$"
+	}
+	else = { log = "RBG_SSM_4K_REF probe12 01 select rejected mismatched card C=$CODE$" }
+}
+
+# Calculate one contribution at a time. The caller supplies the quantity and
+# output namespace. Discard all card fields before returning to the window.
+rbg_ssm_4k_ref_probe12_accumulate = {
+	multiply_variable = { which = rbg_ssm_4k_ref_probe12_card_cost value = $QTY$ }
+	multiply_variable = { which = rbg_ssm_4k_ref_probe12_card_days value = $QTY$ }
+	change_variable = { which = rbg_ssm_4k_ref_probe12_$OUT$_cost value = rbg_ssm_4k_ref_probe12_card_cost }
+	change_variable = { which = rbg_ssm_4k_ref_probe12_$OUT$_days value = rbg_ssm_4k_ref_probe12_card_days }
+	clear_variables = rbg_ssm_4k_ref_probe12_card_
+}
+
+# The report runs only after the independent trigger has accepted the record.
+rbg_ssm_4k_ref_probe12_report = {
+	set_variable = { which = rbg_ssm_4k_ref_probe12_audit_cost value = 0 }
+	set_variable = { which = rbg_ssm_4k_ref_probe12_audit_days value = 0 }
+	rbg_ssm_4k_ref_probe12_select = { C = 1 }
+	rbg_ssm_4k_ref_probe12_accumulate = { QTY = rbg_ssm_4k_ref_probe12_s1_qty1 OUT = audit }
+	if = {
+		limit = { check_variable = { which = rbg_ssm_4k_ref_probe12_s1_n value = 2 } }
+		rbg_ssm_4k_ref_probe12_select = { C = 4 }
+		rbg_ssm_4k_ref_probe12_accumulate = { QTY = rbg_ssm_4k_ref_probe12_s1_qty4 OUT = audit }
+	}
+	log = "RBG_SSM_4K_REF probe12 01 .102 accepted groups=\\[This.rbg_ssm_4k_ref_probe12_s1_n] alloys=\\[This.rbg_ssm_4k_ref_probe12_audit_cost] days=\\[This.rbg_ssm_4k_ref_probe12_audit_days]"
+}

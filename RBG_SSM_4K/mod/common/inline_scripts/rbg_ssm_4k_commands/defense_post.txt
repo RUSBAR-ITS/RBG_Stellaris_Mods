@@ -1,0 +1,9 @@
+if = {
+	limit = { is_variable_set = rbg_ssm_4k_work_delete }
+	rbg_ssm_4k_remove_arm = yes
+}
+# The next save validates the new draft again. Do not show the old result.
+set_variable = { which = rbg_ssm_4k_ui_registry_error value = 0 }
+rbg_ssm_4k_draw_defense = yes
+clear_variables = rbg_ssm_4k_work_
+rbg_ssm_4k_diff = yes

@@ -1,0 +1,39 @@
+# In country scope, inspect only a verified design. No ship is used to read its name.
+rbg_ssm_4k_ref_stale_capture = {
+	if = {
+		limit = { rbg_ssm_4k_ref_stale_owned = { SLOT = $SLOT$ } }
+		log = "RBG_SSM_4K_REF stale exists=1 owned=1"
+	}
+	else = { log = "RBG_SSM_4K_REF stale exists=1 owned=0" }
+	if = {
+		limit = {
+			any_owned_ship = {
+				exists = design
+				design = { is_same_value = event_target:rbg_ssm_4k_ref_name_design_$SLOT$ }
+			}
+		}
+		log = "RBG_SSM_4K_REF stale built=1"
+	}
+	else = { log = "RBG_SSM_4K_REF stale built=0" }
+	rbg_ssm_4k_ref_name_capture = { SLOT = $SLOT$ }
+}
+
+# Each run creates fresh event-local fleet references. Never store them in a global target.
+rbg_ssm_4k_ref_stale_show = {
+	save_event_target_as = rbg_ssm_4k_ref_name_player
+	log = "RBG_SSM_4K_REF stale row=A"
+	rbg_ssm_4k_ref_stale_capture = { SLOT = a }
+	if = {
+		limit = {
+			rbg_ssm_4k_ref_name_readable = { SLOT = a }
+			exists = event_target:rbg_ssm_4k_ref_name_design_b
+		}
+		log = "RBG_SSM_4K_REF stale row=B"
+		rbg_ssm_4k_ref_stale_capture = { SLOT = b }
+	}
+	if = {
+		limit = { rbg_ssm_4k_ref_name_display = yes }
+		country_event = { id = rbg_ssm_4k_ref.34 }
+	}
+	else = { log = "RBG_SSM_4K_REF stale stop=incomplete_capture" }
+}

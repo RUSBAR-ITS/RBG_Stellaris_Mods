@@ -1,0 +1,143 @@
+# Only design references are global. The name carriers are local to the event chain.
+rbg_ssm_4k_ref_probe12_clear_name_row = {
+	if = {
+		limit = { exists = event_target:rbg_ssm_4k_ref_probe12_nm_row_$SLOT$@this }
+		clear_global_event_target = rbg_ssm_4k_ref_probe12_nm_row_$SLOT$@this
+	}
+}
+
+rbg_ssm_4k_ref_probe12_clear_names = {
+	clear_variables = rbg_ssm_4k_ref_probe12_nm_
+	rbg_ssm_4k_ref_probe12_clear_name_row = { SLOT = a }
+	rbg_ssm_4k_ref_probe12_clear_name_row = { SLOT = b }
+	rbg_ssm_4k_ref_probe12_clear_name_row = { SLOT = old }
+}
+
+rbg_ssm_4k_ref_probe12_end_names = {
+	rbg_ssm_4k_ref_probe12_clear_names = yes
+	clear_global_event_target = rbg_ssm_4k_ref_probe12_player
+	log = "RBG_SSM_4K_REF probe12 02 .103 closed"
+}
+
+# Country scope. Reset both markers before a retry, even within one event chain.
+rbg_ssm_4k_ref_probe12_capture_name = {
+	clear_variable = rbg_ssm_4k_ref_probe12_nm_ok_$SLOT$
+	clear_variable = rbg_ssm_4k_ref_probe12_nm_created
+	event_target:rbg_ssm_4k_ref_probe12_nm_row_$SLOT$@root = {
+		save_event_target_as = rbg_ssm_4k_ref_probe12_nm_source_$SLOT$
+	}
+	create_fleet = {
+		effect = {
+			if = {
+				limit = { rbg_ssm_4k_ref_probe12_empty_carrier = yes }
+				set_fleet_flag = rbg_ssm_4k_ref_probe12_nm_created_$SLOT$
+				save_event_target_as = rbg_ssm_4k_ref_probe12_nm_fleet_$SLOT$
+				set_name = event_target:rbg_ssm_4k_ref_probe12_nm_source_$SLOT$
+				log = "RBG_SSM_4K_REF probe12 name capture=<\\[This.GetName]>"
+				event_target:rbg_ssm_4k_ref_probe12_nm_caller = {
+					set_variable = { which = rbg_ssm_4k_ref_probe12_nm_created value = 1 }
+				}
+			}
+			else = { log = "RBG_SSM_4K_REF probe12 name refused unexpected fleet" }
+		}
+	}
+	if = {
+		limit = {
+			is_variable_set = rbg_ssm_4k_ref_probe12_nm_created
+			exists = event_target:rbg_ssm_4k_ref_probe12_nm_fleet_$SLOT$
+			event_target:rbg_ssm_4k_ref_probe12_nm_fleet_$SLOT$ = {
+				has_fleet_flag = rbg_ssm_4k_ref_probe12_nm_created_$SLOT$
+				rbg_ssm_4k_ref_probe12_empty_carrier = yes
+			}
+		}
+		delete_fleet = {
+			target = event_target:rbg_ssm_4k_ref_probe12_nm_fleet_$SLOT$
+			kill_leader = no
+			destroy_template = no
+		}
+		if = {
+			limit = { exists = event_target:rbg_ssm_4k_ref_probe12_nm_fleet_$SLOT$ }
+			set_variable = { which = rbg_ssm_4k_ref_probe12_nm_ok_$SLOT$ value = 1 }
+			log = "RBG_SSM_4K_REF probe12 name delete=requested readable=1"
+		}
+		else = { log = "RBG_SSM_4K_REF probe12 name delete=requested readable=0" }
+	}
+	else = { log = "RBG_SSM_4K_REF probe12 name capture failed or unsafe delete target" }
+	clear_variable = rbg_ssm_4k_ref_probe12_nm_created
+}
+
+# Select by position in the filtered traversal. Only the chosen row gets a new carrier.
+rbg_ssm_4k_ref_probe12_select_design = {
+	rbg_ssm_4k_ref_probe12_clear_name_row = { SLOT = $SLOT$ }
+	clear_variable = rbg_ssm_4k_ref_probe12_nm_ok_$SLOT$
+	set_variable = { which = rbg_ssm_4k_ref_probe12_nm_index value = 0 }
+	every_owned_design = {
+		limit = { rbg_ssm_4k_ref_probe12_defense = yes }
+		root = { change_variable = { which = rbg_ssm_4k_ref_probe12_nm_index value = 1 } }
+		if = {
+			limit = {
+				root = { check_variable = { which = rbg_ssm_4k_ref_probe12_nm_index value = rbg_ssm_4k_ref_probe12_nm_pos_$SLOT$ } }
+			}
+			save_global_event_target_as = rbg_ssm_4k_ref_probe12_nm_row_$SLOT$@root
+			if = {
+				limit = { is_ship_size = ion_cannon }
+				root = { set_variable = { which = rbg_ssm_4k_ref_probe12_nm_kind_$SLOT$ value = 2 } }
+			}
+			else = { root = { set_variable = { which = rbg_ssm_4k_ref_probe12_nm_kind_$SLOT$ value = 1 } } }
+		}
+	}
+	if = {
+		limit = { exists = event_target:rbg_ssm_4k_ref_probe12_nm_row_$SLOT$@root }
+		rbg_ssm_4k_ref_probe12_capture_name = { SLOT = $SLOT$ }
+	}
+	else = { log = "RBG_SSM_4K_REF probe12 02 .103 position no longer in collection" }
+}
+
+rbg_ssm_4k_ref_probe12_step_design = {
+	change_variable = { which = rbg_ssm_4k_ref_probe12_nm_pos_$SLOT$ value = 1 }
+	if = {
+		limit = { check_variable = { which = rbg_ssm_4k_ref_probe12_nm_pos_$SLOT$ value > rbg_ssm_4k_ref_probe12_nm_total } }
+		set_variable = { which = rbg_ssm_4k_ref_probe12_nm_pos_$SLOT$ value = 1 }
+	}
+}
+
+rbg_ssm_4k_ref_probe12_next_design = {
+	rbg_ssm_4k_ref_probe12_step_design = { SLOT = $SLOT$ }
+	if = {
+		limit = { check_variable = { which = rbg_ssm_4k_ref_probe12_nm_pos_$SLOT$ value = rbg_ssm_4k_ref_probe12_nm_pos_$OTHER$ } }
+		if = {
+			limit = { check_variable = { which = rbg_ssm_4k_ref_probe12_nm_total value = 2 } }
+			rbg_ssm_4k_ref_probe12_step_design = { SLOT = $OTHER$ }
+			rbg_ssm_4k_ref_probe12_select_design = { SLOT = $OTHER$ }
+		}
+		else = { rbg_ssm_4k_ref_probe12_step_design = { SLOT = $SLOT$ } }
+	}
+	rbg_ssm_4k_ref_probe12_select_design = { SLOT = $SLOT$ }
+}
+
+# Include obsolete revisions in the display only. Membership compares exact objects.
+rbg_ssm_4k_ref_probe12_read_control = {
+	if = {
+		limit = {
+			exists = event_target:rbg_ssm_4k_ref_probe12_old_design@root
+			event_target:rbg_ssm_4k_ref_probe12_old_design@root = {
+				is_scope_type = design
+				OR = {
+					AND = { is_ship_size = military_station_small root = { check_variable = { which = rbg_ssm_4k_ref_probe12_old_kind value = 1 } } }
+					AND = { is_ship_size = ion_cannon root = { check_variable = { which = rbg_ssm_4k_ref_probe12_old_kind value = 2 } } }
+				}
+			}
+		}
+		event_target:rbg_ssm_4k_ref_probe12_old_design@root = {
+			save_global_event_target_as = rbg_ssm_4k_ref_probe12_nm_row_old@root
+		}
+		if = {
+			limit = { any_owned_design = { is_same_value = event_target:rbg_ssm_4k_ref_probe12_old_design@root } }
+			set_variable = { which = rbg_ssm_4k_ref_probe12_nm_current value = 1 }
+			log = "RBG_SSM_4K_REF probe12 02 .103 old=current"
+		}
+		else = { log = "RBG_SSM_4K_REF probe12 02 .103 old=obsolete" }
+		rbg_ssm_4k_ref_probe12_capture_name = { SLOT = old }
+	}
+	else = { log = "RBG_SSM_4K_REF probe12 02 .103 old=missing or invalid kind" }
+}

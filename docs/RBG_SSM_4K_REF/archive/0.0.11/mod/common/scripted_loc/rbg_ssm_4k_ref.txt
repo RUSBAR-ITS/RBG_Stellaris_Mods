@@ -1,0 +1,100 @@
+# The caller supplies a star (planet). Compare its system with the module identities.
+defined_text = {
+	name = rbg_ssm_4k_ref_get_name
+	random = no
+	text = {
+		trigger = {
+			is_scope_type = planet
+			exists = event_target:rbg_ssm_4k_ref_shipyard
+			solar_system = { is_same_value = event_target:rbg_ssm_4k_ref_shipyard }
+		}
+		localization_key = sm_shipyard
+	}
+	text = {
+		trigger = {
+			is_scope_type = planet
+			exists = event_target:rbg_ssm_4k_ref_astromining_bay
+			solar_system = { is_same_value = event_target:rbg_ssm_4k_ref_astromining_bay }
+		}
+		localization_key = sm_astromining_bay
+	}
+	text = {
+		trigger = {
+			is_scope_type = planet
+			exists = event_target:rbg_ssm_4k_ref_anchorage
+			solar_system = { is_same_value = event_target:rbg_ssm_4k_ref_anchorage }
+		}
+		localization_key = sm_anchorage
+	}
+	text = {
+		trigger = {
+			is_scope_type = planet
+			exists = event_target:rbg_ssm_4k_ref_solar_panel_network
+			solar_system = { is_same_value = event_target:rbg_ssm_4k_ref_solar_panel_network }
+		}
+		localization_key = sm_solar_panel_network
+	}
+	text = {
+		trigger = { NOT = { is_scope_type = planet } }
+		localization_key = rbg_ssm_4k_ref_no_star
+	}
+	text = {
+		trigger = {
+			exists = event_target:rbg_ssm_4k_ref_shipyard
+			exists = event_target:rbg_ssm_4k_ref_astromining_bay
+			exists = event_target:rbg_ssm_4k_ref_anchorage
+			exists = event_target:rbg_ssm_4k_ref_solar_panel_network
+		}
+		localization_key = rbg_ssm_4k_ref_no_match
+	}
+	text = { localization_key = rbg_ssm_4k_ref_no_targets }
+}
+
+defined_text = {
+	name = rbg_ssm_4k_ref_get_icon
+	random = no
+	text = {
+		trigger = {
+			is_scope_type = planet
+			exists = event_target:rbg_ssm_4k_ref_shipyard
+			solar_system = { is_same_value = event_target:rbg_ssm_4k_ref_shipyard }
+		}
+		localization_key = rbg_ssm_4k_ref_icon_shipyard
+	}
+	text = {
+		trigger = {
+			is_scope_type = planet
+			exists = event_target:rbg_ssm_4k_ref_astromining_bay
+			solar_system = { is_same_value = event_target:rbg_ssm_4k_ref_astromining_bay }
+		}
+		localization_key = rbg_ssm_4k_ref_icon_astromining_bay
+	}
+	text = {
+		trigger = {
+			is_scope_type = planet
+			exists = event_target:rbg_ssm_4k_ref_anchorage
+			solar_system = { is_same_value = event_target:rbg_ssm_4k_ref_anchorage }
+		}
+		localization_key = rbg_ssm_4k_ref_icon_anchorage
+	}
+	text = {
+		trigger = {
+			is_scope_type = planet
+			exists = event_target:rbg_ssm_4k_ref_solar_panel_network
+			solar_system = { is_same_value = event_target:rbg_ssm_4k_ref_solar_panel_network }
+		}
+		localization_key = rbg_ssm_4k_ref_icon_solar_panel_network
+	}
+	text = { localization_key = rbg_ssm_4k_ref_unknown }
+}
+
+# The button names the next mode. Its scope is the player who opened the window.
+defined_text = {
+	name = rbg_ssm_4k_ref_get_action
+	random = no
+	text = {
+		trigger = { has_country_flag = rbg_ssm_4k_ref_full }
+		localization_key = rbg_ssm_4k_ref_show_visible
+	}
+	text = { localization_key = rbg_ssm_4k_ref_show_all }
+}

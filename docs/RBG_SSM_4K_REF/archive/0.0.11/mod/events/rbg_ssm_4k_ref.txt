@@ -1,0 +1,37 @@
+namespace = rbg_ssm_4k_ref
+
+# Console entry point for a single-player country.
+country_event = {
+	id = rbg_ssm_4k_ref.1
+	title = rbg_ssm_4k_ref_title
+	desc = BLANK_STRING
+	is_triggered_only = yes
+	diplomatic = yes
+	custom_gui = "rbg_ssm_4k_ref_panel"
+	custom_gui_option = "rbg_ssm_4k_ref_option"
+	force_open = yes
+	auto_opens = yes
+
+	trigger = {
+		is_ai = no
+		is_multiplayer = no
+	}
+
+	immediate = {
+		# Run these in sequence to keep initialization within four scripted effect calls.
+		rbg_ssm_4k_ref_open = yes
+		rbg_ssm_4k_ref_fill = yes
+	}
+
+	option = {
+		name = CLOSE
+		default_hide_option = yes
+	}
+
+	after = {
+		hidden_effect = {
+			rbg_ssm_4k_ref_clear = yes
+			log = "RBG_SSM_4K_REF closed"
+		}
+	}
+}

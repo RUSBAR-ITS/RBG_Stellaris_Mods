@@ -1,0 +1,110 @@
+# The selected galaxy object may change while the window is open.
+# Use the country captured by .101 for every action.
+rbg_ssm_4k_ref_probe12_display = {
+	potential = { exists = event_target:rbg_ssm_4k_ref_probe12_player }
+	allow = { always = yes }
+	effect = { }
+}
+
+rbg_ssm_4k_ref_probe12_add_yard = {
+	potential = { exists = event_target:rbg_ssm_4k_ref_probe12_player }
+	allow = {
+		event_target:rbg_ssm_4k_ref_probe12_player = {
+			rbg_ssm_4k_ref_probe12_can_edit = yes
+		}
+	}
+	effect = {
+		hidden_effect = {
+			event_target:rbg_ssm_4k_ref_probe12_player = {
+				rbg_ssm_4k_ref_probe12_edit = { C = 1 SLOT = 1 DELTA = 1 }
+			}
+		}
+	}
+}
+
+rbg_ssm_4k_ref_probe12_remove_yard = {
+	potential = { exists = event_target:rbg_ssm_4k_ref_probe12_player }
+	allow = {
+		event_target:rbg_ssm_4k_ref_probe12_player = {
+			rbg_ssm_4k_ref_probe12_can_edit = yes
+			check_variable = { which = rbg_ssm_4k_ref_probe12_d_qty1 value > rbg_ssm_4k_ref_probe12_d_qty2 }
+		}
+	}
+	effect = {
+		hidden_effect = {
+			event_target:rbg_ssm_4k_ref_probe12_player = {
+				rbg_ssm_4k_ref_probe12_edit = { C = 1 SLOT = 1 DELTA = -1 }
+			}
+		}
+	}
+}
+
+rbg_ssm_4k_ref_probe12_add_academy = {
+	potential = { exists = event_target:rbg_ssm_4k_ref_probe12_player }
+	allow = {
+		event_target:rbg_ssm_4k_ref_probe12_player = {
+			rbg_ssm_4k_ref_probe12_can_edit = yes
+			check_variable = { which = rbg_ssm_4k_ref_probe12_d_qty1 value > 0 }
+			check_variable = { which = rbg_ssm_4k_ref_probe12_d_qty2 value = 0 }
+		}
+	}
+	effect = {
+		hidden_effect = {
+			event_target:rbg_ssm_4k_ref_probe12_player = {
+				rbg_ssm_4k_ref_probe12_edit = { C = 4 SLOT = 2 DELTA = 1 }
+			}
+		}
+	}
+}
+
+rbg_ssm_4k_ref_probe12_remove_academy = {
+	potential = { exists = event_target:rbg_ssm_4k_ref_probe12_player }
+	allow = {
+		event_target:rbg_ssm_4k_ref_probe12_player = {
+			rbg_ssm_4k_ref_probe12_can_edit = yes
+			check_variable = { which = rbg_ssm_4k_ref_probe12_d_gear2 value = 4 }
+		}
+	}
+	effect = {
+		hidden_effect = {
+			event_target:rbg_ssm_4k_ref_probe12_player = {
+				rbg_ssm_4k_ref_probe12_edit = { C = 4 SLOT = 2 DELTA = -1 }
+			}
+		}
+	}
+}
+
+rbg_ssm_4k_ref_probe12_swap = {
+	potential = { exists = event_target:rbg_ssm_4k_ref_probe12_player }
+	allow = {
+		event_target:rbg_ssm_4k_ref_probe12_player = {
+			check_variable = { which = rbg_ssm_4k_ref_probe12_d_qty2 value > 0 }
+		}
+	}
+	effect = {
+		hidden_effect = {
+			event_target:rbg_ssm_4k_ref_probe12_player = {
+				rbg_ssm_4k_ref_probe12_exchange = { FIELD = gear }
+				rbg_ssm_4k_ref_probe12_exchange = { FIELD = qty }
+				set_variable = { which = rbg_ssm_4k_ref_probe12_d_msg value = 0 }
+				log = "RBG_SSM_4K_REF probe12 01 .101 swap first=[This.rbg_ssm_4k_ref_probe12_d_gear1] second=[This.rbg_ssm_4k_ref_probe12_d_gear2]"
+			}
+		}
+	}
+}
+
+rbg_ssm_4k_ref_probe12_commit = {
+	potential = { exists = event_target:rbg_ssm_4k_ref_probe12_player }
+	allow = {
+		event_target:rbg_ssm_4k_ref_probe12_player = {
+			NOT = { check_variable = { which = rbg_ssm_4k_ref_probe12_d_msg value = 3 } }
+		}
+	}
+	effect = {
+		hidden_effect = {
+			event_target:rbg_ssm_4k_ref_probe12_player = {
+				rbg_ssm_4k_ref_probe12_save = yes
+			}
+		}
+	}
+}

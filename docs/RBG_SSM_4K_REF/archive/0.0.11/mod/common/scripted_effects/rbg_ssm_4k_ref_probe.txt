@@ -1,0 +1,92 @@
+# Country scope. The caller has already confirmed that SOURCE is a design.
+# Keep this event-local reference separate from the persistent original.
+rbg_ssm_4k_ref_probe_inspect = {
+	$SOURCE$ = { save_event_target_as = rbg_ssm_4k_ref_probe_$SOURCE$ }
+	if = {
+		limit = {
+			any_owned_design = {
+				has_ship_owner_type = country
+				is_same_value = event_target:rbg_ssm_4k_ref_probe_$SOURCE$
+			}
+		}
+		log = "RBG_SSM_4K_REF probe context owned=1"
+	}
+	else = { log = "RBG_SSM_4K_REF probe context owned=0" }
+	event_target:rbg_ssm_4k_ref_probe_$SOURCE$ = {
+		if = {
+			limit = { NOT = { exists = event_target:rbg_ssm_4k_ref_probe_original } }
+			log = "RBG_SSM_4K_REF probe context same=unknown"
+		}
+		else_if = {
+			limit = { is_same_value = event_target:rbg_ssm_4k_ref_probe_original }
+			log = "RBG_SSM_4K_REF probe context same=1"
+		}
+		else = { log = "RBG_SSM_4K_REF probe context same=0" }
+		if = {
+			limit = { has_design_flag = rbg_ssm_4k_ref_probe_mark }
+			log = "RBG_SSM_4K_REF probe context mark=1"
+		}
+		else = { log = "RBG_SSM_4K_REF probe context mark=0" }
+	}
+}
+
+# Country scope. The scan writes only temporary counters on the observing country.
+# A reference can still resolve after the design leaves the owner's collection.
+rbg_ssm_4k_ref_probe_scan = {
+	set_variable = { which = rbg_ssm_4k_ref_probe_read_total value = 0 }
+	set_variable = { which = rbg_ssm_4k_ref_probe_read_marked value = 0 }
+	set_variable = { which = rbg_ssm_4k_ref_probe_read_other value = 0 }
+	set_variable = { which = rbg_ssm_4k_ref_probe_read_owned value = 0 }
+	set_variable = { which = rbg_ssm_4k_ref_probe_read_flag value = 0 }
+
+	if = {
+		limit = { exists = event_target:rbg_ssm_4k_ref_probe_original }
+		if = {
+			limit = {
+				event_target:rbg_ssm_4k_ref_probe_original = { has_design_flag = rbg_ssm_4k_ref_probe_mark }
+			}
+			set_variable = { which = rbg_ssm_4k_ref_probe_read_flag value = 1 }
+		}
+	}
+
+	every_owned_design = {
+		limit = { rbg_ssm_4k_ref_probe_platform = yes }
+		prev = { change_variable = { which = rbg_ssm_4k_ref_probe_read_total value = 1 } }
+		if = {
+			limit = { has_design_flag = rbg_ssm_4k_ref_probe_mark }
+			prev = { change_variable = { which = rbg_ssm_4k_ref_probe_read_marked value = 1 } }
+		}
+		if = {
+			limit = { NOT = { exists = event_target:rbg_ssm_4k_ref_probe_original } }
+			if = {
+				limit = { has_design_flag = rbg_ssm_4k_ref_probe_mark }
+				prev = { log = "RBG_SSM_4K_REF probe flagged row=\\[This.rbg_ssm_4k_ref_probe_read_total] same=unknown" }
+			}
+		}
+		else_if = {
+			limit = { is_same_value = event_target:rbg_ssm_4k_ref_probe_original }
+			prev = { set_variable = { which = rbg_ssm_4k_ref_probe_read_owned value = 1 } }
+			if = {
+				limit = { has_design_flag = rbg_ssm_4k_ref_probe_mark }
+				prev = { log = "RBG_SSM_4K_REF probe flagged row=\\[This.rbg_ssm_4k_ref_probe_read_total] same=1" }
+			}
+		}
+		else_if = {
+			limit = { has_design_flag = rbg_ssm_4k_ref_probe_mark }
+			prev = {
+				change_variable = { which = rbg_ssm_4k_ref_probe_read_other value = 1 }
+				log = "RBG_SSM_4K_REF probe flagged row=\\[This.rbg_ssm_4k_ref_probe_read_total] same=0"
+			}
+		}
+	}
+
+	if = {
+		limit = { exists = event_target:rbg_ssm_4k_ref_probe_original }
+		log = "RBG_SSM_4K_REF probe exists=1 owned=\\[This.rbg_ssm_4k_ref_probe_read_owned] original_mark=\\[This.rbg_ssm_4k_ref_probe_read_flag] total=\\[This.rbg_ssm_4k_ref_probe_read_total] marked=\\[This.rbg_ssm_4k_ref_probe_read_marked] other_marked=\\[This.rbg_ssm_4k_ref_probe_read_other]"
+	}
+	else = {
+		log = "RBG_SSM_4K_REF probe exists=0 owned=0 original_mark=unknown total=\\[This.rbg_ssm_4k_ref_probe_read_total] marked=\\[This.rbg_ssm_4k_ref_probe_read_marked] other_marked=unknown"
+	}
+	clear_variables = rbg_ssm_4k_ref_probe_read_
+	log = "RBG_SSM_4K_REF probe end"
+}

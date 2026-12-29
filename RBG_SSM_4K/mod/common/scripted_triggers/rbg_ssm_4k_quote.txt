@@ -1,0 +1,83 @@
+# A validated draft provides pass_n and paired indexed fields just like a saved slot.
+rbg_ssm_4k_target_module = { optimize_memory check_variable = { which = rbg_ssm_4k_$REC$_qty$CODE$ value <= 300 } }
+rbg_ssm_4k_target_building = { optimize_memory check_variable = { which = rbg_ssm_4k_$REC$_qty$CODE$ value = 1 } }
+
+rbg_ssm_4k_valid_pair = {
+	optimize_memory
+	owner = {
+		is_variable_set = rbg_ssm_4k_$REC$_n
+		is_variable_set = rbg_ssm_4k_$REC$_pos$CODE$
+		is_variable_set = rbg_ssm_4k_$REC$_qty$CODE$
+		check_variable_arithmetic = { which = rbg_ssm_4k_$REC$_pos$CODE$ modulo = 1 value = 0 }
+		check_variable_arithmetic = { which = rbg_ssm_4k_$REC$_qty$CODE$ modulo = 1 value = 0 }
+		check_variable = { which = rbg_ssm_4k_$REC$_pos$CODE$ value > 0 }
+		check_variable = { which = rbg_ssm_4k_$REC$_pos$CODE$ value <= rbg_ssm_4k_$REC$_n }
+		check_variable = { which = rbg_ssm_4k_$REC$_qty$CODE$ value > 0 }
+		rbg_ssm_4k_target_$KIND$ = { REC = $REC$ CODE = $CODE$ }
+	}
+}
+
+rbg_ssm_4k_space_available = {
+	optimize_memory
+	is_variable_set = rbg_ssm_4k_$Z$_$KIND$_units
+	check_variable_arithmetic = { which = value:rbg_ssm_4k_busy|KIND|$KIND$| value = 0 }
+	check_variable_arithmetic = { which = value:rbg_ssm_4k_free|KIND|$KIND$| value >= rbg_ssm_4k_$Z$_$KIND$_units }
+}
+
+rbg_ssm_4k_can_time = {
+	optimize_memory
+	check_variable_arithmetic = { which = value:rbg_ssm_4k_time|KIND|$KIND$| value > 0 }
+	check_variable_arithmetic = { which = value:rbg_ssm_4k_speed|KIND|$KIND$| value > 0 }
+}
+
+rbg_ssm_4k_same_row = {
+	optimize_memory
+	is_variable_set = rbg_ssm_4k_$Z$_$KIND$_units
+	if = {
+		limit = { check_variable = { which = rbg_ssm_4k_$Z$_$KIND$_units value > 0 } }
+		rbg_ssm_4k_space_available = { Z = $Z$ KIND = $KIND$ }
+		rbg_ssm_4k_can_time = { KIND = $KIND$ }
+	}
+}
+
+# Only the equipment part of purchase. No scratch writes and no draft or UI dependencies.
+rbg_ssm_4k_purchase = {
+	optimize_memory
+	if = {
+		limit = {
+			OR = {
+				is_variable_set = rbg_ssm_4k_$Z$_due$CODE$
+				owner = { OR = { is_variable_set = rbg_ssm_4k_$REC$_qty$CODE$ is_variable_set = rbg_ssm_4k_$REC$_pos$CODE$ } }
+			}
+		}
+		rbg_ssm_4k_valid_pair = { REC = $REC$ CODE = $CODE$ KIND = $KIND$ }
+		is_variable_set = rbg_ssm_4k_$Z$_due$CODE$
+		is_variable_set = rbg_ssm_4k_$Z$_have$CODE$
+		check_variable_arithmetic = {
+			which = value:rbg_ssm_4k_have|KIND|$KIND$|KEY|$KEY$|
+			value = rbg_ssm_4k_$Z$_have$CODE$
+		}
+		if = {
+			# Only the empire-unique building receives this marker during delivery.
+			limit = {
+				is_variable_set = rbg_ssm_4k_job_paid$CODE$
+				OR = { $LOCAL$ = no check_variable = { which = rbg_ssm_4k_$Z$_due$CODE$ value = 0 } }
+			}
+			always = yes
+		}
+		else_if = {
+			limit = { $LOCAL$ = no }
+			check_variable = { which = rbg_ssm_4k_$Z$_due$CODE$ value = 0 }
+		}
+		else = {
+			check_variable_arithmetic = {
+				which = value:rbg_ssm_4k_missing|REC|$REC$|CODE|$CODE$|KIND|$KIND$|KEY|$KEY$|
+				value = rbg_ssm_4k_$Z$_due$CODE$
+			}
+			if = {
+				limit = { check_variable = { which = rbg_ssm_4k_$Z$_due$CODE$ value > 0 } }
+				$ALLOWED$ = { REC = $REC$ }
+			}
+		}
+	}
+}

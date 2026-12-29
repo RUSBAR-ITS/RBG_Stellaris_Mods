@@ -1,0 +1,157 @@
+rbg_ssm_4k_ref_unique_building = { optimize_memory always = yes }
+rbg_ssm_4k_ref_unique_module = { optimize_memory always = no }
+
+# Starbase scope. The size and family must describe the same station.
+rbg_ssm_4k_ref_station = {
+	optimize_memory
+	is_scope_type = starbase
+	exists = ship
+	exists = fleet
+	exists = owner
+	owner = { is_ai = no is_multiplayer = no }
+	OR = {
+		AND = {
+			is_normal_starbase = yes
+			OR = {
+				has_starbase_size = starbase_outpost
+				has_starbase_size = starbase_starport
+				has_starbase_size = starbase_starhold
+				has_starbase_size = starbase_starfortress
+				has_starbase_size = starbase_citadel
+			}
+		}
+		AND = {
+			is_orbital_ring = yes
+			exists = planet
+			OR = {
+				has_starbase_size = orbital_ring_tier_1
+				has_starbase_size = orbital_ring_tier_2
+				has_starbase_size = orbital_ring_tier_3
+			}
+		}
+		AND = {
+			is_space_citadel = yes
+			OR = {
+				has_starbase_size = starbase_deep_space_citadel_1
+				has_starbase_size = starbase_deep_space_citadel_2
+				has_starbase_size = starbase_deep_space_citadel_3
+			}
+		}
+	}
+}
+
+rbg_ssm_4k_ref_host = {
+	optimize_memory
+	rbg_ssm_4k_ref_station = yes
+	is_owned_by = from
+	is_space_citadel = $DEEP$
+}
+
+# No inference from a system or another station in the same system.
+rbg_ssm_4k_ref_selected = {
+	optimize_memory
+	switch = {
+		trigger = is_scope_type
+		starbase = { rbg_ssm_4k_ref_host = { DEEP = $DEEP$ } }
+		ship = {
+			exists = starbase.ship
+			is_same_value = starbase.ship
+			starbase = { rbg_ssm_4k_ref_host = { DEEP = $DEEP$ } }
+		}
+		fleet = {
+			exists = starbase.ship.fleet
+			is_same_value = starbase.ship.fleet
+			starbase = { rbg_ssm_4k_ref_host = { DEEP = $DEEP$ } }
+		}
+		default = { always = no }
+	}
+}
+
+# Country scope. Only the original owner can edit the bound station.
+rbg_ssm_4k_ref_session = {
+	optimize_memory
+	has_country_flag = rbg_ssm_4k_ref_open
+	is_variable_set = rbg_ssm_4k_ref_ui_family
+	is_variable_set = rbg_ssm_4k_ref_ui_slot
+	exists = event_target:rbg_ssm_4k_ref_player
+	is_same_value = event_target:rbg_ssm_4k_ref_player
+	exists = event_target:rbg_ssm_4k_ref_focus
+	event_target:rbg_ssm_4k_ref_focus = {
+		rbg_ssm_4k_ref_station = yes
+		is_owned_by = event_target:rbg_ssm_4k_ref_player
+		# Tooltip evaluation can visit all alternatives in an OR. Only a bound
+		# ring may dereference the session planet, even when generating text.
+		if = {
+			limit = { is_orbital_ring = yes exists = planet exists = event_target:rbg_ssm_4k_ref_planet }
+			owner = { check_variable = { which = rbg_ssm_4k_ref_ui_family value = 1 } }
+			planet = { is_same_value = event_target:rbg_ssm_4k_ref_planet }
+		}
+		else_if = {
+			limit = { is_space_citadel = yes is_orbital_ring = no }
+			owner = { check_variable = { which = rbg_ssm_4k_ref_ui_family value = 2 } }
+		}
+		else = {
+			is_normal_starbase = yes
+			is_orbital_ring = no
+			is_space_citadel = no
+			owner = { check_variable = { which = rbg_ssm_4k_ref_ui_family value = 0 } }
+		}
+	}
+}
+
+rbg_ssm_4k_ref_idle = {
+	optimize_memory
+	NOT = { is_variable_set = rbg_ssm_4k_ref_ui_price }
+	rbg_ssm_4k_ref_session = yes
+	is_variable_set = rbg_ssm_4k_ref_ui_next
+	check_variable = { which = rbg_ssm_4k_ref_ui_next value = 0 }
+}
+
+rbg_ssm_4k_ref_record_header = {
+	optimize_memory
+	is_variable_set = rbg_ssm_4k_ref_s$N$_n
+	is_variable_set = rbg_ssm_4k_ref_s$N$_rev
+	is_variable_set = rbg_ssm_4k_ref_s$N$_show
+	check_variable = { which = rbg_ssm_4k_ref_s$N$_rev value >= 0 }
+	check_variable_arithmetic = { which = rbg_ssm_4k_ref_s$N$_rev modulo = 1 value = 0 }
+	check_variable_arithmetic = { which = rbg_ssm_4k_ref_s$N$_n modulo = 1 value = 0 }
+	OR = {
+		check_variable = { which = rbg_ssm_4k_ref_s$N$_show value = 0 }
+		check_variable = { which = rbg_ssm_4k_ref_s$N$_show value = 1 }
+	}
+}
+
+rbg_ssm_4k_ref_writable = {
+	optimize_memory
+	rbg_ssm_4k_ref_session = yes
+	rbg_ssm_4k_ref_unlocked = yes
+	rbg_ssm_4k_ref_same_revision = yes
+	NOT = { is_variable_set = rbg_ssm_4k_ref_ui_damaged }
+}
+
+rbg_ssm_4k_ref_editable = {
+	optimize_memory
+	rbg_ssm_4k_ref_idle = yes
+	rbg_ssm_4k_ref_writable = yes
+}
+
+rbg_ssm_4k_ref_saveable = {
+	optimize_memory
+	rbg_ssm_4k_ref_writable = yes
+	is_variable_set = rbg_ssm_4k_ref_ui_invalid
+	check_variable = { which = rbg_ssm_4k_ref_ui_invalid value = 0 }
+}
+
+rbg_ssm_4k_ref_row = {
+	optimize_memory
+	is_variable_set = rbg_ssm_4k_ref_d_n
+	check_variable = { which = rbg_ssm_4k_ref_d_n value >= $I$ }
+	is_variable_set = rbg_ssm_4k_ref_d_gear$I$
+	is_variable_set = rbg_ssm_4k_ref_d_qty$I$
+}
+
+rbg_ssm_4k_ref_equipment_tab = {
+	optimize_memory
+	is_variable_set = rbg_ssm_4k_ref_ui_tab
+	check_variable = { which = rbg_ssm_4k_ref_ui_tab value = 0 }
+}

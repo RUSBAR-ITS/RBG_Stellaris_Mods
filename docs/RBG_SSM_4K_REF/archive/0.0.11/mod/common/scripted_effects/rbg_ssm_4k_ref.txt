@@ -1,0 +1,178 @@
+rbg_ssm_4k_ref_release = {
+	if = {
+		limit = { exists = event_target:rbg_ssm_4k_ref_$TARGET$ }
+		clear_global_event_target = rbg_ssm_4k_ref_$TARGET$
+	}
+}
+
+rbg_ssm_4k_ref_clear_rows = {
+	rbg_ssm_4k_ref_release = { TARGET = row_1 }
+	rbg_ssm_4k_ref_release = { TARGET = row_2 }
+	rbg_ssm_4k_ref_release = { TARGET = row_3 }
+	rbg_ssm_4k_ref_release = { TARGET = row_4 }
+}
+
+# Country scope. The loop index only exists during a fill.
+rbg_ssm_4k_ref_clear = {
+	rbg_ssm_4k_ref_clear_rows = yes
+	rbg_ssm_4k_ref_release = { TARGET = shipyard }
+	rbg_ssm_4k_ref_release = { TARGET = astromining_bay }
+	rbg_ssm_4k_ref_release = { TARGET = anchorage }
+	rbg_ssm_4k_ref_release = { TARGET = solar_panel_network }
+	rbg_ssm_4k_ref_release = { TARGET = player }
+	remove_country_flag = rbg_ssm_4k_ref_full
+}
+
+# All accepted entries share this writer. A row holds the identity system's primary star.
+rbg_ssm_4k_ref_append = {
+	event_target:rbg_ssm_4k_ref_$MODULE$ = {
+		star = {
+			if = {
+				limit = { NOT = { exists = event_target:rbg_ssm_4k_ref_row_1 } }
+				save_global_event_target_as = rbg_ssm_4k_ref_row_1
+			}
+			else_if = {
+				limit = { NOT = { exists = event_target:rbg_ssm_4k_ref_row_2 } }
+				save_global_event_target_as = rbg_ssm_4k_ref_row_2
+			}
+			else_if = {
+				limit = { NOT = { exists = event_target:rbg_ssm_4k_ref_row_3 } }
+				save_global_event_target_as = rbg_ssm_4k_ref_row_3
+			}
+			else = { save_global_event_target_as = rbg_ssm_4k_ref_row_4 }
+		}
+	}
+}
+
+# Ordered test catalog. The country is the verified owner of the capital starbase.
+# Only the module potential applies. A skipped entry never calls the row writer.
+rbg_ssm_4k_ref_catalog = {
+	set_variable = { which = rbg_ssm_4k_ref_index value = 0 }
+	while = {
+		count = 4
+		change_variable = { which = rbg_ssm_4k_ref_index value = 1 }
+		if = {
+			limit = {
+				check_variable = { which = rbg_ssm_4k_ref_index value = 1 }
+				OR = {
+					has_country_flag = rbg_ssm_4k_ref_full
+					capital_scope.solar_system = {
+						count_starbase_modules = { type = beastport count < 1 include_being_constructed = yes }
+					}
+				}
+			}
+			rbg_ssm_4k_ref_append = { MODULE = shipyard }
+		}
+		else_if = {
+			limit = {
+				check_variable = { which = rbg_ssm_4k_ref_index value = 2 }
+				OR = {
+					has_country_flag = rbg_ssm_4k_ref_full
+					has_civic = civic_machine_astromining_drones
+				}
+			}
+			rbg_ssm_4k_ref_append = { MODULE = astromining_bay }
+		}
+		else_if = {
+			limit = { check_variable = { which = rbg_ssm_4k_ref_index value = 3 } }
+			rbg_ssm_4k_ref_append = { MODULE = anchorage }
+		}
+		else_if = {
+			limit = {
+				check_variable = { which = rbg_ssm_4k_ref_index value = 4 }
+				OR = {
+					has_country_flag = rbg_ssm_4k_ref_full
+					AND = {
+						has_technology = tech_solar_panel_network
+						NOT = { has_civic = civic_machine_astromining_drones }
+					}
+				}
+			}
+			rbg_ssm_4k_ref_append = { MODULE = solar_panel_network }
+		}
+	}
+	clear_variable = rbg_ssm_4k_ref_index
+}
+
+# Read back the actual bindings. Do not resolve a localization chain for an empty row.
+rbg_ssm_4k_ref_report = {
+	if = {
+		limit = { has_country_flag = rbg_ssm_4k_ref_full }
+		log = "RBG_SSM_4K_REF mode=full"
+	}
+	else = { log = "RBG_SSM_4K_REF mode=visible" }
+	if = {
+		limit = { exists = event_target:rbg_ssm_4k_ref_row_1 }
+		log = "RBG_SSM_4K_REF row 1=\\[event_target:rbg_ssm_4k_ref_row_1.rbg_ssm_4k_ref_get_name]"
+	}
+	if = {
+		limit = { exists = event_target:rbg_ssm_4k_ref_row_2 }
+		log = "RBG_SSM_4K_REF row 2=\\[event_target:rbg_ssm_4k_ref_row_2.rbg_ssm_4k_ref_get_name]"
+	}
+	if = {
+		limit = { exists = event_target:rbg_ssm_4k_ref_row_3 }
+		log = "RBG_SSM_4K_REF row 3=\\[event_target:rbg_ssm_4k_ref_row_3.rbg_ssm_4k_ref_get_name]"
+	}
+	if = {
+		limit = { exists = event_target:rbg_ssm_4k_ref_row_4 }
+		log = "RBG_SSM_4K_REF row 4=\\[event_target:rbg_ssm_4k_ref_row_4.rbg_ssm_4k_ref_get_name]"
+	}
+}
+
+rbg_ssm_4k_ref_fill = {
+	rbg_ssm_4k_ref_clear_rows = yes
+	if = {
+		limit = {
+			NAND = {
+				exists = capital_scope.solar_system.starbase
+				capital_scope.solar_system.starbase? = {
+					is_normal_starbase = yes
+					is_owned_by = event_target:rbg_ssm_4k_ref_player
+				}
+			}
+		}
+		log = "RBG_SSM_4K_REF no owned regular capital starbase"
+		rbg_ssm_4k_ref_clear = yes
+	}
+	else_if = {
+		limit = {
+			NAND = {
+				exists = event_target:rbg_ssm_4k_ref_shipyard.star
+				exists = event_target:rbg_ssm_4k_ref_astromining_bay.star
+				exists = event_target:rbg_ssm_4k_ref_anchorage.star
+				exists = event_target:rbg_ssm_4k_ref_solar_panel_network.star
+			}
+		}
+		log = "RBG_SSM_4K_REF missing module system or star"
+		rbg_ssm_4k_ref_clear = yes
+	}
+	else = {
+		rbg_ssm_4k_ref_catalog = yes
+		rbg_ssm_4k_ref_report = yes
+	}
+}
+
+rbg_ssm_4k_ref_open = {
+	rbg_ssm_4k_ref_clear = yes
+	save_global_event_target_as = rbg_ssm_4k_ref_player
+	# Allocate four distinct identities once per window. Never modify these systems.
+	every_system = {
+		limit = { exists = star }
+		if = {
+			limit = { NOT = { exists = event_target:rbg_ssm_4k_ref_shipyard } }
+			save_global_event_target_as = rbg_ssm_4k_ref_shipyard
+		}
+		else_if = {
+			limit = { NOT = { exists = event_target:rbg_ssm_4k_ref_astromining_bay } }
+			save_global_event_target_as = rbg_ssm_4k_ref_astromining_bay
+		}
+		else_if = {
+			limit = { NOT = { exists = event_target:rbg_ssm_4k_ref_anchorage } }
+			save_global_event_target_as = rbg_ssm_4k_ref_anchorage
+		}
+		else_if = {
+			limit = { NOT = { exists = event_target:rbg_ssm_4k_ref_solar_panel_network } }
+			save_global_event_target_as = rbg_ssm_4k_ref_solar_panel_network
+		}
+	}
+}

@@ -1,0 +1,40 @@
+# A country debit alone must not freeze quotes at unrelated stations.
+rbg_ssm_4k_ref_paid_here = {
+	optimize_memory
+	is_variable_set = rbg_ssm_4k_ref_q$N$_days
+	if = {
+		limit = { is_variable_set = rbg_ssm_4k_ref_scan_queued exists = event_target:rbg_ssm_4k_ref_payer_$N$@this }
+		check_variable = { which = rbg_ssm_4k_ref_scan_queued value >= 0.5 }
+		event_target:rbg_ssm_4k_ref_payer_$N$@this = {
+			NOT = { resource_stockpile_compare = { resource = rbg_ssm_4k_ref_reserve_$N$ value >= 1000000 } }
+		}
+	}
+	else = { always = no }
+}
+
+rbg_ssm_4k_ref_same_adjustment = {
+	optimize_memory
+	is_variable_set = $FIELD$
+	if = {
+		limit = { check_variable = { which = $FIELD$ value = 0 } }
+		NOT = { has_modifier = $MOD$ }
+	}
+	else = { has_modifier = $MOD$ }
+}
+
+# The order hull takes one slot, then leaves the fleet at completion.
+rbg_ssm_4k_ref_order_room = {
+	optimize_memory
+	if = {
+		limit = { check_variable = { which = rbg_ssm_4k_ref_q$N$_limit value > 0 } }
+		check_variable_arithmetic = { which = value:rbg_ssm_4k_ref_defense_fraction value < 1 }
+		check_variable_arithmetic = { which = fleet.value:rbg_ssm_4k_ref_defense_used value < rbg_ssm_4k_ref_q$N$_limit }
+	}
+	else = { always = no }
+}
+
+rbg_ssm_4k_ref_order_gap = {
+	optimize_memory
+	check_variable = { which = rbg_ssm_4k_ref_q$N$_$KIND$_units value > 0 }
+	check_variable_arithmetic = { which = value:rbg_ssm_4k_ref_installed|KIND|$KIND$| value > 0 }
+}

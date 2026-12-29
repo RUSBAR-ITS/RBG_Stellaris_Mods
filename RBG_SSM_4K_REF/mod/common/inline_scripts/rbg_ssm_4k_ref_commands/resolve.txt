@@ -1,0 +1,14 @@
+switch = {
+	trigger = is_scope_type
+	starbase = { save_event_target_as = rbg_ssm_4k_ref_station }
+	ship = { starbase = { save_event_target_as = rbg_ssm_4k_ref_station } }
+	fleet = { starbase = { save_event_target_as = rbg_ssm_4k_ref_station } }
+}
+event_target:rbg_ssm_4k_ref_station = {
+	owner = {
+		rbg_ssm_4k_ref_reserve_init = yes
+		rbg_ssm_4k_ref_begin_technologies = yes
+	}
+	rbg_ssm_4k_ref_prepare_menu = yes
+	rbg_ssm_4k_ref_refresh = yes
+}

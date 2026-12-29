@@ -1,0 +1,965 @@
+# Starbase scope. Keep station and owner conditions in their original scopes.
+rbg_ssm_4k_open_1 = {
+	optimize_memory
+	OR = {
+		is_normal_starbase = yes
+	}
+	is_normal_starbase = yes solar_system? = { count_starbase_modules = { type = beastport count < 1 include_being_constructed = yes } }
+}
+
+rbg_ssm_4k_open_2 = {
+	optimize_memory
+	OR = {
+		is_normal_starbase = yes
+	}
+	is_normal_starbase = yes
+}
+
+rbg_ssm_4k_open_3 = {
+	optimize_memory
+	OR = {
+		is_normal_starbase = yes
+	}
+	is_normal_starbase = yes
+}
+
+rbg_ssm_4k_open_4 = {
+	optimize_memory
+	OR = {
+		is_normal_starbase = yes
+	}
+	exists = owner owner = { inline_script = { script = rbg_ssm_4k/technology/t29 READ = rbg_ssm_4k_technology } } is_normal_starbase = yes
+}
+
+rbg_ssm_4k_open_5 = {
+	optimize_memory
+	OR = {
+		is_normal_starbase = yes
+		is_orbital_ring = yes
+		is_space_citadel = yes
+	}
+	OR = { is_normal_starbase = yes is_orbital_ring = yes is_space_citadel = yes }
+}
+
+rbg_ssm_4k_open_6 = {
+	optimize_memory
+	OR = {
+		is_normal_starbase = yes
+		is_orbital_ring = yes
+	}
+	exists = owner owner = { inline_script = { script = rbg_ssm_4k/technology/t25 READ = rbg_ssm_4k_technology } } OR = { is_normal_starbase = yes is_orbital_ring = yes }
+}
+
+rbg_ssm_4k_open_7 = {
+	optimize_memory
+	OR = {
+		is_normal_starbase = yes
+		is_space_citadel = yes
+	}
+	exists = owner owner = { inline_script = { script = rbg_ssm_4k/technology/t6 READ = rbg_ssm_4k_technology } } OR = { is_normal_starbase = yes is_space_citadel = yes }
+}
+
+rbg_ssm_4k_open_8 = {
+	optimize_memory
+	OR = {
+		is_normal_starbase = yes
+	}
+	is_normal_starbase = yes owner? = { inline_script = { script = rbg_ssm_4k/technology/t7 READ = rbg_ssm_4k_technology } }
+}
+
+rbg_ssm_4k_open_9 = {
+	optimize_memory
+	OR = {
+		is_normal_starbase = yes
+	}
+	exists = owner owner = { is_homicidal = no has_country_flag = enclave_artist_encountered } is_normal_starbase = yes
+}
+
+rbg_ssm_4k_open_10 = {
+	optimize_memory
+	OR = {
+		is_normal_starbase = yes
+	}
+	is_normal_starbase = yes owner? = { has_civic = civic_machine_astromining_drones }
+}
+
+rbg_ssm_4k_open_11 = {
+	optimize_memory
+	OR = {
+		is_normal_starbase = yes
+	}
+	is_normal_starbase = yes exists = owner owner = { has_civic = civic_machine_astromining_drones }
+}
+
+rbg_ssm_4k_open_12 = {
+	optimize_memory
+	OR = {
+		is_normal_starbase = yes
+		is_space_citadel = yes
+	}
+	has_shroud_dlc = yes exists = owner owner = { inline_script = { script = rbg_ssm_4k/technology/t9 READ = rbg_ssm_4k_technology } } OR = { is_normal_starbase = yes is_space_citadel = yes }
+}
+
+rbg_ssm_4k_open_13 = {
+	optimize_memory
+	OR = {
+		is_normal_starbase = yes
+	}
+	owner? = { OR = { inline_script = { script = rbg_ssm_4k/technology/t1 READ = rbg_ssm_4k_technology } is_beastmasters_empire = yes } } is_normal_starbase = yes solar_system? = { count_starbase_modules = { type = shipyard count < 1 include_being_constructed = yes } }
+}
+
+rbg_ssm_4k_open_14 = {
+	optimize_memory
+	OR = {
+		is_normal_starbase = yes
+		is_orbital_ring = yes
+	}
+	exists = owner owner = { inline_script = { script = rbg_ssm_4k/technology/t48 READ = rbg_ssm_4k_technology } } OR = { is_normal_starbase = yes is_orbital_ring = yes }
+}
+
+rbg_ssm_4k_open_15 = {
+	optimize_memory
+	OR = {
+		is_normal_starbase = yes
+	}
+	exists = owner owner = { OR = { inline_script = { script = rbg_ssm_4k/technology/t57 READ = rbg_ssm_4k_technology } inline_script = { script = rbg_ssm_4k/technology/t13 READ = rbg_ssm_4k_technology } inline_script = { script = rbg_ssm_4k/technology/t11 READ = rbg_ssm_4k_technology } inline_script = { script = rbg_ssm_4k/technology/t30 READ = rbg_ssm_4k_technology } inline_script = { script = rbg_ssm_4k/technology/t10 READ = rbg_ssm_4k_technology } } } is_normal_starbase = yes
+}
+
+rbg_ssm_4k_open_16 = {
+	optimize_memory
+	OR = {
+		is_normal_starbase = yes
+		is_orbital_ring = yes
+	}
+	exists = owner owner = { inline_script = { script = rbg_ssm_4k/technology/t12 READ = rbg_ssm_4k_technology } } OR = { is_normal_starbase = yes is_orbital_ring = yes }
+}
+
+rbg_ssm_4k_open_17 = {
+	optimize_memory
+	OR = {
+		is_normal_starbase = yes
+		is_orbital_ring = yes
+	}
+	OR = { is_normal_starbase = yes is_orbital_ring = yes }
+}
+
+rbg_ssm_4k_open_18 = {
+	optimize_memory
+	OR = {
+		is_normal_starbase = yes
+		is_orbital_ring = yes
+	}
+	exists = owner owner = { has_valid_civic = civic_hive_cordyceptic_drones } OR = { is_normal_starbase = yes is_orbital_ring = yes }
+}
+
+rbg_ssm_4k_open_19 = {
+	optimize_memory
+	OR = {
+		is_normal_starbase = yes
+	}
+	exists = owner owner = { is_homicidal = no has_country_flag = curator_intro } is_normal_starbase = yes
+}
+
+rbg_ssm_4k_open_20 = {
+	optimize_memory
+	OR = {
+		is_normal_starbase = yes
+	}
+	exists = owner owner = { inline_script = { script = rbg_ssm_4k/technology/t43 READ = rbg_ssm_4k_technology } } is_normal_starbase = yes
+}
+
+rbg_ssm_4k_open_21 = {
+	optimize_memory
+	OR = {
+		is_normal_starbase = yes
+	}
+	exists = owner owner = { inline_script = { script = rbg_ssm_4k/technology/t15 READ = rbg_ssm_4k_technology } } is_normal_starbase = yes
+}
+
+rbg_ssm_4k_open_22 = {
+	optimize_memory
+	OR = {
+		is_normal_starbase = yes
+		is_space_citadel = yes
+	}
+	exists = owner owner = { is_fallen_empire = yes } OR = { is_normal_starbase = yes is_space_citadel = yes }
+}
+
+rbg_ssm_4k_open_23 = {
+	optimize_memory
+	OR = {
+		is_normal_starbase = yes
+		is_space_citadel = yes
+	}
+	exists = owner owner = { inline_script = { script = rbg_ssm_4k/technology/t32 READ = rbg_ssm_4k_technology } NOT = { has_ethic = ethic_gestalt_consciousness } } OR = { is_normal_starbase = yes is_space_citadel = yes }
+}
+
+rbg_ssm_4k_open_24 = {
+	optimize_memory
+	OR = {
+		is_normal_starbase = yes
+		is_orbital_ring = yes
+		is_space_citadel = yes
+	}
+	exists = owner owner = { inline_script = { script = rbg_ssm_4k/technology/t56 READ = rbg_ssm_4k_technology } } OR = { is_normal_starbase = yes is_orbital_ring = yes is_space_citadel = yes }
+}
+
+rbg_ssm_4k_open_25 = {
+	optimize_memory
+	OR = {
+		is_normal_starbase = yes
+	}
+	owner? = { inline_script = { script = rbg_ssm_4k/technology/t16 READ = rbg_ssm_4k_technology } } is_normal_starbase = yes
+}
+
+rbg_ssm_4k_open_26 = {
+	optimize_memory
+	OR = {
+		is_normal_starbase = yes
+		is_orbital_ring = yes
+		is_space_citadel = yes
+	}
+	exists = owner owner = { OR = { is_dimensional_worship_empire = yes has_active_tenet = tenet_dimensionalism } } OR = { is_normal_starbase = yes is_space_citadel = yes is_orbital_ring = yes }
+}
+
+rbg_ssm_4k_open_27 = {
+	optimize_memory
+	OR = {
+		is_normal_starbase = yes
+		is_orbital_ring = yes
+	}
+	OR = { is_normal_starbase = yes is_orbital_ring = yes }
+}
+
+rbg_ssm_4k_open_28 = {
+	optimize_memory
+	OR = {
+		is_normal_starbase = yes
+		is_orbital_ring = yes
+	}
+	exists = owner owner = { is_dragon_breeder_country = yes } OR = { is_normal_starbase = yes is_orbital_ring = yes }
+	is_orbital_ring = no
+}
+
+rbg_ssm_4k_open_29 = {
+	optimize_memory
+	OR = {
+		is_normal_starbase = yes
+	}
+	is_normal_starbase = yes exists = owner owner = { inline_script = { script = rbg_ssm_4k/technology/t14 READ = rbg_ssm_4k_technology } }
+}
+
+rbg_ssm_4k_open_30 = {
+	optimize_memory
+	OR = {
+		is_normal_starbase = yes
+	}
+	exists = owner owner = { has_crisis_level = crisis_hyperthermia_level_1 } is_normal_starbase = yes
+}
+
+rbg_ssm_4k_open_31 = {
+	optimize_memory
+	OR = {
+		is_normal_starbase = yes
+	}
+	exists = owner owner = { inline_script = { script = rbg_ssm_4k/technology/t22 READ = rbg_ssm_4k_technology } } is_normal_starbase = yes
+}
+
+rbg_ssm_4k_open_32 = {
+	optimize_memory
+	OR = {
+		is_normal_starbase = yes
+		is_orbital_ring = yes
+		is_space_citadel = yes
+	}
+	owner = { has_country_flag = unlocked_hyperlane_detailer } OR = { is_normal_starbase = yes is_orbital_ring = yes is_space_citadel = yes }
+}
+
+rbg_ssm_4k_open_33 = {
+	optimize_memory
+	OR = {
+		is_normal_starbase = yes
+		is_orbital_ring = yes
+	}
+	exists = owner owner = { has_ascension_perk = ap_hydrocentric } OR = { is_normal_starbase = yes is_orbital_ring = yes }
+	is_orbital_ring = no
+}
+
+rbg_ssm_4k_open_34 = {
+	optimize_memory
+	OR = {
+		is_normal_starbase = yes
+		is_space_citadel = yes
+	}
+	owner? = { inline_script = { script = rbg_ssm_4k/technology/t27 READ = rbg_ssm_4k_technology } } OR = { is_normal_starbase = yes is_space_citadel = yes }
+}
+
+rbg_ssm_4k_open_35 = {
+	optimize_memory
+	OR = {
+		is_normal_starbase = yes
+		is_orbital_ring = yes
+		is_space_citadel = yes
+	}
+	owner? = { is_open_stars_sovereignty_empire = yes }
+}
+
+rbg_ssm_4k_open_36 = {
+	optimize_memory
+	OR = {
+		is_normal_starbase = yes
+	}
+	exists = owner owner = { inline_script = { script = rbg_ssm_4k/technology/t44 READ = rbg_ssm_4k_technology } } is_normal_starbase = yes
+}
+
+rbg_ssm_4k_open_37 = {
+	optimize_memory
+	OR = {
+		is_normal_starbase = yes
+		is_space_citadel = yes
+	}
+	exists = owner owner = { inline_script = { script = rbg_ssm_4k/technology/t47 READ = rbg_ssm_4k_technology } } OR = { is_normal_starbase = yes is_space_citadel = yes }
+}
+
+rbg_ssm_4k_open_38 = {
+	optimize_memory
+	OR = {
+		is_normal_starbase = yes
+		is_orbital_ring = yes
+	}
+	exists = owner owner = { is_homicidal = no has_country_flag = mercenary_enclave_diplomacy_engaged } OR = { is_normal_starbase = yes is_orbital_ring = yes }
+	is_orbital_ring = no
+}
+
+rbg_ssm_4k_open_39 = {
+	optimize_memory
+	OR = {
+		is_normal_starbase = yes
+	}
+	exists = owner owner = { has_tradition = tr_nanotech_adopt } is_normal_starbase = yes
+}
+
+rbg_ssm_4k_open_40 = {
+	optimize_memory
+	OR = {
+		is_normal_starbase = yes
+		is_orbital_ring = yes
+	}
+	exists = owner owner = { inline_script = { script = rbg_ssm_4k/technology/t29 READ = rbg_ssm_4k_technology } } OR = { is_normal_starbase = yes is_orbital_ring = yes }
+}
+
+rbg_ssm_4k_open_41 = {
+	optimize_memory
+	OR = {
+		is_normal_starbase = yes
+		is_orbital_ring = yes
+	}
+	exists = owner owner = { inline_script = { script = rbg_ssm_4k/technology/t50 READ = rbg_ssm_4k_technology } } OR = { is_normal_starbase = yes is_orbital_ring = yes }
+}
+
+rbg_ssm_4k_open_42 = {
+	optimize_memory
+	OR = {
+		is_normal_starbase = yes
+		is_orbital_ring = yes
+	}
+	exists = owner owner = { has_origin = origin_progenitor_hive } OR = { is_normal_starbase = yes is_orbital_ring = yes }
+	is_orbital_ring = no
+}
+
+rbg_ssm_4k_open_43 = {
+	optimize_memory
+	OR = {
+		is_normal_starbase = yes
+	}
+	exists = owner owner = { inline_script = { script = rbg_ssm_4k/technology/t51 READ = rbg_ssm_4k_technology } is_gestalt = no } is_normal_starbase = yes
+}
+
+rbg_ssm_4k_open_44 = {
+	optimize_memory
+	OR = {
+		is_normal_starbase = yes
+		is_space_citadel = yes
+	}
+	has_shroud_dlc = yes exists = owner owner = { inline_script = { script = rbg_ssm_4k/technology/t40 READ = rbg_ssm_4k_technology } } OR = { is_normal_starbase = yes is_space_citadel = yes }
+}
+
+rbg_ssm_4k_open_45 = {
+	optimize_memory
+	OR = {
+		is_normal_starbase = yes
+		is_orbital_ring = yes
+	}
+	OR = { is_normal_starbase = yes is_orbital_ring = yes } exists = owner owner = { inline_script = { script = rbg_ssm_4k/technology/t58 READ = rbg_ssm_4k_technology } is_homicidal = no }
+}
+
+rbg_ssm_4k_open_46 = {
+	optimize_memory
+	OR = {
+		is_normal_starbase = yes
+		is_orbital_ring = yes
+		is_space_citadel = yes
+	}
+	exists = owner owner = { is_sovereign_guardianship_empire = yes } is_waystation_starbase = no
+}
+
+rbg_ssm_4k_open_47 = {
+	optimize_memory
+	OR = {
+		is_normal_starbase = yes
+		is_orbital_ring = yes
+	}
+	OR = { is_normal_starbase = yes is_orbital_ring = yes }
+}
+
+rbg_ssm_4k_open_48 = {
+	optimize_memory
+	OR = {
+		is_normal_starbase = yes
+		is_space_citadel = yes
+	}
+	exists = owner owner = { is_homicidal = no has_country_flag = salvager_enclave_diplomacy_engaged } OR = { is_normal_starbase = yes is_space_citadel = yes }
+}
+
+rbg_ssm_4k_open_49 = {
+	optimize_memory
+	OR = {
+		is_normal_starbase = yes
+	}
+	exists = owner owner = { is_homicidal = no has_country_flag = shroudwalker_enclave_diplomacy_engaged has_country_flag = shroudwalker_enclave_bought_shroud_beacon } is_normal_starbase = yes
+}
+
+rbg_ssm_4k_open_50 = {
+	optimize_memory
+	OR = {
+		is_normal_starbase = yes
+	}
+	is_normal_starbase = yes owner? = { inline_script = { script = rbg_ssm_4k/technology/t49 READ = rbg_ssm_4k_technology } NOT = { has_civic = civic_machine_astromining_drones } }
+}
+
+rbg_ssm_4k_open_51 = {
+	optimize_memory
+	OR = {
+		is_normal_starbase = yes
+	}
+	owner? = { inline_script = { script = rbg_ssm_4k/technology/t3 READ = rbg_ssm_4k_technology } } is_normal_starbase = yes
+}
+
+rbg_ssm_4k_open_52 = {
+	optimize_memory
+	OR = {
+		is_normal_starbase = yes
+	}
+	owner? = { inline_script = { script = rbg_ssm_4k/technology/t8 READ = rbg_ssm_4k_technology } } is_normal_starbase = yes
+}
+
+rbg_ssm_4k_open_53 = {
+	optimize_memory
+	OR = {
+		is_normal_starbase = yes
+	}
+	owner? = { inline_script = { script = rbg_ssm_4k/technology/t4 READ = rbg_ssm_4k_technology } } is_normal_starbase = yes
+}
+
+rbg_ssm_4k_open_54 = {
+	optimize_memory
+	OR = {
+		is_normal_starbase = yes
+	}
+	owner? = { inline_script = { script = rbg_ssm_4k/technology/t5 READ = rbg_ssm_4k_technology } } is_normal_starbase = yes
+}
+
+rbg_ssm_4k_open_55 = {
+	optimize_memory
+	OR = {
+		is_normal_starbase = yes
+	}
+	owner? = { inline_script = { script = rbg_ssm_4k/technology/t53 READ = rbg_ssm_4k_technology } } is_normal_starbase = yes
+}
+
+rbg_ssm_4k_open_56 = {
+	optimize_memory
+	OR = {
+		is_normal_starbase = yes
+	}
+	owner? = { inline_script = { script = rbg_ssm_4k/technology/t31 READ = rbg_ssm_4k_technology } } is_normal_starbase = yes
+}
+
+rbg_ssm_4k_open_57 = {
+	optimize_memory
+	OR = {
+		is_normal_starbase = yes
+	}
+	owner? = { inline_script = { script = rbg_ssm_4k/technology/t34 READ = rbg_ssm_4k_technology } } is_normal_starbase = yes
+}
+
+rbg_ssm_4k_open_58 = {
+	optimize_memory
+	OR = {
+		is_normal_starbase = yes
+	}
+	owner? = { inline_script = { script = rbg_ssm_4k/technology/t18 READ = rbg_ssm_4k_technology } } is_normal_starbase = yes
+}
+
+rbg_ssm_4k_open_59 = {
+	optimize_memory
+	OR = {
+		is_normal_starbase = yes
+	}
+	owner? = { inline_script = { script = rbg_ssm_4k/technology/t39 READ = rbg_ssm_4k_technology } } is_normal_starbase = yes
+}
+
+rbg_ssm_4k_open_60 = {
+	optimize_memory
+	OR = {
+		is_normal_starbase = yes
+	}
+	owner? = { inline_script = { script = rbg_ssm_4k/technology/t60 READ = rbg_ssm_4k_technology } } is_normal_starbase = yes
+}
+
+rbg_ssm_4k_open_61 = {
+	optimize_memory
+	OR = {
+		is_normal_starbase = yes
+	}
+	owner? = { inline_script = { script = rbg_ssm_4k/technology/t42 READ = rbg_ssm_4k_technology } } is_normal_starbase = yes
+}
+
+rbg_ssm_4k_open_62 = {
+	optimize_memory
+	OR = {
+		is_normal_starbase = yes
+	}
+	owner? = { inline_script = { script = rbg_ssm_4k/technology/t54 READ = rbg_ssm_4k_technology } } is_normal_starbase = yes
+}
+
+rbg_ssm_4k_open_63 = {
+	optimize_memory
+	OR = {
+		is_normal_starbase = yes
+	}
+	owner? = { inline_script = { script = rbg_ssm_4k/technology/t55 READ = rbg_ssm_4k_technology } } is_normal_starbase = yes
+}
+
+rbg_ssm_4k_open_64 = {
+	optimize_memory
+	OR = {
+		is_normal_starbase = yes
+		is_space_citadel = yes
+	}
+	has_cosmic_storms_dlc = yes OR = { is_normal_starbase = yes is_space_citadel = yes } owner = { inline_script = { script = rbg_ssm_4k/technology/t52 READ = rbg_ssm_4k_technology } }
+}
+
+rbg_ssm_4k_open_65 = {
+	optimize_memory
+	OR = {
+		is_normal_starbase = yes
+		is_space_citadel = yes
+	}
+	has_cosmic_storms_dlc = yes OR = { is_normal_starbase = yes is_space_citadel = yes } owner = { inline_script = { script = rbg_ssm_4k/technology/t52 READ = rbg_ssm_4k_technology } }
+}
+
+rbg_ssm_4k_open_66 = {
+	optimize_memory
+	OR = {
+		is_normal_starbase = yes
+		is_orbital_ring = yes
+		is_space_citadel = yes
+	}
+	exists = owner OR = { is_normal_starbase = yes is_orbital_ring = yes is_space_citadel = yes }
+}
+
+rbg_ssm_4k_open_67 = {
+	optimize_memory
+	OR = {
+		is_normal_starbase = yes
+	}
+	is_normal_starbase = yes exists = owner owner = { is_homicidal = no is_gestalt = no has_country_flag = has_market_access } solar_system = { any_fleet_in_system = { has_fleet_flag = trader_enclave_station } }
+}
+
+rbg_ssm_4k_open_68 = {
+	optimize_memory
+	OR = {
+		is_normal_starbase = yes
+		is_orbital_ring = yes
+	}
+	exists = owner owner = { inline_script = { script = rbg_ssm_4k/technology/t26 READ = rbg_ssm_4k_technology } is_wilderness_empire = no } OR = { is_normal_starbase = yes is_orbital_ring = yes }
+}
+
+rbg_ssm_4k_open_69 = {
+	optimize_memory
+	OR = {
+		is_normal_starbase = yes
+	}
+	owner? = { OR = { inline_script = { script = rbg_ssm_4k/technology/t21 READ = rbg_ssm_4k_technology } has_origin = origin_primal_calling } } OR = { is_normal_starbase = yes is_waystation_starbase = yes }
+}
+
+rbg_ssm_4k_open_70 = {
+	optimize_memory
+	OR = {
+		is_normal_starbase = yes
+		is_orbital_ring = yes
+	}
+	OR = { is_normal_starbase = yes is_orbital_ring = yes } exists = owner owner = { is_nomadic = no OR = { has_tradition = tr_domestication_finish has_origin = origin_primal_calling } OR = { has_encountered_crystalline_entity = yes has_country_flag = force_voidlure_without_communication } }
+}
+
+rbg_ssm_4k_open_71 = {
+	optimize_memory
+	OR = {
+		is_normal_starbase = yes
+		is_orbital_ring = yes
+	}
+	OR = { is_normal_starbase = yes is_orbital_ring = yes } exists = owner owner = { is_nomadic = no OR = { has_tradition = tr_domestication_finish has_origin = origin_primal_calling } OR = { has_encountered_cutholoid = yes has_country_flag = force_voidlure_without_communication } }
+}
+
+rbg_ssm_4k_open_72 = {
+	optimize_memory
+	OR = {
+		is_normal_starbase = yes
+		is_orbital_ring = yes
+	}
+	OR = { is_normal_starbase = yes is_orbital_ring = yes } exists = owner owner = { is_nomadic = no OR = { has_tradition = tr_domestication_finish has_origin = origin_primal_calling } OR = { has_encountered_space_amoeba = yes has_country_flag = force_voidlure_without_communication } }
+}
+
+rbg_ssm_4k_open_73 = {
+	optimize_memory
+	OR = {
+		is_normal_starbase = yes
+		is_orbital_ring = yes
+	}
+	OR = { is_normal_starbase = yes is_orbital_ring = yes } exists = owner owner = { is_nomadic = no OR = { has_tradition = tr_domestication_finish has_origin = origin_primal_calling } OR = { has_encountered_tiyanki = yes has_country_flag = force_voidlure_without_communication } }
+}
+
+rbg_ssm_4k_open_74 = {
+	optimize_memory
+	OR = {
+		is_normal_starbase = yes
+		is_orbital_ring = yes
+	}
+	OR = { is_normal_starbase = yes is_orbital_ring = yes } exists = owner owner = { is_nomadic = no OR = { has_tradition = tr_domestication_finish has_origin = origin_primal_calling } OR = { has_encountered_voidworm = yes has_country_flag = force_voidlure_without_communication } }
+}
+
+rbg_ssm_4k_open_75 = {
+	optimize_memory
+	OR = {
+		is_normal_starbase = yes
+	}
+	exists = owner owner = { inline_script = { script = rbg_ssm_4k/technology/t28 READ = rbg_ssm_4k_technology } } is_normal_starbase = yes
+}
+
+rbg_ssm_4k_open_76 = {
+	optimize_memory
+	OR = {
+		is_normal_starbase = yes
+		is_space_citadel = yes
+	}
+	exists = owner owner = { inline_script = { script = rbg_ssm_4k/technology/t45 READ = rbg_ssm_4k_technology } } OR = { is_normal_starbase = yes is_space_citadel = yes }
+}
+
+rbg_ssm_4k_open_77 = {
+	optimize_memory
+	OR = {
+		is_normal_starbase = yes
+	}
+	exists = owner owner = { inline_script = { script = rbg_ssm_4k/technology/t46 READ = rbg_ssm_4k_technology } } is_normal_starbase = yes
+}
+
+rbg_ssm_4k_open_78 = {
+	optimize_memory
+	OR = {
+		is_orbital_ring = yes
+	}
+	owner? = { inline_script = { script = rbg_ssm_4k/technology/t3 READ = rbg_ssm_4k_technology } } is_orbital_ring = yes
+}
+
+rbg_ssm_4k_open_79 = {
+	optimize_memory
+	OR = {
+		is_orbital_ring = yes
+	}
+	is_orbital_ring = yes
+}
+
+rbg_ssm_4k_open_80 = {
+	optimize_memory
+	OR = {
+		is_orbital_ring = yes
+	}
+	owner? = { inline_script = { script = rbg_ssm_4k/technology/t8 READ = rbg_ssm_4k_technology } } is_orbital_ring = yes
+}
+
+rbg_ssm_4k_open_81 = {
+	optimize_memory
+	OR = {
+		is_orbital_ring = yes
+	}
+	owner? = { inline_script = { script = rbg_ssm_4k/technology/t4 READ = rbg_ssm_4k_technology } } is_orbital_ring = yes
+}
+
+rbg_ssm_4k_open_82 = {
+	optimize_memory
+	OR = {
+		is_orbital_ring = yes
+	}
+	owner? = { inline_script = { script = rbg_ssm_4k/technology/t5 READ = rbg_ssm_4k_technology } } is_orbital_ring = yes
+}
+
+rbg_ssm_4k_open_83 = {
+	optimize_memory
+	OR = {
+		is_orbital_ring = yes
+	}
+	is_orbital_ring = yes owner? = { OR = { inline_script = { script = rbg_ssm_4k/technology/t1 READ = rbg_ssm_4k_technology } is_beastmasters_empire = yes } } solar_system? = { count_starbase_modules = { type = orbital_ring_shipyard count < 1 include_being_constructed = yes } }
+}
+
+rbg_ssm_4k_open_84 = {
+	optimize_memory
+	OR = {
+		is_orbital_ring = yes
+	}
+	owner? = { inline_script = { script = rbg_ssm_4k/technology/t24 READ = rbg_ssm_4k_technology } } is_orbital_ring = yes
+}
+
+rbg_ssm_4k_open_85 = {
+	optimize_memory
+	OR = {
+		is_orbital_ring = yes
+	}
+	owner? = { inline_script = { script = rbg_ssm_4k/technology/t53 READ = rbg_ssm_4k_technology } } is_orbital_ring = yes
+}
+
+rbg_ssm_4k_open_86 = {
+	optimize_memory
+	OR = {
+		is_orbital_ring = yes
+	}
+	owner? = { inline_script = { script = rbg_ssm_4k/technology/t31 READ = rbg_ssm_4k_technology } } is_orbital_ring = yes
+}
+
+rbg_ssm_4k_open_87 = {
+	optimize_memory
+	OR = {
+		is_orbital_ring = yes
+	}
+	owner? = { inline_script = { script = rbg_ssm_4k/technology/t34 READ = rbg_ssm_4k_technology } } is_orbital_ring = yes
+}
+
+rbg_ssm_4k_open_88 = {
+	optimize_memory
+	OR = {
+		is_orbital_ring = yes
+	}
+	owner? = { inline_script = { script = rbg_ssm_4k/technology/t18 READ = rbg_ssm_4k_technology } } is_orbital_ring = yes
+}
+
+rbg_ssm_4k_open_89 = {
+	optimize_memory
+	OR = {
+		is_orbital_ring = yes
+	}
+	owner? = { inline_script = { script = rbg_ssm_4k/technology/t39 READ = rbg_ssm_4k_technology } } is_orbital_ring = yes
+}
+
+rbg_ssm_4k_open_90 = {
+	optimize_memory
+	OR = {
+		is_orbital_ring = yes
+	}
+	owner? = { inline_script = { script = rbg_ssm_4k/technology/t60 READ = rbg_ssm_4k_technology } } is_orbital_ring = yes
+}
+
+rbg_ssm_4k_open_91 = {
+	optimize_memory
+	OR = {
+		is_orbital_ring = yes
+	}
+	owner? = { inline_script = { script = rbg_ssm_4k/technology/t42 READ = rbg_ssm_4k_technology } } is_orbital_ring = yes
+}
+
+rbg_ssm_4k_open_92 = {
+	optimize_memory
+	OR = {
+		is_orbital_ring = yes
+	}
+	is_orbital_ring = yes solar_system? = { count_starbase_modules = { type = orbital_ring_beastport count < 1 include_being_constructed = yes } }
+}
+
+rbg_ssm_4k_open_93 = {
+	optimize_memory
+	OR = {
+		is_orbital_ring = yes
+	}
+	owner? = { inline_script = { script = rbg_ssm_4k/technology/t54 READ = rbg_ssm_4k_technology } } is_orbital_ring = yes
+}
+
+rbg_ssm_4k_open_94 = {
+	optimize_memory
+	OR = {
+		is_orbital_ring = yes
+	}
+	owner? = { inline_script = { script = rbg_ssm_4k/technology/t55 READ = rbg_ssm_4k_technology } } is_orbital_ring = yes
+}
+
+rbg_ssm_4k_open_95 = {
+	optimize_memory
+	OR = {
+		is_orbital_ring = yes
+	}
+	is_orbital_ring = yes owner? = { OR = { inline_script = { script = rbg_ssm_4k/technology/t21 READ = rbg_ssm_4k_technology } has_origin = origin_primal_calling } }
+}
+
+rbg_ssm_4k_open_96 = {
+	optimize_memory
+	OR = {
+		is_orbital_ring = yes
+	}
+	exists = owner owner = { inline_script = { script = rbg_ssm_4k/technology/t2 READ = rbg_ssm_4k_technology } } is_orbital_ring = yes
+}
+
+rbg_ssm_4k_open_97 = {
+	optimize_memory
+	OR = {
+		is_orbital_ring = yes
+	}
+	has_shroud_dlc = yes exists = owner is_orbital_ring = yes owner = { inline_script = { script = rbg_ssm_4k/technology/t9 READ = rbg_ssm_4k_technology } }
+}
+
+rbg_ssm_4k_open_98 = {
+	optimize_memory
+	OR = {
+		is_orbital_ring = yes
+	}
+	exists = owner owner = { inline_script = { script = rbg_ssm_4k/technology/t17 READ = rbg_ssm_4k_technology } is_gestalt = no } is_orbital_ring = yes
+}
+
+rbg_ssm_4k_open_99 = {
+	optimize_memory
+	OR = {
+		is_orbital_ring = yes
+	}
+	exists = owner owner = { inline_script = { script = rbg_ssm_4k/technology/t33 READ = rbg_ssm_4k_technology } country_uses_consumer_goods = yes } is_orbital_ring = yes
+}
+
+rbg_ssm_4k_open_100 = {
+	optimize_memory
+	OR = {
+		is_orbital_ring = yes
+	}
+	exists = owner
+	owner = { inline_script = { script = rbg_ssm_4k/technology/t59 READ = rbg_ssm_4k_technology } is_regular_empire = yes }
+	is_orbital_ring = yes
+}
+
+rbg_ssm_4k_open_101 = {
+	optimize_memory
+	OR = {
+		is_orbital_ring = yes
+	}
+	exists = owner owner = { inline_script = { script = rbg_ssm_4k/technology/t38 READ = rbg_ssm_4k_technology } } is_orbital_ring = yes
+}
+
+rbg_ssm_4k_open_102 = {
+	optimize_memory
+	OR = {
+		is_orbital_ring = yes
+	}
+	exists = owner owner = { inline_script = { script = rbg_ssm_4k/technology/t14 READ = rbg_ssm_4k_technology } } is_orbital_ring = yes
+}
+
+rbg_ssm_4k_open_103 = {
+	optimize_memory
+	OR = {
+		is_orbital_ring = yes
+	}
+	exists = owner owner = { inline_script = { script = rbg_ssm_4k/technology/t19 READ = rbg_ssm_4k_technology } } is_orbital_ring = yes
+}
+
+rbg_ssm_4k_open_104 = {
+	optimize_memory
+	OR = {
+		is_orbital_ring = yes
+	}
+	exists = owner
+	owner = { inline_script = { script = rbg_ssm_4k/technology/t20 READ = rbg_ssm_4k_technology } }
+	is_orbital_ring = yes
+}
+
+rbg_ssm_4k_open_105 = {
+	optimize_memory
+	OR = {
+		is_orbital_ring = yes
+	}
+	exists = owner owner = { inline_script = { script = rbg_ssm_4k/technology/t22 READ = rbg_ssm_4k_technology } } is_orbital_ring = yes
+}
+
+rbg_ssm_4k_open_106 = {
+	optimize_memory
+	OR = {
+		is_orbital_ring = yes
+	}
+	exists = owner owner = { inline_script = { script = rbg_ssm_4k/technology/t41 READ = rbg_ssm_4k_technology } is_machine_empire = yes } is_orbital_ring = yes
+}
+
+rbg_ssm_4k_open_107 = {
+	optimize_memory
+	OR = {
+		is_orbital_ring = yes
+	}
+	exists = owner owner = { inline_script = { script = rbg_ssm_4k/technology/t35 READ = rbg_ssm_4k_technology } } is_orbital_ring = yes
+}
+
+rbg_ssm_4k_open_108 = {
+	optimize_memory
+	OR = {
+		is_orbital_ring = yes
+	}
+	exists = owner
+	owner = { has_valid_civic = civic_aristocratic_elite }
+	is_orbital_ring = yes
+}
+
+rbg_ssm_4k_open_109 = {
+	optimize_memory
+	OR = {
+		is_orbital_ring = yes
+	}
+	exists = owner
+	owner = { inline_script = { script = rbg_ssm_4k/technology/t37 READ = rbg_ssm_4k_technology } }
+	is_orbital_ring = yes
+}
+
+rbg_ssm_4k_open_110 = {
+	optimize_memory
+	OR = {
+		is_orbital_ring = yes
+	}
+	exists = owner
+	owner = { NOT = { has_origin = origin_endbringers } has_psi_corps_tradition = yes }
+	is_orbital_ring = yes
+}
+
+rbg_ssm_4k_open_111 = {
+	optimize_memory
+	OR = {
+		is_orbital_ring = yes
+	}
+	exists = owner
+	owner = { inline_script = { script = rbg_ssm_4k/technology/t36 READ = rbg_ssm_4k_technology } is_regular_empire = yes OR = { has_policy_flag = slavery_allowed has_exploited_disconnected_drones = yes } }
+	is_orbital_ring = yes
+}
+
+rbg_ssm_4k_open_112 = {
+	optimize_memory
+	OR = {
+		is_orbital_ring = yes
+	}
+	exists = owner owner = { inline_script = { script = rbg_ssm_4k/technology/t23 READ = rbg_ssm_4k_technology } is_hive_empire = yes is_wilderness_empire = no } is_orbital_ring = yes
+}
+
+rbg_ssm_4k_open_113 = {
+	optimize_memory
+	OR = {
+		is_orbital_ring = yes
+	}
+	exists = owner owner = { inline_script = { script = rbg_ssm_4k/technology/t28 READ = rbg_ssm_4k_technology } is_gestalt = no } is_orbital_ring = yes
+}

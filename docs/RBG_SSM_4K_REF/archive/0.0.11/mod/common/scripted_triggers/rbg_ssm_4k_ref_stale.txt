@@ -1,0 +1,43 @@
+# Even a partial run must block a second start.
+rbg_ssm_4k_ref_stale_pending = {
+	OR = {
+		has_country_flag = rbg_ssm_4k_ref_stale_active
+		exists = event_target:rbg_ssm_4k_ref_stale_owner
+		exists = event_target:rbg_ssm_4k_ref_stale_original
+	}
+}
+
+# A lost design is a valid outcome. The owner and run marker must still agree.
+rbg_ssm_4k_ref_stale_running = {
+	has_country_flag = rbg_ssm_4k_ref_stale_active
+	exists = event_target:rbg_ssm_4k_ref_stale_owner
+	is_same_value = event_target:rbg_ssm_4k_ref_stale_owner
+}
+
+# An obsolete design need not belong to the current collection.
+rbg_ssm_4k_ref_stale_platform = {
+	is_scope_type = design
+	is_ship_size = military_station_small
+}
+
+rbg_ssm_4k_ref_stale_owned = {
+	any_owned_design = {
+		is_same_value = event_target:rbg_ssm_4k_ref_name_design_$SLOT$
+	}
+}
+
+rbg_ssm_4k_ref_stale_display = {
+	rbg_ssm_4k_ref_probe_player = yes
+	OR = {
+		AND = {
+			exists = event_target:rbg_ssm_4k_ref_stale_lost
+			is_same_value = event_target:rbg_ssm_4k_ref_stale_lost
+			rbg_ssm_4k_ref_stale_running = yes
+			NOT = { exists = event_target:rbg_ssm_4k_ref_stale_original }
+		}
+		AND = {
+			exists = event_target:rbg_ssm_4k_ref_name_captured_a
+			rbg_ssm_4k_ref_name_display = yes
+		}
+	}
+}

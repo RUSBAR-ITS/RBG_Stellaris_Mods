@@ -1,0 +1,193 @@
+namespace = rbg_ssm_4k_ref
+
+# Check the caller inside each console command even if the console bypasses triggers.
+# Only an explicit start may mark a design.
+country_event = {
+	id = rbg_ssm_4k_ref.10
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = { rbg_ssm_4k_ref_probe_player = yes }
+	immediate = {
+		if = {
+			limit = { NOT = { rbg_ssm_4k_ref_probe_player = yes } }
+			log = "RBG_SSM_4K_REF probe start=rejected reason=player_required"
+		}
+		else_if = {
+			limit = { rbg_ssm_4k_ref_probe_running = yes }
+			log = "RBG_SSM_4K_REF probe start=rejected reason=active"
+		}
+		else_if = {
+			limit = {
+				OR = {
+					rbg_ssm_4k_ref_probe_pending = yes
+					exists = event_target:rbg_ssm_4k_ref_probe_original
+				}
+			}
+			log = "RBG_SSM_4K_REF probe start=rejected reason=owner_or_state_mismatch"
+		}
+		else_if = {
+			limit = { any_owned_design = { has_ship_owner_type = country has_design_flag = rbg_ssm_4k_ref_probe_mark } }
+			log = "RBG_SSM_4K_REF probe start=rejected reason=existing_mark"
+		}
+		else = {
+			# At the inner comparison PREVPREV is the built ship. Ignore obsolete designs.
+			every_owned_ship = {
+				limit = { is_ship_size = military_station_small exists = design }
+				if = {
+					limit = {
+						NOT = { exists = event_target:rbg_ssm_4k_ref_probe_sample }
+						root = {
+							any_owned_design = {
+								rbg_ssm_4k_ref_probe_platform = yes
+								is_same_value = prevprev.design
+							}
+						}
+					}
+					save_event_target_as = rbg_ssm_4k_ref_probe_sample
+				}
+			}
+			if = {
+				limit = { exists = event_target:rbg_ssm_4k_ref_probe_sample.design }
+				save_global_event_target_as = rbg_ssm_4k_ref_probe_owner
+				event_target:rbg_ssm_4k_ref_probe_sample.design = {
+					save_global_event_target_as = rbg_ssm_4k_ref_probe_original
+					set_design_flag = rbg_ssm_4k_ref_probe_mark
+				}
+				set_country_flag = rbg_ssm_4k_ref_probe_active
+				log = "RBG_SSM_4K_REF probe begin source=start date=[GetDate] sample=<[event_target:rbg_ssm_4k_ref_probe_sample.GetDesignName]>"
+				rbg_ssm_4k_ref_probe_scan = yes
+			}
+			else = { log = "RBG_SSM_4K_REF probe start=rejected reason=no_sample" }
+		}
+	}
+}
+
+# Manual observation remains available when the original has been deleted.
+country_event = {
+	id = rbg_ssm_4k_ref.11
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = { rbg_ssm_4k_ref_probe_player = yes }
+	immediate = {
+		if = {
+			limit = { NOT = { rbg_ssm_4k_ref_probe_player = yes } }
+			log = "RBG_SSM_4K_REF probe manual=rejected reason=player_required"
+		}
+		else_if = {
+			limit = { rbg_ssm_4k_ref_probe_running = yes }
+			log = "RBG_SSM_4K_REF probe begin source=manual date=[GetDate]"
+			rbg_ssm_4k_ref_probe_scan = yes
+		}
+		else_if = {
+			limit = { rbg_ssm_4k_ref_probe_pending = yes }
+			log = "RBG_SSM_4K_REF probe manual=owner_or_state_mismatch"
+		}
+		else = { log = "RBG_SSM_4K_REF probe manual=inactive" }
+	}
+}
+
+# Stop. Only the current owner's collection proves ownership of a design.
+country_event = {
+	id = rbg_ssm_4k_ref.12
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = { rbg_ssm_4k_ref_probe_player = yes }
+	immediate = {
+		if = {
+			limit = { NOT = { rbg_ssm_4k_ref_probe_player = yes } }
+			log = "RBG_SSM_4K_REF probe stop=rejected reason=player_required"
+		}
+		else_if = {
+			limit = {
+				exists = event_target:rbg_ssm_4k_ref_probe_owner
+				NOT = { rbg_ssm_4k_ref_probe_owner_matches = yes }
+			}
+			log = "RBG_SSM_4K_REF probe stop=rejected reason=owner_mismatch"
+		}
+		else = {
+			every_owned_design = {
+				limit = { has_ship_owner_type = country has_design_flag = rbg_ssm_4k_ref_probe_mark }
+				remove_design_flag = rbg_ssm_4k_ref_probe_mark
+			}
+			if = {
+				limit = { rbg_ssm_4k_ref_probe_owner_matches = yes }
+				if = {
+					limit = { exists = event_target:rbg_ssm_4k_ref_probe_original }
+					clear_global_event_target = rbg_ssm_4k_ref_probe_original
+				}
+				clear_global_event_target = rbg_ssm_4k_ref_probe_owner
+			}
+			if = {
+				limit = { has_country_flag = rbg_ssm_4k_ref_probe_active }
+				remove_country_flag = rbg_ssm_4k_ref_probe_active
+			}
+			clear_variables = rbg_ssm_4k_ref_probe_read_
+			log = "RBG_SSM_4K_REF probe stop=done date=[GetDate]"
+		}
+	}
+}
+
+# ROOT is the designer's country. Inspect both event scopes before scanning the catalog.
+country_event = {
+	id = rbg_ssm_4k_ref.13
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = {
+		rbg_ssm_4k_ref_probe_player = yes
+		rbg_ssm_4k_ref_probe_pending = yes
+	}
+	immediate = {
+		if = {
+			limit = { rbg_ssm_4k_ref_probe_running = yes }
+			log = "RBG_SSM_4K_REF probe begin source=designed date=[GetDate]"
+			if = {
+				limit = { NOT = { exists = from } }
+				log = "RBG_SSM_4K_REF probe from=absent"
+			}
+			else_if = {
+				limit = { from = { is_scope_type = design } }
+				log = "RBG_SSM_4K_REF probe from=design"
+				rbg_ssm_4k_ref_probe_inspect = { SOURCE = from }
+			}
+			else_if = { limit = { from = { is_scope_type = country } } log = "RBG_SSM_4K_REF probe from=country" }
+			else_if = { limit = { from = { is_scope_type = ship } } log = "RBG_SSM_4K_REF probe from=ship" }
+			else_if = { limit = { from = { is_scope_type = fleet } } log = "RBG_SSM_4K_REF probe from=fleet" }
+			else_if = { limit = { from = { is_scope_type = starbase } } log = "RBG_SSM_4K_REF probe from=starbase" }
+			else_if = { limit = { from = { is_scope_type = planet } } log = "RBG_SSM_4K_REF probe from=planet" }
+			else = { log = "RBG_SSM_4K_REF probe from=other_scope" }
+			if = {
+				limit = { NOT = { exists = last_created_design } }
+				log = "RBG_SSM_4K_REF probe last=absent"
+			}
+			else_if = {
+				limit = { last_created_design = { is_scope_type = design } }
+				log = "RBG_SSM_4K_REF probe last=design"
+				rbg_ssm_4k_ref_probe_inspect = { SOURCE = last_created_design }
+			}
+			else = { log = "RBG_SSM_4K_REF probe last=other_scope" }
+			rbg_ssm_4k_ref_probe_scan = yes
+		}
+		else = { log = "RBG_SSM_4K_REF probe designed=owner_or_state_mismatch" }
+	}
+}
+
+# The single-player load hook has no ROOT country.
+event = {
+	id = rbg_ssm_4k_ref.14
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = {
+		every_country = {
+			limit = {
+				rbg_ssm_4k_ref_probe_player = yes
+				rbg_ssm_4k_ref_probe_pending = yes
+			}
+			if = {
+				limit = { rbg_ssm_4k_ref_probe_running = yes }
+				log = "RBG_SSM_4K_REF probe begin source=load date=[GetDate]"
+				rbg_ssm_4k_ref_probe_scan = yes
+			}
+			else = { log = "RBG_SSM_4K_REF probe load=owner_or_state_mismatch" }
+		}
+	}
+}

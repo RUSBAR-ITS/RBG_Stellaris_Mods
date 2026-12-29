@@ -1,0 +1,24 @@
+# Count each valid position once. With positions bounded by n this also detects gaps.
+rbg_ssm_4k_ref_finish_rows = {
+	optimize_memory
+	if = {
+		limit = {
+			OR = {
+				NOT = {
+					AND = {
+						exists = owner
+						owner = { is_variable_set = rbg_ssm_4k_ref_$REC$_n }
+						check_variable = { which = rbg_ssm_4k_ref_work_rows value = owner.rbg_ssm_4k_ref_$REC$_n }
+					}
+				}
+				check_variable = { which = rbg_ssm_4k_ref_work_units value > 300 }
+			}
+		}
+		set_variable = { which = rbg_ssm_4k_ref_$Z$_ok value = 0 }
+		set_variable = { which = rbg_ssm_4k_ref_$Z$_reason value = 3 }
+	}
+	clear_variables = rbg_ssm_4k_ref_work_seen
+	clear_variable = rbg_ssm_4k_ref_work_rows
+	clear_variable = rbg_ssm_4k_ref_work_pos
+	clear_variable = rbg_ssm_4k_ref_work_units
+}

@@ -1,0 +1,75 @@
+# Pass the complete design key. Substitution inside a quoted name corrupts it.
+# Register only the active family. Existing designs, including duplicates,
+# are never edited. The visibility check requires exactly one owned design.
+rbg_ssm_4k_grant_order = {
+	optimize_memory
+	if = {
+		limit = {
+			is_scope_type = country
+			is_ai = no
+			is_multiplayer = no
+			NOT = { any_owned_design = { is_ship_size = $HULL$ } }
+		}
+		add_global_ship_design = $DESIGN$
+		create_ship_design = { design = $DESIGN$ }
+		if = {
+			limit = {
+				exists = last_created_design
+				last_created_design = { is_ship_size = $HULL$ }
+			}
+			last_created_design = { set_auto_upgrade_components = no }
+			add_ship_design = last_created_design
+		}
+	}
+}
+
+# Remove stale per-station amounts before installing a fresh quote.
+rbg_ssm_4k_menu_remove = {
+	optimize_memory
+	if = {
+		limit = { has_modifier = $MOD$ }
+		remove_modifier = $MOD$
+	}
+}
+
+rbg_ssm_4k_menu_amount = {
+	optimize_memory
+	if = {
+		limit = { NOT = { check_variable = { which = $FIELD$ value = 0 } } }
+		add_modifier = {
+			modifier = $MOD$
+			multiplier = $FIELD$
+			days = -1
+			clear_on_owner_change = yes
+		}
+	}
+}
+
+# The native hull already receives its class speed. Remove that contribution
+# after correcting any loss from five-decimal division.
+rbg_ssm_4k_menu_speed = {
+	optimize_memory
+	set_variable = { which = rbg_ssm_4k_q$N$_speed value = 21600 }
+	divide_variable = { which = rbg_ssm_4k_q$N$_speed value = rbg_ssm_4k_q$N$_class }
+	# Test the round trip against the original work before overwriting it.
+	# Tooltip evaluation does not execute the preceding variable assignments.
+	if = {
+		limit = {
+			is_variable_set = rbg_ssm_4k_q$N$_speed
+			is_variable_set = rbg_ssm_4k_q$N$_days
+			check_variable = { which = rbg_ssm_4k_q$N$_days value > 0 }
+			check_variable_arithmetic = {
+				which = rbg_ssm_4k_q$N$_speed
+				divide = rbg_ssm_4k_q$N$_days
+				multiply = rbg_ssm_4k_q$N$_days
+				value < rbg_ssm_4k_q$N$_speed
+			}
+		}
+		divide_variable = { which = rbg_ssm_4k_q$N$_speed value = rbg_ssm_4k_q$N$_days }
+		change_variable = { which = rbg_ssm_4k_q$N$_speed value = 0.00001 }
+	}
+	else = {
+		divide_variable = { which = rbg_ssm_4k_q$N$_speed value = rbg_ssm_4k_q$N$_days }
+	}
+	subtract_variable = { which = rbg_ssm_4k_q$N$_speed value = rbg_ssm_4k_q$N$_class }
+}

@@ -1,0 +1,117 @@
+namespace = rbg_ssm_4k_ref
+
+country_event = {
+	id = rbg_ssm_4k_ref.101
+	title = rbg_ssm_4k_ref_probe12_title
+	desc = BLANK_STRING
+	is_triggered_only = yes
+	diplomatic = yes
+	custom_gui = "rbg_ssm_4k_ref_probe12_draft"
+	custom_gui_option = "rbg_ssm_4k_ref_probe12_option"
+	force_open = yes
+	auto_opens = yes
+
+	trigger = {
+		is_ai = no
+		is_multiplayer = no
+		NOT = { exists = event_target:rbg_ssm_4k_ref_probe12_player }
+	}
+	immediate = { rbg_ssm_4k_ref_probe12_open = yes }
+	option = {
+		name = CLOSE
+		default_hide_option = yes
+	}
+	after = {
+		hidden_effect = {
+			rbg_ssm_4k_ref_probe12_close = yes
+			log = "RBG_SSM_4K_REF probe12 01 .101 closed"
+		}
+	}
+}
+
+# No draft is opened here. The outcome of the trigger controls the report.
+country_event = {
+	id = rbg_ssm_4k_ref.102
+	title = rbg_ssm_4k_ref_probe12_report_title
+	picture = GFX_evt_space_station
+	is_triggered_only = yes
+	force_open = yes
+	auto_opens = yes
+	trigger = {
+		is_ai = no
+		is_multiplayer = no
+	}
+	immediate = {
+		clear_variables = rbg_ssm_4k_ref_probe12_audit_
+		if = {
+			limit = { exists = event_target:rbg_ssm_4k_ref_probe12_player }
+			log = "RBG_SSM_4K_REF probe12 01 .102 rejected draft open"
+		}
+		else_if = {
+			limit = { NOT = { is_variable_set = rbg_ssm_4k_ref_probe12_s1_n } }
+			log = "RBG_SSM_4K_REF probe12 01 .102 empty"
+		}
+		else_if = {
+			limit = { rbg_ssm_4k_ref_probe12_record_valid = yes }
+			rbg_ssm_4k_ref_probe12_report = yes
+		}
+		else = { log = "RBG_SSM_4K_REF probe12 01 .102 rejected invalid record or card" }
+	}
+	desc = {
+		trigger = { exists = event_target:rbg_ssm_4k_ref_probe12_player }
+		text = rbg_ssm_4k_ref_probe12_busy
+	}
+	desc = {
+		trigger = {
+			NOT = { exists = event_target:rbg_ssm_4k_ref_probe12_player }
+			NOT = { is_variable_set = rbg_ssm_4k_ref_probe12_s1_n }
+		}
+		text = rbg_ssm_4k_ref_probe12_no_record
+	}
+	desc = {
+		trigger = {
+			NOT = { exists = event_target:rbg_ssm_4k_ref_probe12_player }
+			is_variable_set = rbg_ssm_4k_ref_probe12_s1_n
+			NOT = { is_variable_set = rbg_ssm_4k_ref_probe12_audit_cost }
+		}
+		text = rbg_ssm_4k_ref_probe12_invalid
+	}
+	desc = {
+		trigger = { is_variable_set = rbg_ssm_4k_ref_probe12_audit_cost }
+		text = rbg_ssm_4k_ref_probe12_pass
+	}
+	option = { name = CLOSE }
+	after = { clear_variables = rbg_ssm_4k_ref_probe12_audit_ }
+}
+
+country_event = {
+	id = rbg_ssm_4k_ref.109
+	title = rbg_ssm_4k_ref_probe12_title
+	desc = rbg_ssm_4k_ref_probe12_reset
+	picture = GFX_evt_space_station
+	is_triggered_only = yes
+	force_open = yes
+	auto_opens = yes
+	trigger = {
+		is_ai = no
+		is_multiplayer = no
+	}
+	immediate = {
+		rbg_ssm_4k_ref_probe12_clear_catalog = yes
+		rbg_ssm_4k_ref_probe12_close = yes
+		rbg_ssm_4k_ref_probe12_clear_names = yes
+		rbg_ssm_4k_ref_probe12_order_clear = yes
+		log = "RBG_SSM_4K_REF probe12 05 .109 reset order"
+		if = {
+			limit = { exists = event_target:rbg_ssm_4k_ref_probe12_old_design@this }
+			clear_global_event_target = rbg_ssm_4k_ref_probe12_old_design@this
+		}
+		clear_variable = rbg_ssm_4k_ref_probe12_old_set
+		clear_variable = rbg_ssm_4k_ref_probe12_old_kind
+		log = "RBG_SSM_4K_REF probe12 02 .109 reset design references"
+		clear_variables = rbg_ssm_4k_ref_probe12_s1_
+		clear_variables = rbg_ssm_4k_ref_probe12_audit_
+		log = "RBG_SSM_4K_REF probe12 01 .109 reset"
+	}
+	option = { name = CLOSE }
+}

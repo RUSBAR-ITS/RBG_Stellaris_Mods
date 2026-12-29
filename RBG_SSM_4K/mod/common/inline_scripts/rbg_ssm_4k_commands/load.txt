@@ -1,0 +1,27 @@
+rbg_ssm_4k_forget_captions = yes
+rbg_ssm_4k_stop_picking = yes
+clear_variables = rbg_ssm_4k_ui_tried
+clear_variables = rbg_ssm_4k_ui_visible
+clear_variables = rbg_ssm_4k_ui_project
+clear_variable = rbg_ssm_4k_ui_reviewed
+clear_variable = rbg_ssm_4k_ui_defense_error
+clear_variable = rbg_ssm_4k_ui_stale
+clear_variable = rbg_ssm_4k_ui_unpriced
+clear_variable = rbg_ssm_4k_ui_need_titans
+clear_variable = rbg_ssm_4k_ui_skip_gun
+clear_variables = rbg_ssm_4k_d_
+clear_variables = rbg_ssm_4k_ui_original
+clear_variable = rbg_ssm_4k_ui_damaged
+set_variable = { which = rbg_ssm_4k_ui_action value = 0 }
+set_variable = { which = rbg_ssm_4k_ui_next value = 0 }
+inline_script = rbg_ssm_4k_commands/slots_load
+rbg_ssm_4k_remember = yes
+rbg_ssm_4k_designs = { FILL = yes }
+inline_script = rbg_ssm_4k_commands/registry_plan
+rbg_ssm_4k_finish_registry = yes
+inline_script = rbg_ssm_4k_commands/preview
+if = {
+	limit = { OR = { rbg_ssm_4k_defense_tab = yes check_variable = { which = rbg_ssm_4k_d_arms value > 0 } } }
+	inline_script = rbg_ssm_4k_commands/defense_view
+}
+clear_variables = rbg_ssm_4k_save

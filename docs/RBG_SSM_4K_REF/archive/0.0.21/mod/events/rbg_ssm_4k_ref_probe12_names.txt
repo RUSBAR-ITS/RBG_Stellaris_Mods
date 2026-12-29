@@ -1,0 +1,259 @@
+namespace = rbg_ssm_4k_ref
+
+# Console entry. Subsequent views inherit the local name sources on the same pause.
+country_event = {
+	id = rbg_ssm_4k_ref.103
+	is_triggered_only = yes
+	hide_window = yes
+	trigger = {
+		is_ai = no
+		is_multiplayer = no
+		NOT = { exists = event_target:rbg_ssm_4k_ref_probe12_player }
+	}
+	immediate = {
+		if = {
+			limit = { OR = { is_ai = yes is_multiplayer = yes exists = event_target:rbg_ssm_4k_ref_probe12_player } }
+			log = "RBG_SSM_4K_REF probe12 02 .103 refused busy or invalid caller"
+		}
+		else = {
+			rbg_ssm_4k_ref_probe12_clear_names = yes
+			save_global_event_target_as = rbg_ssm_4k_ref_probe12_player
+			save_event_target_as = rbg_ssm_4k_ref_probe12_nm_caller
+			set_variable = { which = rbg_ssm_4k_ref_probe12_nm_total value = 0 }
+			every_owned_design = {
+				limit = { rbg_ssm_4k_ref_probe12_defense = yes }
+				root = { change_variable = { which = rbg_ssm_4k_ref_probe12_nm_total value = 1 } }
+			}
+			log = "RBG_SSM_4K_REF probe12 02 .103 open total=[This.rbg_ssm_4k_ref_probe12_nm_total]"
+			if = {
+				limit = { check_variable = { which = rbg_ssm_4k_ref_probe12_nm_total value >= 2 } }
+				# Distinct test values make an incorrect row binding visible.
+				set_variable = { which = rbg_ssm_4k_ref_probe12_nm_pos_a value = 1 }
+				set_variable = { which = rbg_ssm_4k_ref_probe12_nm_pos_b value = 2 }
+				set_variable = { which = rbg_ssm_4k_ref_probe12_nm_cost_a value = 111 }
+				set_variable = { which = rbg_ssm_4k_ref_probe12_nm_cost_b value = 222 }
+				set_variable = { which = rbg_ssm_4k_ref_probe12_nm_goal_b value = 3 }
+				set_variable = { which = rbg_ssm_4k_ref_probe12_nm_uses_b value = 2 }
+				rbg_ssm_4k_ref_probe12_select_design = { SLOT = a }
+				rbg_ssm_4k_ref_probe12_select_design = { SLOT = b }
+			}
+			else = { log = "RBG_SSM_4K_REF probe12 02 .103 need two different defense designs" }
+			if = {
+				limit = { is_variable_set = rbg_ssm_4k_ref_probe12_old_set }
+				rbg_ssm_4k_ref_probe12_read_control = yes
+			}
+			country_event = { id = rbg_ssm_4k_ref.106 }
+		}
+	}
+}
+
+# Use native options for the row labels and their tooltips. Both resolve event-local targets.
+country_event = {
+	id = rbg_ssm_4k_ref.106
+	is_triggered_only = yes
+	diplomatic = yes
+	force_open = yes
+	auto_opens = yes
+	custom_gui = "rbg_ssm_4k_ref_probe12_names"
+	custom_gui_option = "rbg_ssm_4k_ref_probe12_design_option"
+	title = rbg_ssm_4k_ref_probe12_nm_title
+	trigger = { rbg_ssm_4k_ref_probe12_names_open = yes }
+	immediate = {
+		clear_variable = rbg_ssm_4k_ref_probe12_nm_next
+		if = {
+			limit = { check_variable = { which = rbg_ssm_4k_ref_probe12_nm_total value >= 2 } }
+			log = "RBG_SSM_4K_REF probe12 02 .103 rows A=[This.rbg_ssm_4k_ref_probe12_nm_pos_a] B=[This.rbg_ssm_4k_ref_probe12_nm_pos_b]"
+		}
+	}
+	desc = {
+		trigger = { NOT = { is_variable_set = rbg_ssm_4k_ref_probe12_old_set } }
+		text = rbg_ssm_4k_ref_probe12_nm_start
+	}
+	desc = {
+		trigger = {
+			is_variable_set = rbg_ssm_4k_ref_probe12_old_set
+			rbg_ssm_4k_ref_probe12_name_ready = { SLOT = old }
+		}
+		text = rbg_ssm_4k_ref_probe12_nm_control
+	}
+	desc = {
+		trigger = {
+			is_variable_set = rbg_ssm_4k_ref_probe12_old_set
+			NOT = { rbg_ssm_4k_ref_probe12_name_ready = { SLOT = old } }
+		}
+		text = rbg_ssm_4k_ref_probe12_nm_control_lost
+	}
+	option = {
+		name = rbg_ssm_4k_ref_probe12_nm_a
+		trigger = { rbg_ssm_4k_ref_probe12_live_row = { SLOT = a } }
+		custom_tooltip = rbg_ssm_4k_ref_probe12_nm_tip_a
+		hidden_effect = {
+			log = "RBG_SSM_4K_REF probe12 02 .103 price A=[This.rbg_ssm_4k_ref_probe12_nm_pos_a] cost=[This.rbg_ssm_4k_ref_probe12_nm_cost_a]"
+			set_variable = { which = rbg_ssm_4k_ref_probe12_nm_next value = 2 }
+		}
+	}
+	option = {
+		name = rbg_ssm_4k_ref_probe12_nm_lost_a
+		trigger = {
+			is_variable_set = rbg_ssm_4k_ref_probe12_nm_pos_a
+			NOT = { rbg_ssm_4k_ref_probe12_live_row = { SLOT = a } }
+		}
+		allow = { always = no }
+	}
+	option = {
+		name = rbg_ssm_4k_ref_probe12_nm_b
+		trigger = { rbg_ssm_4k_ref_probe12_live_row = { SLOT = b } }
+		custom_tooltip = rbg_ssm_4k_ref_probe12_nm_tip_b
+		hidden_effect = {
+			log = "RBG_SSM_4K_REF probe12 02 .103 price B=[This.rbg_ssm_4k_ref_probe12_nm_pos_b] cost=[This.rbg_ssm_4k_ref_probe12_nm_cost_b]"
+			set_variable = { which = rbg_ssm_4k_ref_probe12_nm_next value = 3 }
+		}
+	}
+	option = {
+		name = rbg_ssm_4k_ref_probe12_nm_lost_b
+		trigger = {
+			is_variable_set = rbg_ssm_4k_ref_probe12_nm_pos_b
+			NOT = { rbg_ssm_4k_ref_probe12_live_row = { SLOT = b } }
+		}
+		allow = { always = no }
+	}
+	option = {
+		name = rbg_ssm_4k_ref_probe12_nm_next_a
+		trigger = {
+			is_variable_set = rbg_ssm_4k_ref_probe12_nm_pos_a
+			NOT = { is_variable_set = rbg_ssm_4k_ref_probe12_nm_sim }
+		}
+		hidden_effect = {
+			log = "RBG_SSM_4K_REF probe12 02 .103 next A"
+			rbg_ssm_4k_ref_probe12_next_design = { SLOT = a OTHER = b }
+			set_variable = { which = rbg_ssm_4k_ref_probe12_nm_next value = 1 }
+		}
+	}
+	option = {
+		name = rbg_ssm_4k_ref_probe12_nm_next_b
+		trigger = {
+			check_variable = { which = rbg_ssm_4k_ref_probe12_nm_total value > 2 }
+			NOT = { is_variable_set = rbg_ssm_4k_ref_probe12_nm_sim }
+		}
+		hidden_effect = {
+			log = "RBG_SSM_4K_REF probe12 02 .103 next B"
+			rbg_ssm_4k_ref_probe12_next_design = { SLOT = b OTHER = a }
+			set_variable = { which = rbg_ssm_4k_ref_probe12_nm_next value = 1 }
+		}
+	}
+	option = {
+		name = rbg_ssm_4k_ref_probe12_nm_remember
+		trigger = {
+			NOT = { is_variable_set = rbg_ssm_4k_ref_probe12_old_set }
+			rbg_ssm_4k_ref_probe12_live_row = { SLOT = a }
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					NOT = { is_variable_set = rbg_ssm_4k_ref_probe12_old_set }
+					rbg_ssm_4k_ref_probe12_live_row = { SLOT = a }
+				}
+				event_target:rbg_ssm_4k_ref_probe12_nm_row_a@root = {
+					save_global_event_target_as = rbg_ssm_4k_ref_probe12_old_design@root
+				}
+				set_variable = { which = rbg_ssm_4k_ref_probe12_old_set value = 1 }
+				set_variable = { which = rbg_ssm_4k_ref_probe12_old_kind value = rbg_ssm_4k_ref_probe12_nm_kind_a }
+				log = "RBG_SSM_4K_REF probe12 02 .103 remember A=[This.rbg_ssm_4k_ref_probe12_nm_pos_a] kind=[This.rbg_ssm_4k_ref_probe12_old_kind]"
+				rbg_ssm_4k_ref_probe12_read_control = yes
+			}
+			else = { log = "RBG_SSM_4K_REF probe12 02 .103 refused overwrite or missing A" }
+			set_variable = { which = rbg_ssm_4k_ref_probe12_nm_next value = 1 }
+		}
+	}
+	option = {
+		name = rbg_ssm_4k_ref_probe12_nm_simulate
+		trigger = { rbg_ssm_4k_ref_probe12_live_row = { SLOT = b } }
+		hidden_effect = {
+			rbg_ssm_4k_ref_probe12_clear_name_row = { SLOT = b }
+			set_variable = { which = rbg_ssm_4k_ref_probe12_nm_sim value = 1 }
+			log = "RBG_SSM_4K_REF probe12 02 .103 simulated loss B=[This.rbg_ssm_4k_ref_probe12_nm_pos_b] goal=[This.rbg_ssm_4k_ref_probe12_nm_goal_b] uses=[This.rbg_ssm_4k_ref_probe12_nm_uses_b]"
+			set_variable = { which = rbg_ssm_4k_ref_probe12_nm_next value = 1 }
+		}
+	}
+	option = { name = CLOSE default_hide_option = yes }
+	after = {
+		hidden_effect = {
+			if = {
+				limit = { rbg_ssm_4k_ref_probe12_names_open = yes }
+				if = {
+					limit = { NOT = { is_variable_set = rbg_ssm_4k_ref_probe12_nm_next } }
+					rbg_ssm_4k_ref_probe12_end_names = yes
+				}
+				else_if = {
+					limit = {
+						check_variable = { which = rbg_ssm_4k_ref_probe12_nm_next value = 2 }
+						rbg_ssm_4k_ref_probe12_live_row = { SLOT = a }
+					}
+					country_event = { id = rbg_ssm_4k_ref.107 }
+				}
+				else_if = {
+					limit = {
+						check_variable = { which = rbg_ssm_4k_ref_probe12_nm_next value = 3 }
+						rbg_ssm_4k_ref_probe12_live_row = { SLOT = b }
+					}
+					country_event = { id = rbg_ssm_4k_ref.108 }
+				}
+				else = {
+					if = {
+						limit = { check_variable = { which = rbg_ssm_4k_ref_probe12_nm_next value > 1 } }
+						log = "RBG_SSM_4K_REF probe12 02 .103 refused price for missing design or name"
+					}
+					country_event = { id = rbg_ssm_4k_ref.106 }
+				}
+			}
+			else = { log = "RBG_SSM_4K_REF probe12 02 .103 lost session" }
+		}
+	}
+}
+
+# Separate native titles keep each price bound to the original local target.
+country_event = {
+	id = rbg_ssm_4k_ref.107
+	is_triggered_only = yes
+	diplomatic = yes
+	force_open = yes
+	auto_opens = yes
+	custom_gui = "rbg_ssm_4k_ref_probe12_price"
+	custom_gui_option = "rbg_ssm_4k_ref_probe12_design_option"
+	title = rbg_ssm_4k_ref_probe12_nm_price_a
+	desc = rbg_ssm_4k_ref_probe12_nm_tip_a
+	trigger = {
+		rbg_ssm_4k_ref_probe12_names_open = yes
+		rbg_ssm_4k_ref_probe12_live_row = { SLOT = a }
+	}
+	option = { name = BACK default_hide_option = yes }
+	after = {
+		hidden_effect = {
+			log = "RBG_SSM_4K_REF probe12 02 .103 back A"
+			country_event = { id = rbg_ssm_4k_ref.106 }
+		}
+	}
+}
+
+country_event = {
+	id = rbg_ssm_4k_ref.108
+	is_triggered_only = yes
+	diplomatic = yes
+	force_open = yes
+	auto_opens = yes
+	custom_gui = "rbg_ssm_4k_ref_probe12_price"
+	custom_gui_option = "rbg_ssm_4k_ref_probe12_design_option"
+	title = rbg_ssm_4k_ref_probe12_nm_price_b
+	desc = rbg_ssm_4k_ref_probe12_nm_tip_b
+	trigger = {
+		rbg_ssm_4k_ref_probe12_names_open = yes
+		rbg_ssm_4k_ref_probe12_live_row = { SLOT = b }
+	}
+	option = { name = BACK default_hide_option = yes }
+	after = {
+		hidden_effect = {
+			log = "RBG_SSM_4K_REF probe12 02 .103 back B"
+			country_event = { id = rbg_ssm_4k_ref.106 }
+		}
+	}
+}

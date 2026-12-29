@@ -1,0 +1,119 @@
+guiTypes = {
+	containerWindowType = {
+		name = "rbg_ssm_4k_ref_probe12_design_option"
+		size = { width = 1216 height = 62 }
+		buttonType = {
+			name = "option_button"
+			position = { x = 0 y = 0 }
+			quadTextureSprite = "GFX_button_dark"
+			size = { x = 1216 y = 60 }
+			font = "font_text_16"
+			text = "OPTION_TEXT"
+			clicksound = "interface"
+		}
+		overlappingElementsBoxType = { name = "trigger_icons" position = { x = 8 y = 10 } size = { x = 60 y = 36 } }
+		overlappingElementsBoxType = { name = "effect_icons" position = { x = 1148 y = 10 } size = { x = 60 y = 36 } format = right }
+	}
+
+	containerWindowType = {
+		name = "rbg_ssm_4k_ref_probe12_names"
+		position = { x = 0 y = 0 }
+		orientation = center
+		origo = center
+		size = { width = 1300 height = 752 }
+		moveable = yes
+		clipping = yes
+		background = { name = "background" quadTextureSprite = "GFX_plain_bg_tile" }
+		instantTextBoxType = { name = "heading" position = { x = 32 y = 15 } font = "font_header_20" maxWidth = 1160 maxHeight = 48 }
+		buttonType = {
+			name = "close"
+			position = { x = 1222 y = 12 }
+			spriteType = "GFX_close_square"
+			scale = 0.79
+			shortcut = "ESCAPE"
+			clicksound = "back_click"
+		}
+		buttonType = { name = "alien_message_background" position = { x = 32 y = 110 } spriteType = "GFX_tiles_dark_area_cut_8" size = { x = 1216 y = 125 } alwaysTransparent = yes }
+		instantTextBoxType = {
+			name = "alien_message"
+			position = { x = 54 y = 122 }
+			font = "font_text_16"
+			maxWidth = 1170
+			maxHeight = 102
+			format = left
+			scrollbartype = "standardtext_slider"
+		}
+		containerWindowType = {
+			name = "EVENT_DIPLO"
+			position = { x = 32 y = 62 }
+			size = { width = 1242 height = 680 }
+			instantTextBoxType = { name = "action_title" position = { x = 0 y = 0 } font = "font_header_20" maxWidth = 1216 maxHeight = 48 alwaysTransparent = yes }
+			instantTextBoxType = { name = "action_desc" position = { x = -2000 y = -2000 } font = "cg_16b" maxWidth = 300 }
+			listboxType = {
+				name = "option_list"
+				position = { x = 0 y = 192 }
+				size = { x = 1242 y = 476 }
+				spacing = 4
+				borderSize = { x = 0 y = 0 }
+				scrollbartype = "standardlistbox_slider"
+				autohide_scrollbar = yes
+			}
+		}
+
+		# Native diplomatic bindings outside the clipped panel.
+		iconType = { name = "hex_bg" position = { x = -2000 y = -2000 } spriteType = "GFX_hex_bg" }
+		iconType = { name = "empire_header_line" position = { x = -2000 y = -2000 } quadTextureSprite = "GFX_line_long" }
+		buttonType = { name = "tts_button" position = { x = -2000 y = -2000 } spriteType = "GFX_button_tts_start" }
+		buttonType = { name = "confirm_button" position = { x = -2000 y = -2000 } quadTextureSprite = "GFX_standard_button_142_34_button" }
+		buttonType = { name = "focus_button" position = { x = -2000 y = -2000 } spriteType = "GFX_fleetview_focus" }
+		containerWindowType = {
+			name = "portrait_background"
+			position = { x = -2000 y = -2000 }
+			size = { width = 0 height = 0 }
+			clipping = yes
+			iconType = { name = "event_picture" spriteType = "GFX_diplomacy_portrait_frame" }
+			iconType = { name = "portrait" spriteType = "GFX_portrait_character" }
+		}
+		containerWindowType = {
+			name = "portrait"
+			position = { x = -2000 y = -2000 }
+			size = { width = 0 height = 0 }
+			clipping = yes
+			iconType = { name = "portrait" spriteType = "GFX_portrait_gamesetup_mask" }
+			iconType = { name = "black_frame" spriteType = "GFX_diplomacy_portrait_shadow_frame" }
+			iconType = { name = "stripes_1" spriteType = "GFX_diplomacy_stripes_2" }
+			iconType = { name = "city_frame" spriteType = "GFX_diplomacy_portrait_frame" }
+		}
+		containerWindowType = {
+			name = "opinion_window"
+			position = { x = -2000 y = -2000 }
+			size = { width = 0 height = 0 }
+			clipping = yes
+			background = { name = "opinion_bg" spriteType = "GFX_tiled_window_transparent" }
+			iconType = { name = "their_opinion_icon" spriteType = "GFX_their_opinion" }
+			instantTextBoxType = { name = "their_opinion" font = "cg_16b" maxWidth = 100 }
+		}
+		iconType = { name = "empire_info_bg" position = { x = -2000 y = -2000 } spriteType = "GFX_diplomacy_dark_fade_bg" }
+		instantTextBoxType = { name = "empire_name" position = { x = -2000 y = -2000 } font = "cg_16b" maxWidth = 300 }
+		instantTextBoxType = { name = "empire_government_type" position = { x = -2000 y = -2000 } font = "cg_16b" maxWidth = 300 }
+		instantTextBoxType = { name = "empire_personality_type" position = { x = -2000 y = -2000 } font = "cg_16b" maxWidth = 300 }
+		overlappingElementsBoxType = { name = "empire_ethics_icons" position = { x = -2000 y = -2000 } size = { x = 240 y = 30 } }
+		buttonType = { name = "empire_flag" position = { x = -2000 y = -2000 } quadTextureSprite = "GFX_empire_flag_128" }
+		containerWindowType = {
+			name = "leader_details"
+			position = { x = -2000 y = -2000 }
+			size = { width = 0 height = 0 }
+			clipping = yes
+			containerWindowType = {
+				name = "leader_traits_box"
+				size = { width = 210 height = 75 }
+				background = { name = "ethics_bg" spriteType = "GFX_tiles_dark_area_cut_8" }
+			}
+			instantTextBoxType = { name = "empire_traits_label" font = "cg_16b" maxWidth = 300 }
+			instantTextBoxType = { name = "leader_traits_label" font = "cg_16b" maxWidth = 230 maxHeight = 20 }
+			overlappingElementsBoxType = { name = "leader_traits" size = { x = 125 y = 330 } }
+			instantTextBoxType = { name = "leader_name" font = "cg_16b" maxWidth = 300 }
+			instantTextBoxType = { name = "leader_species" font = "cg_16b" maxWidth = 300 }
+		}
+	}
+}

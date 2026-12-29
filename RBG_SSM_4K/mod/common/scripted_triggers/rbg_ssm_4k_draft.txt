@@ -1,0 +1,23 @@
+rbg_ssm_4k_length_ok = {
+	optimize_memory
+	is_variable_set = rbg_ssm_4k_ui_family
+	is_variable_set = rbg_ssm_4k_d_n
+	check_variable = { which = rbg_ssm_4k_d_n value >= 0 }
+	check_variable_arithmetic = { which = rbg_ssm_4k_d_n modulo = 1 value = 0 }
+	OR = {
+		AND = { check_variable = { which = rbg_ssm_4k_ui_family value = 0 } check_variable = { which = rbg_ssm_4k_d_n value <= 77 } }
+		AND = { check_variable = { which = rbg_ssm_4k_ui_family value = 1 } check_variable = { which = rbg_ssm_4k_d_n value <= 63 } }
+		AND = { check_variable = { which = rbg_ssm_4k_ui_family value = 2 } check_variable = { which = rbg_ssm_4k_d_n value <= 18 } }
+	}
+}
+
+
+# Only a new group consumes a slot.
+rbg_ssm_4k_full = {
+	optimize_memory
+	OR = {
+		AND = { check_variable = { which = rbg_ssm_4k_ui_family value = 0 } check_variable = { which = rbg_ssm_4k_d_n value >= 77 } }
+		AND = { check_variable = { which = rbg_ssm_4k_ui_family value = 1 } check_variable = { which = rbg_ssm_4k_d_n value >= 63 } }
+		AND = { check_variable = { which = rbg_ssm_4k_ui_family value = 2 } check_variable = { which = rbg_ssm_4k_d_n value >= 18 } }
+	}
+}

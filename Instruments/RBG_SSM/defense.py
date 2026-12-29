@@ -487,16 +487,16 @@ def selected(e):
         start = len(e.gui)
         e.label(row+"_strip", 0, y, 752, ROW-1, "", show, gfx=TILE, transparent=True)
         e.label(row+"_type", 4, y+1, 74, 62, e.dynamic(row+"_symbol", ref(row+"_icon")), show, transparent=True)
-        goal = f"d_goal{j}"
-        remove = assign("d_arm_pick", j)+" "+A+"remove = yes"
+        goal = "d_goal$ROW$"
+        remove = assign("d_arm_pick", "$ROW$")+" "+A+"remove = yes"
         dirty = " set_country_flag = rbg_ssm_dirty"
         minus = branch(check(goal, ">", 1), assign(goal, 1, "subtract")+dirty)+" else = { "+remove+" }"
-        e.button(row+"_minus", 518, y+15, 34, 34, P+"minus", minus, show)
-        e.label(row+"_qty", 555, y+15, 75, 34, e.dynamic(row+"_amount", "§Y"+ref(goal)+"§!"),
+        e.button(row+"_minus", 518, y+15, 34, 34, P+"minus", minus, show, row=j)
+        e.label(row+"_qty", 555, y+15, 75, 34, e.dynamic(row+"_amount", "§Y"+ref(f"d_goal{j}")+"§!"),
                 show, transparent=True)
         e.button(row+"_plus", 633, y+15, 34, 34, P+"plus", assign(goal, 1, "change")+dirty,
-                 show, check(weight, ">", 0)+" "+valid(link))
-        e.button(row+"_delete", 711, y+15, 34, 34, P+"cross", remove, show, tip="REMOVE")
+                 show, check(weight, ">", 0)+" "+valid(link), row=j)
+        e.button(row+"_delete", 711, y+15, 34, 34, P+"cross", remove, show, tip="REMOVE", row=j)
         actions.extend(e.gui[start:])
         del e.gui[start:]
     # Split the graphics at the same viewport origin. Only the outer list scrolls.

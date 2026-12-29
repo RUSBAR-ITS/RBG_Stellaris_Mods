@@ -1,0 +1,117 @@
+# A session owns one player reference. Closing never touches the saved pairs.
+rbg_ssm_4k_ref_probe12_close = {
+	clear_variables = rbg_ssm_4k_ref_probe12_d_
+	clear_variables = rbg_ssm_4k_ref_probe12_card_
+	if = {
+		limit = { exists = event_target:rbg_ssm_4k_ref_probe12_player }
+		clear_global_event_target = rbg_ssm_4k_ref_probe12_player
+	}
+}
+
+rbg_ssm_4k_ref_probe12_open = {
+	rbg_ssm_4k_ref_probe12_close = yes
+	save_global_event_target_as = rbg_ssm_4k_ref_probe12_player
+	set_variable = { which = rbg_ssm_4k_ref_probe12_d_gear1 value = 0 }
+	set_variable = { which = rbg_ssm_4k_ref_probe12_d_gear2 value = 0 }
+	set_variable = { which = rbg_ssm_4k_ref_probe12_d_qty1 value = 0 }
+	set_variable = { which = rbg_ssm_4k_ref_probe12_d_qty2 value = 0 }
+	set_variable = { which = rbg_ssm_4k_ref_probe12_d_cost value = 0 }
+	set_variable = { which = rbg_ssm_4k_ref_probe12_d_days value = 0 }
+	set_variable = { which = rbg_ssm_4k_ref_probe12_d_msg value = 0 }
+	if = {
+		limit = { is_variable_set = rbg_ssm_4k_ref_probe12_s1_n }
+		if = {
+			limit = { rbg_ssm_4k_ref_probe12_record_valid = yes }
+			rbg_ssm_4k_ref_probe12_edit = { C = 1 SLOT = 1 DELTA = rbg_ssm_4k_ref_probe12_s1_qty1 }
+			if = {
+				limit = { check_variable = { which = rbg_ssm_4k_ref_probe12_s1_n value = 2 } }
+				rbg_ssm_4k_ref_probe12_edit = { C = 4 SLOT = 2 DELTA = rbg_ssm_4k_ref_probe12_s1_qty4 }
+			}
+			log = "RBG_SSM_4K_REF probe12 01 .101 open saved"
+		}
+		else = {
+			set_variable = { which = rbg_ssm_4k_ref_probe12_d_msg value = 3 }
+			log = "RBG_SSM_4K_REF probe12 01 .101 rejected invalid record"
+		}
+	}
+	else = { log = "RBG_SSM_4K_REF probe12 01 .101 open empty" }
+}
+
+# The controls lock quantity changes while the two groups are reversed.
+# The same reader handles a single click and restoring an entire saved group.
+rbg_ssm_4k_ref_probe12_edit = {
+	rbg_ssm_4k_ref_probe12_select = { C = $C$ }
+	if = {
+		limit = {
+			is_variable_set = rbg_ssm_4k_ref_probe12_card_code
+			OR = {
+				check_variable = { which = rbg_ssm_4k_ref_probe12_card_prior value = 0 }
+				check_variable = { which = rbg_ssm_4k_ref_probe12_card_prior value = rbg_ssm_4k_ref_probe12_d_gear1 }
+			}
+			check_variable_arithmetic = {
+				which = rbg_ssm_4k_ref_probe12_d_qty$SLOT$
+				add = $DELTA$
+				value >= 0
+			}
+		}
+		change_variable = { which = rbg_ssm_4k_ref_probe12_d_qty$SLOT$ value = $DELTA$ }
+		if = {
+			limit = { check_variable = { which = rbg_ssm_4k_ref_probe12_d_qty$SLOT$ value = 0 } }
+			set_variable = { which = rbg_ssm_4k_ref_probe12_d_gear$SLOT$ value = 0 }
+		}
+		else = {
+			set_variable = { which = rbg_ssm_4k_ref_probe12_d_gear$SLOT$ value = rbg_ssm_4k_ref_probe12_card_code }
+		}
+		rbg_ssm_4k_ref_probe12_accumulate = { QTY = $DELTA$ OUT = d }
+		set_variable = { which = rbg_ssm_4k_ref_probe12_d_msg value = 0 }
+		log = "RBG_SSM_4K_REF probe12 01 .101 edit C1=\\[This.rbg_ssm_4k_ref_probe12_d_qty1] C4=\\[This.rbg_ssm_4k_ref_probe12_d_qty2] alloys=\\[This.rbg_ssm_4k_ref_probe12_d_cost] days=\\[This.rbg_ssm_4k_ref_probe12_d_days]"
+	}
+	else = {
+		clear_variables = rbg_ssm_4k_ref_probe12_card_
+		set_variable = { which = rbg_ssm_4k_ref_probe12_d_msg value = 2 }
+		log = "RBG_SSM_4K_REF probe12 01 .101 edit rejected C=$C$ invalid card, quantity or prerequisite"
+	}
+}
+
+rbg_ssm_4k_ref_probe12_exchange = {
+	set_variable = { which = rbg_ssm_4k_ref_probe12_d_tmp value = rbg_ssm_4k_ref_probe12_d_$FIELD$1 }
+	set_variable = { which = rbg_ssm_4k_ref_probe12_d_$FIELD$1 value = rbg_ssm_4k_ref_probe12_d_$FIELD$2 }
+	set_variable = { which = rbg_ssm_4k_ref_probe12_d_$FIELD$2 value = rbg_ssm_4k_ref_probe12_d_tmp }
+	clear_variable = rbg_ssm_4k_ref_probe12_d_tmp
+}
+
+# Only the accepted branch may replace the previous record.
+rbg_ssm_4k_ref_probe12_save = {
+	if = {
+		limit = {
+			check_variable = { which = rbg_ssm_4k_ref_probe12_d_gear1 value = 1 }
+			check_variable = { which = rbg_ssm_4k_ref_probe12_d_qty1 value > 0 }
+			OR = {
+				AND = {
+					check_variable = { which = rbg_ssm_4k_ref_probe12_d_gear2 value = 0 }
+					check_variable = { which = rbg_ssm_4k_ref_probe12_d_qty2 value = 0 }
+				}
+				AND = {
+					check_variable = { which = rbg_ssm_4k_ref_probe12_d_gear2 value = 4 }
+					check_variable = { which = rbg_ssm_4k_ref_probe12_d_qty2 value = 1 }
+				}
+			}
+		}
+		clear_variables = rbg_ssm_4k_ref_probe12_s1_
+		set_variable = { which = rbg_ssm_4k_ref_probe12_s1_n value = 1 }
+		set_variable = { which = rbg_ssm_4k_ref_probe12_s1_pos1 value = 1 }
+		set_variable = { which = rbg_ssm_4k_ref_probe12_s1_qty1 value = rbg_ssm_4k_ref_probe12_d_qty1 }
+		if = {
+			limit = { check_variable = { which = rbg_ssm_4k_ref_probe12_d_gear2 value = 4 } }
+			set_variable = { which = rbg_ssm_4k_ref_probe12_s1_n value = 2 }
+			set_variable = { which = rbg_ssm_4k_ref_probe12_s1_pos4 value = 2 }
+			set_variable = { which = rbg_ssm_4k_ref_probe12_s1_qty4 value = rbg_ssm_4k_ref_probe12_d_qty2 }
+		}
+		set_variable = { which = rbg_ssm_4k_ref_probe12_d_msg value = 1 }
+		log = "RBG_SSM_4K_REF probe12 01 .101 saved groups=\\[This.rbg_ssm_4k_ref_probe12_s1_n] C1=\\[This.rbg_ssm_4k_ref_probe12_d_qty1] C4=\\[This.rbg_ssm_4k_ref_probe12_d_qty2]"
+	}
+	else = {
+		set_variable = { which = rbg_ssm_4k_ref_probe12_d_msg value = 2 }
+		log = "RBG_SSM_4K_REF probe12 01 .101 save rejected first=\\[This.rbg_ssm_4k_ref_probe12_d_gear1] second=\\[This.rbg_ssm_4k_ref_probe12_d_gear2]"
+	}
+}

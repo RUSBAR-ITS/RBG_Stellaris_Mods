@@ -468,7 +468,8 @@ def verify_reserve_art(locales):
         return
     entries = one(parse(gfx), "spriteTypes")[3][1]
     sprites = {fields(t)["name"]:fields(t)["texturefile"] for t in entries}
-    assert len(sprites) == len(entries) == 14
+    slots = range(1, 31) if STATIONS else (1, 2)
+    assert len(sprites) == len(entries) == 7 * len(slots)
 
     def pixels(path, size):
         data = path.read_bytes()
@@ -479,10 +480,13 @@ def verify_reserve_art(locales):
         assert alpha[0] == 0 and sum(a > 200 for a in alpha) > size**2 // 4
         return data[128:]
 
-    for slot in (1, 2):
+    for slot in slots:
         name = P + f"4k_reserve_{slot}"
         for language in locales:
-            assert language[name].endswith(f"$rbg_ssm_template_0{slot}$")
+            if slot <= 10:
+                assert language[name].endswith(f"$rbg_ssm_template_{slot:02}$")
+            else:
+                assert language[name].startswith(f"$rbg_ssm_4k_reserve_{(slot-1)%10+1}$")
             assert language[name+"_desc"] and language[P+"4k_reserve_1_desc"].strip("$")
         for suffix in ("", "_grey", "_large"):
             key = name + suffix
@@ -502,7 +506,7 @@ def verify_reserve_art(locales):
             "cost_add", "cost_mult", "produces_add", "produces_mult",
             "upkeep_add", "upkeep_mult", "logistics_mult")]
         assert len({pixels(icons/"modifiers"/f"mod_{key}.dds", 45) for key in names}) == 1
-    print("Reserve colors, grayscale alpha, inline sprites, 16 modifier icons and both languages OK")
+    print(f"Reserve colors, grayscale alpha, inline sprites, {8*len(slots)} modifier icons and both languages OK")
 
 
 def verify_completion(locales, used):
@@ -816,6 +820,8 @@ class Draft:
             return evaluate(metrics[key], 0)
         if FOUR_K and value in (P+"d_pick", P+"4k_job_failed"):
             return self.v[value]
+        if STATIONS and re.fullmatch(P+r"4k_(?:q\d+|job)_due\d+", value):
+            return self.v[value]
         if value.startswith(P):
             return self.v.get(value, 0)
         return float(value) if "." in value else int(value)
@@ -918,7 +924,7 @@ class Draft:
         if key == "resource_stockpile_compare":
             resource, amount = data[1]
             assert resource[1] == "resource" and amount[1:3] == ["value", ">="]
-            return self.stock.get(expand(resource[3], params), 0) >= self.num(amount[3])
+            return self.stock.get(expand(resource[3], params), 0) >= self.num(expand(amount[3], params))
         if key == "has_technology":
             return data.strip('"') in self.tech
         if key == "if":
@@ -1001,7 +1007,7 @@ class Draft:
         if key == "check_variable":
             var, rhs = data[1]
             name = expand(var[3], params)
-            lhs = self.v[name] if FOUR_K and name in (P+"d_pick", P+"4k_job_failed") else self.v.get(name, 0)
+            lhs = self.num(name) if STATIONS or (FOUR_K and name in (P+"d_pick", P+"4k_job_failed")) else self.v.get(name, 0)
             return OPS[rhs[2]](lhs, self.num(expand(rhs[3], params)))
         if FOUR_K and key in NATIVE:
             return (key in self.allow) == (data != "no")
@@ -1187,13 +1193,13 @@ class Draft:
                 if not taken:
                     self.run(data[1], params)
             elif key == "add_modifier":
-                args = fields((None, None, None, data))
+                args = {k: expand(v, params) for k,v in fields((None, None, None, data)).items()}
                 assert self.scope == "starbase" and args["modifier"] not in self.modifiers
                 assert args["days"] == "-1" and args["clear_on_owner_change"] == "yes"
                 self.modifiers[args["modifier"]] = self.num(args["multiplier"])
             elif key == "remove_modifier":
                 assert self.scope == "starbase"
-                del self.modifiers[data]
+                del self.modifiers[expand(data, params)]
             elif key in ("set_variable", "change_variable", "subtract_variable", "multiply_variable", "divide_variable"):
                 var, rhs = data[1]
                 name, number = expand(var[3], params), self.num(expand(rhs[3], params))
@@ -1625,19 +1631,21 @@ def verify_station_sheets():
 
 def order_summary(m, n=1):
     # Read the actual text selected by the quote condition, separately from stock checks.
-    parts = triggers[P+f"4k_purchase_{n:02}"]
+    args = {"SLOT": str(n), "ID": f"{n:02}"}
     if STATIONS:
-        target, *parts = parts
-        assert target[1] == P+f"4k_target_{n}" and m.test([target])
-    condition, fallback = parts
+        target, condition, fallback, *stock = triggers[P+"4k_purchase"]
+        assert expand(target[1], args) == P+f"4k_target_{n}" and m.test([target], args)
+        assert len(stock) == 11
+    else:
+        condition, fallback = triggers[P+f"4k_purchase_{n:02}"]
     assert condition[1] == "if" and fallback[1] == "else"
-    selected = condition if m.test(one(condition[3][1], "limit")[3][1], {"SLOT": str(n)}) else fallback
+    selected = condition if m.test(one(condition[3][1], "limit")[3][1], args) else fallback
     quote = next(row for row in selected[3][1] if row[1] == "custom_tooltip")
-    key = "success_text" if m.test([quote], {"SLOT": str(n)}) else "fail_text"
+    key = "success_text" if m.test([quote], args) else "fail_text"
     if key == "success_text":
         assert P+f"4k_q{n}_days" in m.ship_quote
         assert all(m.v[k] == v for k, v in m.ship_quote.items())
-    return m.resolve(fields(quote)[key])
+    return m.resolve(expand(fields(quote)[key], args))
 
 
 def shop(m, n):
@@ -1952,7 +1960,10 @@ def all_slots_test():
             assert "£alloys£" in summary and list(map(float, figures)) == [due*50, due*180], summary
         else:
             assert cost not in m.modifiers and speed not in m.modifiers
-            assert not any(k.startswith(q) for k in (*m.v, *m.ship_quote))
+            for data in (m.v, m.ship_quote):
+                stored = {k:v for k,v in data.items() if k.startswith(q)}
+                expected = {q+f"due{i}":0 for i in catalog_items if m.v[P+f"s{n}_qty{i}"] > 0} if STATIONS else {}
+                assert stored == expected
             assert "£" not in summary and loc[P+"4k_quote_refresh"] not in summary
 
     # All ten saved records coexist. Use different prices to catch a cross-wired hull or tooltip.

@@ -1,0 +1,225 @@
+# Country scope. The numbered design targets are local to the .105 event chain.
+rbg_ssm_4k_ref_probe12_order_clear = {
+	clear_variables = rbg_ssm_4k_ref_probe12_ord_
+	rbg_ssm_4k_ref_probe12_clear_name_row = { SLOT = order }
+	clear_variable = rbg_ssm_4k_ref_probe12_nm_ok_order
+}
+
+# Only expand the 30 catalog entries and one extra reference for the cutoff test.
+rbg_ssm_4k_ref_probe12_order_address = {
+	if = { limit = { check_variable = { which = $AT$ value = 1 } } rbg_ssm_4k_ref_probe12_order_$OP$ = { COL = $COL$ N = 1 } }
+	else_if = { limit = { check_variable = { which = $AT$ value = 2 } } rbg_ssm_4k_ref_probe12_order_$OP$ = { COL = $COL$ N = 2 } }
+	else_if = { limit = { check_variable = { which = $AT$ value = 3 } } rbg_ssm_4k_ref_probe12_order_$OP$ = { COL = $COL$ N = 3 } }
+	else_if = { limit = { check_variable = { which = $AT$ value = 4 } } rbg_ssm_4k_ref_probe12_order_$OP$ = { COL = $COL$ N = 4 } }
+	else_if = { limit = { check_variable = { which = $AT$ value = 5 } } rbg_ssm_4k_ref_probe12_order_$OP$ = { COL = $COL$ N = 5 } }
+	else_if = { limit = { check_variable = { which = $AT$ value = 6 } } rbg_ssm_4k_ref_probe12_order_$OP$ = { COL = $COL$ N = 6 } }
+	else_if = { limit = { check_variable = { which = $AT$ value = 7 } } rbg_ssm_4k_ref_probe12_order_$OP$ = { COL = $COL$ N = 7 } }
+	else_if = { limit = { check_variable = { which = $AT$ value = 8 } } rbg_ssm_4k_ref_probe12_order_$OP$ = { COL = $COL$ N = 8 } }
+	else_if = { limit = { check_variable = { which = $AT$ value = 9 } } rbg_ssm_4k_ref_probe12_order_$OP$ = { COL = $COL$ N = 9 } }
+	else_if = { limit = { check_variable = { which = $AT$ value = 10 } } rbg_ssm_4k_ref_probe12_order_$OP$ = { COL = $COL$ N = 10 } }
+	else_if = { limit = { check_variable = { which = $AT$ value = 11 } } rbg_ssm_4k_ref_probe12_order_$OP$ = { COL = $COL$ N = 11 } }
+	else_if = { limit = { check_variable = { which = $AT$ value = 12 } } rbg_ssm_4k_ref_probe12_order_$OP$ = { COL = $COL$ N = 12 } }
+	else_if = { limit = { check_variable = { which = $AT$ value = 13 } } rbg_ssm_4k_ref_probe12_order_$OP$ = { COL = $COL$ N = 13 } }
+	else_if = { limit = { check_variable = { which = $AT$ value = 14 } } rbg_ssm_4k_ref_probe12_order_$OP$ = { COL = $COL$ N = 14 } }
+	else_if = { limit = { check_variable = { which = $AT$ value = 15 } } rbg_ssm_4k_ref_probe12_order_$OP$ = { COL = $COL$ N = 15 } }
+	else_if = { limit = { check_variable = { which = $AT$ value = 16 } } rbg_ssm_4k_ref_probe12_order_$OP$ = { COL = $COL$ N = 16 } }
+	else_if = { limit = { check_variable = { which = $AT$ value = 17 } } rbg_ssm_4k_ref_probe12_order_$OP$ = { COL = $COL$ N = 17 } }
+	else_if = { limit = { check_variable = { which = $AT$ value = 18 } } rbg_ssm_4k_ref_probe12_order_$OP$ = { COL = $COL$ N = 18 } }
+	else_if = { limit = { check_variable = { which = $AT$ value = 19 } } rbg_ssm_4k_ref_probe12_order_$OP$ = { COL = $COL$ N = 19 } }
+	else_if = { limit = { check_variable = { which = $AT$ value = 20 } } rbg_ssm_4k_ref_probe12_order_$OP$ = { COL = $COL$ N = 20 } }
+	else_if = { limit = { check_variable = { which = $AT$ value = 21 } } rbg_ssm_4k_ref_probe12_order_$OP$ = { COL = $COL$ N = 21 } }
+	else_if = { limit = { check_variable = { which = $AT$ value = 22 } } rbg_ssm_4k_ref_probe12_order_$OP$ = { COL = $COL$ N = 22 } }
+	else_if = { limit = { check_variable = { which = $AT$ value = 23 } } rbg_ssm_4k_ref_probe12_order_$OP$ = { COL = $COL$ N = 23 } }
+	else_if = { limit = { check_variable = { which = $AT$ value = 24 } } rbg_ssm_4k_ref_probe12_order_$OP$ = { COL = $COL$ N = 24 } }
+	else_if = { limit = { check_variable = { which = $AT$ value = 25 } } rbg_ssm_4k_ref_probe12_order_$OP$ = { COL = $COL$ N = 25 } }
+	else_if = { limit = { check_variable = { which = $AT$ value = 26 } } rbg_ssm_4k_ref_probe12_order_$OP$ = { COL = $COL$ N = 26 } }
+	else_if = { limit = { check_variable = { which = $AT$ value = 27 } } rbg_ssm_4k_ref_probe12_order_$OP$ = { COL = $COL$ N = 27 } }
+	else_if = { limit = { check_variable = { which = $AT$ value = 28 } } rbg_ssm_4k_ref_probe12_order_$OP$ = { COL = $COL$ N = 28 } }
+	else_if = { limit = { check_variable = { which = $AT$ value = 29 } } rbg_ssm_4k_ref_probe12_order_$OP$ = { COL = $COL$ N = 29 } }
+	else_if = { limit = { check_variable = { which = $AT$ value = 30 } } rbg_ssm_4k_ref_probe12_order_$OP$ = { COL = $COL$ N = 30 } }
+	else_if = { limit = { check_variable = { which = $AT$ value = 31 } } rbg_ssm_4k_ref_probe12_order_$OP$ = { COL = $COL$ N = 31 } }
+	else = {
+		set_variable = { which = rbg_ssm_4k_ref_probe12_ord_fault value = 1 }
+		log = "RBG_SSM_4K_REF probe12 05 .105 invalid order position"
+	}
+}
+
+rbg_ssm_4k_ref_probe12_order_write = {
+	set_variable = { which = rbg_ssm_4k_ref_probe12_ord_$COL$$N$ value = rbg_ssm_4k_ref_probe12_ord_k }
+}
+
+# Save by original K before assigning any display positions.
+rbg_ssm_4k_ref_probe12_order_store = {
+	event_target:rbg_ssm_4k_ref_probe12_ord_source = {
+		save_event_target_as = rbg_ssm_4k_ref_probe12_ord_ref_$COL$$N$
+	}
+	if = {
+		limit = {
+			exists = event_target:rbg_ssm_4k_ref_probe12_ord_ref_$COL$$N$
+			event_target:rbg_ssm_4k_ref_probe12_ord_ref_$COL$$N$ = {
+				is_same_value = event_target:rbg_ssm_4k_ref_probe12_ord_source
+			}
+		}
+		set_variable = { which = rbg_ssm_4k_ref_probe12_ord_k value = $N$ }
+	}
+	else = {
+		set_variable = { which = rbg_ssm_4k_ref_probe12_ord_fault value = 1 }
+		log = "RBG_SSM_4K_REF probe12 05 .105 K=\\[This.rbg_ssm_4k_ref_probe12_ord_total] failed to retain reference"
+	}
+}
+
+# N is the original K. Each kind has its own one-based position counter.
+rbg_ssm_4k_ref_probe12_order_position = {
+	if = {
+		limit = { event_target:rbg_ssm_4k_ref_probe12_ord_ref_$COL$$N$ = { is_ship_size = ion_cannon } }
+		set_variable = { which = rbg_ssm_4k_ref_probe12_ord_kind value = 2 }
+	}
+	else = { set_variable = { which = rbg_ssm_4k_ref_probe12_ord_kind value = 1 } }
+	if = {
+		limit = { check_variable = { which = rbg_ssm_4k_ref_probe12_ord_k value = 31 } }
+		set_variable = { which = rbg_ssm_4k_ref_probe12_ord_pos value = 0 }
+		set_variable = { which = rbg_ssm_4k_ref_probe12_ord_extra value = rbg_ssm_4k_ref_probe12_ord_k }
+	}
+	else_if = {
+		limit = { check_variable = { which = rbg_ssm_4k_ref_probe12_ord_kind value = 1 } }
+		change_variable = { which = rbg_ssm_4k_ref_probe12_ord_p_n value = 1 }
+		set_variable = { which = rbg_ssm_4k_ref_probe12_ord_pos value = rbg_ssm_4k_ref_probe12_ord_p_n }
+	}
+	else = {
+		change_variable = { which = rbg_ssm_4k_ref_probe12_ord_i_n value = 1 }
+		set_variable = { which = rbg_ssm_4k_ref_probe12_ord_pos value = rbg_ssm_4k_ref_probe12_ord_i_n }
+	}
+	set_variable = { which = rbg_ssm_4k_ref_probe12_ord_pos_$N$ value = rbg_ssm_4k_ref_probe12_ord_pos }
+	set_variable = { which = rbg_ssm_4k_ref_probe12_ord_kind_$N$ value = rbg_ssm_4k_ref_probe12_ord_kind }
+}
+
+rbg_ssm_4k_ref_probe12_order_scan = {
+	set_variable = { which = rbg_ssm_4k_ref_probe12_ord_total value = 0 }
+	set_variable = { which = rbg_ssm_4k_ref_probe12_ord_shown value = 0 }
+	set_variable = { which = rbg_ssm_4k_ref_probe12_ord_k value = 0 }
+	set_variable = { which = rbg_ssm_4k_ref_probe12_ord_p_n value = 0 }
+	set_variable = { which = rbg_ssm_4k_ref_probe12_ord_i_n value = 0 }
+	set_variable = { which = rbg_ssm_4k_ref_probe12_ord_selected value = 0 }
+	set_variable = { which = rbg_ssm_4k_ref_probe12_ord_extra value = 0 }
+	every_owned_design = {
+		limit = { rbg_ssm_4k_ref_probe12_defense = yes }
+		root = { change_variable = { which = rbg_ssm_4k_ref_probe12_ord_total value = 1 } }
+		if = {
+			limit = { root = { check_variable = { which = rbg_ssm_4k_ref_probe12_ord_total value <= 31 } } }
+			save_event_target_as = rbg_ssm_4k_ref_probe12_ord_source
+			root = {
+				rbg_ssm_4k_ref_probe12_order_address = { AT = rbg_ssm_4k_ref_probe12_ord_total OP = store COL = k }
+			}
+		}
+	}
+	# Walk only the retained references backwards. K=31 never consumes a row.
+	while = {
+		limit = {
+			check_variable = { which = rbg_ssm_4k_ref_probe12_ord_k value > 0 }
+			NOT = { is_variable_set = rbg_ssm_4k_ref_probe12_ord_fault }
+		}
+		rbg_ssm_4k_ref_probe12_order_address = { AT = rbg_ssm_4k_ref_probe12_ord_k OP = position COL = k }
+		if = {
+			limit = { check_variable = { which = rbg_ssm_4k_ref_probe12_ord_pos value > 0 } }
+			change_variable = { which = rbg_ssm_4k_ref_probe12_ord_shown value = 1 }
+			if = {
+				limit = { check_variable = { which = rbg_ssm_4k_ref_probe12_ord_kind value = 1 } }
+				rbg_ssm_4k_ref_probe12_order_address = { AT = rbg_ssm_4k_ref_probe12_ord_pos OP = write COL = p }
+			}
+			else = { rbg_ssm_4k_ref_probe12_order_address = { AT = rbg_ssm_4k_ref_probe12_ord_pos OP = write COL = i } }
+		}
+		log = "RBG_SSM_4K_REF probe12 05 .105 K=\\[This.rbg_ssm_4k_ref_probe12_ord_k] kind=\\[This.rbg_ssm_4k_ref_probe12_ord_kind] P=\\[This.rbg_ssm_4k_ref_probe12_ord_pos] match=1"
+		change_variable = { which = rbg_ssm_4k_ref_probe12_ord_k value = -1 }
+	}
+	# Start on a visible first row even when K=1 is on a later page.
+	if = {
+		limit = { is_variable_set = rbg_ssm_4k_ref_probe12_ord_p1 }
+		set_variable = { which = rbg_ssm_4k_ref_probe12_ord_selected value = rbg_ssm_4k_ref_probe12_ord_p1 }
+	}
+	else_if = {
+		limit = { is_variable_set = rbg_ssm_4k_ref_probe12_ord_i1 }
+		set_variable = { which = rbg_ssm_4k_ref_probe12_ord_selected value = rbg_ssm_4k_ref_probe12_ord_i1 }
+	}
+	log = "RBG_SSM_4K_REF probe12 05 .105 shown=\\[This.rbg_ssm_4k_ref_probe12_ord_shown] total=\\[This.rbg_ssm_4k_ref_probe12_ord_total] platforms=\\[This.rbg_ssm_4k_ref_probe12_ord_p_n] cannons=\\[This.rbg_ssm_4k_ref_probe12_ord_i_n]"
+}
+
+# N is a position in the column. COL holds the visible row number (1..6).
+rbg_ssm_4k_ref_probe12_order_read = {
+	set_variable = { which = rbg_ssm_4k_ref_probe12_ord_v_pos$COL$ value = $N$ }
+	set_variable = { which = rbg_ssm_4k_ref_probe12_ord_v_p$COL$ value = 0 }
+	set_variable = { which = rbg_ssm_4k_ref_probe12_ord_v_i$COL$ value = 0 }
+	if = {
+		limit = { is_variable_set = rbg_ssm_4k_ref_probe12_ord_p$N$ }
+		set_variable = { which = rbg_ssm_4k_ref_probe12_ord_v_p$COL$ value = rbg_ssm_4k_ref_probe12_ord_p$N$ }
+	}
+	if = {
+		limit = { is_variable_set = rbg_ssm_4k_ref_probe12_ord_i$N$ }
+		set_variable = { which = rbg_ssm_4k_ref_probe12_ord_v_i$COL$ value = rbg_ssm_4k_ref_probe12_ord_i$N$ }
+	}
+}
+
+rbg_ssm_4k_ref_probe12_order_page = {
+	set_variable = { which = rbg_ssm_4k_ref_probe12_ord_index value = rbg_ssm_4k_ref_probe12_ord_offset }
+	change_variable = { which = rbg_ssm_4k_ref_probe12_ord_index value = 1 }
+	rbg_ssm_4k_ref_probe12_order_address = { AT = rbg_ssm_4k_ref_probe12_ord_index OP = read COL = 1 }
+	change_variable = { which = rbg_ssm_4k_ref_probe12_ord_index value = 1 }
+	rbg_ssm_4k_ref_probe12_order_address = { AT = rbg_ssm_4k_ref_probe12_ord_index OP = read COL = 2 }
+	change_variable = { which = rbg_ssm_4k_ref_probe12_ord_index value = 1 }
+	rbg_ssm_4k_ref_probe12_order_address = { AT = rbg_ssm_4k_ref_probe12_ord_index OP = read COL = 3 }
+	change_variable = { which = rbg_ssm_4k_ref_probe12_ord_index value = 1 }
+	rbg_ssm_4k_ref_probe12_order_address = { AT = rbg_ssm_4k_ref_probe12_ord_index OP = read COL = 4 }
+	change_variable = { which = rbg_ssm_4k_ref_probe12_ord_index value = 1 }
+	rbg_ssm_4k_ref_probe12_order_address = { AT = rbg_ssm_4k_ref_probe12_ord_index OP = read COL = 5 }
+	change_variable = { which = rbg_ssm_4k_ref_probe12_ord_index value = 1 }
+	rbg_ssm_4k_ref_probe12_order_address = { AT = rbg_ssm_4k_ref_probe12_ord_index OP = read COL = 6 }
+	log = "RBG_SSM_4K_REF probe12 05 .105 page offset=\\[This.rbg_ssm_4k_ref_probe12_ord_offset]"
+}
+
+rbg_ssm_4k_ref_probe12_order_pick = {
+	event_target:rbg_ssm_4k_ref_probe12_player = {
+		if = {
+			limit = { check_variable = { which = rbg_ssm_4k_ref_probe12_ord_$CELL$ value > 0 } }
+			set_variable = { which = rbg_ssm_4k_ref_probe12_ord_selected value = rbg_ssm_4k_ref_probe12_ord_$CELL$ }
+			log = "RBG_SSM_4K_REF probe12 05 .105 select K=\\[This.rbg_ssm_4k_ref_probe12_ord_selected]"
+		}
+		else = { log = "RBG_SSM_4K_REF probe12 05 .105 refused empty cell" }
+	}
+}
+
+# Only expose a design if the saved revision still occupies the selected position.
+rbg_ssm_4k_ref_probe12_order_match = {
+	if = {
+		limit = {
+			exists = event_target:rbg_ssm_4k_ref_probe12_ord_ref_$COL$$N$
+			event_target:rbg_ssm_4k_ref_probe12_ord_source = {
+				is_same_value = event_target:rbg_ssm_4k_ref_probe12_ord_ref_$COL$$N$
+			}
+		}
+		event_target:rbg_ssm_4k_ref_probe12_ord_ref_$COL$$N$ = {
+			save_global_event_target_as = rbg_ssm_4k_ref_probe12_nm_row_order@root
+		}
+		set_variable = { which = rbg_ssm_4k_ref_probe12_ord_kind value = rbg_ssm_4k_ref_probe12_ord_kind_$N$ }
+		set_variable = { which = rbg_ssm_4k_ref_probe12_ord_pos value = rbg_ssm_4k_ref_probe12_ord_pos_$N$ }
+	}
+}
+
+rbg_ssm_4k_ref_probe12_order_inspect = {
+	rbg_ssm_4k_ref_probe12_clear_name_row = { SLOT = order }
+	clear_variable = rbg_ssm_4k_ref_probe12_nm_ok_order
+	set_variable = { which = rbg_ssm_4k_ref_probe12_ord_scan value = 0 }
+	every_owned_design = {
+		limit = { rbg_ssm_4k_ref_probe12_defense = yes }
+		root = { change_variable = { which = rbg_ssm_4k_ref_probe12_ord_scan value = 1 } }
+		if = {
+			limit = { root = { check_variable = { which = rbg_ssm_4k_ref_probe12_ord_scan value = rbg_ssm_4k_ref_probe12_ord_selected } } }
+			save_event_target_as = rbg_ssm_4k_ref_probe12_ord_source
+			root = { rbg_ssm_4k_ref_probe12_order_address = { AT = rbg_ssm_4k_ref_probe12_ord_selected OP = match COL = k } }
+		}
+	}
+	if = {
+		limit = { exists = event_target:rbg_ssm_4k_ref_probe12_nm_row_order@root }
+		log = "RBG_SSM_4K_REF probe12 05 .105 inspect K=\\[This.rbg_ssm_4k_ref_probe12_ord_selected] kind=\\[This.rbg_ssm_4k_ref_probe12_ord_kind] P=\\[This.rbg_ssm_4k_ref_probe12_ord_pos]"
+		rbg_ssm_4k_ref_probe12_capture_name = { SLOT = order }
+	}
+	else = { log = "RBG_SSM_4K_REF probe12 05 .105 missing or changed revision K=\\[This.rbg_ssm_4k_ref_probe12_ord_selected]" }
+}

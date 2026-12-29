@@ -1,0 +1,41 @@
+# Each passive binding controls the frame, icon and name of one row.
+rbg_ssm_4k_ref_display_1 = {
+	potential = { exists = event_target:rbg_ssm_4k_ref_row_1 }
+	allow = { always = yes }
+	effect = { }
+}
+
+rbg_ssm_4k_ref_display_2 = {
+	potential = { exists = event_target:rbg_ssm_4k_ref_row_2 }
+	allow = { always = yes }
+	effect = { }
+}
+
+rbg_ssm_4k_ref_display_3 = {
+	potential = { exists = event_target:rbg_ssm_4k_ref_row_3 }
+	allow = { always = yes }
+	effect = { }
+}
+
+rbg_ssm_4k_ref_display_4 = {
+	potential = { exists = event_target:rbg_ssm_4k_ref_row_4 }
+	allow = { always = yes }
+	effect = { }
+}
+
+rbg_ssm_4k_ref_toggle = {
+	potential = { exists = event_target:rbg_ssm_4k_ref_player }
+	allow = { exists = event_target:rbg_ssm_4k_ref_row_1 }
+	effect = {
+		hidden_effect = {
+			event_target:rbg_ssm_4k_ref_player = {
+				if = {
+					limit = { has_country_flag = rbg_ssm_4k_ref_full }
+					remove_country_flag = rbg_ssm_4k_ref_full
+				}
+				else = { set_country_flag = rbg_ssm_4k_ref_full }
+				rbg_ssm_4k_ref_fill = yes
+			}
+		}
+	}
+}

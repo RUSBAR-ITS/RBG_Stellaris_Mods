@@ -2,6 +2,10 @@
 
 ## Contents
 
+- [0.5.0 — porting the redesign to SSM 4K](#050--porting-the-redesign-to-ssm-4k)
+- [Button effects study 0.4.0](#button-effects-study-040)
+- [Refactoring 0.4.0](#refactoring-040)
+- [Draft specification for 0.3.7](#draft-specification-for-037)
 - [Editor cleanup 0.3.6](#editor-cleanup-036)
 - [Orbital ring restrictions 0.3.5](#orbital-ring-restrictions-035)
 - [Deep space citadel editor 0.3.4](#deep-space-citadel-editor-034)
@@ -57,6 +61,48 @@
 - [Version 0.0.2](#version-002)
 - [Draft specification for 0.0.2](#draft-specification-for-002)
 - [Version 0.0.1](#version-001)
+
+## 0.5.0 — porting the redesign to SSM 4K
+
+- Replaced the entire `RBG_SSM_4K/mod/` distribution with the `RBG_SSM_4K_REF` version `0.0.43` implementation. It includes equipment and defense editing, the price window, design registry, preview, ordering and installation through the station queue.
+- Files, identifiers, references and events use the regular SSM 4K names. The calculations, installation order, memory optimization, graphics and both localizations are preserved. The distribution contains 366 files including 69 DDS files.
+- Both descriptors specify `0.5.0`. The `Expanded Starbase Slots 4K` dependency and Stellaris `v4.6.*` target are unchanged.
+- No backward compatibility. Templates, prices and orders from the old build and REF do not migrate.
+- Clarified how to test with a save from before either SSM 4K or REF was enabled. [Startup guide](README_EN.md#starting-050) · [Specification](TZ_PORT_EN.md).
+
+## Button effects study 0.4.0
+
+The [button effects study](RESEARCH_BUTTONS_EN.md) tested sharing 774 duplicate definitions without click actions. The in-memory comparison covered all three variants. The generator, distribution and connection were unchanged.
+
+## Refactoring 0.4.0
+
+Trial for all three station types. At the user's request the [optimization specification](TZ_OPTIMIZATION_EN.md) was implemented as 0.4.0 in place of the working version 0.3.7.
+
+- Equipment appears in catalogue order in the tooltip. The 30 templates use 1,580 quantity checks. Removed 102,220 position-based alternatives and 2,628 unreachable name, icon and detail alternatives. Editing and installation retain template order.
+- Seven shared effects handle 604 row actions. The 30 orders share quote cleanup, storage and a purchase trigger. The generated trigger contains 11 stock checks, down from 660. Both purchase branches and rejection messages remain.
+- The station quote and its ship copy store `due` only for selected items, including explicit zero shortfalls. Contents and quantities are checked before purchase and installation. Recalculation clears obsolete fields and protects paid orders. Empire limits were tested in both directions.
+- Each of the 30 templates in the main build has its own reserve, label and icon. Issuing the 24 new reserves preserves existing debits. Editing, including saving a previously opened draft, stays locked until the last unit returns. Completion refunds the payer. Both reserve-free variants omit these resources.
+
+| Variant | Bytes in 0.3.6 | Bytes in 0.4.0 | Conditions in `scripted_loc`, before → after |
+|---|---:|---:|---:|
+| RB_ST with reserves | 39,231,369 | 25,663,407 | 155,860 → 52,592 |
+| RB_ST without reserves | 38,607,549 | 22,880,859 | 155,859 → 52,591 |
+| Without RB_ST or reserves | 36,765,927 | 21,039,237 | 155,859 → 52,591 |
+
+Effect call depth stayed within four levels in all variants. In the main build `scripted_loc/rbg_ssm_editor.txt` shrank from 232,685 to 129,417 lines. The `verify_depth` estimate of fully expanded operations without sharing rose from 22,876,623 to 23,089,715. Neither disk size nor this estimate measures process memory.
+
+Synthetic tests covered all three builds, including row boundaries for 113 components, 30 orders, 11 resources, delivery and notifications. Parameter-expanded actions, purchase conditions and GUI bindings were compared with 0.3.6. For the seven groups from `autosave_2210.07.01.sav` the three-citadel model retained 42 fields after recalculation, down from 678. Khamkad retained 168 equipment units, 23 platforms, 4 cannons and 12 days. Tests covered two orders of slot 10, cancellation and completion in either order, owner changes and repeated events.
+
+Before promotion, a rebuild of 0.3.0 matched the previous release byte for byte. Following the trial, [release 0.4.0](README_EN.md#stations-040) with RB_ST and reserves was promoted to `RBG_SSM_4K/mod/`. The external `RBG_SSM_4K.mod` points to this folder. All 376 files matched the trial and the fresh build byte for byte. Promotion left the game scripts and playsets unchanged.
+
+## Draft specification for 0.3.7
+
+- The [optimization draft](TZ_OPTIMIZATION_EN.md) records 0.3.6 measurements and proposes catalogue order for equipment tooltips and shared functions for button actions, quotes and purchase checks. Builds and the active connection are unchanged.
+- Recorded the [agreed localization rules](TZ_OPTIMIZATION_EN.md#optimizing-order-tooltip-localization). Saved quantities select tooltip rows while the template determines construction order. Added baseline data for all three station types.
+- Refined [order calculation and validation](TZ_OPTIMIZATION_EN.md#calculating-selected-components). The plan distinguishes absent `due` from zero remaining and includes a three-citadel example. Moving rows up and down shares one handler, bringing the total to seven effects.
+- Specified a [shared purchase check](TZ_OPTIMIZATION_EN.md#purchase-checks) for 30 orders with one block of 11 stockpile comparisons. Retained quote freshness requirements and failure reasons.
+- Planned [protection for all 30 templates](TZ_OPTIMIZATION_EN.md#protecting-every-template) in the main 4K trial. Added tests for concurrent orders, cancellation, reloading a save and unlocking after the final refund.
+- Refined the [catalogue and template row bounds](TZ_OPTIMIZATION_EN.md#unreachable-row-and-component-combinations) in the specification. The 0.3.6 baseline contains 2,628 unreachable checks. Added examples and display tests for filtering and reordering groups.
 
 ## Editor cleanup 0.3.6
 

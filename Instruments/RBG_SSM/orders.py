@@ -52,7 +52,7 @@ def wanted(i, rec="$REC$"):
     return "owner = { " + check(f"{rec}_qty{i}", ">", 0) + " }"
 
 
-def values(items):
+def values(items, stations=False):
     for d in items:
         i = d.code
         yield define(f"have_{i}", quantity(d.kind, d.name))
@@ -61,13 +61,19 @@ def values(items):
             # A limit freed after purchase cannot add an unpaid building.
             eligible.append(block("OR", [f"NOT = {{ is_variable_set = {PREFIX}job_paid{i} }}",
                                          check(f"4k_job_paid{i}", "=", 1)]))
+        subtract = "subtract = " + val(f"have_{i}")
+        if stations:
+            subtract = block("modifier", [wanted(i), subtract])
         yield define(f"need_{i}", ["base = 0", block("modifier", [
-            *eligible, f"add = owner.rbg_ssm_$REC$_qty{i}"]),
-            "subtract = " + val(f"have_{i}"), "min = 0"])
+            *eligible, f"add = owner.rbg_ssm_$REC$_qty{i}"]), subtract, "min = 0"])
     for kind in KINDS:
         yield define("installed_" + kind, quantity(kind))
-        yield define("need_" + kind, ["base = 0"] + [
-            "add = " + val(f"need_{d.code}", "$REC$") for d in items if d.kind == kind])
+        subtotal = ["base = 0"]
+        for d in items:
+            if d.kind == kind:
+                add = "add = " + val(f"need_{d.code}", "$REC$")
+                subtotal.append(block("modifier", [wanted(d.code), add]) if stations else add)
+        yield define("need_" + kind, subtotal)
         yield define("busy_" + kind, ["base = 0",
             f"add = value:rbg_ess_count_committed|COUNT|count_starbase_{kind}s|",
             "subtract = " + val("installed_" + kind)])
@@ -366,13 +372,12 @@ def registration(stations=False):
                                                *grant, "rbg_ssm_4k_scan_designs = yes"])])
 
 
-def event(reserve, ids=SLOT_IDS):
-    import families
+def event(reserved, ids):
     tests = [f"is_ship_size = rbg_ssm_template_{i:02}" for i in ids]
     return "namespace = rbg_ssm_4k\n\n" + block("ship_event", [
         "id = rbg_ssm_4k.1", "hide_window = yes", "is_triggered_only = yes",
         block("trigger", [block("OR", tests), "NOT = { has_ship_flag = rbg_ssm_4k_processed }"]),
-        block("immediate", [branch(test, PREFIX+("finish_reserved" if reserve and i in families.RESERVED else "finish_order")+f" = {{ SLOT = {i} }}", i > 1)
+        block("immediate", [branch(test, PREFIX+("finish_reserved" if i in reserved else "finish_order")+f" = {{ SLOT = {i} }}", i > 1)
                             for i, test in enumerate(tests, 1)])])
 
 
@@ -472,18 +477,23 @@ def installation(items, stations=False):
                      assign("4k_job_" + d.kind, 1, "change"),
                      f"rbg_ssm_4k_write_{d.kind} = {{ TYPE = {d.name} }}"])
         test = compare(f"owner.rbg_ssm_s$SLOT$_last{d.code}", "=", "rbg_ssm_4k_job_index")
+        if stations:
+            test += " is_variable_set = rbg_ssm_" + due
         test += " " + check(due, ">", 0)
         groups.append(block("if" if d.code == 1 else "else_if", ["limit = { "+test+" }", loop]))
     yield define("group", groups)
     # Traverse each saved ordinal once. Avoid expanding the slot writer once per row and design.
     apply = [assign("4k_job_" + k, val("installed_" + k)) for k in KINDS]
-    apply += [assign(f"4k_job_due{d.code}", val(f"need_{d.code}", "s$SLOT$")) for d in items]
+    for d in items:
+        freeze = assign(f"4k_job_due{d.code}", val(f"need_{d.code}", "s$SLOT$"))
+        apply.append(branch(wanted(d.code, "s$SLOT$"), freeze) if stations else freeze)
     apply += [assign("4k_job_index", 0), block("while", [
         "limit = { " + check("4k_job_index", "<", "owner.rbg_ssm_s$SLOT$_n") + " }",
         assign("4k_job_index", 1, "change"), "rbg_ssm_4k_group = { SLOT = $SLOT$ }"])]
     for d in items:
         apply.append(block("if", [
-            block("limit", [check(f"4k_job_due{d.code}", ">", 0),
+            block("limit", [*([f"is_variable_set = {PREFIX}job_due{d.code}"] if stations else []),
+                            check(f"4k_job_due{d.code}", ">", 0),
                             compare(val(f"have_{d.code}"), "<", f"owner.rbg_ssm_s$SLOT$_qty{d.code}")]),
             assign("4k_job_gear_short", 1),
             f'log = "RBG_SSM_4K: record $SLOT$ shortfall after installation: {d.name}"',
@@ -555,7 +565,6 @@ def shortage_text(editor):
 
 
 def generate(editor, write, items):
-    import families
     write_quote(editor, items, write)
     for folder in ("ship_sizes", "section_templates", "global_ship_designs"):
         template = (Path(__file__).parent / "templates" / (folder + ".txt")).read_text(encoding="utf-8")
@@ -563,18 +572,20 @@ def generate(editor, write, items):
         for i in editor.ids:
             part = template.strip().replace("@ID@", f"{i:02}").replace("@SLOT@", str(i))
             if folder == "ship_sizes":
-                if editor.reserve and i in families.RESERVED:
+                if i in editor.reserved:
                     part = part.replace("alloys = 0", f"alloys = 0 {PREFIX}reserve_{i} = 1")
+                purchase = (f"purchase = {{ SLOT = {i} ID = {i:02} }}" if editor.stations
+                            else f"purchase_{i:02} = {{ SLOT = {i} }}")
                 part = (part.replace("@DAYS@", "21600")
                         .replace("@CATEGORY@", PREFIX + f"order_{i:02}")
-                        .replace("@PURCHASE@", PREFIX + f"purchase_{i:02}"))
+                        .replace("@PURCHASE@", PREFIX + purchase))
             parts.append(part)
         write(f"common/{folder}/rbg_ssm_4k_orders.txt", HEADER + "\n\n".join(parts) + "\n")
-    write("events/rbg_ssm_4k_orders.txt", HEADER + event(editor.reserve, editor.ids) + "\n")
+    write("events/rbg_ssm_4k_orders.txt", HEADER + event(editor.reserved, editor.ids) + "\n")
     write("common/message_types/rbg_ssm_4k_orders.txt", HEADER + completion_type() + "\n")
     for n in editor.ids:
         editor.dynamic(f"4k_completed_{n}", f"§Y$rbg_ssm_4k_completed_base$§! · §Y$rbg_ssm_template_{n:02}$§!")
-    for folder, parts in (("script_values", [*values(items), *calculations(items), *shortage_values()]), ("scripted_triggers", gates(editor, items)),
+    for folder, parts in (("script_values", [*values(items, editor.stations), *calculations(items), *shortage_values()]), ("scripted_triggers", gates(editor, items)),
                           ("scripted_effects", [*registration(editor.stations), *preview(items, editor.stations), *installation(items, editor.stations)])):
         write(f"common/{folder}/rbg_ssm_4k_plan.txt", HEADER + "\n\n".join(parts) + "\n")
     shortage_text(editor)

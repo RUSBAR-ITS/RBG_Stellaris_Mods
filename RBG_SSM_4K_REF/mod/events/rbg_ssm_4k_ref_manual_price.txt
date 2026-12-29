@@ -1,0 +1,24 @@
+namespace = rbg_ssm_4k_ref
+
+country_event = {
+	id = rbg_ssm_4k_ref.2
+	title = rbg_ssm_4k_ref_price_title
+	desc = BLANK_STRING
+	is_triggered_only = yes
+	diplomatic = yes
+	custom_gui = "rbg_ssm_4k_ref_manual_price"
+	custom_gui_option = "rbg_ssm_4k_ref_option"
+	force_open = yes
+	auto_opens = yes
+
+	option = {
+		name = BACK
+		default_hide_option = yes
+	}
+	after = {
+		hidden_effect = {
+			clear_variables = rbg_ssm_4k_ref_ui_price
+			clear_variable = rbg_ssm_4k_ref_ui_resource
+		}
+	}
+}

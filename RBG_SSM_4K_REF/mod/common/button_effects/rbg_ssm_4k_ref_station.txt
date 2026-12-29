@@ -1,0 +1,55 @@
+rbg_ssm_4k_ref_launch_m = {
+	potential = { from = { NOT = { has_country_flag = rbg_ssm_4k_ref_open } } rbg_ssm_4k_ref_selected = { DEEP = no } }
+	allow = { from = { NOT = { has_country_flag = rbg_ssm_4k_ref_open } } rbg_ssm_4k_ref_selected = { DEEP = no } }
+	effect = {
+		custom_tooltip = rbg_ssm_4k_ref_launch_tip
+		hidden_effect = {
+			if = {
+				limit = { from = { NOT = { has_country_flag = rbg_ssm_4k_ref_open } } rbg_ssm_4k_ref_selected = { DEEP = no } }
+				inline_script = rbg_ssm_4k_ref_commands/open
+			}
+		}
+	}
+}
+
+rbg_ssm_4k_ref_refresh_m = {
+	potential = { from = { NOT = { has_country_flag = rbg_ssm_4k_ref_open } } rbg_ssm_4k_ref_selected = { DEEP = no } }
+	allow = { from = { NOT = { has_country_flag = rbg_ssm_4k_ref_open } } rbg_ssm_4k_ref_selected = { DEEP = no } }
+	effect = {
+		custom_tooltip = rbg_ssm_4k_ref_refresh_tip
+		hidden_effect = {
+			if = {
+				limit = { from = { NOT = { has_country_flag = rbg_ssm_4k_ref_open } } rbg_ssm_4k_ref_selected = { DEEP = no } }
+				inline_script = rbg_ssm_4k_ref_commands/refresh
+			}
+		}
+	}
+}
+
+rbg_ssm_4k_ref_launch_b = {
+	potential = { from = { NOT = { has_country_flag = rbg_ssm_4k_ref_open } } rbg_ssm_4k_ref_selected = { DEEP = yes } }
+	allow = { from = { NOT = { has_country_flag = rbg_ssm_4k_ref_open } } rbg_ssm_4k_ref_selected = { DEEP = yes } }
+	effect = {
+		custom_tooltip = rbg_ssm_4k_ref_launch_tip
+		hidden_effect = {
+			if = {
+				limit = { from = { NOT = { has_country_flag = rbg_ssm_4k_ref_open } } rbg_ssm_4k_ref_selected = { DEEP = yes } }
+				inline_script = rbg_ssm_4k_ref_commands/open
+			}
+		}
+	}
+}
+
+rbg_ssm_4k_ref_refresh_b = {
+	potential = { from = { NOT = { has_country_flag = rbg_ssm_4k_ref_open } } rbg_ssm_4k_ref_selected = { DEEP = yes } }
+	allow = { from = { NOT = { has_country_flag = rbg_ssm_4k_ref_open } } rbg_ssm_4k_ref_selected = { DEEP = yes } }
+	effect = {
+		custom_tooltip = rbg_ssm_4k_ref_refresh_tip
+		hidden_effect = {
+			if = {
+				limit = { from = { NOT = { has_country_flag = rbg_ssm_4k_ref_open } } rbg_ssm_4k_ref_selected = { DEEP = yes } }
+				inline_script = rbg_ssm_4k_ref_commands/refresh
+			}
+		}
+	}
+}

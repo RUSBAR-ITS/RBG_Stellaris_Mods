@@ -1,0 +1,127 @@
+# Ship scope. Only the station-specific payer can receive the reservation.
+rbg_ssm_4k_ref_finish = {
+	optimize_memory
+	set_ship_flag = rbg_ssm_4k_ref_processed
+	if = {
+		limit = { exists = fleet.starbase }
+		fleet.starbase = {
+			clear_variables = rbg_ssm_4k_ref_job_
+			if = {
+				limit = { exists = event_target:rbg_ssm_4k_ref_payer_$N$@this }
+				if = {
+					limit = {
+						exists = root.owner
+						rbg_ssm_4k_ref_station = yes
+						$FAMILY$ = yes
+						is_owned_by = root.owner
+						is_owned_by = event_target:rbg_ssm_4k_ref_payer_$N$@this
+						event_target:rbg_ssm_4k_ref_payer_$N$@this = {
+							has_country_flag = rbg_ssm_4k_ref_reserve_issued
+							NOT = { resource_stockpile_compare = { resource = rbg_ssm_4k_ref_reserve_$N$ value >= 1000000 } }
+						}
+					}
+					rbg_ssm_4k_ref_install = { N = $N$ MAX = $MAX$ GEAR = $GEAR$ }
+				}
+				else = {
+					log = "RBG_SSM_4K_REF order rejected, station or payer mismatch"
+					event_target:rbg_ssm_4k_ref_payer_$N$@this = { rbg_ssm_4k_ref_order_report = { REASON = rbg_ssm_4k_ref_order_station } }
+				}
+				event_target:rbg_ssm_4k_ref_payer_$N$@this = {
+					if = {
+						limit = {
+							has_country_flag = rbg_ssm_4k_ref_reserve_issued
+							NOT = { resource_stockpile_compare = { resource = rbg_ssm_4k_ref_reserve_$N$ value >= 1000000 } }
+						}
+						add_resource = { rbg_ssm_4k_ref_reserve_$N$ = 1 }
+					}
+				}
+			}
+			else = {
+				log = "RBG_SSM_4K_REF order rejected, missing bound payer, reserve not credited"
+				if = {
+					limit = { exists = root.owner }
+					root.owner = { rbg_ssm_4k_ref_order_report = { REASON = rbg_ssm_4k_ref_order_station } }
+				}
+			}
+			clear_variables = rbg_ssm_4k_ref_job_
+		}
+	}
+	else = {
+		log = "RBG_SSM_4K_REF order rejected, missing station, reserve not credited"
+		if = {
+			limit = { exists = owner }
+			owner = { rbg_ssm_4k_ref_order_report = { REASON = rbg_ssm_4k_ref_order_station } }
+		}
+	}
+	delete_ship = { target = root kill_leader = no }
+}
+
+rbg_ssm_4k_ref_order_report = {
+	optimize_memory
+	if = {
+		limit = { exists = root.solar_system }
+		create_message = {
+			type = FLEET_BUILD_ORDER_CANCELED_MESSAGE_TYPE
+			localization = $REASON$
+			days = 30
+			target = root.solar_system
+			variable = { type = name localization = rbg_ssm_4k_ref_order_system scope = root.solar_system }
+		}
+	}
+}
+
+# Starbase scope. Validate the frozen plan without re-pricing paid units.
+rbg_ssm_4k_ref_install = {
+	optimize_memory
+	if = {
+		limit = { is_variable_set = rbg_ssm_4k_ref_q$N$_due45 }
+		set_variable = { which = rbg_ssm_4k_ref_job_paid45 value = rbg_ssm_4k_ref_q$N$_due45 }
+	}
+	if = {
+		limit = {
+			rbg_ssm_4k_ref_menu_bound = { N = $N$ }
+			owner = { rbg_ssm_4k_ref_saved_header = { N = $N$ MAX = $MAX$ } }
+			rbg_ssm_4k_ref_same_hull = { N = $N$ }
+			$GEAR$ = yes
+			rbg_ssm_4k_ref_same_saved_plan = { N = $N$ }
+		}
+		set_variable = { which = rbg_ssm_4k_ref_job_failed value = 0 }
+		rbg_ssm_4k_ref_collect_job = { N = $N$ }
+		if = {
+			limit = {
+				check_variable = { which = rbg_ssm_4k_ref_job_failed value = 0 }
+				check_variable = { which = rbg_ssm_4k_ref_job_count value = owner.rbg_ssm_4k_ref_s$N$_n }
+			}
+			rbg_ssm_4k_ref_apply_gear = yes
+			rbg_ssm_4k_ref_deliver_defense = { N = $N$ }
+			rbg_ssm_4k_ref_check_gear = yes
+			if = {
+				limit = { check_variable = { which = rbg_ssm_4k_ref_job_failed value = 1 } }
+				owner = { rbg_ssm_4k_ref_order_report = { REASON = rbg_ssm_4k_ref_order_partial } }
+			}
+			else_if = {
+				limit = { is_variable_set = rbg_ssm_4k_ref_job_skipped }
+				owner = { rbg_ssm_4k_ref_order_report = { REASON = rbg_ssm_4k_ref_order_unique } }
+			}
+			else = {
+				owner = {
+					create_message = {
+						type = rbg_ssm_4k_ref_completed
+						localization = rbg_ssm_4k_ref_completed_$N$
+						days = 30
+						target = root.solar_system
+						variable = { type = name localization = rbg_ssm_4k_ref_completed_base scope = prev }
+					}
+				}
+			}
+		}
+		else = {
+			log = "RBG_SSM_4K_REF order rejected, invalid equipment positions"
+			owner = { rbg_ssm_4k_ref_order_report = { REASON = rbg_ssm_4k_ref_order_positions } }
+		}
+	}
+	else = {
+		log = "RBG_SSM_4K_REF order rejected, stale plan or station"
+		owner = { rbg_ssm_4k_ref_order_report = { REASON = rbg_ssm_4k_ref_order_stale } }
+	}
+}

@@ -1,0 +1,155 @@
+# Country scope. Drop only the catalog. Persistent registry references remain intact.
+rbg_ssm_4k_ref_forget_design = {
+	optimize_memory
+	# Opening a station can preview this branch without a bound owner.
+	if = {
+		limit = {
+			is_scope_type = country
+			exists = event_target:rbg_ssm_4k_ref_cat$K$_design@this
+		}
+		clear_global_event_target = rbg_ssm_4k_ref_cat$K$_design@this
+	}
+	clear_variable = rbg_ssm_4k_ref_cat$K$_key
+	clear_variable = rbg_ssm_4k_ref_cat$K$_current
+}
+
+rbg_ssm_4k_ref_registry_state = {
+	optimize_memory
+	clear_variable = rbg_ssm_4k_ref_use$R$_state
+	if = {
+		limit = { is_variable_set = rbg_ssm_4k_ref_r$R$_kind }
+		if = {
+			limit = { exists = event_target:rbg_ssm_4k_ref_r$R$_design@this }
+			set_variable = { which = rbg_ssm_4k_ref_use$R$_state value = 2 }
+		}
+		else = { set_variable = { which = rbg_ssm_4k_ref_use$R$_state value = 3 } }
+	}
+}
+
+# In ship_design scope prev is the country that owns this traversal.
+rbg_ssm_4k_ref_match_registry = {
+	optimize_memory
+	if = {
+		limit = {
+			prev = { is_variable_set = rbg_ssm_4k_ref_r$R$_kind }
+			exists = event_target:rbg_ssm_4k_ref_r$R$_design@prev
+			is_same_value = event_target:rbg_ssm_4k_ref_r$R$_design@prev
+			OR = {
+				AND = { is_ship_size = military_station_small prev = { check_variable = { which = rbg_ssm_4k_ref_r$R$_kind value = 1 } } }
+				AND = { is_ship_size = ion_cannon prev = { check_variable = { which = rbg_ssm_4k_ref_r$R$_kind value = 8 } } }
+			}
+		}
+		prev = {
+			if = {
+				limit = { check_variable = { which = rbg_ssm_4k_ref_work_r value > 0 } }
+				set_variable = { which = rbg_ssm_4k_ref_ui_registry_collision value = 1 }
+			}
+			set_variable = { which = rbg_ssm_4k_ref_use$R$_state value = 1 }
+			set_variable = { which = rbg_ssm_4k_ref_work_r value = $R$ }
+		}
+	}
+}
+
+rbg_ssm_4k_ref_bind_revision = {
+	optimize_memory
+	save_global_event_target_as = rbg_ssm_4k_ref_cat$K$_design@prev
+	prev = {
+		set_variable = { which = rbg_ssm_4k_ref_cat$K$_key value = rbg_ssm_4k_ref_work_r }
+		if = {
+			limit = { check_variable = { which = rbg_ssm_4k_ref_work_r value = 0 } }
+			set_variable = { which = rbg_ssm_4k_ref_cat$K$_key value = 30 }
+			change_variable = { which = rbg_ssm_4k_ref_cat$K$_key value = $K$ }
+		}
+	}
+}
+
+# Revalidation never gives a new revision the old K or H.
+rbg_ssm_4k_ref_match_bound = {
+	optimize_memory
+	if = {
+		limit = {
+			exists = event_target:rbg_ssm_4k_ref_cat$K$_design@prev
+			is_same_value = event_target:rbg_ssm_4k_ref_cat$K$_design@prev
+			prev = {
+				is_variable_set = rbg_ssm_4k_ref_cat$K$_key
+				is_variable_set = rbg_ssm_4k_ref_work_r
+				OR = {
+					check_variable = { which = rbg_ssm_4k_ref_cat$K$_key value = rbg_ssm_4k_ref_work_r }
+					AND = {
+						check_variable = { which = rbg_ssm_4k_ref_work_r value = 0 }
+						check_variable = { which = rbg_ssm_4k_ref_cat$K$_key value > 30 }
+					}
+				}
+			}
+		}
+		prev = { set_variable = { which = rbg_ssm_4k_ref_cat$K$_current value = 1 } }
+	}
+}
+
+rbg_ssm_4k_ref_place_revision = {
+	optimize_memory
+	if = {
+		limit = {
+			is_variable_set = rbg_ssm_4k_ref_cat$K$_key
+			exists = event_target:rbg_ssm_4k_ref_cat$K$_design@this
+		}
+		set_variable = { which = rbg_ssm_4k_ref_cat$K$_current value = 1 }
+		change_variable = { which = rbg_ssm_4k_ref_cat_shown value = 1 }
+		if = {
+			limit = { event_target:rbg_ssm_4k_ref_cat$K$_design@this = { is_ship_size = military_station_small } }
+			change_variable = { which = rbg_ssm_4k_ref_cat_1_n value = 1 }
+			rbg_ssm_4k_ref_design_address = { AT = rbg_ssm_4k_ref_cat_1_n COL = 1 }
+		}
+		else = {
+			change_variable = { which = rbg_ssm_4k_ref_cat_8_n value = 1 }
+			rbg_ssm_4k_ref_design_address = { AT = rbg_ssm_4k_ref_cat_8_n COL = 8 }
+		}
+	}
+}
+
+# FILL=yes for a new draft. FILL=no preserves references and prices during revalidation.
+rbg_ssm_4k_ref_designs = {
+	optimize_memory
+	if = {
+		limit = { always = $FILL$ }
+		rbg_ssm_4k_ref_release_designs = yes
+		set_variable = { which = rbg_ssm_4k_ref_cat_total value = 0 }
+		set_variable = { which = rbg_ssm_4k_ref_cat_shown value = 0 }
+		set_variable = { which = rbg_ssm_4k_ref_cat_1_n value = 0 }
+		set_variable = { which = rbg_ssm_4k_ref_cat_8_n value = 0 }
+	}
+	clear_variable = rbg_ssm_4k_ref_ui_registry_collision
+	rbg_ssm_4k_ref_start_matching = yes
+	every_owned_design = {
+		limit = {
+			has_ship_owner_type = country
+			OR = { is_ship_size = military_station_small is_ship_size = ion_cannon }
+		}
+		prev = { set_variable = { which = rbg_ssm_4k_ref_work_r value = 0 } }
+		rbg_ssm_4k_ref_match_all = yes
+		if = {
+			limit = { always = $FILL$ }
+			prev = { change_variable = { which = rbg_ssm_4k_ref_cat_total value = 1 } }
+			if = {
+				limit = { prev = { check_variable = { which = rbg_ssm_4k_ref_cat_total value <= 30 } } }
+				rbg_ssm_4k_ref_bind_by_k = yes
+			}
+		}
+		else = { rbg_ssm_4k_ref_check_bound = yes }
+	}
+	if = {
+		limit = { always = $FILL$ }
+		set_variable = { which = rbg_ssm_4k_ref_work_k value = rbg_ssm_4k_ref_cat_total }
+		if = {
+			limit = { check_variable = { which = rbg_ssm_4k_ref_work_k value > 30 } }
+			set_variable = { which = rbg_ssm_4k_ref_work_k value = 30 }
+		}
+		while = {
+			limit = { check_variable = { which = rbg_ssm_4k_ref_work_k value > 0 } }
+			rbg_ssm_4k_ref_place_by_k = yes
+			change_variable = { which = rbg_ssm_4k_ref_work_k value = -1 }
+		}
+		clear_variable = rbg_ssm_4k_ref_work_k
+	}
+	clear_variable = rbg_ssm_4k_ref_work_r
+}

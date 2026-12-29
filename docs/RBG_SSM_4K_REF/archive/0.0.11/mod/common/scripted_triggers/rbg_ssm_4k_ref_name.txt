@@ -1,0 +1,27 @@
+# Only a new, unassigned fleet may serve as a name source for the dialog.
+rbg_ssm_4k_ref_name_empty = {
+	is_scope_type = fleet
+	num_ships = 0
+	NOT = { exists = owner }
+	NOT = { exists = leader }
+}
+
+# A resolving reference is eligible only after the guarded delete request.
+rbg_ssm_4k_ref_name_readable = {
+	exists = event_target:rbg_ssm_4k_ref_name_captured_$SLOT$
+	is_same_value = event_target:rbg_ssm_4k_ref_name_captured_$SLOT$
+	OR = {
+		NOT = { exists = event_target:rbg_ssm_4k_ref_name_fleet_$SLOT$ }
+		exists = event_target:rbg_ssm_4k_ref_name_pending_$SLOT$
+	}
+}
+
+rbg_ssm_4k_ref_name_display = {
+	is_ai = no
+	is_multiplayer = no
+	rbg_ssm_4k_ref_name_readable = { SLOT = a }
+	OR = {
+		NOT = { exists = event_target:rbg_ssm_4k_ref_name_design_b }
+		rbg_ssm_4k_ref_name_readable = { SLOT = b }
+	}
+}

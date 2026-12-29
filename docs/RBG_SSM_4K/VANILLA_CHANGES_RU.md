@@ -1,7 +1,10 @@
-# RBG_SSM_4K 0.3.6 — затронутые ванильные объекты
+# RBG_SSM_4K 0.5.0 — затронутые ванильные объекты
 
 ## Оглавление
 
+- [Редизайн 0.5.0](#редизайн-050)
+- [История до 0.4.0 включительно](#история-до-040-включительно)
+- [Станции 0.4.0](#станции-040)
 - [Станции 0.3.6](#станции-036)
 - [Проверка станции 0.3.2](#проверка-станции-032)
 - [Версия 0.3.0](#версия-030)
@@ -17,6 +20,22 @@
 - [Диагностические копии 0.1.6 и 0.1.7](#диагностические-копии-016-и-017)
 
 [English](VANILLA_CHANGES_EN.md) · [Инструкция](README_RU.md) · Stellaris 4.6.2 (9281), `v4.6.*`
+
+## Редизайн 0.5.0
+
+- [Окно станции](../../RBG_SSM_4K/mod/interface/zz_rbg_ssm_4k_starbase_view.gui) определяет `starbase_view`. Кнопки открывают [редактор](../../RBG_SSM_4K/mod/interface/rbg_ssm_4k_editor.gui) и [окно цены](../../RBG_SSM_4K/mod/interface/rbg_ssm_4k_manual_price.gui) через `custom_gui` и события `rbg_ssm_4k.1` и `rbg_ssm_4k.2`.
+- [Таблицы классов](../../RBG_SSM_4K/mod/interface/zz_rbg_ssm_4k_ship_classes.gfx) задают `GFX_ship_class_medium` и `GFX_ship_class_small`. Кадр 71 обозначает проект шаблона. [Значки](../../RBG_SSM_4K/mod/interface/rbg_ssm_4k_icons.gfx) и [ресурсы резерва](../../RBG_SSM_4K/mod/interface/rbg_ssm_4k_reserve.gfx) используют ссылки на текстуры игры и мода.
+- [Служебные корпуса](../../RBG_SSM_4K/mod/common/ship_sizes/rbg_ssm_4k_orders.txt) участвуют в `starbase_defenses`. Показ и покупка используют `potential_construction` и `possible_construction`. Штатная очередь списывает стоимость и резерв, обрабатывает отмену. Отдельные категории, модификаторы и ресурсы обслуживают 30 номеров.
+- [Обработчик](../../RBG_SSM_4K/mod/common/on_actions/rbg_ssm_4k_orders.txt) подключает [событие](../../RBG_SSM_4K/mod/events/rbg_ssm_4k_order_bindings.txt) `rbg_ssm_4k.3` к `on_ship_built`. [Завершение](../../RBG_SSM_4K/mod/common/scripted_effects/rbg_ssm_4k_orders.txt) работает с `fleet.starbase`, вызывает `set_starbase_module`, `set_starbase_building`, `create_ship`, `add_resource`, `delete_ship` и `create_message`.
+- [Уведомления](../../RBG_SSM_4K/mod/common/message_types/rbg_ssm_4k_orders.txt) используют `GFX_message_other_construction_spaceport`. При отказе или пропуске используется `FLEET_BUILD_ORDER_CANCELED_MESSAGE_TYPE`. [Перечень исходных игровых объектов редизайна](../RBG_SSM_4K_REF/VANILLA_CHANGES_RU.md) описывает привязки до смены префикса.
+
+## История до 0.4.0 включительно
+
+Далее приведены сведения о прежних выпусках. Инструкции по их сборке, включению и проверке относятся только к указанным версиям.
+
+## Станции 0.4.0
+
+SSM использует прежние точки подключения игры. В основной поставке 30 ресурсов `rbg_ssm_4k_reserve_1` … `rbg_ssm_4k_reserve_30` из `common/strategic_resources` участвуют в штатной цене 30 служебных проектов. Штатная очередь списывает единицу при заказе и возвращает её при отмене. При завершении SSM возвращает единицу плательщику. Значки и подписи принадлежат моду. Обычные платформы и пушки, ванильные файлы и обе сборки без резерва этих ресурсов не получают. Общие эффекты, проверки покупки и локализация меняют только определения SSM.
 
 ## Станции 0.3.6
 
@@ -89,7 +108,7 @@
 
 ## Игровые данные и функции
 
-- [Пересчёт 0.1.8](../../RBG_SSM_4K/mod/events/rbg_ssm_4k_platform.txt) подписан на `on_single_player_save_game_load` и `on_tech_increased` отдельным файлом. Используются `every_country`, `is_ai`, `is_multiplayer`, `last_increased_tech` и `has_technology`. Результат хранится в переменных страны. Новые строки используют `TECH_BASE_COST` и существующие ключи типов обороны.
+- Пересчёт 0.1.8 (`events/rbg_ssm_4k_platform.txt`) подписан на `on_single_player_save_game_load` и `on_tech_increased` отдельным файлом. Используются `every_country`, `is_ai`, `is_multiplayer`, `last_increased_tech` и `has_technology`. Результат хранится в переменных страны. Новые строки используют `TECH_BASE_COST` и существующие ключи типов обороны.
 - [Модель платформы](../../Instruments/RBG_SSM/platform_parts.py) читает в `common/` каталоги `ship_sizes`, `section_templates`, `component_slot_templates`, `component_templates` с `weapon_components.csv`, `inline_scripts`, `technology` и `scripted_variables`. Для поправок из `common/economic_categories/00_common_categories.txt` используются `starbase_defenses_build` и `ship_military_station_small` у владельца, включая поправки отдельных ресурсов. Для класса читается `shipclass_military_station_build_cost_mult` у владельца и корабля станции. Ванильные файлы не изменяются.
 - [Расчёт 0.1.9](TZ_PLATFORM_ORDER_RU.md) использует обычные `ion_cannon` и `ION_CANNON_CORE`, обязательное орудие T, `tech_titans` и условия открытия деталей, включая `tech_archaeo_titan_beam`. Для пушек исключён `ship_military_station_small_cost_mult`. Обе ставки обновляются по тем же игровым событиям.
 
@@ -115,14 +134,14 @@
 - Все проекты используют обычные правила выбора стиля. Поле `graphical_culture` не задано.
 - Все корпуса используют `potential_construction` для проверки базы, сохранённого флажка владельца и наличия ровно одного проекта соответствующего типа. `possible_construction` проверяет состав, недостающие количества, доступность рядов и `used_defense_platform_capacity_percent` по [условиям заказа](../../RBG_SSM_4K/mod/common/scripted_triggers/rbg_ssm_4k_orders.txt). С 0.1.1 каждый номер проверяет собственный расчёт на выбранной базе и доступность ресурсов. Для обороны `log` записывает ожидаемое и фактическое число экземпляров каждого заказанного проекта.
 - При завершении сохраняются проверки `is_scope_type`, `has_starbase_size`, значения ESS `rbg_ess_capacity`, `count_starbase_modules` и `count_starbase_buildings`. В основе выбора базы лежат `military_station_small` из `common/ship_sizes/00_ship_sizes.txt` и `ion_cannon` из `common/ship_sizes/00_starbases.txt`.
-- [Расчёт](../../RBG_SSM_4K/mod/common/script_values/rbg_ssm_4k_plan.txt) использует `complex_trigger_modifier`, `check_variable_arithmetic` и `rbg_ess_count_committed` для сравнения количества с очередью и без неё. [Условия](../../RBG_SSM_4K/mod/common/scripted_triggers/rbg_ssm_4k_plan.txt) проверяют `has_technology`, `tech_hydroponics`, `tech_interstellar_fleet_traditions`, `has_starbase_module` и обычный `beastport` в `solar_system`. Орбитальный `orbital_ring_beastport` не учитывается. Для обычных баз используются `potential`, `possible`, `empire_limit` и `abort_construction_trigger`. Ссылки `starbase_buildable_is_in_queue_before` учитывают порядок групп. При необходимости установить проект с непроверенным `on_finished` покупка закрыта.
+- Расчёт (`common/script_values/rbg_ssm_4k_plan.txt`) использует `complex_trigger_modifier`, `check_variable_arithmetic` и `rbg_ess_count_committed` для сравнения количества с очередью и без неё. Условия (`common/scripted_triggers/rbg_ssm_4k_plan.txt`) проверяют `has_technology`, `tech_hydroponics`, `tech_interstellar_fleet_traditions`, `has_starbase_module` и обычный `beastport` в `solar_system`. Орбитальный `orbital_ring_beastport` не учитывается. Для обычных баз используются `potential`, `possible`, `empire_limit` и `abort_construction_trigger`. Ссылки `starbase_buildable_is_in_queue_before` учитывают порядок групп. При необходимости установить проект с непроверенным `on_finished` покупка закрыта.
 - Для `empire_limit = 1` из `common/starbase_buildings/00_starbase_buildings.txt` проверка `count_starbase_buildings` выполняется в области `owner` с `type` и `include_being_constructed = yes`. В [правиле пропуска](TZ_EMPIRE_LIMIT_RU.md) этот подсчёт заменяет обход `any_system_within_border`. Подсчёт уже установленного на выбранной базе остаётся в области `starbase` без очереди.
-- [Дополнительный обработчик](../../RBG_SSM_4K/mod/common/on_actions/rbg_ssm_4k_orders.txt) расширяет `on_ship_built` из `common/on_actions/00_on_actions.txt`. [Событие](../../RBG_SSM_4K/mod/events/rbg_ssm_4k_orders.txt) отмечает обработанный корабль флагом, проверяет `fleet.starbase` и владельца, вызывает `set_starbase_module` или `set_starbase_building` с явными номерами `slot` от 1 до 300 и удаляет только служебный экземпляр через `delete_ship`. Штатные обработчики остаются в игре.
+- [Дополнительный обработчик](../../RBG_SSM_4K/mod/common/on_actions/rbg_ssm_4k_orders.txt) расширяет `on_ship_built` из `common/on_actions/00_on_actions.txt`. Событие (`events/rbg_ssm_4k_orders.txt`) отмечает обработанный корабль флагом, проверяет `fleet.starbase` и владельца, вызывает `set_starbase_module` или `set_starbase_building` с явными номерами `slot` от 1 до 300 и удаляет только служебный экземпляр через `delete_ship`. Штатные обработчики остаются в игре.
 - При `on_ship_built` единый заказ сверяет недостачу и вместимость. `create_ship` в области `fleet` базы получает `design` через сохранённый `event_target` и `graphical_culture = owner`. `count_owned_ship` сверяет результат по проектам. Выданные экземпляры остаются во флоте базы.
-- [Установка](../../RBG_SSM_4K/mod/common/scripted_effects/rbg_ssm_4k_plan.txt) использует переменные базы и `while`. Для каждой группы с положительной недостачей `count` получает значение переменной базы. Пример передачи переменной есть в `events/assimilation_events.txt`. При отказе или недостаче `create_message` адресует владельцу уведомление типа `FLEET_BUILD_ORDER_CANCELED_MESSAGE_TYPE` из `common/message_types/00_message_types.txt` с привязкой к `root.solar_system`.
+- Установка (`common/scripted_effects/rbg_ssm_4k_plan.txt`) использует переменные базы и `while`. Для каждой группы с положительной недостачей `count` получает значение переменной базы. Пример передачи переменной есть в `events/assimilation_events.txt`. При отказе или недостаче `create_message` адресует владельцу уведомление типа `FLEET_BUILD_ORDER_CANCELED_MESSAGE_TYPE` из `common/message_types/00_message_types.txt` с привязкой к `root.solar_system`.
 
 - [Категории заказов](../../RBG_SSM_4K/mod/common/economic_categories/rbg_ssm_4k_orders.txt) независимы от ванильных категорий. Все десять проектов используют `generate_add_modifiers = { cost }` и [местные модификаторы](../../RBG_SSM_4K/mod/common/static_modifiers/rbg_ssm_4k_orders.txt) для десяти ресурсов и отдельные поправки скорости от `shipsize_rbg_ssm_template_01_build_speed_mult` до `shipsize_rbg_ssm_template_10_build_speed_mult`. Исходные цены и сроки определяют `resources.cost`, `resources.category`, `construction_days` и [модификаторы компонентов](../RBG_SSM/TZ_CATALOG_RU.md#модификаторы-выбранной-базы).
-- [Расчёт на базе](../../RBG_SSM_4K/mod/common/scripted_effects/rbg_ssm_4k_economy.txt) и [проверка заказа](../../RBG_SSM_4K/mod/common/scripted_triggers/rbg_ssm_4k_economy.txt) используют `owner.modifier:`, `ship.modifier:` для сопоставления, `shipclass_military_station_build_speed_mult`, `hide_presence_starbase_modifier`, `add_modifier`, `has_modifier`, `remove_modifier` и `clear_on_owner_change`. Перед покупкой `resource_stockpile_compare` проверяет запас каждого требуемого ресурса, а `CANNOT_AFFORD` выводится вместе с его названием. Расход выполняет штатная очередь.
+- Расчёт на базе (`common/scripted_effects/rbg_ssm_4k_economy.txt`) и проверка заказа (`common/scripted_triggers/rbg_ssm_4k_economy.txt`) используют `owner.modifier:`, `ship.modifier:` для сопоставления, `shipclass_military_station_build_speed_mult`, `hide_presence_starbase_modifier`, `add_modifier`, `has_modifier`, `remove_modifier` и `clear_on_owner_change`. Перед покупкой `resource_stockpile_compare` проверяет запас каждого требуемого ресурса, а `CANNOT_AFFORD` выводится вместе с его названием. Расход выполняет штатная очередь.
 
 ## Локализация
 

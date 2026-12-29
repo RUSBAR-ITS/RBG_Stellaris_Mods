@@ -1,0 +1,149 @@
+namespace = rbg_ssm_4k_ref
+
+# One snapshot per console invocation. Returning from the name view preserves K.
+country_event = {
+	id = rbg_ssm_4k_ref.105
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = {
+		is_ai = no
+		is_multiplayer = no
+		NOT = { exists = event_target:rbg_ssm_4k_ref_probe12_player }
+	}
+	immediate = {
+		if = {
+			limit = { OR = { is_ai = yes is_multiplayer = yes exists = event_target:rbg_ssm_4k_ref_probe12_player } }
+			log = "RBG_SSM_4K_REF probe12 05 .105 refused busy or invalid caller"
+		}
+		else = {
+			log = "RBG_SSM_4K_REF probe12 05 .105 open kind=1 platform kind=2 cannon P=0 outside"
+			rbg_ssm_4k_ref_probe12_order_clear = yes
+			save_global_event_target_as = rbg_ssm_4k_ref_probe12_player
+			save_event_target_as = rbg_ssm_4k_ref_probe12_nm_caller
+			rbg_ssm_4k_ref_probe12_order_scan = yes
+			set_variable = { which = rbg_ssm_4k_ref_probe12_ord_offset value = 0 }
+			rbg_ssm_4k_ref_probe12_order_page = yes
+			country_event = { id = rbg_ssm_4k_ref.110 }
+		}
+	}
+}
+
+country_event = {
+	id = rbg_ssm_4k_ref.110
+	is_triggered_only = yes
+	diplomatic = yes
+	force_open = yes
+	auto_opens = yes
+	custom_gui = "rbg_ssm_4k_ref_probe12_order"
+	custom_gui_option = "rbg_ssm_4k_ref_probe12_design_option"
+	title = rbg_ssm_4k_ref_probe12_ord_title
+	trigger = { rbg_ssm_4k_ref_probe12_order_open = yes }
+	desc = {
+		trigger = { is_variable_set = rbg_ssm_4k_ref_probe12_ord_fault }
+		text = rbg_ssm_4k_ref_probe12_ord_fault_text
+	}
+	desc = {
+		trigger = { check_variable = { which = rbg_ssm_4k_ref_probe12_ord_total value = 0 } }
+		text = rbg_ssm_4k_ref_probe12_ord_empty
+	}
+	desc = {
+		trigger = {
+			NOT = { is_variable_set = rbg_ssm_4k_ref_probe12_ord_fault }
+			check_variable = { which = rbg_ssm_4k_ref_probe12_ord_total value > 0 }
+			check_variable = { which = rbg_ssm_4k_ref_probe12_ord_total value <= 30 }
+		}
+		text = rbg_ssm_4k_ref_probe12_ord_normal
+	}
+	desc = {
+		trigger = {
+			NOT = { is_variable_set = rbg_ssm_4k_ref_probe12_ord_fault }
+			check_variable = { which = rbg_ssm_4k_ref_probe12_ord_total value > 30 }
+		}
+		text = rbg_ssm_4k_ref_probe12_ord_overflow
+	}
+	option = {
+		name = rbg_ssm_4k_ref_probe12_ord_show
+		trigger = {
+			check_variable = { which = rbg_ssm_4k_ref_probe12_ord_shown value > 0 }
+			NOT = { is_variable_set = rbg_ssm_4k_ref_probe12_ord_fault }
+		}
+		hidden_effect = { set_variable = { which = rbg_ssm_4k_ref_probe12_ord_preview value = 1 } }
+	}
+	option = { name = CLOSE default_hide_option = yes }
+	after = {
+		hidden_effect = {
+			if = {
+				limit = { rbg_ssm_4k_ref_probe12_order_open = yes }
+				if = {
+					limit = { is_variable_set = rbg_ssm_4k_ref_probe12_ord_preview }
+					clear_variable = rbg_ssm_4k_ref_probe12_ord_preview
+					rbg_ssm_4k_ref_probe12_order_inspect = yes
+					country_event = { id = rbg_ssm_4k_ref.111 }
+				}
+				else = {
+					rbg_ssm_4k_ref_probe12_order_clear = yes
+					clear_global_event_target = rbg_ssm_4k_ref_probe12_player
+					log = "RBG_SSM_4K_REF probe12 05 .105 closed"
+				}
+			}
+			else = { log = "RBG_SSM_4K_REF probe12 05 .105 lost session" }
+		}
+	}
+}
+
+# Reuse the small read-only detail panel and its native Back option.
+country_event = {
+	id = rbg_ssm_4k_ref.111
+	is_triggered_only = yes
+	diplomatic = yes
+	force_open = yes
+	auto_opens = yes
+	custom_gui = "rbg_ssm_4k_ref_probe12_price"
+	custom_gui_option = "rbg_ssm_4k_ref_probe12_design_option"
+	title = rbg_ssm_4k_ref_probe12_ord_detail
+	trigger = { rbg_ssm_4k_ref_probe12_order_open = yes }
+	immediate = {
+		if = {
+			limit = { rbg_ssm_4k_ref_probe12_name_ready = { SLOT = order } }
+			log = "RBG_SSM_4K_REF probe12 05 .105 K=[This.rbg_ssm_4k_ref_probe12_ord_selected] name=<[event_target:rbg_ssm_4k_ref_probe12_nm_fleet_order.GetName]>"
+		}
+		else = { log = "RBG_SSM_4K_REF probe12 05 .105 name unavailable K=[This.rbg_ssm_4k_ref_probe12_ord_selected]" }
+	}
+	desc = {
+		trigger = {
+			rbg_ssm_4k_ref_probe12_name_ready = { SLOT = order }
+			check_variable = { which = rbg_ssm_4k_ref_probe12_ord_pos value > 0 }
+		}
+		text = rbg_ssm_4k_ref_probe12_ord_visible
+	}
+	desc = {
+		trigger = {
+			rbg_ssm_4k_ref_probe12_name_ready = { SLOT = order }
+			check_variable = { which = rbg_ssm_4k_ref_probe12_ord_pos value = 0 }
+		}
+		text = rbg_ssm_4k_ref_probe12_ord_hidden
+	}
+	desc = {
+		trigger = { NOT = { exists = event_target:rbg_ssm_4k_ref_probe12_nm_row_order@root } }
+		text = rbg_ssm_4k_ref_probe12_ord_changed
+	}
+	desc = {
+		trigger = {
+			exists = event_target:rbg_ssm_4k_ref_probe12_nm_row_order@root
+			NOT = { rbg_ssm_4k_ref_probe12_name_ready = { SLOT = order } }
+		}
+		text = rbg_ssm_4k_ref_probe12_ord_unreadable
+	}
+	option = { name = BACK default_hide_option = yes }
+	after = {
+		hidden_effect = {
+			if = {
+				limit = { rbg_ssm_4k_ref_probe12_order_open = yes }
+				rbg_ssm_4k_ref_probe12_clear_name_row = { SLOT = order }
+				clear_variable = rbg_ssm_4k_ref_probe12_nm_ok_order
+				log = "RBG_SSM_4K_REF probe12 05 .105 back K=[This.rbg_ssm_4k_ref_probe12_ord_selected]"
+				country_event = { id = rbg_ssm_4k_ref.110 }
+			}
+		}
+	}
+}

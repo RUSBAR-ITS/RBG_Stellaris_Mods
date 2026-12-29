@@ -5,9 +5,11 @@
 - [Inputs](#inputs)
 - [Build and checks](#build-and-checks)
 - [ESS 4K variant](#ess-4k-variant)
+- [Stations 0.4.0](#stations-040)
 - [Stations 0.3.6](#stations-036)
 - [Station test 0.3.2](#station-test-032)
 - [Manual design save test](#manual-design-save-test)
+- [REF alloy table](#ref-alloy-table)
 
 [Русский](README_RU.md) · [Editor specification](../../docs/RBG_SSM/TZ_EDITOR_EN.md)
 
@@ -31,7 +33,9 @@ The first command writes generated files to `TMP/RBG_SSM/trial/`. The second upd
 
 ## ESS 4K variant
 
-Stage [release 0.3.0](../../docs/RBG_SSM_4K/README_EN.md#version-030) in `TMP` using `--4k --trial`. The 4K command stops before writing when `--trial` is missing to protect the release. Reserve strings come from `templates/trial_l_english.yml` and `templates/trial_l_russian.yml`.
+Use `--4k --trial --stations` for the [current 0.4.0 release](#stations-040). Stage [archived release 0.3.0](../../docs/RBG_SSM_4K/README_EN.md#version-030) in `TMP` using `--4k --trial`. The 4K command stops before writing when `--trial` is missing to protect the release. Reserve strings come from `templates/trial_l_english.yml` and `templates/trial_l_russian.yml`.
+
+**Archived build limitation.** After promoting 0.4.0, the command without `--stations` reads the 0.4.0 `descriptor.mod` and `common/scripted_triggers/rbg_ssm_4k_orders.txt` from the main release. These two files differ from the archived 0.3.0 distribution. The commands below without `--stations` are historical references. Use the [station build commands](#stations-040) for 0.4.0.
 
 The four DDS files in `templates/reserve/` are the permanent icon inputs for `reserve.py`. A regular build uses them directly. After replacing the [source PNG](../../docs/RBG_SSM_4K/artwork/rbg_ssm_4k_reserve.png), run `./Instruments/RBG_SSM/export_reserve.ps1` from the repository root in PowerShell. The script uses the Windows `System.Drawing` library and writes only the texture inputs. `check.py` verifies sizes, alpha, grayscale correspondence, sprite names and all 16 modifier paths.
 
@@ -93,9 +97,9 @@ Run the commands sequentially. Generation and checks share the JSON work directo
 
 The model runs distributed scripts with supplied station and country conditions. It checks skipping the refinery outside a nebula, Academy order, the empire limit, mixed discounts and speed, the origin's crystal exemption, Zro, repricing, stale orders and completion. Rendering, payment and daily queue progress require the [in-game checks](../../docs/RBG_SSM_4K/README_EN.md#in-game-checks).
 
-## Stations 0.3.6
+## Stations 0.4.0
 
-For the [0.3.6 trial](../../docs/RBG_SSM_4K/README_EN.md#stations-036), use the repository root and the same parser environment. The first variant includes RB_ST and reserves, the second disables reserves and the third also omits the RB_ST technology. All three require ESS 4K.
+For [release 0.4.0](../../docs/RBG_SSM_4K/README_EN.md#stations-040), use the repository root and the same parser environment. The first variant includes RB_ST and reserves, the second disables reserves and the third also omits the RB_ST technology. All three require ESS 4K.
 
 ```powershell
 python -B Instruments/RBG_SSM/check_station_catalogs.py
@@ -107,7 +111,11 @@ python -B Instruments/RBG_SSM/build.py --4k --trial --stations --no-reserve --va
 python -B Instruments/RBG_SSM/check.py --4k --stations --no-reserve --vanilla
 ```
 
-The outputs under `TMP/RBG_SSM/4k/` are `stations_036/mod`, `stations_036_plain/mod` and `stations_036_plain_vanilla/mod`. The commands leave the connection, playsets and release 0.3.0 unchanged. `--stations` enables `families.py`. The profile and `equipment.py` define three catalogues with shared codes. `templates/stations_l_english.yml` and `templates/stations_l_russian.yml` supply labels. `check_stations.py` uses the `check.py` model, parses requested `scripted_loc` entries with the shared parser on demand and checks routing, prices, restrictions and delivery. Use the preceding 0.3.0 commands without `--stations` to check the release.
+The outputs under `TMP/RBG_SSM/4k/` are `stations_040/mod`, `stations_040_plain/mod` and `stations_040_plain_vanilla/mod`. The commands leave the connection, playsets and main folder `RBG_SSM_4K/mod/` unchanged. `--stations` enables `families.py`. The profile and `equipment.py` define three catalogues with shared codes. `templates/stations_l_english.yml` and `templates/stations_l_russian.yml` supply labels. `check_stations.py` uses the `check.py` model, parses requested `scripted_loc` entries with the shared parser on demand and checks routing, prices, restrictions and delivery. To verify the release, compare the file lists and contents of `stations_040/mod/` and `RBG_SSM_4K/mod/`.
+
+The 0.4.0 tests cover selected components only, explicit zeros, changes to targets, total prices and local restrictions, 11 resources across 30 orders and maximum call depth. Reserve tests cover all 30 balances, a draft opened before payment, refunds to the payer and both cancellation and completion orders for two purchases of slot 10.
+
+## Stations 0.3.6
 
 In 0.3.6 the station model rejects any attempt to clear a missing planet target. The tests cover saving and cancelling on all three station types.
 
@@ -144,3 +152,15 @@ python -B Instruments/RBG_SSM/manual_design.py --restore
 Without arguments the generator uses the 0.1.5 distribution, verifies the added scripts with `check_manual_design.py` and builds the 0.1.7 copy in `TMP/RBG_SSM/4k/manual_design_017/mod/`. Log indices are expanded at build time. Verification rejects leftover parameters and reproduces the transition from 13 to 14 designs. The model executes effect branches from the shared parser output. Engine scope delivery and localization resolution are outside the model.
 
 `--connect` also points the external `RBG_SSM_4K.mod` to the experiment. Once the test is complete, `--restore` reconnects `RBG_SSM_4K/mod/`. Both modes check the original descriptor contents and leave playsets intact.
+
+## REF alloy table
+
+Run from the repository root in the same Python environment with the shared parser dependencies. The [full comparison](check_platform_alloys.py) runs the [generator](platform_alloys.py) first.
+
+```powershell
+python -B Instruments/RBG_SSM/check_platform_alloys.py
+```
+
+The command uses the `platform` section of the [profile](profile.json), reads the game definitions and compares the results against the SSM 4K 0.4.0 scripts and the [slot calculation](check_price.py). To generate without verification, run `python -B Instruments/RBG_SSM/platform_alloys.py`.
+
+The `TMP/RBG_SSM_4K_REF/alloys/` directory contains input JSON in `inputs/`, the table in `table.json`, a summary in `generation.json` and trial scripts in `trial/common/`. The full comparison also writes `cases.json` and `comparison.json`. Consult these files after the command completes successfully. For price mismatches, see `mismatch.json`. The command performs no installation and never starts the game. [Specification](../../docs/RBG_SSM_4K_REF/TZ_PLATFORM_ALLOYS_EN.md) · [Results](../../docs/RBG_SSM_4K_REF/RESEARCH_PLATFORM_ALLOYS_EN.md)

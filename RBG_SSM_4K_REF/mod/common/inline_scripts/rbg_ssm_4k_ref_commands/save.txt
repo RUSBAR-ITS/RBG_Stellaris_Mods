@@ -1,0 +1,30 @@
+# Revalidate before the first persistent write. Never switch on failure.
+set_variable = { which = rbg_ssm_4k_ref_ui_action value = 1 }
+if = {
+	limit = { rbg_ssm_4k_ref_writable = yes }
+	rbg_ssm_4k_ref_begin_technologies = yes
+	rbg_ssm_4k_ref_draft_index = yes
+	rbg_ssm_4k_ref_diff = yes
+	set_variable = { which = rbg_ssm_4k_ref_ui_invalid value = rbg_ssm_4k_ref_pass_error }
+	if = {
+		limit = { rbg_ssm_4k_ref_saveable = yes }
+		rbg_ssm_4k_ref_designs = { FILL = no }
+		inline_script = rbg_ssm_4k_ref_commands/registry_plan
+		rbg_ssm_4k_ref_assign_registry = yes
+		rbg_ssm_4k_ref_finish_registry = yes
+		if = {
+			limit = { check_variable = { which = rbg_ssm_4k_ref_save_error value = 0 } }
+			inline_script = rbg_ssm_4k_ref_commands/registry_commit
+			rbg_ssm_4k_ref_store_slot = yes
+			set_variable = { which = rbg_ssm_4k_ref_ui_action value = 0 }
+			if = {
+				limit = { exists = event_target:rbg_ssm_4k_ref_focus }
+				event_target:rbg_ssm_4k_ref_focus = { rbg_ssm_4k_ref_refresh = yes }
+			}
+		}
+		clear_variables = rbg_ssm_4k_ref_save
+		clear_variables = rbg_ssm_4k_ref_work_
+	}
+	rbg_ssm_4k_ref_end_technologies = yes
+	rbg_ssm_4k_ref_clear_index = yes
+}

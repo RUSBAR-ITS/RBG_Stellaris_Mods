@@ -1,7 +1,12 @@
-# RBG_SSM_4K 0.3.6 — starbase template editor
+# RBG_SSM_4K 0.5.0 — starbase template editor
 
 ## Contents
 
+- [Starting 0.5.0](#starting-050)
+- [Editor and construction](#editor-and-construction)
+- [Checking 0.5.0](#checking-050)
+- [History through 0.4.0](#history-through-040)
+- [Stations 0.4.0](#stations-040)
 - [Stations 0.3.6](#stations-036)
 - [Station test 0.3.2](#station-test-032)
 - [Version 0.3.0](#version-030)
@@ -18,11 +23,58 @@
 - [Reading the labels](#reading-the-labels)
 - [Build results](#build-results)
 
-[Русский](README_RU.md) · [0.0.18 specification](TZ_WINDOW_EN.md) · [0.0.17 specification](TZ_CLOSED_PANEL_EN.md) · [0.0.16 specification](TZ_CAPACITY_EN.md) · [0.0.15 specification](TZ_GROUP_ROWS_EN.md) · [0.0.13 specification](../RBG_SSM/TZ_CATALOG_EN.md) · [Research](../RBG_SSM/RESEARCH_PLATFORM_DESIGN_EN.md#link-to-the-template) · [Changes](CHANGELOG_EN.md) · [Vanilla objects](VANILLA_CHANGES_EN.md) · [0.0.24 specification](TZ_AUTO_DESIGNS_EN.md) · [0.1.1 specification](TZ_ALL_SLOTS_EN.md) · [0.1.2 specification](TZ_DEFENSE_EDITOR_EN.md) · [0.1.4 specification](TZ_DEFENSE_LAYOUT_EN.md#corrections-in-014) · [0.1.5 specification](TZ_DEFENSE_QUOTE_EN.md)
+[Русский](README_RU.md) · [Port specification](TZ_PORT_EN.md) · [Changes](CHANGELOG_EN.md) · [Vanilla impact](VANILLA_CHANGES_EN.md)
 
-**Active [trial build 0.3.6](#stations-036). Release 0.3.0.** The standard starbase stage is complete. The release with RB_ST support and reserves is in `RBG_SSM_4K/mod/`. Earlier test scenarios remain below for reference.
+## Starting 0.5.0
 
-**Totals.** Each tab of the Template editor shows its own base and adjusted costs and times. Hover over a total for the whole draft. The construction list and queue use the entire saved order.
+[SSM 4K](../../RBG_SSM_4K/mod/descriptor.mod) for Stellaris `v4.6.*` includes the full redesign from `RBG_SSM_4K_REF` version `0.0.43`. The distribution uses the `rbg_ssm_4k` namespace and the `rbg_ssm_4k_` prefix.
+
+1. Enable `Expanded Starbase Slots 4K` and `RBG_SSM_4K`. Leave `RBG_SSM_4K_REF` disabled. Both builds define the station window.
+2. Fully restart Stellaris. For testing, load a save from before either SSM 4K build was first enabled in that campaign. If you have no such save, start a new campaign. Version `0.5.0` does not migrate templates, prices, designs or orders saved in `0.4.0` or REF.
+3. Click Templates in the station window. Each of the three station families has ten independent templates.
+
+## Editor and construction
+
+On starbases and orbital rings the buttons appear in the Modules header. On deep space citadels they appear in the Buildings header. Refresh recalculates ten templates at that station. Templates also opens the last slot selected for that family. Outposts allow planning.
+
+Click a module to increase its target or a building to toggle it. Row arrows move groups. Minus at one and the cross remove a group from the template. Preview shows the target, installed count, outstanding work and reasons for skipped or blocked items. The status tooltip lists skipped equipment even when an error takes priority. When changing slots, save, discard or stay. Cancel closes the editor without committing.
+
+The Defense tab lists defense platforms and ion cannons separately. The catalog and composition use the same white icons as the native design list. The catalog holds up to 30 designs in total. Repeated clicks increase the target in a single row. Replace lets you select an active design of the same type for every template using the obsolete revision. Saving commits the replacement. Each template keeps its own quantity.
+
+In Defense, select Edit price from the catalog or composition. In the design tooltip, find the Base lines under Components and Sections. The sections belong to the platform or cannon itself. For each resource add the base amounts for one unit and round the result up. Discounts apply automatically. The window starts on alloys. The 0 button clears one resource. Back, the close button and Esc return to the same template. Save records prices for all templates using the same revision. Cancel discards the edits. Ten zeros mean no price is set. You can still save the template.
+
+Totals include only outstanding units. Hover over the Defense totals to see the combined quote, occupied slots, station cap, free slots and additional slots needed. A platform takes one slot and an ion cannon takes eight. The editor warns when there is insufficient space or the game reports different usage. You can still save the template.
+
+Enable Show in construction menu and save the template. Open Defense → Defense Designs. Only checked slots for that station family appear. Hover over a template for outstanding quantities, price and time or a reason for unavailability. If the quote is stale, click Refresh at that station. Click an available template to queue it and pay its cost. An order requires one free defense slot. Cancel it in the station queue. Changes to the template and shared prices are locked during construction.
+
+Check module and building rows before purchase. Installation starts at the number of occupied slots plus one. A gap can cause installed equipment to be replaced. Changes to the station or a design after payment can interrupt delivery. Full refunds and rollback of partial installations are not guaranteed in that case.
+
+Templates use a white station silhouette with three arms. The game dims the icon for unavailable projects. Both ship class sheets use Proper 4K UI dimensions.
+
+Opening, refreshing and saving recalculate the ten templates for the station family, including hidden ones. Until saved, draft edits appear only in the editor.
+
+## Checking 0.5.0
+
+1. Open the editor on a regular starbase. Add shipyards and a Fleet Academy. On the Defense tab choose a design, enter its price and check the totals on both tabs.
+2. Save the template with visibility enabled in the construction menu. Compare the tooltip with the combined quote. Queue the order, cancel it and verify the refund and editing access.
+3. Repeat the order and wait for completion. Check contents, installation order and defense counts. Refresh two stations while one is building. Confirm that the paid quote remains unchanged.
+4. Save the game under a new name and reload that save. Keep the original for repeat tests. Check the templates, prices and `error.log`. Repeat on an orbital ring and a deep space citadel.
+
+## History through 0.4.0
+
+The following material describes previous releases. Build, activation and test instructions apply only to the versions indicated.
+
+[0.0.18 specification](TZ_WINDOW_EN.md) · [0.0.17 specification](TZ_CLOSED_PANEL_EN.md) · [0.0.16 specification](TZ_CAPACITY_EN.md) · [0.0.15 specification](TZ_GROUP_ROWS_EN.md) · [0.0.13 specification](../RBG_SSM/TZ_CATALOG_EN.md) · [Research](../RBG_SSM/RESEARCH_PLATFORM_DESIGN_EN.md#link-to-the-template) · [Changes](CHANGELOG_EN.md) · [Vanilla objects](VANILLA_CHANGES_EN.md) · [0.0.24 specification](TZ_AUTO_DESIGNS_EN.md) · [0.1.1 specification](TZ_ALL_SLOTS_EN.md) · [0.1.2 specification](TZ_DEFENSE_EDITOR_EN.md) · [0.1.4 specification](TZ_DEFENSE_LAYOUT_EN.md#corrections-in-014) · [0.1.5 specification](TZ_DEFENSE_QUOTE_EN.md)
+
+## Stations 0.4.0
+
+The main single-player release with ESS 4K, RB_ST support and reserves is in `RBG_SSM_4K/mod/`. [Specification](TZ_OPTIMIZATION_EN.md) · [Build and checks](../../Instruments/RBG_SSM/README_EN.md#stations-040).
+
+**Before ordering**, open the editor on each station and click Recalculate. This includes neighbouring orbital rings or deep space citadels in the same system. The tooltip groups equipment in catalogue order. Installation follows template order. Completed or skipped targets stay visible with zero left to build.
+
+Starbases, rings and deep space citadels each have ten independent templates numbered 01–10. While any order for that type and number is queued, you can view the template and order it on another station. Editing resumes after the last order finishes or is cancelled. The lock in the native price represents one reserved unit. Both builds without reserves leave editing unlocked.
+
+To test, order 10 at two deep space citadels in one system. Cancel the first, save and reload. Verify that 10 remains locked, 09 and slot 10 on rings and starbases remain editable, and the second completion sends a notification and unlocks the template. Repeat with the first order finishing and the second cancelled. Check contents, prices, times and installation order on all three types.
 
 ## Stations 0.3.6
 
@@ -109,7 +161,7 @@ Restart Stellaris 4.6.2 (9281). Use a **single-player save copy** at 100% UI sca
 4. Expanded Starbase Slots 4K
 5. RBG_SSM_4K - Space Station Manager 4K
 
-The [0.3.0 release](../../RBG_SSM_4K/mod/descriptor.mod) depends directly on Expanded Starbase Slots 4K version 1.0.0. The release lives in `RBG_SSM_4K/mod/`.
+The [0.4.0 release](../../RBG_SSM_4K/mod/descriptor.mod) depends directly on Expanded Starbase Slots 4K version 1.0.0. The release lives in `RBG_SSM_4K/mod/`.
 
 **Ship class icons.** The build includes two sprite sheets based on Proper 4K UI (3846408463). Each retains the original 70 frames and adds the Station icon at frame 71 for SSM templates.
 

@@ -1,0 +1,27 @@
+rbg_ssm_4k_ref_probe_player = {
+	is_ai = no
+	is_multiplayer = no
+}
+
+# The original design may disappear while the test is running.
+rbg_ssm_4k_ref_probe_owner_matches = {
+	exists = event_target:rbg_ssm_4k_ref_probe_owner
+	is_same_value = event_target:rbg_ssm_4k_ref_probe_owner
+}
+
+rbg_ssm_4k_ref_probe_pending = {
+	OR = {
+		has_country_flag = rbg_ssm_4k_ref_probe_active
+		exists = event_target:rbg_ssm_4k_ref_probe_owner
+	}
+}
+
+rbg_ssm_4k_ref_probe_running = {
+	has_country_flag = rbg_ssm_4k_ref_probe_active
+	rbg_ssm_4k_ref_probe_owner_matches = yes
+}
+
+rbg_ssm_4k_ref_probe_platform = {
+	has_ship_owner_type = country
+	is_ship_size = military_station_small
+}

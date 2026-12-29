@@ -6,6 +6,7 @@ import orders
 import families
 import equipment
 import records
+import reserve as ledger
 import panel
 import defense
 import platform_price
@@ -41,11 +42,13 @@ class Editor:
         self.stations = four_k and stations
         self.ids = families.IDS if self.stations else orders.SLOT_IDS
         self.reserve = four_k and reserve
+        self.reserved = (self.ids if self.stations else ledger.SLOTS) if self.reserve else ()
         self.soviet = four_k and soviet
         self.four_k = four_k
         self.height = 1080 if four_k else 602
         self.gui = []
         self.buttons = {}
+        self.row_effects = {}
         self.texts = []
         self.loc = {}
 
@@ -61,7 +64,7 @@ class Editor:
 
     def button(self, ident, x, y, w, h, text="", action="", show=EDIT, allow="", *,
                gfx=DARK, tip="", hotkey="", left=False, font="cg_16b", scale=None,
-               transparent=False, multiline=False, guard=""):
+               transparent=False, multiline=False, guard="", row=None, delta=None):
         key = P + ident
         if key in self.buttons:
             raise ValueError("Duplicate button " + key)
@@ -75,7 +78,7 @@ class Editor:
         if allow:
             permit += " from = { " + allow + " }"
         if guard:
-            permit += " from = { " + guard + " }"
+            permit += " from = { " + guard.replace("$ROW$", str(row)) + " }"
         writing = self.reserve and action and not launcher and ident not in (
             "launch", "previous", "next", "new", "discard", "stay",
             "4k_df_equipment", "4k_df_defense", "4k_df_recalculate")
@@ -107,6 +110,17 @@ class Editor:
                         body = "if = { limit = { from = { rbg_ssm_4k_unlocked = yes } } "+body+" }"
                     limit = gate + (" from = { " + guard + " }" if guard else "")
                     body = "if = { limit = { " + limit + " } " + body + " }"
+            if row is not None:
+                if self.stations:
+                    group = "defense" if ident.startswith("4k_df_") else "gear"
+                    op = "move" if delta is not None else ident.rsplit("_", 1)[1]
+                    name = f"row_{group}_{op}"
+                    if self.row_effects.setdefault(name, body) != body:
+                        raise ValueError("Inconsistent row action: " + name)
+                    args = f"ROW = {row}" + (f" DELTA = {delta}" if delta is not None else "")
+                    body = orders.PREFIX + name + " = { " + args + " }"
+                else:
+                    body = body.replace("$ROW$", str(row)).replace("$DELTA$", str(delta))
             effects += "hidden_effect = { " + body + " } "
         self.buttons[key] = (f"from = {{ {show} }} {gate}", permit, effects)
         if self.four_k:
@@ -136,6 +150,9 @@ class Editor:
 
     def render_buttons(self, write):
         shared = {}
+        if self.stations:
+            write("common/scripted_effects/rbg_ssm_4k_buttons.txt", orders.HEADER + "\n\n".join(
+                orders.define(name, [body]) for name, body in self.row_effects.items()) + "\n")
         if self.four_k:
             counts = Counter(body for show, allow, _ in self.buttons.values() for body in (show, allow))
             triggers = []
@@ -387,6 +404,7 @@ class Editor:
             else:
                 self.items = catalog_4k()
                 self.max_rows = len(self.items)
+            self.catalog_limit, self.row_limit = panel.row_limits(self, self.items)
             icons = {d.name: d.variants[0][1] for d in self.items}
         else:
             icons = catalog()
@@ -446,8 +464,7 @@ class Editor:
             defense.generate(write, self.items, self.levels if self.stations else None)
             platform_price.generate(write, self.soviet, self.reserve)
             if self.reserve:
-                import reserve
-                reserve.generate(out, write, self.stations)
+                ledger.generate(out, write, self.stations)
             for n in self.ids:
                 number = f"{n:02}"
                 hull = "$rbg_ssm_template_"+number+"$"
@@ -482,7 +499,7 @@ class Editor:
                 if self.stations:
                     contents = families.authored(rel, contents)
                 if self.reserve:
-                    contents = reserve.protect(rel, contents)
+                    contents = ledger.protect(rel, contents)
                 if rel.endswith(".yml"):
                     contents = re.sub(r"(?m)^ rbg_ssm_4k_(finish_pending|df_preview):.*\n", "", contents)
                     language = rel.split("/")[1]
@@ -490,6 +507,8 @@ class Editor:
                     contents = contents.rstrip()+"\n"+"\n".join(rules.splitlines()[1:])+"\n"
                     if self.reserve:
                         more = (HERE / "templates" / f"trial_l_{language}.yml").read_text(encoding="utf-8-sig")
+                        if self.stations:
+                            more = ledger.expand_labels(more)
                         contents = contents.rstrip()+"\n"+"\n".join(more.splitlines()[1:])+"\n"
                 target.write_text(contents, encoding="utf-8", newline="\n")
         self.render_buttons(write)
@@ -506,7 +525,7 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser()
     cli.add_argument("--trial", action="store_true")
     cli.add_argument("--4k", dest="four_k", action="store_true")
-    cli.add_argument("--stations", action="store_true", help="Stage the 0.3.6 station editor")
+    cli.add_argument("--stations", action="store_true", help="Stage the multi-station editor")
     cli.add_argument("--no-reserve", action="store_true")
     cli.add_argument("--vanilla", action="store_true", help="Omit the optional RB_ST technology")
     args = cli.parse_args()

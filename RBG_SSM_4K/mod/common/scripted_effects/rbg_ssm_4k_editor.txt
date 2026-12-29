@@ -1,0 +1,230 @@
+# Station scope. The single-player window keeps the original owner and station.
+rbg_ssm_4k_bind = {
+	optimize_memory
+	if = { limit = { exists = event_target:rbg_ssm_4k_planet } clear_global_event_target = rbg_ssm_4k_planet }
+	save_global_event_target_as = rbg_ssm_4k_focus
+	owner = {
+		save_global_event_target_as = rbg_ssm_4k_player
+		set_country_flag = rbg_ssm_4k_open
+		set_variable = { which = rbg_ssm_4k_ui_tab value = 0 }
+		set_variable = { which = rbg_ssm_4k_ui_slot value = 1 }
+	}
+	if = {
+		limit = { is_orbital_ring = yes }
+		planet = { save_global_event_target_as = rbg_ssm_4k_planet }
+		owner = { rbg_ssm_4k_select_family = { F = 1 } }
+	}
+	else_if = {
+		limit = { is_space_citadel = yes }
+		owner = { rbg_ssm_4k_select_family = { F = 2 } }
+	}
+	else = { owner = { rbg_ssm_4k_select_family = { F = 0 } } }
+}
+
+# Country scope.
+rbg_ssm_4k_select_family = {
+	optimize_memory
+	set_variable = { which = rbg_ssm_4k_ui_family value = $F$ }
+	if = {
+		limit = {
+			is_variable_set = rbg_ssm_4k_last$F$
+			check_variable = { which = rbg_ssm_4k_last$F$ value >= 1 }
+			check_variable = { which = rbg_ssm_4k_last$F$ value <= 10 }
+			check_variable_arithmetic = { which = rbg_ssm_4k_last$F$ modulo = 1 value = 0 }
+		}
+		set_variable = { which = rbg_ssm_4k_ui_slot value = rbg_ssm_4k_last$F$ }
+	}
+}
+
+rbg_ssm_4k_release = {
+	optimize_memory
+	rbg_ssm_4k_release_catalog = yes
+	rbg_ssm_4k_forget_captions = yes
+	rbg_ssm_4k_release_designs = yes
+	clear_variables = rbg_ssm_4k_d_
+	clear_variables = rbg_ssm_4k_v_
+	clear_variables = rbg_ssm_4k_ui_
+	clear_variables = rbg_ssm_4k_use
+	clear_variables = rbg_ssm_4k_pass_
+	clear_variables = rbg_ssm_4k_work_
+	clear_variables = rbg_ssm_4k_save
+	remove_country_flag = rbg_ssm_4k_open
+	if = { limit = { exists = event_target:rbg_ssm_4k_planet } clear_global_event_target = rbg_ssm_4k_planet }
+	if = { limit = { exists = event_target:rbg_ssm_4k_focus } clear_global_event_target = rbg_ssm_4k_focus }
+	if = { limit = { exists = event_target:rbg_ssm_4k_player } clear_global_event_target = rbg_ssm_4k_player }
+}
+
+rbg_ssm_4k_load_fields = {
+	optimize_memory
+	rbg_ssm_4k_load_arms = { N = $N$ }
+	set_variable = { which = rbg_ssm_4k_last$F$ value = rbg_ssm_4k_ui_slot }
+	set_variable = { which = rbg_ssm_4k_ui_id value = $N$ }
+	set_variable = { which = rbg_ssm_4k_d_rev value = 0 }
+	set_variable = { which = rbg_ssm_4k_d_show value = 0 }
+	if = {
+		limit = { is_variable_set = rbg_ssm_4k_s$N$_rev }
+		set_variable = { which = rbg_ssm_4k_d_rev value = rbg_ssm_4k_s$N$_rev }
+	}
+	if = {
+		limit = { is_variable_set = rbg_ssm_4k_s$N$_show }
+		set_variable = { which = rbg_ssm_4k_d_show value = rbg_ssm_4k_s$N$_show }
+	}
+	if = {
+		limit = {
+			OR = {
+				check_variable = { which = rbg_ssm_4k_pass_error value > 0 }
+				AND = {
+					OR = {
+						is_variable_set = rbg_ssm_4k_s$N$_n
+						is_variable_set = rbg_ssm_4k_s$N$_rev
+						is_variable_set = rbg_ssm_4k_s$N$_show
+					}
+					NOT = { rbg_ssm_4k_record_header = { N = $N$ } }
+				}
+			}
+		}
+		set_variable = { which = rbg_ssm_4k_ui_damaged value = 1 }
+	}
+	set_variable = { which = rbg_ssm_4k_ui_original_show value = rbg_ssm_4k_d_show }
+	set_variable = { which = rbg_ssm_4k_ui_original_n value = rbg_ssm_4k_d_n }
+}
+
+rbg_ssm_4k_store_fields = {
+	optimize_memory
+	clear_variables = rbg_ssm_4k_s$N$_pos
+	clear_variables = rbg_ssm_4k_s$N$_qty
+	set_variable = { which = rbg_ssm_4k_s$N$_n value = rbg_ssm_4k_d_n }
+	set_variable = { which = rbg_ssm_4k_s$N$_arms value = rbg_ssm_4k_d_arms }
+	set_variable = { which = rbg_ssm_4k_s$N$_show value = rbg_ssm_4k_d_show }
+	set_variable = { which = rbg_ssm_4k_s$N$_rev value = rbg_ssm_4k_d_rev }
+	if = {
+		limit = { check_variable = { which = rbg_ssm_4k_ui_changed value = 1 } }
+		change_variable = { which = rbg_ssm_4k_s$N$_rev value = 1 }
+	}
+}
+
+rbg_ssm_4k_store_pair = {
+	optimize_memory
+	if = {
+		limit = { is_variable_set = rbg_ssm_4k_pass_pos$CODE$ is_variable_set = rbg_ssm_4k_pass_qty$CODE$ }
+		set_variable = { which = rbg_ssm_4k_$REC$_pos$CODE$ value = rbg_ssm_4k_pass_pos$CODE$ }
+		set_variable = { which = rbg_ssm_4k_$REC$_qty$CODE$ value = rbg_ssm_4k_pass_qty$CODE$ }
+	}
+}
+
+rbg_ssm_4k_original = {
+	optimize_memory
+	if = {
+		limit = { rbg_ssm_4k_row = { I = $I$ } }
+		set_variable = { which = rbg_ssm_4k_ui_original_gear$I$ value = rbg_ssm_4k_d_gear$I$ }
+		set_variable = { which = rbg_ssm_4k_ui_original_qty$I$ value = rbg_ssm_4k_d_qty$I$ }
+	}
+}
+
+rbg_ssm_4k_compare = {
+	optimize_memory
+	if = {
+		limit = {
+			rbg_ssm_4k_row = { I = $I$ }
+			NOT = {
+				AND = {
+					is_variable_set = rbg_ssm_4k_ui_original_gear$I$
+					is_variable_set = rbg_ssm_4k_ui_original_qty$I$
+					check_variable = { which = rbg_ssm_4k_d_gear$I$ value = rbg_ssm_4k_ui_original_gear$I$ }
+					check_variable = { which = rbg_ssm_4k_d_qty$I$ value = rbg_ssm_4k_ui_original_qty$I$ }
+				}
+			}
+		}
+		set_variable = { which = rbg_ssm_4k_ui_changed value = 1 }
+	}
+}
+
+rbg_ssm_4k_move = {
+	optimize_memory
+	if = {
+		limit = { rbg_ssm_4k_row = { I = $I$ } rbg_ssm_4k_row = { I = $J$ } }
+		set_variable = { which = rbg_ssm_4k_work_code value = rbg_ssm_4k_d_gear$I$ }
+		set_variable = { which = rbg_ssm_4k_work_qty value = rbg_ssm_4k_d_qty$I$ }
+		set_variable = { which = rbg_ssm_4k_d_gear$I$ value = rbg_ssm_4k_d_gear$J$ }
+		set_variable = { which = rbg_ssm_4k_d_qty$I$ value = rbg_ssm_4k_d_qty$J$ }
+		set_variable = { which = rbg_ssm_4k_d_gear$J$ value = rbg_ssm_4k_work_code }
+		set_variable = { which = rbg_ssm_4k_d_qty$J$ value = rbg_ssm_4k_work_qty }
+		clear_variables = rbg_ssm_4k_work_
+	}
+}
+
+rbg_ssm_4k_shift = {
+	optimize_memory
+	if = {
+		limit = {
+			check_variable = { which = rbg_ssm_4k_work_remove value <= $I$ }
+			rbg_ssm_4k_row = { I = $J$ }
+		}
+		set_variable = { which = rbg_ssm_4k_d_gear$I$ value = rbg_ssm_4k_d_gear$J$ }
+		set_variable = { which = rbg_ssm_4k_d_qty$I$ value = rbg_ssm_4k_d_qty$J$ }
+	}
+}
+
+rbg_ssm_4k_drop_tail = {
+	optimize_memory
+	clear_variable = rbg_ssm_4k_d_gear$N$
+	clear_variable = rbg_ssm_4k_d_qty$N$
+}
+
+rbg_ssm_4k_less = {
+	optimize_memory
+	if = {
+		limit = { check_variable = { which = rbg_ssm_4k_d_qty$I$ value = 1 } }
+		set_variable = { which = rbg_ssm_4k_work_remove value = $I$ }
+	}
+	else = { change_variable = { which = rbg_ssm_4k_d_qty$I$ value = -1 } }
+}
+
+rbg_ssm_4k_grow = {
+	optimize_memory
+	change_variable = { which = rbg_ssm_4k_d_qty$N$ value = 1 }
+}
+
+rbg_ssm_4k_insert = {
+	optimize_memory
+	set_variable = { which = rbg_ssm_4k_d_gear$N$ value = rbg_ssm_4k_ui_selected }
+	set_variable = { which = rbg_ssm_4k_d_qty$N$ value = 1 }
+}
+
+rbg_ssm_4k_choose = {
+	optimize_memory
+	inline_script = { script = rbg_ssm_4k/order/modules READ = rbg_ssm_4k_choose_card REC = pass Z = v }
+	inline_script = { script = rbg_ssm_4k/order/buildings READ = rbg_ssm_4k_choose_card REC = pass Z = v }
+}
+
+rbg_ssm_4k_choose_card = {
+	optimize_memory
+	if = {
+		limit = { check_variable = { which = rbg_ssm_4k_ui_selected value = $CODE$ } }
+		if = {
+			limit = { is_variable_set = rbg_ssm_4k_pass_pos$CODE$ rbg_ssm_4k_unique_$KIND$ = yes }
+			set_variable = { which = rbg_ssm_4k_work_remove value = rbg_ssm_4k_pass_pos$CODE$ }
+		}
+		else_if = {
+			limit = {
+				check_variable = { which = rbg_ssm_4k_pass_total value < 300 }
+				event_target:rbg_ssm_4k_focus = { $OPEN$ = yes $GEAR$ = { REC = pass } }
+			}
+			if = {
+				limit = { is_variable_set = rbg_ssm_4k_pass_pos$CODE$ }
+				rbg_ssm_4k_index_address = { OP = grow AT = rbg_ssm_4k_pass_pos$CODE$ }
+			}
+			else = {
+				change_variable = { which = rbg_ssm_4k_d_n value = 1 }
+				rbg_ssm_4k_index_address = { OP = insert AT = rbg_ssm_4k_d_n }
+				if = {
+					limit = { rbg_ssm_4k_length_ok = no }
+					rbg_ssm_4k_index_address = { OP = drop_tail AT = rbg_ssm_4k_d_n }
+					change_variable = { which = rbg_ssm_4k_d_n value = -1 }
+					set_variable = { which = rbg_ssm_4k_ui_action value = 3 }
+				}
+			}
+		}
+		else = { set_variable = { which = rbg_ssm_4k_ui_action value = 4 } }
+	}
+}

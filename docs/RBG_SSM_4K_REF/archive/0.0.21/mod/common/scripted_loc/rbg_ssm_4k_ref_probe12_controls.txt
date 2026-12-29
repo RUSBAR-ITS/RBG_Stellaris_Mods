@@ -1,0 +1,36 @@
+defined_text = {
+	name = rbg_ssm_4k_ref_probe12_station
+	random = no
+	text = { trigger = { check_variable = { which = rbg_ssm_4k_ref_probe12_ui_family value = 0 } } localization_key = shipclass_starbase }
+	text = { trigger = { check_variable = { which = rbg_ssm_4k_ref_probe12_ui_family value = 1 } } localization_key = orbital_ring }
+	text = { trigger = { check_variable = { which = rbg_ssm_4k_ref_probe12_ui_family value = 2 } } localization_key = dsc_name }
+}
+
+defined_text = {
+	name = rbg_ssm_4k_ref_probe12_filter_mode
+	random = no
+	text = { trigger = { check_variable = { which = rbg_ssm_4k_ref_probe12_ui_cut value = 0 } } localization_key = rbg_ssm_4k_ref_probe12_all_items }
+	text = { localization_key = rbg_ssm_4k_ref_probe12_cut_ends }
+}
+
+defined_text = {
+	name = rbg_ssm_4k_ref_probe12_gap_mode
+	random = no
+	text = { trigger = { check_variable = { which = rbg_ssm_4k_ref_probe12_ui_gap value = 1 } } localization_key = rbg_ssm_4k_ref_probe12_no_first }
+	text = { trigger = { check_variable = { which = rbg_ssm_4k_ref_probe12_ui_gap value = 2 } } localization_key = rbg_ssm_4k_ref_probe12_no_second }
+	text = { localization_key = rbg_ssm_4k_ref_probe12_complete }
+}
+
+defined_text = {
+	name = rbg_ssm_4k_ref_probe12_variant_mode
+	random = no
+	text = { trigger = { check_variable = { which = rbg_ssm_4k_ref_probe12_ui_variant70 value = 0 } } localization_key = rbg_ssm_4k_ref_probe12_specific }
+	text = { localization_key = rbg_ssm_4k_ref_probe12_generic }
+}
+
+defined_text = {
+	name = rbg_ssm_4k_ref_probe12_choice
+	random = no
+	text = { trigger = { check_variable = { which = rbg_ssm_4k_ref_probe12_ui_selected value > 0 } } localization_key = rbg_ssm_4k_ref_probe12_chosen_line }
+	text = { localization_key = rbg_ssm_4k_ref_probe12_choose }
+}

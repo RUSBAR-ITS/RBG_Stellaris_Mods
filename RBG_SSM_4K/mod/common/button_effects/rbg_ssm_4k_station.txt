@@ -1,0 +1,55 @@
+rbg_ssm_4k_launch_m = {
+	potential = { from = { NOT = { has_country_flag = rbg_ssm_4k_open } } rbg_ssm_4k_selected = { DEEP = no } }
+	allow = { from = { NOT = { has_country_flag = rbg_ssm_4k_open } } rbg_ssm_4k_selected = { DEEP = no } }
+	effect = {
+		custom_tooltip = rbg_ssm_4k_launch_tip
+		hidden_effect = {
+			if = {
+				limit = { from = { NOT = { has_country_flag = rbg_ssm_4k_open } } rbg_ssm_4k_selected = { DEEP = no } }
+				inline_script = rbg_ssm_4k_commands/open
+			}
+		}
+	}
+}
+
+rbg_ssm_4k_refresh_m = {
+	potential = { from = { NOT = { has_country_flag = rbg_ssm_4k_open } } rbg_ssm_4k_selected = { DEEP = no } }
+	allow = { from = { NOT = { has_country_flag = rbg_ssm_4k_open } } rbg_ssm_4k_selected = { DEEP = no } }
+	effect = {
+		custom_tooltip = rbg_ssm_4k_refresh_tip
+		hidden_effect = {
+			if = {
+				limit = { from = { NOT = { has_country_flag = rbg_ssm_4k_open } } rbg_ssm_4k_selected = { DEEP = no } }
+				inline_script = rbg_ssm_4k_commands/refresh
+			}
+		}
+	}
+}
+
+rbg_ssm_4k_launch_b = {
+	potential = { from = { NOT = { has_country_flag = rbg_ssm_4k_open } } rbg_ssm_4k_selected = { DEEP = yes } }
+	allow = { from = { NOT = { has_country_flag = rbg_ssm_4k_open } } rbg_ssm_4k_selected = { DEEP = yes } }
+	effect = {
+		custom_tooltip = rbg_ssm_4k_launch_tip
+		hidden_effect = {
+			if = {
+				limit = { from = { NOT = { has_country_flag = rbg_ssm_4k_open } } rbg_ssm_4k_selected = { DEEP = yes } }
+				inline_script = rbg_ssm_4k_commands/open
+			}
+		}
+	}
+}
+
+rbg_ssm_4k_refresh_b = {
+	potential = { from = { NOT = { has_country_flag = rbg_ssm_4k_open } } rbg_ssm_4k_selected = { DEEP = yes } }
+	allow = { from = { NOT = { has_country_flag = rbg_ssm_4k_open } } rbg_ssm_4k_selected = { DEEP = yes } }
+	effect = {
+		custom_tooltip = rbg_ssm_4k_refresh_tip
+		hidden_effect = {
+			if = {
+				limit = { from = { NOT = { has_country_flag = rbg_ssm_4k_open } } rbg_ssm_4k_selected = { DEEP = yes } }
+				inline_script = rbg_ssm_4k_commands/refresh
+			}
+		}
+	}
+}

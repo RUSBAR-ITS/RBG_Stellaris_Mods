@@ -1,0 +1,84 @@
+# Country scope. The editor remains open underneath the price event.
+rbg_ssm_4k_read_panel = {
+	optimize_memory
+	if = {
+		limit = {
+			is_variable_set = rbg_ssm_4k_ui_project$H$_live
+			exists = event_target:rbg_ssm_4k_shown$H$
+		}
+		set_variable = { which = rbg_ssm_4k_ui_price value = $H$ }
+		set_variable = { which = rbg_ssm_4k_ui_resource value = 1 }
+		if = {
+			limit = { is_variable_set = rbg_ssm_4k_use$H$_busy check_variable = { which = rbg_ssm_4k_use$H$_busy value > 0 } }
+			set_variable = { which = rbg_ssm_4k_ui_price_busy value = 1 }
+		}
+		rbg_ssm_4k_read_columns = { H = $H$ }
+	}
+}
+
+rbg_ssm_4k_open_price = {
+	optimize_memory
+	clear_variable = rbg_ssm_4k_ui_expected
+	if = {
+		limit = { rbg_ssm_4k_price_active = yes }
+		country_event = { id = rbg_ssm_4k.2 }
+	}
+	else = { set_variable = { which = rbg_ssm_4k_ui_defense_error value = 6 } }
+}
+
+rbg_ssm_4k_read_column = {
+	optimize_memory
+	set_variable = { which = rbg_ssm_4k_ui_price_base_$U$ value = 0 }
+	if = {
+		limit = { is_variable_set = rbg_ssm_4k_r$H$_price_$U$ }
+		set_variable = { which = rbg_ssm_4k_ui_price_base_$U$ value = rbg_ssm_4k_r$H$_price_$U$ }
+	}
+	set_variable = { which = rbg_ssm_4k_ui_price_value_$U$ value = rbg_ssm_4k_ui_price_base_$U$ }
+	if = {
+		limit = { is_variable_set = rbg_ssm_4k_d_price$H$_set is_variable_set = rbg_ssm_4k_d_price$H$_$U$ }
+		set_variable = { which = rbg_ssm_4k_ui_price_value_$U$ value = rbg_ssm_4k_d_price$H$_$U$ }
+	}
+}
+
+rbg_ssm_4k_step_column = {
+	optimize_memory
+	if = {
+		limit = { check_variable = { which = rbg_ssm_4k_ui_resource value = $I$ } }
+		if = {
+			limit = { check_variable = { which = rbg_ssm_4k_ui_price_step value = 0 } }
+			set_variable = { which = rbg_ssm_4k_ui_price_value_$U$ value = 0 }
+		}
+		else = {
+			change_variable = { which = rbg_ssm_4k_ui_price_value_$U$ value = rbg_ssm_4k_ui_price_step }
+			if = {
+				limit = { check_variable = { which = rbg_ssm_4k_ui_price_value_$U$ value < 0 } }
+				set_variable = { which = rbg_ssm_4k_ui_price_value_$U$ value = 0 }
+			}
+		}
+	}
+}
+
+# A complete vector overrides the register, including explicit zero amounts.
+rbg_ssm_4k_write_panel = {
+	optimize_memory
+	clear_variable = rbg_ssm_4k_d_price$H$_set
+	clear_variable = rbg_ssm_4k_ui_project$H$_priced
+	rbg_ssm_4k_write_columns = { H = $H$ }
+	if = {
+		limit = { NOT = { is_variable_set = rbg_ssm_4k_d_price$H$_set } }
+		clear_variables = rbg_ssm_4k_d_price$H$_
+	}
+}
+
+rbg_ssm_4k_write_column = {
+	optimize_memory
+	set_variable = { which = rbg_ssm_4k_d_price$H$_$U$ value = rbg_ssm_4k_ui_price_value_$U$ }
+	if = {
+		limit = { NOT = { check_variable = { which = rbg_ssm_4k_ui_price_value_$U$ value = rbg_ssm_4k_ui_price_base_$U$ } } }
+		set_variable = { which = rbg_ssm_4k_d_price$H$_set value = 1 }
+	}
+	if = {
+		limit = { check_variable = { which = rbg_ssm_4k_ui_price_value_$U$ value > 0 } }
+		set_variable = { which = rbg_ssm_4k_ui_project$H$_priced value = 1 }
+	}
+}

@@ -1,0 +1,30 @@
+# Native events keep the local caller. Effect buttons use the active country.
+rbg_ssm_4k_ref_probe12_order_active = {
+	exists = event_target:rbg_ssm_4k_ref_probe12_player
+	event_target:rbg_ssm_4k_ref_probe12_player = {
+		is_ai = no
+		is_multiplayer = no
+		is_variable_set = rbg_ssm_4k_ref_probe12_ord_total
+	}
+}
+
+rbg_ssm_4k_ref_probe12_order_open = {
+	rbg_ssm_4k_ref_probe12_order_active = yes
+	is_same_value = event_target:rbg_ssm_4k_ref_probe12_player
+	exists = event_target:rbg_ssm_4k_ref_probe12_nm_caller
+	is_same_value = event_target:rbg_ssm_4k_ref_probe12_nm_caller
+}
+
+rbg_ssm_4k_ref_probe12_order_cell = {
+	rbg_ssm_4k_ref_probe12_order_active = yes
+	event_target:rbg_ssm_4k_ref_probe12_player = {
+		check_variable = { which = rbg_ssm_4k_ref_probe12_ord_$CELL$ value > 0 }
+	}
+}
+
+rbg_ssm_4k_ref_probe12_order_more = {
+	OR = {
+		check_variable = { which = rbg_ssm_4k_ref_probe12_ord_p_n value > rbg_ssm_4k_ref_probe12_ord_index }
+		check_variable = { which = rbg_ssm_4k_ref_probe12_ord_i_n value > rbg_ssm_4k_ref_probe12_ord_index }
+	}
+}

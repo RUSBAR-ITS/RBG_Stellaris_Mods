@@ -1,6 +1,6 @@
 """Shared editor, separate country records and station-local order routing."""
 from records import SLOTS, assign, branch, check
-from sources import PROFILE
+from sources import PROFILE, STATIONS_VERSION
 from orders import PREFIX, block, define
 
 KINDS = ("starbase", "ring", "deep")
@@ -11,9 +11,6 @@ IDS = range(1, len(KINDS) * SLOTS + 1)
 
 def number(n):
     return (n-1) % SLOTS + 1
-
-
-RESERVED = tuple(n for n in IDS if number(n) <= 2)
 
 
 def bank(n):
@@ -78,7 +75,7 @@ def account(load):
 
 def authored(rel, contents):
     if rel == "descriptor.mod":
-        return contents.replace('version="0.3.0"', 'version="0.3.6"')
+        return contents.replace('version="0.3.0"', f'version="{STATIONS_VERSION}"')
     if rel == "common/scripted_triggers/rbg_ssm_4k_orders.txt":
         return contents[contents.index("# Starbase scope."):].replace(
             "rbg_ssm_4k_station = yes", "rbg_ssm_4k_target_$SLOT$ = yes")
@@ -112,7 +109,7 @@ def labels(editor):
         editor.dynamic(key, f"$rbg_ssm_template_{number(n):02}$"+suffix)
         for alias in (key+"_plural", f"4k_design_{n:02}", f"4k_section_{n:02}"):
             editor.dynamic(alias, "$rbg_ssm_"+key+"$")
-        if editor.reserve and n in RESERVED:
+        if editor.reserve:
             editor.dynamic(f"4k_reserve_{n}", "$rbg_ssm_4k_reserve_"+str(number(n))+"$"+suffix)
             editor.dynamic(f"4k_reserve_{n}_desc", "$rbg_ssm_4k_reserve_1_desc$")
 

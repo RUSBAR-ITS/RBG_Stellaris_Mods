@@ -1,11 +1,11 @@
-"""Exercise the emitted 0.3.6 scripts against the existing editor model."""
+"""Exercise the emitted station scripts against the existing editor model."""
 from copy import deepcopy
 from collections import Counter
 import re
 
 import families as f
 from equipment import station_catalogs
-from sources import fields, one, ESS_4K, window
+from sources import fields, one, ESS_4K, STATIONS_VERSION, window
 from orders import PREFIX as Q
 
 P = "rbg_ssm_"
@@ -51,9 +51,9 @@ class Lookups(dict):
 
 def inspect(c):
     descriptor = (c.MOD/"descriptor.mod").read_text("utf8")
-    assert 'version="0.3.6"' in descriptor and 'supported_version="v4.6.*"' in descriptor
+    assert f'version="{STATIONS_VERSION}"' in descriptor and 'supported_version="v4.6.*"' in descriptor
     files = [x for x in c.MOD.rglob("*") if x.is_file()]
-    assert len(files) == 40 + 71*c.RESERVE
+    assert len(files) == 41 + (5 + 11*30)*c.RESERVE
     assert all(x.suffix in (".mod",".gfx",".gui",".yml",".txt",".dds") for x in files)
     c.lookups = Lookups(c)
     catalogs = station_catalogs()
@@ -71,11 +71,13 @@ def inspect(c):
         assert c.designs[Q+f"design_{n:02}"] == hull[1]
         resources = one(hull[3][1],"resources")
         charge = {"alloys":"0"}
-        if c.RESERVE and n in f.RESERVED:
+        if c.RESERVE:
             charge[Q+"reserve_"+str(n)] = "1"
         assert fields(one(resources[3][1],"cost")) == charge
         assert fields(resources)["category"] == Q+f"order_{n:02}"
-        assert Q+f"purchase_{n:02}" in c.triggers
+        purchase, = one(hull[3][1],"possible_construction")[3][1]
+        assert purchase[1] == Q+"purchase" and purchase[1] in c.triggers
+        assert fields(purchase) == {"slot":str(n), "id":f"{n:02}"}
     locales = {}
     for language in ("english","russian"):
         loc = {}
@@ -97,6 +99,7 @@ def inspect(c):
         assert not {ref for value in loc.values() for ref in re.findall(r"\$(rbg_ssm_\w+)\$",value)} - loc.keys() - {Q+'system', Q+'completed_base'}
     c.loc = {**locales["english"], "BLANK_STRING":"", "BUILDING":"$BUILDING$"}
     assert locales["english"].keys() == locales["russian"].keys()
+    c.verify_reserve_art(locales.values())
     gui = one(c.parse(c.MOD/"interface/rbg_ssm_4k_editor.gui"), "guiTypes")
     c.visit(gui[3][1])
     c.visit(one(c.parse(c.MOD/ESS_4K["output"]),"guiTypes")[3][1])
@@ -123,14 +126,14 @@ def station(c, kind):
 
 
 def finish(c, m, n):
-    if c.RESERVE and n in f.RESERVED:
+    if c.RESERVE:
         m.stock[Q+"reserve_"+str(n)] -= 1
     c.complete(m,HULL+f"{n:02}")
     assert m.deleted == 1
     assert m.completions == [(m.station_name, Q+"completed_"+str(n))], (m.reports, m.messages[-4:])
     c.complete(m,HULL+f"{n:02}")
     assert m.deleted == len(m.completions) == 1
-    if c.RESERVE and n in f.RESERVED:
+    if c.RESERVE:
         assert m.stock[Q+"reserve_"+str(n)] == 1000000
 
 
@@ -221,12 +224,26 @@ def station_orders(c, catalogs):
             assert not m.planet_target
             assert m.read(f"s{n}")[1] == [code]
             assert c.shop(m,n) == (True,True), (n,m.modifiers)
+            assert c.order_summary(m,n).count("×") == 1
+            due = Q+f"q{n}_due"
+            for store in (m.v,m.ship_quote):
+                assert {k:v for k,v in store.items() if k.startswith(due)} == {due+str(code):1}
             if f.number(n) == 1:
                 assert len(m.registrations) == 10*(index+1)
-            if f.number(n) in (1,2,10):
-                copy = deepcopy(m)
-                finish(c,copy,n)
-                assert copy.writes == [(c.catalog_items[code].kind,1,item)]
+            copy = deepcopy(m)
+            if c.RESERVE:
+                from reserve import RESOURCE, LIMIT
+                assert all(copy.stock[RESOURCE+str(s)] == LIMIT for s in f.IDS)
+                copy.stock[RESOURCE+str(n)] -= 1
+                copy.run(c.effects[Q+"reserve_init"])
+                assert copy.stock[RESOURCE+str(n)] == LIMIT-1
+                for s in f.IDS:
+                    copy.v[Q+"family"],copy.v[P+"slot"] = f.bank(s), f.number(s)
+                    assert copy.test(c.triggers[Q+"unlocked"]) == (s != n)
+                copy.v[Q+"family"],copy.v[P+"slot"] = index, f.number(n)
+                copy.stock[RESOURCE+str(n)] += 1
+            finish(c,copy,n)
+            assert copy.writes == [(c.catalog_items[code].kind,1,item)]
         assert not any(c.shop(m,n)[0] for n in f.IDS if f.bank(n)!=index)
         assert len(m.registrations)==10*(index+1)
     for i, kind in enumerate(("starbase_citadel",RING+"1",DEEP+"1")):
@@ -554,12 +571,95 @@ def mixed(c):
     print("Separate discounts, combined 60 instead of 61 days, stale design, level and limit OK",flush=True)
 
 
+def stock_checks(c):
+    from economy import order_resources
+    resources = order_resources(c.catalog_items.values())
+    stock = c.triggers[Q+"purchase"][3:]
+    assert len(stock) == len(resources) == 11
+    for n in f.IDS:
+        m = c.Draft()
+        args = {"ID":f"{n:02}", "SLOT":str(n)}
+        for test,r in zip(stock,resources,strict=True):
+            key = c.expand(fields(test)["fail_text"],args)
+            assert key == Q+f"tip_{n:02}_shortage_{r}"
+            amount = Q+f"q{n}_{r}"
+            m.stock[r] = 0
+            assert m.test([test],args)
+            m.v[amount] = 0
+            assert m.test([test],args)
+            m.v[amount] = 18.75
+            m.stock[r] = 14
+            assert not m.test([test],args) and m.resolve(key) == f"£{r}£ §R4.75§!"
+            m.stock[r] = 18.75
+            assert m.test([test],args)
+    print("30 shared purchase calls: absent/zero amounts, shortage text and exact stock for 11 resources OK",flush=True)
+
+
+def sparse_orders(c):
+    # Installed or skipped groups must remain distinguishable from deleted groups.
+    m = station(c,"starbase_citadel")
+    m.occupied.update(building=1,crew_quarters=1)
+    m.hit("launch","4k_show","add_crew_quarters","add_shipyard","v2_plus","save")
+    q = Q+"q1_due"
+    for data in (m.v,m.ship_quote):
+        assert {k:v for k,v in data.items() if k.startswith(q)} == {q+"1":2, q+"5":0}
+    summary = c.order_summary(m)
+    assert summary.count("×") == 2 and summary.index("$sm_shipyard$") < summary.index("$sm_crew_quarters$")
+    assert c.shop(m,1)[1]
+    for key in ("1","5","2"):
+        broken = deepcopy(m)
+        if key == "2":
+            broken.v[q+key] = 0
+        else:
+            del broken.v[q+key]
+        assert not c.shop(broken,1)[1]
+        c.complete(broken,HULL+"01")
+        assert not broken.writes and broken.reports == [Q+"report_stale_plan"]
+    m.hit("launch","v1_down","save")
+    assert c.order_summary(m) == summary
+    m.hit("launch","v2_delete","save")
+    assert all(q+"5" not in data for data in (m.v,m.ship_quote))
+    assert c.shop(m,1)[1]
+    m.occupied.update(module=1,shipyard=1)
+    assert not c.shop(m,1)[1]
+    m.hit("launch","4k_df_recalculate","cancel")
+    assert c.shop(m,1)[1] and m.v[q+"1"] == m.ship_quote[q+"1"] == 1
+
+    # A unique building may become unavailable after payment, or only become available then.
+    m = station(c,"starbase_citadel")
+    m.tech.add("tech_xeno_linguistics")
+    other = c.Draft()
+    m.other_bases = [other]
+    m.hit("launch","4k_show","add_recruitment_office","add_crew_quarters","save")
+    assert c.shop(m,1)[1] and m.v[Q+"q1_days"] == 900
+    other.occupied["recruitment_office"] = 1
+    assert not c.shop(m,1)[1]
+    paid = deepcopy(m)
+    finish(c,paid,1)
+    assert paid.delivered == ["crew_quarters"]
+    m.hit("launch","cancel")
+    assert c.shop(m,1)[1] and m.v[Q+"q1_days"] == 180
+    other.occupied.clear()
+    assert not c.shop(m,1)[1]
+    finish(c,m,1)
+    assert m.delivered == ["crew_quarters"]
+    print("Sparse quote membership, selected zero, catalogue order, cleanup and unique limits OK",flush=True)
+
+
 def locks(c):
-    from reserve import RESOURCE, LIMIT
+    from reserve import RESOURCE, LIMIT, ACCOUNT
     reserves = c.scripts("strategic_resources")
-    assert set(reserves) == ({RESOURCE+str(j) for j in f.RESERVED} if c.RESERVE else set())
+    assert set(reserves) == ({RESOURCE+str(j) for j in f.IDS} if c.RESERVE else set())
     if not c.RESERVE:
+        assert Q+"unlocked" not in c.triggers and Q+"reserve_init" not in c.effects
         return
+    allocated = station(c,DEEP+"3")
+    allocated.flags.update((ACCOUNT,ACCOUNT+"_ring",ACCOUNT+"_deep"))
+    for n in f.IDS:
+        if f.number(n) <= 2:
+            allocated.stock[RESOURCE+str(n)] = LIMIT-1
+    allocated.run(c.effects[Q+"reserve_init"])
+    assert all(allocated.stock[RESOURCE+str(n)] == LIMIT-int(f.number(n)<=2) for n in f.IDS)
     m = station(c, DEEP+"3")
     m.hit("launch_deep", "4k_show", "add_listening_post", "save")
     key = RESOURCE+"21"
@@ -592,6 +692,127 @@ def locks(c):
     assert b.enabled("save")
     print("Shared 01 across two citadels, native refund model, isolated ring and final unlock OK",flush=True)
 
+    # Exercise slot 10 through actual editor navigation and simulate two native charges.
+    m.hit("launch_deep")
+    for _ in range(9):
+        m.hit("new","add_listening_post","4k_show","save")
+        m.hit("launch_deep")
+    assert m.v[P+"slot"] == 10
+    m.hit("cancel")
+    key = RESOURCE+"30"
+    for cancel_first in (True,False):
+        a,b = deepcopy(m),deepcopy(m)
+        b.stock = a.stock
+        a.hit("launch_deep","v1_delete")
+        assert c.shop(b,30)[1]
+        a.stock[key] -= 1
+        a.platform_use = 1/15
+        assert not a.enabled("save") and not a.enabled("4k_hide")
+        a.run(c.effects[P+"commit"])
+        assert a.read("s30")[1] == [37]
+        a.hit("cancel")
+        paid = a.v[Q+"q30_alloys"]
+        a.bonuses["starbase_buildings_cost_mult"] = -0.5
+        a.hit("launch_deep","4k_df_recalculate","cancel")
+        assert a.v[Q+"q30_alloys"] == paid
+        b.hit("launch_deep","4k_df_recalculate","cancel")
+        assert c.shop(b,30)[1]
+        b.stock[key] -= 1
+        b.platform_use = 1/15
+        assert a.stock[key] == LIMIT-2
+        if cancel_first:
+            a.stock[key] += 1
+            a.platform_use = 0
+        else:
+            c.complete(b,HULL+"30")
+            c.complete(b,HULL+"30")
+        assert a.stock[key] == LIMIT-1
+        a,b = deepcopy((a,b))
+        a.hit("launch_deep")
+        assert not a.enabled("save") and not a.enabled("v1_delete")
+        a.hit("previous")
+        assert a.enabled("save")
+        a.hit("next","cancel")
+        if cancel_first:
+            c.complete(b,HULL+"30")
+        else:
+            a.stock[key] += 1
+            a.platform_use = 0
+        assert len(b.completions) == b.deleted == 1 and a.stock[key] == LIMIT
+        a.hit("launch_deep")
+        assert a.enabled("save")
+    lost,payer = deepcopy(m),deepcopy(m)
+    lost.payers["event_target:"+Q+"payer_30@this"] = payer
+    lost.owned = False
+    lost.stock[key] -= 2
+    payer.stock[key] -= 1
+    c.complete(lost,HULL+"30")
+    c.complete(lost,HULL+"30")
+    assert not lost.completions and not lost.writes and lost.deleted == 1
+    assert payer.stock[key] == LIMIT and lost.stock[key] == LIMIT-2
+    print("Slot 10: existing balances, paid snapshot, stale draft, both refund orders and payer change OK",flush=True)
+
+
+def row_bounds(c, catalogs):
+    # Compare the generated labels against the full lists, before technology filtering.
+    m = c.Draft()
+    for code, d in c.catalog_items.items():
+        lists = [group for group in catalogs.values() if d in group]
+        position = max(sum(x.kind == d.kind and x.code <= code for x in group) for group in lists)
+        length = max(map(len, lists))
+        for column, limit in ((d.kind, position), ("row", length)):
+            for j in {1, limit, limit+1}:
+                key = f"catalog_{column}_{j}" if column != "row" else f"row{j}"
+                if P+key+"_name" not in c.lookups:
+                    assert j > limit
+                    continue
+                field = f"{column}_id" if column != "row" else "r"
+                m.v[P+f"d_{field}{j}"] = code
+                for mode in ("name", "icon"):
+                    label = m.lookup_text(P+key+"_"+mode)
+                    if j > limit:
+                        assert label == "BLANK_STRING"
+                    elif len(d.variants) > 1:
+                        assert label == P+f"{mode}_of_{code}"
+                    else:
+                        assert label == (d.variants[0][0] if mode == "name" else P+f"icon_{code}_0")
+                if column == "row":
+                    label = m.lookup_text(P+f"plan{j}_detail")
+                    assert label == (P+f"4k_requires_{code}" if j <= limit else "BLANK_STRING")
+    print("First, last and excluded catalogue and draft rows for all 113 components OK",flush=True)
+
+
+def deep_shortfalls(c):
+    # Seven targets from the 0.3.6 citadel example, including already installed groups.
+    codes = [5, 7, 23, 24, 37, 44, 66]
+    names = [c.catalog_items[i].name for i in codes]
+    m = station(c, DEEP+"3")
+    m.tech.update(("tech_archaeo_overcharger", "tech_living_state", "tech_synchronized_defences",
+                   "tech_pyroclastic_resonation"))
+    m.allow.update(("has_shroud_dlc", "any_system_planet_colony"))
+    m.slots["building"] = 7
+    m.hit("launch_deep", "4k_show", *("add_"+name for name in names), "save")
+    assert m.read("s21")[1] == codes
+    prefix = Q+"q21_due"
+    fields = 0
+    for installed in (0, 3, 7):
+        base = deepcopy(m)
+        base.occupied.update(names[:installed])
+        base.occupied["building"] = installed
+        for data in (base.v, base.ship_quote):
+            data.update({prefix+str(i):0 for i in c.catalog_items})
+        base.hit("launch_deep", "4k_df_recalculate", "cancel")
+        for data in (base.v, base.ship_quote):
+            due = {k:v for k,v in data.items() if k.startswith(prefix)}
+            assert due == {prefix+str(i):int(j >= installed) for j,i in enumerate(codes)}, (installed,due)
+            fields += len(due)
+        assert c.shop(base,21) == (True, installed < 7)
+        if installed < 7:
+            finish(c,base,21)
+            assert base.delivered == names[installed:]
+    assert fields == 42
+    print("Three citadels, seven groups, 678 fields reduced to 42, installation in template order OK",flush=True)
+
 
 def ordinary(c):
     # Ordinary starbases must register only their own ten hulls.
@@ -603,6 +824,7 @@ def ordinary(c):
         c.equipment_rules_test()
         c.visibility_test()
         c.order_test()
+        c.all_slots_test()
         c.combined_order_test()
     finally:
         c.designs = designs
@@ -611,6 +833,11 @@ def ordinary(c):
 def run(c):
     catalogs = inspect(c)
     c.verify_depth()
+    c.verify_script_bases()
+    stock_checks(c)
+    sparse_orders(c)
+    deep_shortfalls(c)
+    row_bounds(c,catalogs)
     deep_catalog(c)
     ring_example(c)
     conflicts(c)

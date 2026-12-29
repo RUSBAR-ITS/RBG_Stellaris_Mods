@@ -1,0 +1,28 @@
+# Starbase scope. Apply each resource factor once to its type subtotal.
+rbg_ssm_4k_cannon_factor = {
+	base = 1
+	add = owner.modifier:shipclass_military_station_build_cost_mult
+	add = ship.modifier:shipclass_military_station_build_cost_mult
+	add = owner.modifier:starbase_defenses_build_cost_mult
+	add = owner.modifier:starbase_defenses_build_$U$_cost_mult
+	min = 0
+}
+
+rbg_ssm_4k_unit_factor = {
+	base = 1
+	add = owner.modifier:shipclass_military_station_build_cost_mult
+	add = ship.modifier:shipclass_military_station_build_cost_mult
+	add = owner.modifier:starbase_defenses_build_cost_mult
+	add = owner.modifier:starbase_defenses_build_$U$_cost_mult
+	add = owner.modifier:ship_military_station_small_cost_mult
+	add = owner.modifier:ship_military_station_small_$U$_cost_mult
+	min = 0
+}
+
+rbg_ssm_4k_defense_speed = {
+	base = 1
+	add = owner.modifier:shipclass_military_station_build_speed_mult
+	add = ship.modifier:shipclass_military_station_build_speed_mult
+	add = owner.modifier:shipsize_$SIZE$_build_speed_mult
+	add = ship.modifier:shipsize_$SIZE$_build_speed_mult
+}

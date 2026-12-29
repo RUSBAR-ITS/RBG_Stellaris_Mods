@@ -1,0 +1,6 @@
+if = {
+	limit = { check_variable = { which = rbg_ssm_4k_ui_selected value > 0 } }
+	rbg_ssm_4k_draft_index = yes
+	rbg_ssm_4k_choose = yes
+	inline_script = rbg_ssm_4k_commands/post
+}

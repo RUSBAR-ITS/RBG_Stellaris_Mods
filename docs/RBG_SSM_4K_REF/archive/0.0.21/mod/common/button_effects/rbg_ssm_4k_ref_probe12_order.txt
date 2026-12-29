@@ -1,0 +1,100 @@
+# Row bindings select a K on the owner. The native option reads the event-local reference.
+rbg_ssm_4k_ref_probe12_ord_p1 = {
+	potential = { rbg_ssm_4k_ref_probe12_order_cell = { CELL = v_p1 } }
+	allow = { always = yes }
+	effect = { hidden_effect = { rbg_ssm_4k_ref_probe12_order_pick = { CELL = v_p1 } } }
+}
+rbg_ssm_4k_ref_probe12_ord_p2 = {
+	potential = { rbg_ssm_4k_ref_probe12_order_cell = { CELL = v_p2 } }
+	allow = { always = yes }
+	effect = { hidden_effect = { rbg_ssm_4k_ref_probe12_order_pick = { CELL = v_p2 } } }
+}
+rbg_ssm_4k_ref_probe12_ord_p3 = {
+	potential = { rbg_ssm_4k_ref_probe12_order_cell = { CELL = v_p3 } }
+	allow = { always = yes }
+	effect = { hidden_effect = { rbg_ssm_4k_ref_probe12_order_pick = { CELL = v_p3 } } }
+}
+rbg_ssm_4k_ref_probe12_ord_p4 = {
+	potential = { rbg_ssm_4k_ref_probe12_order_cell = { CELL = v_p4 } }
+	allow = { always = yes }
+	effect = { hidden_effect = { rbg_ssm_4k_ref_probe12_order_pick = { CELL = v_p4 } } }
+}
+rbg_ssm_4k_ref_probe12_ord_p5 = {
+	potential = { rbg_ssm_4k_ref_probe12_order_cell = { CELL = v_p5 } }
+	allow = { always = yes }
+	effect = { hidden_effect = { rbg_ssm_4k_ref_probe12_order_pick = { CELL = v_p5 } } }
+}
+rbg_ssm_4k_ref_probe12_ord_p6 = {
+	potential = { rbg_ssm_4k_ref_probe12_order_cell = { CELL = v_p6 } }
+	allow = { always = yes }
+	effect = { hidden_effect = { rbg_ssm_4k_ref_probe12_order_pick = { CELL = v_p6 } } }
+}
+rbg_ssm_4k_ref_probe12_ord_i1 = {
+	potential = { rbg_ssm_4k_ref_probe12_order_cell = { CELL = v_i1 } }
+	allow = { always = yes }
+	effect = { hidden_effect = { rbg_ssm_4k_ref_probe12_order_pick = { CELL = v_i1 } } }
+}
+rbg_ssm_4k_ref_probe12_ord_i2 = {
+	potential = { rbg_ssm_4k_ref_probe12_order_cell = { CELL = v_i2 } }
+	allow = { always = yes }
+	effect = { hidden_effect = { rbg_ssm_4k_ref_probe12_order_pick = { CELL = v_i2 } } }
+}
+rbg_ssm_4k_ref_probe12_ord_i3 = {
+	potential = { rbg_ssm_4k_ref_probe12_order_cell = { CELL = v_i3 } }
+	allow = { always = yes }
+	effect = { hidden_effect = { rbg_ssm_4k_ref_probe12_order_pick = { CELL = v_i3 } } }
+}
+rbg_ssm_4k_ref_probe12_ord_i4 = {
+	potential = { rbg_ssm_4k_ref_probe12_order_cell = { CELL = v_i4 } }
+	allow = { always = yes }
+	effect = { hidden_effect = { rbg_ssm_4k_ref_probe12_order_pick = { CELL = v_i4 } } }
+}
+rbg_ssm_4k_ref_probe12_ord_i5 = {
+	potential = { rbg_ssm_4k_ref_probe12_order_cell = { CELL = v_i5 } }
+	allow = { always = yes }
+	effect = { hidden_effect = { rbg_ssm_4k_ref_probe12_order_pick = { CELL = v_i5 } } }
+}
+rbg_ssm_4k_ref_probe12_ord_i6 = {
+	potential = { rbg_ssm_4k_ref_probe12_order_cell = { CELL = v_i6 } }
+	allow = { always = yes }
+	effect = { hidden_effect = { rbg_ssm_4k_ref_probe12_order_pick = { CELL = v_i6 } } }
+}
+rbg_ssm_4k_ref_probe12_ord_extra = {
+	potential = { rbg_ssm_4k_ref_probe12_order_cell = { CELL = extra } }
+	allow = { always = yes }
+	effect = { hidden_effect = { rbg_ssm_4k_ref_probe12_order_pick = { CELL = extra } } }
+}
+
+rbg_ssm_4k_ref_probe12_ord_previous = {
+	potential = { rbg_ssm_4k_ref_probe12_order_active = yes }
+	allow = {
+		event_target:rbg_ssm_4k_ref_probe12_player = {
+			check_variable = { which = rbg_ssm_4k_ref_probe12_ord_offset value > 0 }
+		}
+	}
+	effect = {
+		hidden_effect = {
+			event_target:rbg_ssm_4k_ref_probe12_player = {
+				change_variable = { which = rbg_ssm_4k_ref_probe12_ord_offset value = -6 }
+				rbg_ssm_4k_ref_probe12_order_page = yes
+			}
+		}
+	}
+}
+rbg_ssm_4k_ref_probe12_ord_next = {
+	potential = { rbg_ssm_4k_ref_probe12_order_active = yes }
+	allow = { event_target:rbg_ssm_4k_ref_probe12_player = { rbg_ssm_4k_ref_probe12_order_more = yes } }
+	effect = {
+		hidden_effect = {
+			event_target:rbg_ssm_4k_ref_probe12_player = {
+				change_variable = { which = rbg_ssm_4k_ref_probe12_ord_offset value = 6 }
+				rbg_ssm_4k_ref_probe12_order_page = yes
+			}
+		}
+	}
+}
+rbg_ssm_4k_ref_probe12_ord_selection = {
+	potential = { rbg_ssm_4k_ref_probe12_order_cell = { CELL = selected } }
+	allow = { always = yes }
+	effect = { }
+}

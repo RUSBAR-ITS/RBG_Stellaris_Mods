@@ -1,0 +1,14 @@
+set_variable = { which = rbg_ssm_4k_ref_ui_next value = rbg_ssm_4k_ref_ui_slot }
+change_variable = { which = rbg_ssm_4k_ref_ui_next value = $STEP$ }
+if = {
+	limit = { check_variable = { which = rbg_ssm_4k_ref_ui_next value < 1 } }
+	set_variable = { which = rbg_ssm_4k_ref_ui_next value = 10 }
+}
+else_if = {
+	limit = { check_variable = { which = rbg_ssm_4k_ref_ui_next value > 10 } }
+	set_variable = { which = rbg_ssm_4k_ref_ui_next value = 1 }
+}
+if = {
+	limit = { check_variable = { which = rbg_ssm_4k_ref_d_dirty value = 0 } }
+	inline_script = rbg_ssm_4k_ref_commands/switch
+}
